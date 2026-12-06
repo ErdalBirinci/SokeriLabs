@@ -1,22 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
-import type { PointerEvent } from 'react'
+import { useEffect, useState } from 'react'
 import type { Project } from '../data/projects'
 
 type Props = {
   project: Project
   focused: boolean
   onOpen: (id: string) => void
-  onHover?: (id: string | null) => void
 }
 
-export default function ProjectCard({ project, focused, onOpen, onHover }: Props) {
-  const card = useRef<HTMLElement>(null)
-
+export default function ProjectCard({ project, focused, onOpen }: Props) {
   // The hub is the only page that knows every tool, so it asks each one's own
   // status.json what is deployed. A missing or unreadable file simply means no
   // chip: the card must never depend on another repository being reachable.
   const [version, setVersion] = useState<string | null>(null)
   useEffect(() => {
+    if (!project.statusJson) return
     let cancelled = false
     fetch(`${project.live}status.json`, { cache: 'no-cache' })
       .then((response) => (response.ok ? response.json() : null))
@@ -27,30 +24,7 @@ export default function ProjectCard({ project, focused, onOpen, onHover }: Props
     return () => {
       cancelled = true
     }
-  }, [project.live])
-
-  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
-    const element = card.current
-    if (!element) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const rect = element.getBoundingClientRect()
-    const x = (event.clientX - rect.left) / rect.width
-    const y = (event.clientY - rect.top) / rect.height
-    element.style.setProperty('--mx', `${x * 100}%`)
-    element.style.setProperty('--my', `${y * 100}%`)
-    element.style.setProperty('--rx', `${(0.5 - y) * 5}deg`)
-    element.style.setProperty('--ry', `${(x - 0.5) * 5}deg`)
-  }
-
-  const onPointerLeave = () => {
-    const element = card.current
-    onHover?.(null)
-    if (!element) return
-    element.style.setProperty('--rx', '0deg')
-    element.style.setProperty('--ry', '0deg')
-    element.style.setProperty('--mx', '50%')
-    element.style.setProperty('--my', '0%')
-  }
+  }, [project.live, project.statusJson])
 
   const warmGallery = () => {
     project.preview.slice(1).forEach((shot) => {
@@ -63,17 +37,9 @@ export default function ProjectCard({ project, focused, onOpen, onHover }: Props
     <article
       className={`card${focused ? ' is-focus' : ''}`}
       id={project.id}
-      ref={card}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      onPointerEnter={() => onHover?.(project.id)}
-      onFocus={() => onHover?.(project.id)}
-      onBlur={() => onHover?.(null)}
-      onMouseEnter={warmGallery}
       style={{ ['--accent' as string]: project.accent, ['--accent-soft' as string]: project.accentSoft }}
+      onMouseEnter={warmGallery}
     >
-      <div className="card__glow" aria-hidden="true" />
-
       <button className="card__media" type="button" onClick={() => onOpen(project.id)}>
         {/* The name comes from the button's own text, so the visible chip stays part
             of it; an aria-label that replaced the text failed the accessible-name check. */}
@@ -82,7 +48,7 @@ export default function ProjectCard({ project, focused, onOpen, onHover }: Props
           <img className="card__media-shot" src={project.preview[0]?.src} alt="" loading="lazy" decoding="async" />
         </span>
         <span className="card__media-shade" aria-hidden="true" />
-        <span className="card__media-chip">
+        <span className="card__media-chip" aria-hidden="true">
           {project.preview.length} {project.preview.length === 1 ? 'screen' : 'screens'}
         </span>
         <span className="card__media-cta" aria-hidden="true">

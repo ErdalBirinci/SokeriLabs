@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Marquee from './components/Marquee'
 import Mission from './components/Mission'
 import ToolFinder from './components/ToolFinder'
 import Projects from './components/Projects'
@@ -64,33 +63,6 @@ export default function App() {
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const coarse = window.matchMedia('(pointer: coarse)').matches
-    if (reduced || coarse) return
-
-    const buttons = Array.from(document.querySelectorAll<HTMLElement>('.btn--primary'))
-    const cleanups = buttons.map((button) => {
-      const move = (event: PointerEvent) => {
-        const rect = button.getBoundingClientRect()
-        const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.06
-        const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.12
-        button.style.transform = `translate(${Math.max(-6, Math.min(6, dx))}px, ${Math.max(-4, Math.min(4, dy))}px)`
-      }
-      const leave = () => {
-        button.style.transform = ''
-      }
-      button.addEventListener('pointermove', move)
-      button.addEventListener('pointerleave', leave)
-      return () => {
-        button.removeEventListener('pointermove', move)
-        button.removeEventListener('pointerleave', leave)
-      }
-    })
-
-    return () => cleanups.forEach((cleanup) => cleanup())
-  }, [])
-
   return (
     <div className="site">
       <a className="skip-link" href="#main">
@@ -100,7 +72,6 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero onSelect={select} />
-        <Marquee />
         <Mission />
         <ToolFinder onOpen={setActiveId} />
         <Projects focusId={focusId} onOpen={setActiveId} />

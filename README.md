@@ -2,17 +2,18 @@
 
 **Small tools for type 1 diabetes, none of them a server.**
 
-The marketing site for independent, free, MIT-licensed tools: an Android Auto cockpit, a browser
-extension, an exercise planner, a meal memory, a clinic report, a day you can replay and an emergency
-lock screen with an offline NFC medical ID. One long page, built as a static site, with no accounts,
-no analytics and no backend.
+The marketing site for fourteen independent, free, MIT-licensed tools: an Android Auto cockpit, a browser
+extension, an exercise planner, a meal memory, a clinic report, a day you can replay, an emergency lock
+screen with an offline NFC medical ID, a time-zone basal planner, a paediatric sick-day check, a
+counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM and a
+cycle map. One long page, built as a static site, with no accounts, no analytics and no backend.
 
 - **Live site:** https://erdalbirinci.github.io/SokeriLabs/
 - **Privacy, legal and accessibility notice:** https://erdalbirinci.github.io/SokeriLabs/privacy.html
 - **Status:** deployed by GitHub Actions on every push to `main`
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Small tools for type 1. Not one of them phones home, next to a rotating constellation of coloured nodes." width="880">
+  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Small tools for type 1. Not one of them phones home, next to three layered interface stills from SokeriJet, SokeriSynth and SokeriCycle, and the counters 14 tools, 00 accounts, 00 servers and MIT licence." width="880">
 </p>
 
 ---
@@ -61,6 +62,13 @@ data. Nothing you type anywhere on this site is collected or transmitted.
 | 05 | **SokeriReport** | Before an appointment | Browser, no install | Memory, cleared with the tab | [site](https://erdalbirinci.github.io/SokeriReport/) · [repo](https://github.com/ErdalBirinci/SokeriReport) |
 | 06 | **SokeriQuest** | Learning the day in advance | Plain HTML/CSS/JS, offline | `localStorage` | [site](https://erdalbirinci.github.io/SokeriQuest/) · [repo](https://github.com/ErdalBirinci/SokeriQuest) |
 | 07 | **SokeriID** | The minute you cannot speak for yourself | React · Canvas · Web NFC | `localStorage` | [site](https://erdalbirinci.github.io/SokeriID/) · [repo](https://github.com/ErdalBirinci/SokeriID) |
+| 08 | **SokeriJet** | A flight across time zones | Browser, installable, offline | `localStorage` | [site](https://erdalbirinci.github.io/SokeriJet/) · [repo](https://github.com/ErdalBirinci/SokeriJet) |
+| 09 | **SokeriShield** | A sick day, at 3 a.m. | Web app, offline, not clinically reviewed | `localStorage` | [site](https://erdalbirinci.github.io/SokeriShield/) · [repo](https://github.com/ErdalBirinci/SokeriShield) |
+| 10 | **SokeriTune** | Testing a ratio before living it | React · pharmacokinetic model | Memory, settings in `localStorage` | [site](https://erdalbirinci.github.io/SokeriTune/) · [repo](https://github.com/ErdalBirinci/SokeriTune) |
+| 11 | **SokeriBLE** | Getting a meter's own history out | Web Bluetooth · GATT `0x1808` | Memory, exported as CSV or JSON | [site](https://erdalbirinci.github.io/SokeriBLE/) · [repo](https://github.com/ErdalBirinci/SokeriBLE) |
+| 12 | **SokeriPeer** | Letting someone follow along | WebRTC, no server | Memory only | [site](https://erdalbirinci.github.io/SokeriPeer/) · [repo](https://github.com/ErdalBirinci/SokeriPeer) |
+| 13 | **SokeriSynth** | Hearing the trend instead of watching it | Web Audio, installable PWA | `localStorage` for settings | [site](https://erdalbirinci.github.io/SokeriSynth/) · [repo](https://github.com/ErdalBirinci/SokeriSynth) |
+| 14 | **SokeriCycle** | The days insulin needs rise | React · encrypted local vault | AES-256-GCM vault in the browser | [site](https://erdalbirinci.github.io/SokeriCycle/) · [repo](https://github.com/ErdalBirinci/SokeriCycle) |
 
 This repository contains only the marketing site. Each tool lives in its own repository and is deployed to
 its own GitHub Pages address.
@@ -69,45 +77,39 @@ its own GitHub Pages address.
 
 | Section | Anchor | What happens there | Component |
 | --- | --- | --- | --- |
-| Hero | `#top` | Headline, two calls to action, a three.js constellation with one node per tool in its accent colour, and a counter row (the tool count, `00 accounts`, `00 servers`, `MIT`) | `Hero.tsx`, `HeroCanvas.tsx`, `scene/constellation.ts` |
-| Marquee | — | A continuous band of keywords (`Android Auto`, `Libre & Dexcom`, `No accounts`, `MIT licensed`…), hidden from assistive technology | `Marquee.tsx` |
+| Hero | `#top` | Headline, two calls to action, three layered interface stills that open their tools, a meta row (the tool count, `00 accounts`, `00 servers`, `MIT`), and a strip linking all fourteen tools | `Hero.tsx` |
 | 01 — The idea | `#mission` | The problem statement and three commitments: no account, numbers you can argue with, free and MIT-licensed | `Mission.tsx` |
 | 02 — Find your tool | `#finder` | An interactive three-question matcher (moment, goal, device) that scores the tools and points at the best fit | `ToolFinder.tsx`, `data/toolFinder.ts` |
 | 03 — The tools | `#projects` | One project card per tool, with a framed interface screenshot, an accent colour, and a modal preview | `Projects.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx` |
-| 04 — The spine | `#system` | An SVG with one spoke per tool that draws itself as you scroll, a demo time-in-range chart you can drag, and a "where the data lives" matrix | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
+| 04 — The spine | `#system` | Three shared privacy rules, a two-column "where the data lives" ledger for all fourteen tools, and a demo time-in-range chart you can drag | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
 | 05 — The principles | `#approach` | Five habits the tools share: privacy as architecture, deterministic over clever, confidence as a sample size, alerts that earn an interruption, limits stated out loud | `Approach.tsx` |
 | 06 — Contact | `#contact` | Closing statement, contact links, licence and the "not a medical device" note | `Closing.tsx` |
 | Footer | — | The tool links, the legal paragraph, the privacy notice link | `Footer.tsx` |
 
-Two details worth knowing if you touch the layout:
-
-- Section watermarks (`01`–`06`) are CSS `::after` content driven by `data-num`, positioned below the
-  fixed navigation bar through a single token: `--wm-top: calc(var(--nav-h) + var(--wm-gap))`. Change
-  `--nav-h` and both the bar height and every watermark offset follow.
-- The project modal is a native `<dialog>`, with gallery arrows, a counter, zoom on click, and Escape
-  handling that closes the zoom first and the dialog second.
+One detail worth knowing if you touch the layout: the project modal is a native `<dialog>`, with gallery
+arrows, a counter, zoom on click, and Escape handling that closes the zoom first and the dialog second.
 
 ## Screenshots
 
-A twelve-second tour of the home page, from the hero to the cards
-([`docs/media/tour.mp4`](docs/media/tour.mp4), 432 kB):
+A short tour of the home page, from the hero to the cards
+([`docs/media/tour.mp4`](docs/media/tour.mp4)):
 
 <p align="center">
   <a href="docs/media/tour.mp4">
-    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Small tools for type 1. Not one of them phones home, with the constellation of nodes on the right and the counters 07 tools, 00 accounts, 00 servers, MIT licence along the bottom." width="880">
+    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Small tools for type 1. Not one of them phones home, with three layered app stills on the right and the counters 14 tools, 00 accounts, 00 servers, MIT licence along the bottom." width="880">
   </a>
 </p>
 
 The matcher — three questions, one tool to start with, no account:
 
 <p align="center">
-  <img src="docs/screenshots/finder.png" alt="The Find your tool section: a card asking Where does type 1 ask the most of you, with five answer buttons." width="880">
+  <img src="docs/screenshots/finder.png" alt="The Find your tool section: a card asking Where does type 1 ask the most of you, with seven answer buttons." width="880">
 </p>
 
 The cards, each with a screen of the real interface:
 
 <p align="center">
-  <img src="docs/screenshots/projects.png" alt="The projects grid: two cards side by side, SokeriPilot and SokeriExtension, each with a framed screenshot and a View interface button." width="880">
+  <img src="docs/screenshots/projects.png" alt="The projects grid: three cards side by side, each with a framed screenshot, its version chip and a View interface button." width="880">
 </p>
 
 The preview dialog — screenshot gallery, features, storage note, and links out:
@@ -119,7 +121,7 @@ The preview dialog — screenshot gallery, features, storage note, and links out
 Mobile, 390 px wide (navigation collapses to the brand, the theme switch and one menu button):
 
 <p align="center">
-  <img src="docs/screenshots/mobile-hero.png" alt="The same hero on a phone: stacked headline, description, two buttons and the constellation below." width="320">
+  <img src="docs/screenshots/mobile-hero.png" alt="The same hero on a phone: stacked headline, description, two full-width buttons and the stacked interface stills below." width="320">
 </p>
 
 The images were captured from the production build with headless Chrome at 1440 px wide (the phone at
@@ -132,14 +134,14 @@ site with Playwright at 1280×800 and encoded with ffmpeg; click the still to pl
 | --- | --- | --- |
 | Framework | React 18.3 + TypeScript 5.6 | Components for the matcher, cards, modal and chart; types for the project data |
 | Build | Vite 8.4 | Fast dev server, small production bundle, GitHub Pages friendly |
-| 3D | three.js 0.160 | The hero constellation: instanced nodes, hover labels, click ripple |
-| Styling | One hand-written `src/index.css` (~2.6k lines) | Design tokens, light and dark themes, no CSS framework |
+| Imagery | Three static WebP stills in the hero | Real screenshots instead of a 3D scene: no extra chunk, nothing to draw per frame |
+| Styling | One hand-written `src/index.css` (~2.4k lines) | Design tokens, light and dark themes, no CSS framework |
 | Routing | None | A single page with anchors; state lives in the URL hash for project links |
 | Fonts | Self-hosted WOFF2 (`src/fonts`) | No font CDN, so no third-party request and no IP transfer |
 | Analytics | None | There is nothing to consent to |
 
-Production bundle: ~190 kB of JavaScript (61 kB gzipped) plus the hero scene loaded as a separate
-~481 kB chunk (121 kB gzipped) on demand, and ~38 kB of CSS (8.7 kB gzipped).
+Production bundle: ~194 kB of JavaScript (62 kB gzipped) and ~32 kB of CSS (7.3 kB gzipped). The
+three.js hero was removed with the 2026 redesign, so there is no second chunk to download.
 
 ## Project structure
 
@@ -165,7 +167,7 @@ Production bundle: ~190 kB of JavaScript (61 kB gzipped) plus the hero scene loa
 │   ├── App.tsx                    # page composition, reveal observer, hash links
 │   ├── index.css                  # design system: tokens, layout, components, themes
 │   ├── main.tsx                   # mount + service worker registration
-│   ├── components/                # Nav, Hero, Marquee, Mission, ToolFinder, Projects,
+│   ├── components/                # Nav, Hero, Mission, ToolFinder, Projects,
 │   │                              # ProjectCard, ProjectModal, System, TIRChart,
 │   │                              # DataMatrix, Approach, Closing, Footer
 │   ├── data/
@@ -173,8 +175,7 @@ Production bundle: ~190 kB of JavaScript (61 kB gzipped) plus the hero scene loa
 │   │   ├── toolFinder.ts          # three questions and their scoring weights
 │   │   └── contact.ts             # GitHub, LinkedIn, site, optional email
 │   ├── fonts/                     # Inter Tight (variable) and Instrument Serif italic
-│   ├── lib/useTheme.ts            # light/dark, remembered in localStorage
-│   └── scene/constellation.ts     # three.js scene for the hero
+│   └── lib/useTheme.ts            # light/dark, remembered in localStorage
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts                 # base '/SokeriLabs/' in production builds
@@ -240,8 +241,9 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
 `.github/workflows/links.yml` checks every link the site publishes — internal paths against `dist/`,
 external URLs (including every tool's site and repository) against the network. It also runs every
 Monday, so a renamed repository or a site that stops answering is noticed without a push; on that run it
-also fetches each tool's `status.json`, because a missing version chip is otherwise silent. All seven
-tools publish one, so any 404 or malformed file fails that run instead of quietly dropping a chip. The checker
+also fetches each tool's `status.json`, because a missing version chip is otherwise silent. Seven of the
+fourteen tools publish one (the card reads it for the chip); the other seven are listed as skipped, and
+any 404 or malformed file for a publishing tool fails that run instead of quietly dropping a chip. The checker
 lives in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
 
 ```yaml
@@ -275,9 +277,9 @@ Almost all copy lives in data files rather than components:
 - **`src/data/contact.ts`** — the contact e-mail, GitHub, LinkedIn and site links. The e-mail is the first
   button in the closing section; emptying the field hides that button again, and the privacy notice points
   at the same address.
-- **`public/preview/*.webp`** — the screenshots shown inside the cards and the modal: landscape
-  shots at 976×610, plus portrait exports such as SokeriID's lock screen, which the modal recognises
-  by their ratio.
+- **`public/preview/*.webp`** — the screenshots shown inside the cards and the modal: 34 WebP files,
+  one landing shot plus one or two product screens per tool, up to 1600 px wide. Portrait exports such
+  as SokeriID's lock screen are recognised by their ratio and displayed uncropped.
 - **`public/og.jpg`** — the 1200×630 link preview, rendered from `docs/brand/og-card.html`
   with `npm run build:og`.
 - **`public/icon.svg` and the PNG icons** — the mark, and the sizes iOS and Android ask for;
@@ -288,18 +290,18 @@ Section headings, eyebrows and the principles list are inline in their component
 
 ## Design system
 
-- **Tokens** in `:root` (`src/index.css`): `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--teal`,
-  `--violet`, `--gradient-accent`, `--ease`, `--shell`, plus the navigation tokens `--nav-h`,
-  `--wm-gap`, `--wm-top`.
+- **Tokens** in `:root` (`src/index.css`): warm paper `--bg` / `--surface`, ink `--ink`, `--muted`,
+  hairlines `--line`, one deep green `--accent`, copper `--gold`, two shadow recipes `--shadow-sm` and
+  `--shadow-lg`, `--ease`, `--shell` and `--nav-h`.
 - **Type:** Inter Tight (variable, 400–700) for everything; Instrument Serif italic for the accented
-  words in headings. Both are self-hosted with `font-display: swap`.
+  words in headings and the card taglines. Both are self-hosted with `font-display: swap`.
 - **Themes:** light by default. The dark theme is applied with `data-theme="dark"` on `<html>` and the
   choice is stored in `localStorage` under `sokeri-theme`.
-- **Motion:** one reveal observer for sections, a scroll-drawn spine, a hero counter, a pointer parallax
-  on cards, and a view-transition theme switch. All of it is skipped when the visitor's system asks for
-  reduced motion.
-- **Responsive breakpoints:** 960 px (navigation collapses), 760 px (grids stack, watermarks shrink),
-  with fluid `clamp()` type between them.
+- **Motion:** one reveal observer for sections and a view-transition theme switch. Hover states are
+  limited to a small lift and a slow image scale; everything is skipped when the visitor's system asks
+  for reduced motion.
+- **Responsive breakpoints:** 1120 px (cards drop to two columns), 960 px (navigation collapses, hero
+  stacks), 680 px (single column, full-width buttons), with fluid `clamp()` type between them.
 
 ## Privacy and compliance
 
@@ -329,11 +331,11 @@ Target: **WCAG 2.2 AA**.
 
 - Semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1`, ordered headings, a skip link.
 - Visible focus rings everywhere; the modal is keyboard operable with Escape and arrow keys.
-- Contrast measured at 17.8:1 for body text, 5.6:1 for secondary text and 4.6:1 for links on the page
+- Contrast measured at 17.9:1 for body text, 5.1:1 for secondary text and 7.8:1 for links on the page
   background in the light theme.
-- `prefers-reduced-motion` disables the reveal animations, the scroll-drawn spine, the hero counter and
-  the canvas motion.
-- Screenshots carry alternative text, and the decorative marquee is hidden from assistive technology.
+- `prefers-reduced-motion` disables the reveal animations and every transition.
+- Interface stills carry alternative text on the cards; decorative previews are hidden from the
+  accessibility tree because the card's name already describes them.
 - The theme defaults to light and needs no stored value, so a fresh visit never depends on a previous
   choice.
 
