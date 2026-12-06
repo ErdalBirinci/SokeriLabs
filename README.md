@@ -2,7 +2,7 @@
 
 **Small tools for type 1 diabetes, none of them a server.**
 
-The marketing site for fourteen independent, free tools (eleven of them MIT-licensed): an Android Auto cockpit, a browser
+The marketing site for fourteen independent, free tools (thirteen of them MIT-licensed): an Android Auto cockpit, a browser
 extension, an exercise planner, a meal memory, a clinic report, a day you can replay, an emergency lock
 screen with an offline NFC medical ID, a time-zone basal planner, a paediatric sick-day check, a
 counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM and a
@@ -280,9 +280,8 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
 external URLs (including every tool's site and repository) against the network. It also runs every
 Monday, so a renamed repository or a site that stops answering is noticed without a push; on that run it
 also checks `public/versions.json` against each tool's published `status.json` or `package.json`, because a
-stale version chip is otherwise silent. The same run calls `npm run check:family`, which verifies the claims `projects.json` makes about other repositories: every tool called installable must publish a manifest and a service worker, every tool called offline must answer `sw.js`, and every repository called MIT must have a `LICENSE` file. A tool that drops its service worker fails the weekly run instead of keeping a chip that is no longer true. A missing back link, `og:image` or canonical URL is listed as a follow-up, because those live in the tool repositories. Thirteen of the fourteen tools publish a version; SokeriJet
-publishes neither a `status.json` nor a `package.json`, so its card has no chip and the check lists it as
-skipped. A mismatch fails that run, and `npm run versions` rewrites the snapshot. The link checker lives
+stale version chip is otherwise silent. The same run calls `npm run check:family`, which verifies the claims `projects.json` makes about other repositories: every tool called installable must publish a manifest and a service worker, every tool called offline must answer `sw.js`, and every repository called MIT must have a `LICENSE` file. A tool that drops its service worker fails the weekly run instead of keeping a chip that is no longer true. A missing back link, `og:image` or canonical URL is listed as a follow-up, because those live in the tool repositories. All fourteen tools publish a version, so every card carries a chip. A mismatch fails that run, and
+`npm run versions` rewrites the snapshot. The link checker lives
 in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
 
 ```yaml
@@ -419,6 +418,6 @@ Current evergreen browsers (Chrome, Edge, Firefox, Safari, and their mobile vers
 
 The hub is released under the [MIT licence](LICENSE): use it, fork it, translate it, change the copy
 for your own projects, with the copyright notice kept in copies. Each tool page states the licence its
-repository publishes: eleven of the fourteen are MIT, and three have not chosen one yet. Translations
+repository publishes: thirteen of the fourteen are MIT, and SokeriCycle has not chosen one yet. Translations
 of the site or of any tool are explicitly welcome — see [`src/data/contact.ts`](src/data/contact.ts)
 for the contact links.

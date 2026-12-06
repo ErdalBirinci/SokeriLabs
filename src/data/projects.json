@@ -358,7 +358,7 @@
     "docsLink": "https://github.com/ErdalBirinci/SokeriJet#how-the-ladder-is-calculated",
     "storage": "localStorage in your browser",
     "leavesDevice": "No",
-    "licence": null,
+    "licence": "MIT",
     "moment": {
       "hour": 6,
       "note": "The morning flight"
@@ -410,7 +410,7 @@
     "docsLink": "https://github.com/ErdalBirinci/SokeriShield#what-it-does",
     "storage": "localStorage on your device",
     "leavesDevice": "No",
-    "licence": null,
+    "licence": "MIT",
     "moment": {
       "hour": 4,
       "note": "A sick day, overnight"
@@ -568,7 +568,8 @@
       "note": "Someone watching"
     },
     "groups": [
-      "browser"
+      "browser",
+      "installable"
     ],
     "preview": [
       {

@@ -3,72 +3,72 @@
     "sokeripilot": {
       "version": "1.2.1",
       "source": "status.json",
-      "updated": "2026-12-04"
+      "updated": "2026-12-06"
     },
     "sokeriextension": {
       "version": "1.1.0",
       "source": "status.json",
-      "updated": "2026-12-04"
+      "updated": "2026-12-06"
     },
     "sokerisport": {
       "version": "1.7.8",
       "source": "status.json",
-      "updated": "2026-12-04"
+      "updated": "2026-12-06"
     },
     "sokeriplate": {
       "version": "1.0.0",
       "source": "status.json",
-      "updated": "2026-12-04"
+      "updated": "2026-12-06"
     },
     "sokerireport": {
       "version": "1.0.0",
       "source": "status.json",
-      "updated": "2026-11-30"
+      "updated": "2026-12-06"
     },
     "sokeriquest": {
       "version": "1.0.0",
       "source": "status.json",
-      "updated": "2026-12-04"
+      "updated": "2026-12-06"
     },
     "sokeriid": {
       "version": "1.0.0",
       "source": "status.json",
-      "updated": "2026-12-04"
+      "updated": "2026-12-06"
     },
     "sokerijet": {
-      "version": null,
-      "source": null,
-      "updated": "2026-12-05"
+      "version": "1.0.0",
+      "source": "status.json",
+      "updated": "2026-12-06"
     },
     "sokerishield": {
       "version": "1.0.0",
       "source": "package.json",
-      "updated": "2026-12-05"
+      "updated": "2026-12-06"
     },
     "sokeritune": {
       "version": "1.0.0",
       "source": "package.json",
-      "updated": "2026-12-05"
+      "updated": "2026-12-06"
     },
     "sokerible": {
       "version": "1.0.0",
       "source": "package.json",
-      "updated": "2026-12-05"
+      "updated": "2026-12-06"
     },
     "sokeripeer": {
       "version": "1.0.0",
       "source": "package.json",
-      "updated": "2026-12-05"
+      "updated": "2026-12-06"
     },
     "sokerisynth": {
       "version": "1.1.0",
       "source": "package.json",
-      "updated": "2026-12-05"
+      "updated": "2026-12-06"
     },
     "sokericycle": {
       "version": "1.1.0",
       "source": "package.json",
-      "updated": "2026-12-05"
+      "updated": "2026-12-06"
     }
   }
 }
