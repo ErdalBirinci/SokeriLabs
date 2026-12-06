@@ -38,17 +38,20 @@ export default function Footer() {
             MIT-licensed
           </a>
           <a href="./disclaimer.html">Disclaimer</a>
-          <a href="./privacy.html">Privacy &amp; accessibility</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./accessibility.html">Accessibility</a>
+          <a href={`${import.meta.env.BASE_URL}tools/`}>All tools</a>
         </div>
       </div>
 
       <div className="shell footer__legal">
         <p>
-          The projects are personal, independent and educational. None of them is a medical device or
-          a dosing calculator, and nothing on this site is medical advice. Always follow the plan from your
-          diabetes team; in an emergency, contact your local emergency number. This site sets no cookies,
-          runs no analytics and loads nothing from third parties; the privacy notice explains what the
-          hosting provider logs, your rights under the GDPR, and how to reach the publisher.
+          The projects are personal, independent and educational. None of them is a certified medical
+          device: no CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance. Four of them
+          return dosing-related estimates, which are educational and must be checked with your diabetes team;
+          nothing on this site is medical advice. This site sets no cookies, runs no analytics and loads
+          nothing from third parties; the privacy notice explains what the hosting provider logs, your rights
+          under the GDPR, and how to reach the publisher.
         </p>
       </div>
     </footer>

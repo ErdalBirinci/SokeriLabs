@@ -1,22 +1,68 @@
-import { useMemo, useState } from 'react'
-import { bestMatch, questions } from '../data/toolFinder'
+import { useEffect, useMemo, useState } from 'react'
+import { questions, rankMatches } from '../data/toolFinder'
 import { projectById } from '../data/projects'
 
 type Props = { onOpen: (id: string) => void }
 
 const empty: Array<string | null> = questions.map(() => null)
 
-export default function ToolFinder({ onOpen }: Props) {
-  const [step, setStep] = useState(0)
-  const [answers, setAnswers] = useState<Array<string | null>>(empty)
-  const [finished, setFinished] = useState(false)
+/** A shared result is a list of option indexes, one per question, '.' for skipped. */
+function answersFromUrl(): Array<string | null> | null {
+  if (typeof window === 'undefined') return null
+  const code = new URLSearchParams(window.location.search).get('find')
+  if (!code) return null
+  const parts = code.split('.')
+  if (parts.length !== questions.length) return null
+  const parsed = parts.map((part, index) => {
+    if (part === '') return null
+    const option = questions[index]?.options[Number(part)]
+    return option ? option.label : null
+  })
+  return parsed.some(Boolean) ? parsed : null
+}
 
-  const match = useMemo(() => bestMatch(answers), [answers])
-  const project = match ? projectById(match.id) : null
+export default function ToolFinder({ onOpen }: Props) {
+  const preset = useMemo(answersFromUrl, [])
+  const [step, setStep] = useState(0)
+  const [answers, setAnswers] = useState<Array<string | null>>(preset ?? empty)
+  const [finished, setFinished] = useState(Boolean(preset))
+  const [copied, setCopied] = useState(false)
+
+  const ranked = useMemo(() => rankMatches(answers), [answers])
+  const project = ranked[0] ? projectById(ranked[0].id) : null
+  const runnerUp = ranked[1] ? projectById(ranked[1].id) : null
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (finished) {
+      const code = answers
+        .map((answer, index) =>
+          answer ? String(questions[index].options.findIndex((option) => option.label === answer)) : '',
+        )
+        .join('.')
+      params.set('find', code)
+    } else {
+      params.delete('find')
+    }
+    const search = params.toString()
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`,
+    )
+  }, [finished, answers])
 
   const choose = (label: string) => {
     const next = [...answers]
     next[step] = label
+    setAnswers(next)
+    if (step < questions.length - 1) setStep(step + 1)
+    else setFinished(true)
+  }
+
+  const skip = () => {
+    const next = [...answers]
+    next[step] = null
     setAnswers(next)
     if (step < questions.length - 1) setStep(step + 1)
     else setFinished(true)
@@ -35,6 +81,17 @@ export default function ToolFinder({ onOpen }: Props) {
     setAnswers(empty)
     setStep(0)
     setFinished(false)
+    setCopied(false)
+  }
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2400)
+    } catch {
+      setCopied(false)
+    }
   }
 
   const current = questions[step]
@@ -93,11 +150,16 @@ export default function ToolFinder({ onOpen }: Props) {
                     </button>
                   ))}
                 </div>
-                {step > 0 ? (
-                  <button className="finder__back" type="button" onClick={back}>
-                    ← Back
+                <div className="finder__under">
+                  {step > 0 ? (
+                    <button className="finder__back" type="button" onClick={back}>
+                      ← Back
+                    </button>
+                  ) : null}
+                  <button className="finder__skip" type="button" onClick={skip}>
+                    Not sure — skip this one
                   </button>
-                ) : null}
+                </div>
               </div>
             ) : project ? (
               <div className="finder__result">
@@ -122,8 +184,43 @@ export default function ToolFinder({ onOpen }: Props) {
                     Start over
                   </button>
                 </div>
+
+                <div className="finder__share">
+                  <button className="finder__copy" type="button" onClick={copy}>
+                    {copied ? 'Link copied' : 'Copy this result'}
+                  </button>
+                  <span aria-live="polite" className="finder__copy-note">
+                    {copied ? 'The three answers travel in the link.' : ''}
+                  </span>
+                </div>
+
+                {runnerUp ? (
+                  <div className="finder__second">
+                    <span className="finder__result-label">Also consider</span>
+                    <p>
+                      <strong>{runnerUp.name}</strong> — {runnerUp.tagline}
+                    </p>
+                    <button type="button" className="finder__second-open" onClick={() => onOpen(runnerUp.id)}>
+                      Preview {runnerUp.name} <span aria-hidden="true">↗</span>
+                    </button>
+                  </div>
+                ) : null}
               </div>
-            ) : null}
+            ) : (
+              <div className="finder__result">
+                <span className="finder__result-label">No clear fit</span>
+                <h3 className="finder__result-name">Nothing stood out.</h3>
+                <p className="finder__result-tagline">
+                  That usually means the answers pulled in different directions — try again and pick the
+                  moment, not the feature.
+                </p>
+                <div className="finder__actions">
+                  <button className="btn btn--primary" type="button" onClick={reset}>
+                    Start over
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -1,0 +1,6 @@
+Contact: mailto:erdalbirinci@gmail.com
+Contact: https://github.com/ErdalBirinci/SokeriLabs/issues
+Expires: 2027-12-06T00:00:00.000Z
+Preferred-Languages: en, fi, tr
+Canonical: https://erdalbirinci.github.io/SokeriLabs/security.txt
+Policy: https://erdalbirinci.github.io/SokeriLabs/privacy.html

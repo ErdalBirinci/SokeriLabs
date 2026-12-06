@@ -1,0 +1,69 @@
+import { expect, test } from '@playwright/test';
+
+/**
+ * The hub gained three ways to move through the same fourteen tools: the day
+ * map, the filter row and the per-tool pages. Each one is only useful if it
+ * actually narrows the grid or lands on a real page, so that is what is checked
+ * here rather than a screenshot of the result.
+ */
+
+test('the day map places every tool and opens one', async ({ page }) => {
+  await page.goto('./');
+
+  const map = page.locator('.days');
+  await expect(map.locator('.dayband')).toHaveCount(6);
+  await expect(map.locator('button')).toHaveCount(14);
+
+  await map.getByRole('button', { name: /SokeriJet/ }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('heading', { level: 3, name: 'SokeriJet' })).toBeVisible();
+});
+
+test('a filter and a search narrow the grid and stay in the URL', async ({ page }) => {
+  await page.goto('./');
+  const cards = page.locator('.projects__grid .card');
+
+  await page.getByRole('button', { name: 'On Android' }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(page).toHaveURL(/filter=android/);
+
+  await page.getByRole('button', { name: /^All / }).click();
+  await page.getByRole('searchbox', { name: 'Search the tools' }).fill('cycle');
+  await expect(cards).toHaveCount(1);
+  await expect(page).toHaveURL(/q=cycle/);
+  await expect(cards.first()).toContainText('SokeriCycle');
+
+  await page.reload();
+  await expect(cards).toHaveCount(1);
+  await expect(page.getByRole('searchbox', { name: 'Search the tools' })).toHaveValue('cycle');
+});
+
+test('the offline filter only offers tools that publish a service worker', async ({ page }) => {
+  await page.goto('./?filter=offline');
+  const cards = page.locator('.projects__grid .card');
+
+  await expect(cards).toHaveCount(9);
+  await expect(cards.filter({ hasText: 'SokeriTune' })).toHaveCount(0);
+  await expect(cards.filter({ hasText: 'SokeriShield' })).toHaveCount(1);
+});
+
+test('the title opens the preview and closing returns focus to it', async ({ page }) => {
+  await page.goto('./');
+
+  const opener = page.locator('.card').first().getByRole('button', { name: /open the interface preview/i });
+  await opener.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test('a tool has a static page of its own', async ({ page }) => {
+  await page.goto('./tools/sokerijet/');
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('SokeriJet');
+  await expect(page.locator('.tp__shot')).toHaveCount(3);
+  await expect(page.getByRole('link', { name: /All 14 tools/ })).toBeVisible();
+});

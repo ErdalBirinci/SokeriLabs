@@ -10,6 +10,16 @@
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F7F6F2" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sokeri Labs" />
+    <meta property="og:url" content="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
+    <meta property="og:title" content="Privacy, legal and accessibility — Sokeri Labs" />
+    <meta
+      property="og:description"
+      content="No cookies, no analytics, self-hosted fonts, hosting logs, GDPR and non-EU rights, retention, security reporting and the medical-device position of the tools."
+    />
+    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%230E9C82' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%230E9C82'/%3E%3C/svg%3E"
@@ -204,10 +214,10 @@
           This page explains what happens to your data when you open this site, what it deliberately does
           not do, and where the tools stand under European rules.
         </p>
-        <p class="updated">Last updated: 29 November 2026 · Applies to this website only.</p>
+        <p class="updated">Last updated: 6 December 2026 · Applies to this website only.</p>
 
         <div class="summary">
-          <p><strong>In one paragraph:</strong> this site sets no cookies, runs no analytics or advertising, and loads nothing from third parties. The only data involved is the technical log kept by the hosting provider, and one browser preference for the light/dark switch. The tools run on your own device; nothing you enter in them reaches this site.</p>
+          <p><strong>In one paragraph:</strong> this site sets no cookies, runs no analytics or advertising, and loads nothing from third parties. The only data involved is the technical log kept by the hosting provider, and two browser preferences: the light/dark switch and the card density. The tools run on your own device; nothing you enter in them reaches this site.</p>
         </div>
 
         <h2>1. Who is responsible</h2>
@@ -260,11 +270,24 @@
               <td>Remembering your colour-scheme choice between visits</td>
               <td>Strictly necessary for the feature you asked for; no consent required under Art. 5(3) ePrivacy Directive</td>
             </tr>
+            <tr>
+              <td>The entry <code>sokeri-density</code> in your browser's local storage (the value comfortable or compact)</td>
+              <td>Remembering whether the tool cards show their full description</td>
+              <td>The same basis: it only stores the presentation you chose</td>
+            </tr>
           </tbody>
         </table>
         <p class="note">
-          The theme entry stays in your browser, is never sent anywhere, and can be removed at any time by
-          clearing site data for this domain. Without it the site simply opens in the light theme.
+          Both entries stay in your browser, are never sent anywhere, and can be removed at any time by
+          clearing site data for this domain. Without them the site opens in the light theme with the
+          comfortable card layout.
+        </p>
+        <p class="note">
+          One thing behaves differently: the tool matcher and the filter row keep their answers in the page
+          URL, so a result can be shared — <code>?q=cycle&amp;filter=offline</code> and similar. That URL is
+          part of the request the hosting provider logs, exactly like any other address, so treat a link you
+          share as public. The answers themselves are not health data: they describe a device and a moment,
+          never a reading, a dose or a diagnosis.
         </p>
 
         <h2>4. Hosting and transfers outside the EU/EEA</h2>
@@ -282,10 +305,17 @@
           delivery network and no third-party request is involved, so no other company receives your IP
           address when you read this page.
         </p>
+        <p>
+          <strong>Retention.</strong> The publisher keeps no copy of those logs and has no ability to search
+          them; they exist only inside the hosting provider's infrastructure and are deleted on GitHub's
+          schedule, which the publisher does not set. The two browser preferences stay until you clear them,
+          and there is no other store on the server side at all.
+        </p>
 
         <h2>5. The tools</h2>
         <p>
-          SokeriPilot, SokeriExtension, SokeriSport, SokeriPlate, SokeriReport, SokeriQuest and SokeriID are
+          SokeriPilot, SokeriExtension, SokeriSport, SokeriPlate, SokeriReport, SokeriQuest, SokeriID,
+          SokeriJet, SokeriShield, SokeriTune, SokeriBLE, SokeriPeer, SokeriSynth and SokeriCycle are
           separate applications on their own addresses. They run on your device: readings, meals, plans and
           reports are kept in your browser storage, your phone or a server you configure yourself. This
           website never receives them, and there is no account, no telemetry and no sync.
@@ -316,6 +346,25 @@
           <a href="https://tietosuoja.fi/en" target="_blank" rel="noreferrer">Office of the Data Protection Ombudsman</a>;
           you may also complain to the authority in your own EU/EEA country.
         </p>
+        <h3>Outside the EU/EEA</h3>
+        <p>
+          The same practical position holds elsewhere, and the site does not sell or share personal
+          information in any commercial sense: there is nothing to sell and nobody to sell it to. If you are
+          in the United Kingdom, the UK GDPR gives you the same rights and you may complain to the
+          <a href="https://ico.org.uk/" target="_blank" rel="noreferrer">Information Commissioner's Office</a>.
+          In Switzerland the FADP applies and the
+          <a href="https://www.edoeb.admin.ch/" target="_blank" rel="noreferrer">FDPIC</a> is the authority.
+          In California, the CCPA as amended by the CPRA gives you the right to know, delete, correct and
+          opt out of sale or sharing; the site has never sold or shared personal information and does not
+          process sensitive personal information, so there is nothing to opt out of, and no financial
+          incentive is offered. Comparable rights exist under Brazil's LGPD, Canada's PIPEDA, Japan's APPI
+          and Australia's Privacy Act; write to the address above and the request is handled the same way.
+        </p>
+        <p class="note">
+          There is no automated decision-making, no profiling, no cross-site tracking and no biometric
+          processing on this site, so the corresponding opt-outs have nothing to act on. A "Do Not Sell or
+          Share My Personal Information" link is not offered because no sale or sharing takes place.
+        </p>
 
         <h2>7. Children</h2>
         <p>
@@ -328,30 +377,52 @@
         <p>
           The site aims at <strong>WCAG 2.2 level AA</strong>. What is in place: semantic landmarks and a
           skip link, visible keyboard focus everywhere, text contrast at or above AA in both themes, a
-          keyboard-operable preview dialog with a visible close control, alternative text on screenshots,
-          respect for <code>prefers-reduced-motion</code> (the animated hero and the scroll effects stop
-          when your system asks for less motion), and a light theme that works without JavaScript.
+          preview dialog labelled by the tool's own heading with a visible close control, arrow-key and
+          swipe navigation, focus returned to the card that opened it, alternative text on screenshots, a
+          filter row and matcher that work from the keyboard, respect for
+          <code>prefers-reduced-motion</code> (the reveal effects stop when your system asks for less
+          motion), and a separate plain-HTML page per tool that renders without JavaScript.
         </p>
         <p class="note">
-          Known limitations: the hero illustration is a decorative WebGL canvas and carries no information
-          that is not also in the text; a few decorative watermark numbers are read as plain text by some
-          screen readers. If something blocks you, report it in the repository and it will be fixed.
+          Known limitations: the hub itself is a client-rendered React app, so it needs JavaScript to draw
+          (the legal pages and every tool page are plain HTML); the three layered hero stills are decorative
+          and carry no information that is not also in the copy; a few decorative watermark numbers are read
+          as plain text by some screen readers. If something blocks you, report it in the repository and it
+          will be fixed. The full position — the standard, what is verified on every build, and every known
+          failure — is in the <a href="./accessibility.html">accessibility statement</a>.
         </p>
 
         <h2>9. Health information and medical devices</h2>
         <p>
           This is an informational website about personal, independent, educational projects. None of the
-          tools is a medical device within the meaning of Regulation (EU) 2017/745 (MDR): none carries
-          CE marking, none is intended to diagnose, prevent, monitor, predict, treat or alleviate a disease,
-          and none gives dosing advice. Nothing on this site is medical advice or a substitute for your
-          diabetes team. In an emergency, contact your local emergency number.
+          tools is a certified medical device: none carries a CE mark under Regulation (EU) 2017/745 (MDR) or
+          the UK Medical Devices Regulations 2002, none is cleared or approved by the U.S. Food and Drug
+          Administration, and none has been authorised by Health Canada, the TGA, Swissmedic, ANVISA, the PMDA
+          or any other regulator. No clinical evaluation, notified-body certificate, post-market surveillance
+          system or unique device identification exists for any of them.
         </p>
         <p>
-          The tools are free and
+          Four tools do return dosing-related output — <a href="./tools/sokerisport/">SokeriSport</a> (a
+          carbohydrate and temporary-basal suggestion), <a href="./tools/sokerijet/">SokeriJet</a> (a basal
+          timing ladder), <a href="./tools/sokerishield/">SokeriShield</a> (a paediatric sick-day disposition)
+          and <a href="./tools/sokeritune/">SokeriTune</a> (ISF, ICR and basal proposals). Software that
+          supports a dosing decision is regulated as a medical device in the EU, the UK, the US and most other
+          markets, and these are not certified as one. Their output is an educational estimate that belongs in
+          a conversation with your diabetes team, never a prescription. The
+          <a href="./disclaimer.html">disclaimer</a> sets out the full position, tool by tool.
+        </p>
+        <p>
+          Nothing on this site is medical advice or a substitute for your diabetes team or your sensor's
+          alarms. In an emergency, contact your local emergency number.
+        </p>
+        <p>
+          The hub is free and
           <a href="https://github.com/ErdalBirinci/SokeriLabs/blob/main/LICENSE" target="_blank" rel="noreferrer"
             >MIT-licensed</a
-          >. There is no payment, no subscription and no contract, so consumer distance-selling rules and
-          withdrawal rights do not come into play.
+          >; each tool page states the licence its own repository publishes. There is no payment, no
+          subscription and no contract, so consumer distance-selling rules and withdrawal rights do not come
+          into play — but nothing here removes a right you have under mandatory consumer law, or liability for
+          death or personal injury caused by negligence.
         </p>
 
         <h2>10. Other EU rules, briefly</h2>
@@ -376,7 +447,16 @@
           </li>
         </ul>
 
-        <h2>11. Changes to this notice</h2>
+        <h2>11. Security and vulnerability reports</h2>
+        <p>
+          There is no bug bounty and no security team, but there is a route: the
+          <a href="./.well-known/security.txt">security.txt</a> file names the contact and the scope. Report
+          anything that could expose what a tool stores on someone's device — a cross-site scripting path, an
+          unsafe service worker, a dependency with a known advisory — and it is treated ahead of feature work.
+          Please do not include another person's health data in a report.
+        </p>
+
+        <h2>12. Changes to this notice</h2>
         <p>
           If the site starts doing something new — a contact form, a newsletter, a statistics tool — this
           page will say so before that feature goes live, and the date at the top will change. The current
@@ -390,6 +470,9 @@
               >MIT</a
             >
             ·
+            <a href="./accessibility.html">Accessibility</a> ·
+            <a href="./disclaimer.html">Disclaimer</a> ·
+            <a href="./security.txt">Security</a> ·
             <a href="./">Back to the site</a>
           </p>
         </footer>

@@ -10,11 +10,13 @@ import Closing from './components/Closing'
 import Footer from './components/Footer'
 import ProjectModal from './components/ProjectModal'
 import { projectById, projects } from './data/projects'
+import { useVersions } from './lib/versions'
 
 export default function App() {
   const [focusId, setFocusId] = useState<string | null>(null)
   const [activeId, setActiveId] = useState<string | null>(null)
   const highlightTimer = useRef<number | undefined>(undefined)
+  const versions = useVersions()
 
   const select = useCallback((id: string) => {
     const element = document.getElementById(id)
@@ -74,7 +76,7 @@ export default function App() {
         <Hero onSelect={select} />
         <Mission />
         <ToolFinder onOpen={setActiveId} />
-        <Projects focusId={focusId} onOpen={setActiveId} />
+        <Projects focusId={focusId} versions={versions} onOpen={setActiveId} />
         <System />
         <Approach />
         <Closing />

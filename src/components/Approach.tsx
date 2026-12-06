@@ -17,7 +17,7 @@ const principles = [
   },
   {
     title: 'State the limits out loud',
-    body: 'Not a medical device, not a dosing calculator, not a replacement for a care team. Every one of them says so on its own front page — including the ones still waiting for clinical review.',
+    body: 'No CE mark, no UKCA mark, no FDA clearance, and the four tools that return dosing-related output say plainly that it is an estimate to check with your team. Every one of them states its limits on its own page — including the ones still waiting for clinical review.',
   },
 ]
 

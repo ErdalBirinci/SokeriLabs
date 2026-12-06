@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { projects } from '../data/projects'
 import { useTheme } from '../lib/useTheme'
 
+// In the order the page reads: the idea, the finder, the tools.
 const links = [
   { href: '#mission', label: 'The idea' },
-  { href: '#projects', label: 'Tools' },
   { href: '#finder', label: 'Find yours' },
+  { href: '#projects', label: 'Tools' },
   { href: '#system', label: 'Privacy' },
   { href: '#approach', label: 'Principles' },
 ]

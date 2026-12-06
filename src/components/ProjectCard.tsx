@@ -1,31 +1,17 @@
-import { useEffect, useState } from 'react'
 import type { Project } from '../data/projects'
+import { toolPage } from '../data/projects'
 
 type Props = {
   project: Project
   focused: boolean
+  version: string | null
   onOpen: (id: string) => void
 }
 
-export default function ProjectCard({ project, focused, onOpen }: Props) {
-  // The hub is the only page that knows every tool, so it asks each one's own
-  // status.json what is deployed. A missing or unreadable file simply means no
-  // chip: the card must never depend on another repository being reachable.
-  const [version, setVersion] = useState<string | null>(null)
-  useEffect(() => {
-    if (!project.statusJson) return
-    let cancelled = false
-    fetch(`${project.live}status.json`, { cache: 'no-cache' })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((status) => {
-        if (!cancelled && typeof status?.version === 'string') setVersion(status.version)
-      })
-      .catch(() => {})
-    return () => {
-      cancelled = true
-    }
-  }, [project.live, project.statusJson])
+const clock = (hour: number) =>
+  `${String(Math.floor(hour)).padStart(2, '0')}:${hour % 1 ? '30' : '00'}`
 
+export default function ProjectCard({ project, focused, version, onOpen }: Props) {
   const warmGallery = () => {
     project.preview.slice(1).forEach((shot) => {
       const image = new Image()
@@ -40,10 +26,9 @@ export default function ProjectCard({ project, focused, onOpen }: Props) {
       style={{ ['--accent' as string]: project.accent, ['--accent-soft' as string]: project.accentSoft }}
       onMouseEnter={warmGallery}
     >
-      <button className="card__media" type="button" onClick={() => onOpen(project.id)}>
-        {/* The name comes from the button's own text, so the visible chip stays part
-            of it; an aria-label that replaced the text failed the accessible-name check. */}
-        <span className="sr-only">Open {project.name} interface preview</span>
+      {/* Decorations only: the title below is the one control that opens the
+          preview, and its ::after stretches over the whole card. */}
+      <div className="card__media">
         <span className="card__media-frame">
           <img className="card__media-shot" src={project.preview[0]?.src} alt="" loading="lazy" decoding="async" />
         </span>
@@ -54,20 +39,36 @@ export default function ProjectCard({ project, focused, onOpen }: Props) {
         <span className="card__media-cta" aria-hidden="true">
           View interface
         </span>
-      </button>
+      </div>
 
       <div className="card__body">
         <header className="card__head">
           <span className="card__index">{project.index}</span>
           <span className="card__discipline">
             {project.discipline}
-            {version ? <span className="card__version">v{version}</span> : null}
+            <span className="card__hour">{clock(project.moment.hour)}</span>
+            {version ? (
+              <span className="card__version" title={`Version ${version}`}>
+                v{version}
+              </span>
+            ) : null}
           </span>
         </header>
 
-        <h3 className="card__title">{project.name}</h3>
+        <h3 className="card__title">
+          <button type="button" className="card__open" onClick={() => onOpen(project.id)}>
+            {project.name}
+            <span className="sr-only"> — open the interface preview</span>
+          </button>
+        </h3>
         <p className="card__tagline">{project.tagline}</p>
         <p className="card__platform">{project.platform}</p>
+        {/* Only the printed index sees this line: it carries the facts a page of
+            cards cannot show once the screenshots and links are dropped. */}
+        <p className="card__printonly">
+          {project.moment.note} · {project.platform} · stored in {project.storage} · leaves your device:{' '}
+          {project.leavesDevice} · {project.live}
+        </p>
         <p className="card__desc">{project.description}</p>
 
         <ul className="card__features">
@@ -91,6 +92,9 @@ export default function ProjectCard({ project, focused, onOpen }: Props) {
             </a>
             <a className="card__link card__link--muted" href={project.repo} target="_blank" rel="noreferrer">
               GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a className="card__link card__link--muted" href={toolPage(project.id)}>
+              Page <span aria-hidden="true">→</span>
             </a>
           </div>
         </footer>
