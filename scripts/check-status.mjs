@@ -13,12 +13,19 @@ import { readFile } from 'node:fs/promises'
 
 const SOURCE = 'src/data/projects.ts'
 
-// Each project object has one `name` before its `live` URL; the lazy match
-// pairs them without needing a TypeScript parser.
+// Each project object carries the name, its live URL and whether it publishes a
+// status.json. The lazy match walks object by object without needing a
+// TypeScript parser; projects that do not publish the file are reported and
+// skipped rather than counted as failures, because their cards simply have no
+// version chip.
 const source = await readFile(SOURCE, 'utf8')
-const projects = [...source.matchAll(/name: '([^']+)',[\s\S]*?live: '([^']+)'/g)].map((match) => ({
-  name: match[1],
-  live: match[2],
+const projects = [...source.matchAll(
+  /id: '([^']+)',[\s\S]*?name: '([^']+)',[\s\S]*?live: '([^']+)',[\s\S]*?statusJson: (true|false)/g,
+)].map((match) => ({
+  id: match[1],
+  name: match[2],
+  live: match[3],
+  statusJson: match[4] === 'true',
 }))
 
 // The regex is lazy, so it can stop early without saying so. Counting the ids
@@ -31,9 +38,14 @@ if (projects.length !== expected) {
 
 const failures = []
 const lines = []
+const skipped = []
 const VERSION = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/
 
-async function check({ name, live }) {
+async function check({ name, live, statusJson }) {
+  if (!statusJson) {
+    skipped.push(name)
+    return
+  }
   const url = new URL('status.json', live).href
   try {
     const response = await fetch(url, {
@@ -62,11 +74,12 @@ async function check({ name, live }) {
 await Promise.all(projects.map(check))
 
 for (const line of lines.sort()) console.log(line)
+for (const name of skipped.sort()) console.log(`SKIP ${name.padEnd(16)} no status.json published, so the card has no chip`)
 if (failures.length) {
   console.error('\nA published version badge is not readable:')
   for (const failure of failures.sort()) console.error(`  - ${failure}`)
   process.exit(1)
 }
 console.log(
-  `\n${projects.length} status.json files report the name, URL and version the page shows.`,
+  `\n${lines.length} of ${projects.length} status.json files report the name, URL and version the page shows.`,
 )

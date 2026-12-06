@@ -1,7 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
 import { projects } from '../data/projects'
-
-const HeroCanvas = lazy(() => import('./HeroCanvas'))
 
 const meta = [
   { value: String(projects.length).padStart(2, '0'), label: 'Tools' },
@@ -10,53 +7,23 @@ const meta = [
   { value: 'MIT', label: 'Licence' },
 ]
 
-function Counter({ value }: { value: string }) {
-  const numeric = /^\d{1,2}$/.test(value)
-  const [display, setDisplay] = useState(value)
-
-  useEffect(() => {
-    if (!numeric) {
-      setDisplay(value)
-      return
-    }
-    const target = Number(value)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) {
-      setDisplay(value)
-      return
-    }
-
-    const start = performance.now()
-    let frame = 0
-    const guard = window.setTimeout(() => setDisplay(value), 1400)
-    setDisplay('00')
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / 950)
-      const eased = 1 - (1 - progress) ** 3
-      setDisplay(String(Math.round(eased * target)).padStart(2, '0'))
-      if (progress < 1) frame = requestAnimationFrame(tick)
-      else window.clearTimeout(guard)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.clearTimeout(guard)
-    }
-  }, [value, numeric])
-
-  return <>{display}</>
-}
-
 type Props = { onSelect: (id: string) => void }
+
+const stills = [
+  { file: 'jet-1.webp', label: 'SokeriJet', caption: 'A basal ladder across nine time zones' },
+  { file: 'synth-live.webp', label: 'SokeriSynth', caption: 'The trend, as a quiet musical line' },
+  { file: 'cycle-1.webp', label: 'SokeriCycle', caption: 'The days your insulin need rises' },
+]
 
 export default function Hero({ onSelect }: Props) {
   return (
     <section className="hero" id="top">
-      <div className="hero__glow" aria-hidden="true" />
+      <div className="hero__backdrop" aria-hidden="true" />
       <div className="hero__inner shell">
         <div className="hero__copy">
           <p className="eyebrow">
             <span className="eyebrow__dot" aria-hidden="true" />
-            Small tools · type 1 diabetes
+            Independent · type 1 diabetes · no backend
           </p>
 
           <h1 className="hero__title">
@@ -68,9 +35,9 @@ export default function Hero({ onSelect }: Props) {
           </h1>
 
           <p className="hero__lede">
-            From an Android Auto cockpit to a lock screen a stranger can read: small, explainable tools
-            for the decisions type 1 diabetes makes you repeat every day. No accounts, no analytics,
-            nothing uploaded — none of them has a server to upload to.
+            Fourteen small, explainable tools for the decisions type 1 diabetes makes you repeat every
+            day: behind the wheel, on a flight, three hours after dinner, at 3 a.m. on a sick day. No
+            accounts, no analytics, nothing uploaded — none of them has a server to upload to.
           </p>
 
           <div className="hero__actions">
@@ -83,39 +50,45 @@ export default function Hero({ onSelect }: Props) {
             </a>
           </div>
 
-          <p className="hero__hint">
-            Or tap a node to open its project.
-          </p>
+          <dl className="hero__meta">
+            {meta.map((item) => (
+              <div className="hero__meta-item" key={item.label}>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="hero__stage">
-          <Suspense fallback={<div className="hero-canvas hero-canvas--idle" aria-hidden="true" />}>
-            <HeroCanvas onSelect={(index) => onSelect(projects[index].id)} />
-          </Suspense>
-          <div className="hero__stage-label hero__stage-label--a">
-            <span aria-hidden="true" />
-            Reads your CGM
-          </div>
-          <div className="hero__stage-label hero__stage-label--b">
-            <span aria-hidden="true" />
-            Stays on device
-          </div>
+        <div className="hero__stage" aria-label="Screens from three of the tools">
+          {stills.map((still, index) => (
+            <button
+              key={still.label}
+              type="button"
+              className={`still still--${index + 1}`}
+              onClick={() => onSelect(projects.find((project) => project.name === still.label)?.id ?? 'sokerijet')}
+            >
+              <span className="still__frame">
+                <img src={`${import.meta.env.BASE_URL}preview/${still.file}`} alt="" loading="eager" decoding="async" />
+              </span>
+              <span className="still__label">
+                <strong>{still.label}</strong>
+                <span>{still.caption}</span>
+              </span>
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="hero__meta shell">
-        {meta.map((item) => (
-          <div className="hero__meta-item" key={item.label}>
-            <span className="hero__meta-value">
-              <Counter value={item.value} />
-            </span>
-            <span className="hero__meta-label">{item.label}</span>
-          </div>
-        ))}
-        <a className="hero__scroll" href="#mission">
-          <span className="hero__scroll-line" aria-hidden="true" />
-          Scroll
-        </a>
+      <div className="hero__strip">
+        <div className="hero__strip-inner shell">
+          {projects.map((project) => (
+            <a key={project.id} href={`#${project.id}`} className="hero__strip-item">
+              <i aria-hidden="true" style={{ background: project.accent }} />
+              {project.name}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   )

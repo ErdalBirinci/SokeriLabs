@@ -5,19 +5,19 @@ const principles = [
   },
   {
     title: 'Deterministic over clever',
-    body: 'The same input gives the same plan in SokeriSport, and a SokeriQuest day replays exactly. If you disagree with a number, you can trace the step that produced it.',
+    body: 'The same input gives the same plan in SokeriSport and SokeriJet, and a SokeriQuest day replays exactly. If you disagree with a number, you can trace the step that produced it.',
   },
   {
     title: 'Confidence is a sample size',
-    body: 'SokeriPlate says “4/5 delayed · n=5”, not “high risk”. Below two paired labels it says no data instead of inventing a pattern.',
+    body: 'SokeriPlate says “4/5 delayed · n=5”, not “high risk”. SokeriCycle shows the paired effect next to its confidence interval. Below the data, they say so instead of inventing a pattern.',
   },
   {
     title: 'An alert must earn its interruption',
-    body: 'SokeriPilot allows one notification per band per ten minutes, and repeats an urgent low only until it is acknowledged. Silence is a design material.',
+    body: 'SokeriPilot allows one notification per band per ten minutes. SokeriSynth turns the trend into a quiet musical line, and silence while you are in range is the point.',
   },
   {
     title: 'State the limits out loud',
-    body: 'Not a medical device, not a dosing calculator, not a replacement for a care team. Every one of them says so on its own front page.',
+    body: 'Not a medical device, not a dosing calculator, not a replacement for a care team. Every one of them says so on its own front page — including the ones still waiting for clinical review.',
   },
 ]
 

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
+import { projects } from '../data/projects'
 import { useTheme } from '../lib/useTheme'
 
 const links = [
   { href: '#mission', label: 'The idea' },
-  { href: '#finder', label: 'Find your tool' },
   { href: '#projects', label: 'Tools' },
-  { href: '#system', label: 'Spine' },
+  { href: '#finder', label: 'Find yours' },
+  { href: '#system', label: 'Privacy' },
   { href: '#approach', label: 'Principles' },
 ]
 
@@ -39,7 +40,7 @@ export default function Nav() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
         if (visible) setActive(`#${visible.target.id}`)
       },
-      { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.2, 0.5] },
+      { rootMargin: '-40% 0px -52% 0px', threshold: [0, 0.2, 0.5] },
     )
 
     sections.forEach((section) => observer.observe(section))
@@ -48,16 +49,17 @@ export default function Nav() {
 
   return (
     <header className={`nav${scrolled ? ' nav--solid' : ''}`}>
-      <div className="nav__inner">
-        <a className="brand" href="#top" aria-label="Sokeri Labs, home">
+      <div className="nav__inner shell">
+        <a className="brand" href="#top">
           <span className="brand__mark" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="26" height="26">
               <path className="brand__ring" d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" />
               <circle className="brand__dot" cx="32" cy="32" r="6.5" />
             </svg>
           </span>
-          <span className="brand__word">Sokeri</span>{' '}
+          <span className="brand__word">Sokeri</span>
           <span className="brand__badge">Labs</span>
+          <span className="sr-only"> home</span>
         </a>
 
         <nav className="nav__links" aria-label="Sections">
@@ -68,40 +70,42 @@ export default function Nav() {
           ))}
         </nav>
 
-        <button
-          className="theme-toggle"
-          type="button"
-          onClick={toggle}
-          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-          title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-        >
-          {theme === 'light' ? (
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path
-                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              <path
-                d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M18.6 5.4l-1.4 1.4M6.8 17.2l-1.4 1.4"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
-          )}
-        </button>
+        <div className="nav__actions">
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggle}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+          >
+            {theme === 'light' ? (
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path
+                  d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                <path
+                  d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M18.6 5.4l-1.4 1.4M6.8 17.2l-1.4 1.4"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            )}
+          </button>
 
-        <a className="nav__cta" href="#projects">
-          All tools
-          <span aria-hidden="true">→</span>
-        </a>
+          <a className="nav__cta" href="#projects">
+            {projects.length} tools
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
       <span className="nav__progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />

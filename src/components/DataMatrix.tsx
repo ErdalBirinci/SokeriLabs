@@ -2,7 +2,7 @@ import { projects } from '../data/projects'
 
 export default function DataMatrix() {
   return (
-    <div className="matrix">
+    <div className="matrix reveal">
       <div className="matrix__head">
         <h3>Where the data lives</h3>
         <p>No tool on this page asks for an account. This is what each one stores, and what leaves.</p>

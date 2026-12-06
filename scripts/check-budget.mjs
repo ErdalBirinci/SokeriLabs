@@ -16,17 +16,19 @@ const BUDGET = {
   // Android and maskable) was added: those files are 45 KiB of the total and
   // are cached once rather than per visit. The headroom this leaves is for
   // screenshot and copy changes, not for a new dependency.
-  // Raised from 1250 KiB when SokeriID's three preview screenshots were added
-  // (~134 KiB): the ceiling follows the tool count, and the headroom stays for
-  // copy and image changes rather than for a new dependency.
-  total: 1420 * KIB,
+  // Raised from 1420 KiB when the seven new tools landed with six preview
+  // screenshots each (~1.3 MiB of WebP): the ceiling follows the tool count,
+  // and the headroom stays for copy and image changes rather than for a new
+  // dependency. Removing three.js from the hero took the script bundle down by
+  // roughly two thirds, so the growth is all screenshots.
+  total: 1790 * KIB,
   scripts: 780 * KIB,
   asset: 512 * KIB,
   preview: 60 * KIB,
-  // Raised from 340 KiB when SokeriID's three screenshots joined the other tools'
-  // eleven: the gallery grows with every new tool, so the ceiling tracks it
-  // rather than pretending the set stays the same size.
-  previews: 480 * KIB,
+  // Raised from 480 KiB when the fourteen tools reached 34 preview screenshots:
+  // the gallery grows with every new tool, so the ceiling tracks it rather than
+  // pretending the set stays the same size.
+  previews: 1360 * KIB,
   social: 300 * KIB,
   icon: 32 * KIB,
 }
