@@ -101,6 +101,13 @@ for (const project of projects) {
     if (!html.includes(target)) fail(`${project.id}: does not link ${target}`)
   }
 
+  // GitHub Pages answers 404 for any path beginning with a dot, so a link to
+  // /.well-known/security.txt is broken in production even though the file is
+  // in the artifact. The root copy is the one that resolves.
+  if (html.includes('.well-known/security.txt')) {
+    fail(`${project.id}: links /.well-known/security.txt, which GitHub Pages does not serve`)
+  }
+
   if (!/(no CE mark|not CE-marked)/i.test(page) || !/FDA/.test(page)) {
     fail(`${project.id}: the footer does not state the CE and FDA position`)
   }
@@ -191,6 +198,9 @@ for (const [file, checks] of Object.entries(LEGAL)) {
   if (!html) continue
   if (!html.includes(`<link rel="canonical" href="${SITE}/${file}" />`)) fail(`${file}: no canonical URL`)
   if (!/<html lang="en">/.test(html)) fail(`${file}: no language declaration`)
+  if (html.includes('.well-known/security.txt')) {
+    fail(`${file}: links /.well-known/security.txt, which GitHub Pages does not serve`)
+  }
   for (const [label, pattern] of checks) {
     // Matched against the markup, not the visible text: a contact route lives in
     // a mailto: href, which stripping tags would remove.
