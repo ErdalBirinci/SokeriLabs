@@ -66,6 +66,14 @@ jobs:
       - name: Icon set is complete
         run: npm run check:icons
 
+      - name: Generated tool pages are complete
+        run: npm run check:pages
+
+      # The device status, dosing-output and privacy wording is the part of this
+      # site a regulator would read first, so it is checked, not trusted.
+      - name: Regulatory surface is intact
+        run: npm run check:compliance
+
       - name: Weight budget
         run: npm run check:budget
 

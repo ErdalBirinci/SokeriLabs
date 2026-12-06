@@ -46,3 +46,10 @@ jobs:
       - name: Version badges are published
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: npm run check:status
+
+      # projects.json claims which tools install and which work offline. Those
+      # are statements about other repositories, so the weekly run verifies them
+      # against the manifest and service worker each tool actually publishes.
+      - name: The hub's claims match the live tools
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm run check:family

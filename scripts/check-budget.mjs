@@ -21,7 +21,10 @@ const BUDGET = {
   // and the headroom stays for copy and image changes rather than for a new
   // dependency. Removing three.js from the hero took the script bundle down by
   // roughly two thirds, so the growth is all screenshots.
-  total: 1790 * KIB,
+  // Raised from 1790 KiB when the fourteen per-tool pages, the tools index and
+  // the sitemap were generated: they are small HTML files with no new images or
+  // dependencies, and the hub itself did not grow by more than a few kilobytes.
+  total: 1980 * KIB,
   scripts: 780 * KIB,
   asset: 512 * KIB,
   preview: 60 * KIB,

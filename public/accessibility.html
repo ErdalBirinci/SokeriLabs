@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessibility statement — Sokeri Labs</title>
+    <meta
+      name="description"
+      content="A dated accessibility conformance statement for the Sokeri Labs website: target standard WCAG 2.2 AA, what is verified in continuous integration, the known failures, and how to report a barrier."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/accessibility.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sokeri Labs" />
+    <meta property="og:url" content="https://erdalbirinci.github.io/SokeriLabs/accessibility.html" />
+    <meta property="og:title" content="Accessibility statement — Sokeri Labs" />
+    <meta
+      property="og:description"
+      content="Target standard WCAG 2.2 AA, what is verified on every build, the known failures, and how to report a barrier."
+    />
+    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%230E9C82' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%230E9C82'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #f7f6f2;
+        --surface: #ffffff;
+        --ink: #0c0e14;
+        --muted: #5b6372;
+        --line: rgba(12, 14, 20, 0.12);
+        --teal: #0b7f6b;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0 20px 96px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 26px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .brand svg {
+        display: block;
+      }
+
+      .back {
+        color: var(--teal);
+        font-size: 15px;
+        text-decoration: none;
+      }
+
+      h1 {
+        margin: 40px 0 12px;
+        font-size: clamp(30px, 6vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      .lede {
+        margin: 0 0 8px;
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .updated {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      h2 {
+        margin: 44px 0 12px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-size: 21px;
+        font-weight: 600;
+      }
+
+      h3 {
+        margin: 24px 0 6px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      p,
+      li {
+        max-width: 66ch;
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      a {
+        color: var(--teal);
+        text-underline-offset: 2px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      .summary {
+        margin: 28px 0 0;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .summary p {
+        margin: 0;
+      }
+
+      .summary p + p {
+        margin-top: 8px;
+      }
+
+      table {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-weight: 600;
+      }
+
+      code {
+        font-size: 14px;
+      }
+
+      .note {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      footer.doc {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+            <path d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="32" cy="32" r="6.5" fill="#0b7f6b" />
+          </svg>
+          Sokeri Labs
+        </a>
+        <a class="back" href="./">← Back to the site</a>
+      </div>
+
+      <main id="main">
+        <h1>Accessibility statement</h1>
+        <p class="lede">
+          A dated statement of what this website aims for, what is verified on every build, where it still
+          fails, and how to report a barrier.
+        </p>
+        <p class="updated">Statement date: 6 December 2026 · Next review: June 2027</p>
+
+        <div class="summary">
+          <p>
+            <strong>Conformance status: partially conforms to WCAG 2.2 level AA.</strong> The hub, the
+            fourteen tool pages and the legal pages are built to that target and tested against WCAG 2.1 A/AA
+            rules in continuous integration, but the known failures in section 4 mean a claim of full
+            conformance would be false.
+          </p>
+          <p>No automated test and no self-assessment replaces testing with the people who use the site. Nothing here has been tested with a real screen reader yet.</p>
+        </div>
+
+        <h2>1. Scope</h2>
+        <p>
+          This statement covers the pages served from
+          <a href="https://erdalbirinci.github.io/SokeriLabs/">erdalbirinci.github.io/SokeriLabs/</a>: the hub,
+          the index of tools, the fourteen generated tool pages, and the
+          <a href="./privacy.html">privacy notice</a>, <a href="./disclaimer.html">disclaimer</a> and this page.
+        </p>
+        <p>
+          It does not cover the fourteen applications themselves, which are separate projects on their own
+          addresses and in their own repositories. Each of those is responsible for its own accessibility.
+        </p>
+
+        <h2>2. The standard, and why that one</h2>
+        <p>
+          The target is <strong>WCAG 2.2 level AA</strong>. That is the reference used by
+          <strong>EN 301 549</strong> (the European harmonised standard for web content) and by
+          <strong>Section 508</strong> in the United States, and it is the level referenced by the ADA, the
+          Accessibility for Ontarians with Disabilities Act, the Accessible Canada Act and the Disability
+          Discrimination Act in Australia.
+        </p>
+        <p class="note">
+          The European Accessibility Act, Directive (EU) 2019/882, applies to the consumer products and
+          services listed in its Annexes; a free, static, non-commercial information site is not one of them.
+          That work is done here as good practice, not to discharge a statutory duty.
+        </p>
+
+        <h2>3. What is in place and verified</h2>
+        <ul>
+          <li>Semantic landmarks — <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code> — one <code>h1</code>, ordered headings and a skip link on every page.</li>
+          <li>Axe runs in continuous integration against all nineteen published pages — the hub, the three legal pages, the tools index and every one of the fourteen tool pages — with the WCAG 2.2 A/AA rule sets; a serious or critical violation fails the build.</li>
+          <li>Visible keyboard focus everywhere; the preview dialog is a native <code>dialog</code> labelled by the tool's heading, closes with Escape, returns focus to the card that opened it, and is operable with arrow keys.</li>
+          <li>The tool matcher and the filter row work from the keyboard, can be skipped, and keep their state in the URL so a shared result needs no repeating.</li>
+          <li>Contrast measured at 17.9:1 for body text, 5.1:1 for secondary text and 7.8:1 for links on the page background in the light theme.</li>
+          <li><code>prefers-reduced-motion</code> disables the reveal animations and every transition.</li>
+          <li>Screenshots carry alternative text or are hidden from the accessibility tree when the surrounding heading already describes them.</li>
+          <li>Form-free: there is no input, no upload and no time limit anywhere on the site.</li>
+        </ul>
+
+        <h2>4. Known failures</h2>
+        <p>These are real, they are the reason for “partially conforms”, and they are what to fix next.</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Where</th>
+              <th scope="col">What fails</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The hub (<code>/</code>)</td>
+              <td>
+                It is a client-rendered React application, so with JavaScript disabled there is no content
+                (WCAG 4.1.1 and 1.3.1 in practice). The legal pages and all fifteen generated pages are plain
+                HTML and do render.
+              </td>
+            </tr>
+            <tr>
+              <td>Screen-reader testing</td>
+              <td>No page has been tested with VoiceOver, NVDA or TalkBack yet. Automated rules find maybe a third of real barriers.</td>
+            </tr>
+            <tr>
+              <td>Decorative watermark numbers</td>
+              <td>Some section numbers are read as plain text by screen readers instead of being skipped.</td>
+            </tr>
+            <tr>
+              <td>The three hero stills</td>
+              <td>Decorative images with empty alternative text; they repeat information that is in the copy, but a screen-reader user gets no equivalent for the visual layering.</td>
+            </tr>
+            <tr>
+              <td>The applications themselves</td>
+              <td>Out of scope here, and not audited to WCAG; several are canvas- or WebGL-heavy.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>5. How to report a barrier</h2>
+        <p>
+          Write to <a href="mailto:erdalbirinci@gmail.com?subject=Accessibility">erdalbirinci@gmail.com</a> or
+          open an issue at
+          <a href="https://github.com/ErdalBirinci/SokeriLabs/issues">github.com/ErdalBirinci/SokeriLabs</a>.
+          Say which page, what you tried to do, and the assistive technology you used if any. Reports are
+          answered within 14 days, and a confirmed barrier is fixed in the next deployment rather than queued
+          behind new features.
+        </p>
+
+        <h2>6. Enforcement</h2>
+        <p>
+          Because no statutory accessibility duty applies to this site (see section 2), there is no designated
+          enforcement body to escalate to. If you are not satisfied with the answer you get here, you can still
+          say so publicly in the repository, and for anything involving your data the complaint route in the
+          <a href="./privacy.html">privacy notice</a> applies.
+        </p>
+
+        <footer class="doc">
+          <p>
+            Sokeri Labs · Publisher: Erdal Birinci, Espoo, Finland · This statement is reviewed every six
+            months and after any redesign.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

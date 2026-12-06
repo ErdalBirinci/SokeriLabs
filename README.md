@@ -2,11 +2,12 @@
 
 **Small tools for type 1 diabetes, none of them a server.**
 
-The marketing site for fourteen independent, free, MIT-licensed tools: an Android Auto cockpit, a browser
+The marketing site for fourteen independent, free tools (thirteen of them MIT-licensed): an Android Auto cockpit, a browser
 extension, an exercise planner, a meal memory, a clinic report, a day you can replay, an emergency lock
 screen with an offline NFC medical ID, a time-zone basal planner, a paediatric sick-day check, a
 counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM and a
-cycle map. One long page, built as a static site, with no accounts, no analytics and no backend.
+cycle map. A static site: one long hub page, a generated page for every tool, and no accounts, no
+analytics and no backend.
 
 - **Live site:** https://erdalbirinci.github.io/SokeriLabs/
 - **Privacy, legal and accessibility notice:** https://erdalbirinci.github.io/SokeriLabs/privacy.html
@@ -23,6 +24,7 @@ cycle map. One long page, built as a static site, with no accounts, no analytics
 - [What this is](#what-this-is)
 - [The tools](#the-tools)
 - [The page, section by section](#the-page-section-by-section)
+- [Tool pages](#tool-pages)
 - [Screenshots](#screenshots)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
@@ -46,10 +48,12 @@ tracking and no build-time dependency on a third-party service.
 Everything the page states about the tools is a claim about the tools themselves — an Android Auto app
 that reads the CGM notification, a Manifest V3 extension, installable PWAs, a browser-only report
 generator, a plain-HTML simulation and an emergency lock screen. The site never implies medical function:
-each tool is described as *not* a medical device and *not* a dosing calculator, and the footer repeats it.
+each tool is described as *not* a certified medical device (no CE mark, no UKCA mark, no FDA clearance), the four that return dosing-related output say so, and the footer repeats the position.
 
-**What it is not:** a medical device, a dosing calculator, medical advice, or a place to enter health
-data. Nothing you type anywhere on this site is collected or transmitted.
+**What it is not:** a certified medical device, a prescription, medical advice, or a place to enter health
+data. Nothing you type anywhere on this site is collected or transmitted. Four tools (SokeriSport,
+SokeriJet, SokeriShield, SokeriTune) do return dosing-related estimates; `public/disclaimer.html` sets out
+what that means and why they are not certified as devices.
 
 ## The tools
 
@@ -78,16 +82,33 @@ its own GitHub Pages address.
 | Section | Anchor | What happens there | Component |
 | --- | --- | --- | --- |
 | Hero | `#top` | Headline, two calls to action, three layered interface stills that open their tools, a meta row (the tool count, `00 accounts`, `00 servers`, `MIT`), and a strip linking all fourteen tools | `Hero.tsx` |
-| 01 — The idea | `#mission` | The problem statement and three commitments: no account, numbers you can argue with, free and MIT-licensed | `Mission.tsx` |
-| 02 — Find your tool | `#finder` | An interactive three-question matcher (moment, goal, device) that scores the tools and points at the best fit | `ToolFinder.tsx`, `data/toolFinder.ts` |
-| 03 — The tools | `#projects` | One project card per tool, with a framed interface screenshot, an accent colour, and a modal preview | `Projects.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx` |
+| 01 — The idea | `#mission` | The problem statement and three commitments: no account, numbers you can argue with, free, with public source and a stated licence | `Mission.tsx` |
+| 02 — Find your tool | `#finder` | An interactive three-question matcher (moment, goal, device) that scores the tools, names a runner-up, allows a question to be skipped and puts the answers in the URL so the result can be shared | `ToolFinder.tsx`, `data/toolFinder.ts` |
+| 03 — The tools | `#projects` | A six-band day map placing every tool at its hour, a filter and search row with its state in the URL, a comfortable/compact switch and a print stylesheet, then one card per tool — the whole card opens a preview dialog, and each card links to the tool's own page | `Projects.tsx`, `MomentMap.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `Latest.tsx` |
 | 04 — The spine | `#system` | Three shared privacy rules, a two-column "where the data lives" ledger for all fourteen tools, and a demo time-in-range chart you can drag | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
 | 05 — The principles | `#approach` | Five habits the tools share: privacy as architecture, deterministic over clever, confidence as a sample size, alerts that earn an interruption, limits stated out loud | `Approach.tsx` |
 | 06 — Contact | `#contact` | Closing statement, contact links, licence and the "not a medical device" note | `Closing.tsx` |
 | Footer | — | The tool links, the legal paragraph, the privacy notice link | `Footer.tsx` |
 
-One detail worth knowing if you touch the layout: the project modal is a native `<dialog>`, with gallery
-arrows, a counter, zoom on click, and Escape handling that closes the zoom first and the dialog second.
+One detail worth knowing if you touch the layout: the project modal is a native `<dialog>`, labelled by
+the tool's own heading, with gallery arrows, dots, swipe on touch, a counter, preloaded neighbours, zoom on
+click, Escape handling that closes the zoom first and the dialog second, and focus returned to the card
+that opened it.
+
+## Tool pages
+
+Every tool has a static page beside the hub, written by `scripts/build-pages.mjs` at the end of
+`npm run build` from the same `src/data/projects.json`:
+
+- `dist/tools/<id>/index.html` — the tool's own title, tagline, three screenshots, description, features,
+  a data table (stored in, leaves the device, version, and the licence its repository publishes), links to the app and repository, and
+  `SoftwareApplication` structured data.
+- `dist/tools/index.html` — all fourteen, one line each, for anyone who prefers a list to a grid.
+- `dist/sitemap.xml` and an `ItemList` in the hub's `<head>` — the machine-readable version of the same list.
+
+The pages are plain HTML that links the built stylesheet: they render without JavaScript, share as their
+own link, and keep the hub's design. `npm run check:pages` verifies that all fourteen exist, use the
+current hashed stylesheet, reference their screenshots and appear in the sitemap.
 
 ## Screenshots
 
@@ -109,19 +130,19 @@ The matcher — three questions, one tool to start with, no account:
 The cards, each with a screen of the real interface:
 
 <p align="center">
-  <img src="docs/screenshots/projects.png" alt="The projects grid: three cards side by side, each with a framed screenshot, its version chip and a View interface button." width="880">
+  <img src="docs/screenshots/projects.png" alt="The tools section: the heading 14 small tools, each owning one moment, above a six-band day map that places all fourteen tools between 00:00 and 24:00, from SokeriPeer at night to SokeriTune at 22:00." width="880">
 </p>
 
 The preview dialog — screenshot gallery, features, storage note, and links out:
 
 <p align="center">
-  <img src="docs/screenshots/modal.png" alt="The SokeriPilot preview dialog: a screenshot gallery on the left, description and feature list on the right, and Try it, How it works, GitHub and Landing page buttons." width="880">
+  <img src="docs/screenshots/modal.png" alt="The SokeriPilot preview dialog: a screenshot gallery with arrows and three dots on the left, description and feature list on the right, a keyboard hint, and Try it, How it works, GitHub and Full page links." width="880">
 </p>
 
-Mobile, 390 px wide (navigation collapses to the brand, the theme switch and one menu button):
+Mobile, 390 px wide (the navigation collapses to the brand and the theme switch):
 
 <p align="center">
-  <img src="docs/screenshots/mobile-hero.png" alt="The same hero on a phone: stacked headline, description, two full-width buttons and the stacked interface stills below." width="320">
+  <img src="docs/screenshots/mobile-hero.png" alt="The same hero on a phone: the brand and the theme switch, then the headline, description and a full-width See every tool button." width="320">
 </p>
 
 The images were captured from the production build with headless Chrome at 1440 px wide (the phone at
@@ -134,14 +155,15 @@ site with Playwright at 1280×800 and encoded with ffmpeg; click the still to pl
 | --- | --- | --- |
 | Framework | React 18.3 + TypeScript 5.6 | Components for the matcher, cards, modal and chart; types for the project data |
 | Build | Vite 8.4 | Fast dev server, small production bundle, GitHub Pages friendly |
-| Imagery | Three static WebP stills in the hero | Real screenshots instead of a 3D scene: no extra chunk, nothing to draw per frame |
+| Imagery | Three static WebP stills in the hero, a snap strip on phones | Real screenshots instead of a 3D scene: no extra chunk, nothing to draw per frame |
 | Styling | One hand-written `src/index.css` (~2.4k lines) | Design tokens, light and dark themes, no CSS framework |
-| Routing | None | A single page with anchors; state lives in the URL hash for project links |
+| Routing | One hub page, generated pages beside it | No client router: filters and the matcher keep state in the query string, and `scripts/build-pages.mjs` writes a plain-HTML page per tool |
 | Fonts | Self-hosted WOFF2 (`src/fonts`) | No font CDN, so no third-party request and no IP transfer |
 | Analytics | None | There is nothing to consent to |
 
-Production bundle: ~194 kB of JavaScript (62 kB gzipped) and ~32 kB of CSS (7.3 kB gzipped). The
-three.js hero was removed with the 2026 redesign, so there is no second chunk to download.
+Production bundle: ~201 kB of JavaScript (65 kB gzipped) and ~45 kB of CSS (9.4 kB gzipped). The
+three.js hero was removed with the 2026 redesign, so there is no second chunk to download; the fourteen
+tool pages add about 57 kB of HTML in total and no new dependency.
 
 ## Project structure
 
@@ -160,22 +182,31 @@ three.js hero was removed with the 2026 redesign, so there is no second chunk to
 │   ├── icon-512.png               # Android and legacy launcher icon, 512 px
 │   ├── icon-maskable-512.png      # full-bleed icon for Android's mask
 │   ├── manifest.webmanifest       # PWA manifest (relative URLs)
-│   ├── privacy.html               # privacy, legal and accessibility notice
+│   ├── privacy.html               # privacy notice: data, rights, transfers, retention
+│   ├── disclaimer.html            # device status, dosing limits, liability, safety reports
+│   ├── accessibility.html         # dated WCAG 2.2 AA conformance statement
+│   ├── security.txt               # vulnerability disclosure contact (RFC 9116)
+│   ├── robots.txt                 # points crawlers at the sitemap
+│   ├── versions.json              # version snapshot written by `npm run versions`
 │   ├── sw.js                      # offline shell, scoped to its own base path
 │   └── preview/                   # interface screenshots used by the site
 ├── src/
 │   ├── App.tsx                    # page composition, reveal observer, hash links
 │   ├── index.css                  # design system: tokens, layout, components, themes
 │   ├── main.tsx                   # mount + service worker registration
-│   ├── components/                # Nav, Hero, Mission, ToolFinder, Projects,
-│   │                              # ProjectCard, ProjectModal, System, TIRChart,
+│   ├── components/                # Nav, Hero, Mission, ToolFinder, Projects, MomentMap,
+│   │                              # ProjectCard, ProjectModal, Latest, System, TIRChart,
 │   │                              # DataMatrix, Approach, Closing, Footer
 │   ├── data/
-│   │   ├── projects.ts            # the tools: copy, links, accent colours, screenshots
-│   │   ├── toolFinder.ts          # three questions and their scoring weights
+│   │   ├── projects.json          # single source of truth for the fourteen tools
+│   │   ├── projects.ts            # typed view of it, with the deployed preview paths
+│   │   ├── toolFinder.ts          # three questions, their weights and the ranking
 │   │   └── contact.ts             # GitHub, LinkedIn, site, optional email
 │   ├── fonts/                     # Inter Tight (variable) and Instrument Serif italic
-│   └── lib/useTheme.ts            # light/dark, remembered in localStorage
+│   └── lib/
+│       ├── useTheme.ts            # light/dark, remembered in localStorage
+│       └── versions.ts            # one shared read of public/versions.json
+├── scripts/                       # budgets, icons, screenshots, versions, generated pages
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts                 # base '/SokeriLabs/' in production builds
@@ -193,17 +224,21 @@ npm run dev        # http://127.0.0.1:5173
 | Script | Does |
 | --- | --- |
 | `npm run dev` | Vite dev server on `127.0.0.1:5173`, base `/` |
-| `npm run build` | `tsc --noEmit` then `vite build` into `dist/`, base `/SokeriLabs/` |
+| `npm run build` | `tsc --noEmit`, `vite build` into `dist/` (base `/SokeriLabs/`), then the per-tool pages, sitemap and ItemList |
+| `npm run versions` | Reads every tool's `status.json` or `package.json` and rewrites `public/versions.json` (the one file the cards read) |
 | `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
 | `npm run build:icons` | Renders the PNG icons (32, 180, 192, 512, maskable 512) from the mark |
 | `npm run check:icons` | Proves every declared favicon, Apple touch icon and manifest icon exists at its size |
-| `npm run check:status` | Asks every published site for `status.json` and checks the version chips' source |
+| `npm run check:status` | Compares the version snapshot with what each tool publishes, so a chip cannot go stale silently |
+| `npm run check:family` | Verifies every installable, offline and licence claim in `projects.json` against the manifest, service worker and licence file each tool publishes |
+| `npm run check:pages` | Proves all fourteen generated pages, the tools index, the sitemap and the ItemList exist and match the data |
+| `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
 | `npm run check:screenshots` | Fails when the README images no longer match the build they came from |
 | `npm run screenshots:accept` | Records the current images and build hash after a re-capture |
 | `npm run check:links` | Checks every internal path and external URL the built site publishes |
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
-| `npm run e2e` | Playwright test of the service worker's cache rules against the production build |
+| `npm run e2e` | Playwright: service worker cache rules, axe accessibility, the day map, filters and the whole-card preview target, against the production build |
 
 Because the production base is a sub-path, a local check of the real build is:
 
@@ -229,22 +264,25 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
 
 1. **`npm run e2e`** — the service worker decides what a returning visitor is served offline, so its
    cache rules (`sw.js`) are checked in a real browser rather than by reading the file. The same run
-   checks both pages with axe for the WCAG 2.1 A/AA failures that block someone (missing names,
-   contrast, labels).
+   checks the hub, both legal pages and two generated tool pages with axe for the WCAG 2.1 A/AA
+   failures that block someone (missing names, contrast, labels), and exercises the day map, the filter
+   row and the whole-card preview target.
 2. **`npm run check:budget`** — the published weight is a budget in `scripts/check-budget.mjs`: total
    size, scripts and styles, the largest single asset and the preview images. A new dependency or an
    unoptimised screenshot fails the build instead of shipping.
 3. **`npm run check:screenshots`** — the README screenshots are recorded in `docs/screenshots/source.json`
    with the hash of the build they came from. When the build moves on without them, the check fails.
    Re-capture the images, look at them, then run `npm run screenshots:accept`.
+4. **`npm run check:pages`** — the per-tool pages, sitemap and ItemList are written after Vite finishes, so
+   nothing else would notice one missing or linking a stylesheet hash that no longer exists.
 
 `.github/workflows/links.yml` checks every link the site publishes — internal paths against `dist/`,
 external URLs (including every tool's site and repository) against the network. It also runs every
 Monday, so a renamed repository or a site that stops answering is noticed without a push; on that run it
-also fetches each tool's `status.json`, because a missing version chip is otherwise silent. Seven of the
-fourteen tools publish one (the card reads it for the chip); the other seven are listed as skipped, and
-any 404 or malformed file for a publishing tool fails that run instead of quietly dropping a chip. The checker
-lives in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
+also checks `public/versions.json` against each tool's published `status.json` or `package.json`, because a
+stale version chip is otherwise silent. The same run calls `npm run check:family`, which verifies the claims `projects.json` makes about other repositories: every tool called installable must publish a manifest and a service worker, every tool called offline must answer `sw.js`, and every repository called MIT must have a `LICENSE` file. A tool that drops its service worker fails the weekly run instead of keeping a chip that is no longer true. A missing back link, `og:image` or canonical URL is listed as a follow-up, because those live in the tool repositories. All fourteen tools publish a version, so every card carries a chip. A mismatch fails that run, and
+`npm run versions` rewrites the snapshot. The link checker lives
+in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
 
 ```yaml
 - uses: ErdalBirinci/SokeriLabs/.github/actions/doc-links@main
@@ -269,11 +307,14 @@ string. For a custom domain served from the root, set it to `'/'` and add a `pub
 
 Almost all copy lives in data files rather than components:
 
-- **`src/data/projects.ts`** — for each tool: name, index, discipline, platform, tagline, description,
+- **`src/data/projects.json`** — for each tool: name, index, discipline, platform, tagline, description,
   three feature bullets, tags, accent colour, live/repo/try/docs links, where data is stored, what leaves
-  the device, and the preview screenshots (paths resolved through `import.meta.env.BASE_URL`).
+  the device, the moment it owns (`moment.hour` and a note), the filter groups it belongs to, the licence its repository publishes (`null` when none), and
+  the preview screenshot files. `src/data/projects.ts` adds the deployed base path and the types; the build
+  scripts read the JSON directly.
 - **`src/data/toolFinder.ts`** — the three matcher questions, their options and the score each option
-  adds to each tool. `scoreAnswers` and `bestMatch` turn selections into a recommendation.
+  adds to each tool. `scoreAnswers`, `rankMatches` and `bestMatch` turn selections into a recommendation
+  and a runner-up.
 - **`src/data/contact.ts`** — the contact e-mail, GitHub, LinkedIn and site links. The e-mail is the first
   button in the closing section; emptying the field hides that button again, and the privacy notice points
   at the same address.
@@ -282,6 +323,8 @@ Almost all copy lives in data files rather than components:
   as SokeriID's lock screen are recognised by their ratio and displayed uncropped.
 - **`public/og.jpg`** — the 1200×630 link preview, rendered from `docs/brand/og-card.html`
   with `npm run build:og`.
+- **`public/versions.json`** — the snapshot the cards read for their version chips, written by
+  `npm run versions`. Commit it after a run; the weekly check compares it with the live sources.
 - **`public/icon.svg` and the PNG icons** — the mark, and the sizes iOS and Android ask for;
   `npm run build:icons` redraws the PNGs from the same geometry rather than from a separate file.
 
@@ -300,8 +343,13 @@ Section headings, eyebrows and the principles list are inline in their component
 - **Motion:** one reveal observer for sections and a view-transition theme switch. Hover states are
   limited to a small lift and a slow image scale; everything is skipped when the visitor's system asks
   for reduced motion.
+- **The day map:** six four-hour bands with a hairline ruler, one button per tool at its hour; on narrow
+  screens it becomes a horizontal snap strip instead of six squeezed columns.
+- **Browse controls:** filter pills, a search field, a comfortable/compact switch (remembered in
+  `localStorage` under `sokeri-density`) and a print stylesheet that turns the grid into an A4 index.
 - **Responsive breakpoints:** 1120 px (cards drop to two columns), 960 px (navigation collapses, hero
-  stacks), 680 px (single column, full-width buttons), with fluid `clamp()` type between them.
+  stacks, the day map scrolls sideways), 680 px (single column, full-width buttons, the hero stills become
+  a snap strip), with fluid `clamp()` type between them.
 
 ## Privacy and compliance
 
@@ -315,8 +363,19 @@ The site is built to make a consent banner unnecessary rather than to fake one:
 - Hosting is GitHub Pages, which keeps technical request logs as the hosting provider; that, the legal
   basis, the EU/EEA transfer position, GDPR rights and the complaint route are written out in
   [`public/privacy.html`](public/privacy.html) (live at `/privacy.html`).
-- The tools are described as not medical devices and not dosing calculators; the site makes no
-  diagnostic, preventive or therapeutic claim.
+- No tool is presented as a certified medical device: the site states, per tool, that there is no CE
+  mark under Regulation (EU) 2017/745, no UKCA mark and no FDA clearance, and that no clinical evaluation
+  or post-market surveillance exists.
+- Four tools return dosing-related output (SokeriSport, SokeriJet, SokeriShield, SokeriTune). That is
+  regulated as a medical device in the EU (MDR Annex VIII rule 11), the UK and the US, so each of them
+  carries a "Limits" box saying the output is an educational estimate, never a prescription, and the
+  disclaimer spells out the consequence rather than claiming the tools are outside the category.
+- `public/disclaimer.html` covers emergencies, paediatric use, the HIPAA position, the limits of the
+  warranty clause (liability that cannot be excluded by law is not excluded), governing law and a
+  safety-report route. `public/accessibility.html` is a dated conformance statement with the known
+  failures. `public/security.txt` and `public/.well-known/security.txt` publish the disclosure contact.
+- `npm run check:compliance` fails the build when any of that wording drifts, or when the old blanket
+  "not a dosing calculator" claim comes back.
 
 <p align="center">
   <img src="docs/screenshots/privacy.png" alt="The privacy, legal and accessibility notice: a summary card stating that the site sets no cookies and runs no analytics, followed by a numbered section on who is responsible." width="720">
@@ -327,10 +386,15 @@ If you add a feature that touches personal data — a form, a newsletter, statis
 
 ## Accessibility
 
-Target: **WCAG 2.2 AA**.
+Target: **WCAG 2.2 AA**, stated publicly with its known failures in
+[`public/accessibility.html`](public/accessibility.html).
 
 - Semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1`, ordered headings, a skip link.
-- Visible focus rings everywhere; the modal is keyboard operable with Escape and arrow keys.
+- Visible focus rings everywhere; the modal is labelled by the tool's heading, is keyboard operable with
+  Escape and arrow keys, closes its zoom before the dialog, and returns focus to the card that opened it.
+- The matcher allows a question to be skipped and writes its result into the URL, so a shared result does
+  not require the recipient to answer again.
+- The fourteen tool pages are plain HTML: they render without JavaScript, unlike the hub.
 - Contrast measured at 17.9:1 for body text, 5.1:1 for secondary text and 7.8:1 for links on the page
   background in the light theme.
 - `prefers-reduced-motion` disables the reveal animations and every transition.
@@ -339,21 +403,21 @@ Target: **WCAG 2.2 AA**.
 - The theme defaults to light and needs no stored value, so a fresh visit never depends on a previous
   choice.
 
-Known gaps: the main page is a client-rendered React app, so it needs JavaScript to draw at all (the
-privacy notice at `/privacy.html` is plain HTML and works without it, including the "skip to content"
-route for a screen reader). The notice page uses the system font stack, the animated hero is decorative,
-and nothing has been tested with a real screen reader yet — reports are welcome as issues.
+Known gaps: the hub is a client-rendered React app, so it needs JavaScript to draw (the legal pages and
+the fourteen tool pages are plain HTML and work without it, including the skip link). The legal pages use
+the system font stack, the layered hero stills are decorative, and nothing has been tested with a real
+screen reader yet — reports are welcome as issues.
 
 ## Browser support
 
 Current evergreen browsers (Chrome, Edge, Firefox, Safari, and their mobile versions). The site uses
 `color-mix()`, `clamp()`, CSS nesting-free custom properties, `<dialog>`, `IntersectionObserver` and
-`ViewTransition` where available. The hero illustration needs WebGL; without it the rest of the page is
-unaffected.
+`ViewTransition` where available. The generated tool pages need none of it beyond the stylesheet.
 
 ## Licence
 
-Released under the [MIT licence](LICENSE), like the tools themselves: use it, fork it, translate it,
-change the copy for your own projects, with the copyright notice kept in copies. Translations of the site
-or of any tool are explicitly welcome — see [`src/data/contact.ts`](src/data/contact.ts) for the contact
-links.
+The hub is released under the [MIT licence](LICENSE): use it, fork it, translate it, change the copy
+for your own projects, with the copyright notice kept in copies. Each tool page states the licence its
+repository publishes: thirteen of the fourteen are MIT, and SokeriCycle has not chosen one yet. Translations
+of the site or of any tool are explicitly welcome — see [`src/data/contact.ts`](src/data/contact.ts)
+for the contact links.

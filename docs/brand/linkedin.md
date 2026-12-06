@@ -41,7 +41,7 @@ SokeriID turns the lock screen you already have into an emergency medical notice
 How we build
 No accounts. No servers. No analytics, no third-party requests, nothing uploaded. Each tool runs on your device and keeps its data there; if a tool can send anything anywhere, it says so plainly and only after you configure it. Every project is MIT-licensed and public on GitHub.
 
-The tools are personal and educational. None is a medical device or a dosing calculator, and nothing here is medical advice.
+The tools are personal and educational. None is a certified medical device — no CE mark, no UKCA mark, no FDA clearance — and nothing here is medical advice. Four of them return dosing-related estimates, and each says so.
 
 erdalbirinci.github.io/SokeriLabs
 ```
@@ -49,7 +49,7 @@ erdalbirinci.github.io/SokeriLabs
 The short version, when the long one is too much:
 
 ```
-Sokeri Labs builds small, independent tools for type 1 diabetes: an Android Auto cockpit, a browser extension, an exercise planner, a meal memory, a clinic report, a day you can replay and an emergency lock screen with an offline NFC medical ID. No accounts, no servers, nothing uploaded. Every tool runs on your device, is MIT-licensed and public on GitHub — and none of them is a medical device.
+Sokeri Labs builds small, independent tools for type 1 diabetes: an Android Auto cockpit, a browser extension, an exercise planner, a meal memory, a clinic report, a day you can replay and an emergency lock screen with an offline NFC medical ID. No accounts, no servers, nothing uploaded. Every tool runs on your device, is MIT-licensed and public on GitHub — and none of them is a certified medical device.
 
 erdalbirinci.github.io/SokeriLabs
 ```

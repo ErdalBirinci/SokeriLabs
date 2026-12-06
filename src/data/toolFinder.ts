@@ -50,7 +50,14 @@ export const questions: Question[] = [
       { label: 'Install it like an app', scores: { sokerisport: 2, sokeriplate: 3, sokerijet: 1, sokerisynth: 1 } },
       {
         label: 'Anything that works offline',
-        scores: { sokerisport: 2, sokeriplate: 1, sokeriquest: 2, sokerireport: 1, sokerijet: 1, sokerishield: 1 },
+        scores: {
+          sokerisport: 2,
+          sokeriplate: 1,
+          sokeriquest: 2,
+          sokerireport: 1,
+          sokerijet: 1,
+          sokerishield: 1,
+        },
       },
       { label: 'Through sound, not a screen', scores: { sokerisynth: 3 } },
     ],
@@ -70,9 +77,16 @@ export function scoreAnswers(answers: Array<string | null>): Record<string, numb
   return totals
 }
 
-export function bestMatch(answers: Array<string | null>): { id: string; score: number } | null {
-  const totals = Object.entries(scoreAnswers(answers))
-  if (!totals.length) return null
-  totals.sort((a, b) => b[1] - a[1])
-  return { id: totals[0][0], score: totals[0][1] }
+export type Match = { id: string; score: number }
+
+/** Every candidate, best first, so the result can name a runner-up. */
+export function rankMatches(answers: Array<string | null>): Match[] {
+  return Object.entries(scoreAnswers(answers))
+    .map(([id, score]) => ({ id, score }))
+    .filter((match) => match.score > 0)
+    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+}
+
+export function bestMatch(answers: Array<string | null>): Match | null {
+  return rankMatches(answers)[0] ?? null
 }

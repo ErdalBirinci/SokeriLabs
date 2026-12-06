@@ -2,6 +2,8 @@ import { projects } from '../data/projects'
 import { contact } from '../data/contact'
 
 export default function Closing() {
+  const mit = projects.filter((project) => project.licence === 'MIT').length
+
   return (
     <section className="closing" id="contact" data-num="06">
       <div className="shell">
@@ -48,11 +50,14 @@ export default function Closing() {
             </div>
             <div>
               <span className="closing__note-label">Licence</span>
-              <p>MIT across every repository. Free to use, fork and adapt — translation welcome.</p>
+              <p>
+                {mit} of the {projects.length} repositories are MIT-licensed; each tool page names its own.
+                Free to use, and translation is welcome.
+              </p>
             </div>
             <div>
               <span className="closing__note-label">Not</span>
-              <p>A medical device, a dosing calculator, or a replacement for your care team.</p>
+              <p>A certified medical device, a prescription, or a replacement for your care team.</p>
             </div>
           </div>
         </div>

@@ -1,0 +1,282 @@
+#!/usr/bin/env node
+/**
+ * A hash on the hub is not a page: it cannot be shared as a card, read without
+ * JavaScript or found by a search engine. After Vite builds the hub, this writes
+ * one static page per tool from the same projects.json, plus an index, a
+ * sitemap and the ItemList that names all fourteen.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
+
+const DIST = 'dist'
+const BASE = '/SokeriLabs/'
+const SITE = 'https://erdalbirinci.github.io'
+const PROJECTS = 'src/data/projects.json'
+
+const projects = JSON.parse(await readFile(PROJECTS, 'utf8'))
+const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tools
+const hub = await readFile(join(DIST, 'index.html'), 'utf8')
+
+// Vite renames the stylesheet on every build, so the generated pages borrow the
+// exact link the hub was given instead of guessing a hashed name.
+const cssHref =
+  hub.match(/<link[^>]+href="([^"]+\.css)"/)?.[1] ?? `${BASE}assets/index.css`
+
+const escapeHtml = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+
+const json = (value) => JSON.stringify(value).replaceAll('<', '\\u003c')
+
+const clock = (hour) =>
+  `${String(Math.floor(hour)).padStart(2, '0')}:${hour % 1 ? '30' : '00'}`
+
+const date = (value) =>
+  value ? new Date(`${value}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null
+
+function page(project) {
+  const url = `${SITE}${BASE}tools/${project.id}/`
+  const entry = versions[project.id]
+  const licence = project.licence ?? null
+  const shots = project.preview
+    .map(
+      (shot, index) => `        <figure class="tp__shot">
+          <img src="${BASE}preview/${shot.file}" alt="${escapeHtml(`${project.name}: ${shot.caption}`)}"${
+            index === 0 ? ' fetchpriority="high"' : ' loading="lazy"'
+          } decoding="async" />
+          <figcaption>${escapeHtml(shot.caption)}</figcaption>
+        </figure>`,
+    )
+    .join('\n')
+
+  const features = project.features
+    .map((feature) => `          <li>${escapeHtml(feature)}</li>`)
+    .join('\n')
+
+  const data = [
+    ['The moment', `${clock(project.moment.hour)} — ${project.moment.note}`],
+    ['Runs on', project.platform],
+    ['Stored in', project.storage],
+    ['Leaves your device', project.leavesDevice],
+    ['Device status', 'Not CE-marked, UKCA-marked or FDA-cleared'],
+    ['Version', entry?.version ? `v${entry.version}` : 'Not published'],
+    ['Licence', licence ?? 'Not published'],
+  ]
+    .map(
+      ([term, value]) =>
+        `          <div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`,
+    )
+    .join('\n')
+
+  const structured = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: project.name,
+    description: project.tagline,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: project.platform,
+    url,
+    codeRepository: project.repo,
+    sameAs: project.live,
+    ...(licence === 'MIT' ? { license: 'https://opensource.org/licenses/MIT' } : {}),
+    author: { '@type': 'Person', name: 'Erdal Birinci' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  }
+
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escapeHtml(project.name)} — ${escapeHtml(project.discipline)} · Sokeri Labs</title>
+    <meta name="description" content="${escapeHtml(`${project.tagline} ${project.platform}. ${project.description}`.slice(0, 190))}" />
+    <meta name="theme-color" content="#F6F2EA" />
+    <link rel="canonical" href="${url}" />
+    <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="${cssHref}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sokeri Labs" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:title" content="${escapeHtml(`${project.name} — ${project.tagline}`)}" />
+    <meta property="og:description" content="${escapeHtml(project.description.slice(0, 190))}" />
+    <meta property="og:image" content="${SITE}${BASE}og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">${json(structured)}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="tp">
+      <div class="tp__top">
+        <a class="brand" href="${BASE}">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="24" height="24">
+              <path class="brand__ring" d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" />
+              <circle class="brand__dot" cx="32" cy="32" r="6.5" />
+            </svg>
+          </span>
+          <span class="brand__word">Sokeri</span>
+          <span class="brand__badge">Labs</span>
+        </a>
+        <a class="tp__back" href="${BASE}#projects">← All ${projects.length} tools</a>
+      </div>
+    </header>
+
+    <main class="tp" id="main">
+        <p class="tp__eyebrow">
+          ${escapeHtml(project.discipline)} · ${clock(project.moment.hour)} · ${escapeHtml(project.moment.note)}
+        </p>
+        <h1 class="tp__title">${escapeHtml(project.name)}</h1>
+        <p class="tp__tagline">${escapeHtml(project.tagline)}</p>
+        <p class="tp__platform">${escapeHtml(project.platform)}</p>
+
+        <div class="tp__actions">
+          <a class="btn btn--primary" href="${project.tryLink}" target="_blank" rel="noreferrer">Try it <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="${project.docsLink}" target="_blank" rel="noreferrer">How it works</a>
+          <a class="btn btn--ghost" href="${project.repo}" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="tp__gallery">
+${shots}
+        </div>
+
+        <div class="tp__body">
+          <div>
+            <p class="tp__desc">${escapeHtml(project.description)}</p>
+            <p class="tp__safety">
+              <strong>Limits</strong>
+              ${escapeHtml(project.safety)}
+            </p>
+            <ul class="tp__features">
+${features}
+            </ul>
+          </div>
+          <dl class="tp__data">
+${data}
+          </dl>
+        </div>
+
+        <p class="tp__back" style="margin-top: 32px">
+          <a href="${BASE}#projects">← Back to the hub</a> ·
+          <a href="${BASE}privacy.html">Privacy</a> ·
+          <a href="${BASE}accessibility.html">Accessibility</a> ·
+          <a href="${BASE}disclaimer.html">Disclaimer and limits</a>
+        </p>
+    </main>
+
+    <footer class="tp__foot">
+        <p>
+          ${escapeHtml(project.name)} is a personal, independent project${licence === 'MIT' ? ', free and MIT-licensed' : ''}. It is not a
+          certified medical device: no CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance, and no clinical
+          evaluation has been published for it. Nothing here is medical advice, and nothing on this page replaces your diabetes
+          team, your sensor's alarms or emergency services.${date(entry?.updated) ? ` Last repository update ${date(entry.updated)}.` : ''}
+        </p>
+    </footer>
+  </body>
+</html>
+`
+}
+
+async function write(path, contents) {
+  await mkdir(dirname(path), { recursive: true })
+  await writeFile(path, contents)
+}
+
+for (const project of projects) {
+  await write(join(DIST, 'tools', project.id, 'index.html'), page(project))
+}
+
+const list = projects
+  .map(
+    (project) => `        <a href="${BASE}tools/${project.id}/">
+          <strong>${escapeHtml(project.name)}</strong>
+          <span>${clock(project.moment.hour)} · ${escapeHtml(project.discipline)} — ${escapeHtml(project.tagline)}</span>
+        </a>`,
+  )
+  .join('\n')
+
+await write(
+  join(DIST, 'tools', 'index.html'),
+  `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Every tool — Sokeri Labs</title>
+    <meta name="description" content="All ${projects.length} Sokeri tools, each with its own page: what it does, where it runs and what it stores." />
+    <link rel="canonical" href="${SITE}${BASE}tools/" />
+    <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="${cssHref}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="tp">
+      <div class="tp__top">
+        <a class="brand" href="${BASE}">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="24" height="24">
+              <path class="brand__ring" d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" />
+              <circle class="brand__dot" cx="32" cy="32" r="6.5" />
+            </svg>
+          </span>
+          <span class="brand__word">Sokeri</span>
+          <span class="brand__badge">Labs</span>
+        </a>
+        <a class="tp__back" href="${BASE}">← Home</a>
+      </div>
+      <main>
+        <p class="tp__eyebrow">The index</p>
+        <h1 class="tp__title">Every tool</h1>
+        <p class="tp__tagline">${projects.length} small tools, one moment each.</p>
+        <div class="tp__list">
+${list}
+        </div>
+    </main>
+  </body>
+</html>
+`,
+)
+
+const today = new Date().toISOString().slice(0, 10)
+const urls = [
+  `${SITE}${BASE}`,
+  `${SITE}${BASE}tools/`,
+  ...projects.map((project) => `${SITE}${BASE}tools/${project.id}/`),
+  `${SITE}${BASE}privacy.html`,
+  `${SITE}${BASE}disclaimer.html`,
+  `${SITE}${BASE}accessibility.html`,
+]
+
+await write(
+  join(DIST, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => `  <url><loc>${url}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`,
+)
+
+// The hub already ranks; this only tells a crawler what the fourteen pages are.
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Sokeri Labs tools',
+  numberOfItems: projects.length,
+  itemListElement: projects.map((project, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: project.name,
+    url: `${SITE}${BASE}tools/${project.id}/`,
+  })),
+}
+
+if (!hub.includes('application/ld+json')) {
+  await writeFile(
+    join(DIST, 'index.html'),
+    hub.replace('</head>', `    <script type="application/ld+json">${json(itemList)}</script>\n  </head>`),
+  )
+}
+
+console.log(`Wrote ${projects.length} tool pages, the tools index, sitemap.xml and the ItemList.`)

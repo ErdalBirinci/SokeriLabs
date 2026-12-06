@@ -1,0 +1,229 @@
+#!/usr/bin/env node
+/**
+ * Regulatory surface, checked rather than promised.
+ *
+ * The site makes claims about medical-device status, dosing output, privacy and
+ * accessibility. A claim that is wrong is worse than no claim, so this fails the
+ * build when the published HTML stops matching the regulatory position:
+ *
+ *   - every tool page states its device status and its own limits;
+ *   - the four tools that return dosing-related output say so, and none of them
+ *     claims to be outside that category;
+ *   - no page repeats the blanket "not a dosing calculator" wording, which was
+ *     false for four tools;
+ *   - the privacy, disclaimer and accessibility pages exist as plain HTML, carry
+ *     a canonical URL, and still contain the disclosures a regulator looks for;
+ *   - security.txt parses and has not expired.
+ *
+ * It reads dist/, so run `npm run build` first.
+ */
+import { readFile, stat } from 'node:fs/promises'
+import { join } from 'node:path'
+
+const DIST = 'dist'
+const SITE = 'https://erdalbirinci.github.io/SokeriLabs'
+const projects = JSON.parse(await readFile('src/data/projects.json', 'utf8'))
+
+/** Output that supports a decision about a dose is regulated in most markets. */
+const DOSING_OUTPUT = new Set(['sokerisport', 'sokerijet', 'sokerishield', 'sokeritune'])
+
+const failures = []
+const fail = (message) => failures.push(message)
+
+const read = async (path) => {
+  try {
+    return await readFile(join(DIST, path), 'utf8')
+  } catch {
+    fail(`${path} is missing from dist`)
+    return null
+  }
+}
+
+const exists = async (path) => {
+  try {
+    return (await stat(join(DIST, path))).isFile()
+  } catch {
+    return false
+  }
+}
+
+const escapeHtml = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+
+const text = (html) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+// Wording that was published while four tools returned dosing-related output.
+// It is false as a blanket claim, so it must not come back.
+const FORBIDDEN = [
+  'not a dosing calculator',
+  'none gives dosing advice',
+  'no tool gives dosing advice',
+  'none is intended to diagnose, prevent, monitor',
+]
+
+/* ---------------------------------------------------------------- tool pages */
+
+for (const project of projects) {
+  const path = `tools/${project.id}/index.html`
+  const html = await read(path)
+  if (!html) continue
+  const page = text(html)
+
+  if (!html.includes(`<link rel="canonical" href="${SITE}/tools/${project.id}/" />`)) {
+    fail(`${project.id}: no canonical URL`)
+  }
+
+  // Device status is stated on every page, in the same words, from the builder.
+  if (!page.includes('Device status Not CE-marked, UKCA-marked or FDA-cleared')) {
+    fail(`${project.id}: the device-status row is missing or has drifted`)
+  }
+
+  // The tool's own limit, verbatim from the data that also feeds the hub modal.
+  const safety = text(escapeHtml(project.safety))
+  if (!page.includes(safety)) fail(`${project.id}: the "Limits" box does not carry the data's safety text`)
+
+  for (const target of ['privacy.html', 'disclaimer.html', 'accessibility.html']) {
+    if (!html.includes(target)) fail(`${project.id}: does not link ${target}`)
+  }
+
+  if (!/(no CE mark|not CE-marked)/i.test(page) || !/FDA/.test(page)) {
+    fail(`${project.id}: the footer does not state the CE and FDA position`)
+  }
+
+  if (DOSING_OUTPUT.has(project.id)) {
+    if (!/dose|dosing|basal|insulin/i.test(project.safety)) {
+      fail(`${project.id}: returns dosing-related output but its safety text does not say so`)
+    }
+    if (/not a dosing calculator|does not suggest a dose|no dosing advice/i.test(page)) {
+      fail(`${project.id}: claims not to give dosing-related output while it does`)
+    }
+  }
+
+  if (!DOSING_OUTPUT.has(project.id) && !project.safety) {
+    fail(`${project.id}: a tool without dosing output still needs its limits stated`)
+  }
+}
+
+/* ------------------------------------------------------------- hub and legal */
+
+// The hub is a React shell: its links and copy are in the bundle, not in
+// dist/index.html, so the source that produces them is what gets read.
+const HUB_SOURCES = [
+  'src/components/Footer.tsx',
+  'src/components/System.tsx',
+  'src/components/Approach.tsx',
+  'src/components/Closing.tsx',
+  'src/components/Mission.tsx',
+  'src/components/Hero.tsx',
+  'src/data/projects.json',
+]
+
+let footer = ''
+for (const path of HUB_SOURCES) {
+  let source
+  try {
+    source = await readFile(path, 'utf8')
+  } catch {
+    fail(`${path} is missing, so the hub copy cannot be checked`)
+    continue
+  }
+  if (path.endsWith('Footer.tsx')) footer = source
+  for (const phrase of FORBIDDEN) {
+    if (source.toLowerCase().includes(phrase)) fail(`${path} still says "${phrase}"`)
+  }
+}
+
+for (const target of ['./disclaimer.html', './privacy.html', './accessibility.html']) {
+  if (!footer.includes(target)) fail(`the footer does not link ${target}`)
+}
+
+const LEGAL = {
+  'privacy.html': [
+    ['the controller', /Erdal Birinci/],
+    ['a contact address', /mailto:/],
+    ['a legal basis', /Art\. 6\(1\)\(f\) GDPR|legitimate interest/],
+    ['retention', /Retention/],
+    ['transfers outside the EU/EEA', /outside the EU\/EEA|GitHub Pages/],
+    ['the GDPR rights', /Art\. 15/],
+    ['the complaint route', /supervisory authority/],
+    ['non-EU rights', /CCPA|UK GDPR/],
+    ['a security route', /security\.txt/],
+    ['the device position', /CE mark/],
+  ],
+  'disclaimer.html': [
+    ['MDR', /2017\/745/],
+    ['the FDA', /Food and Drug Administration/],
+    ['the four dosing-related tools', /SokeriSport/],
+    ['clinical review status', /clinically reviewed/],
+    ['emergency guidance', /emergency number/],
+    ['HIPAA position', /HIPAA/],
+    ['the limits of the warranty clause', /cannot be excluded by law/],
+    ['governing law', /Finnish law/],
+    ['a safety-report route', /Safety%20report|safety report/i],
+  ],
+  'accessibility.html': [
+    ['the target standard', /WCAG 2\.2/],
+    ['a conformance status', /partially conforms/],
+    ['the harmonised standard', /EN 301 549/],
+    ['known failures', /Known failures/],
+    ['a feedback route', /mailto:/],
+    ['a date and a review cadence', /Statement date:.*Next review:/s],
+  ],
+}
+
+for (const [file, checks] of Object.entries(LEGAL)) {
+  const html = await read(file)
+  if (!html) continue
+  if (!html.includes(`<link rel="canonical" href="${SITE}/${file}" />`)) fail(`${file}: no canonical URL`)
+  if (!/<html lang="en">/.test(html)) fail(`${file}: no language declaration`)
+  for (const [label, pattern] of checks) {
+    // Matched against the markup, not the visible text: a contact route lives in
+    // a mailto: href, which stripping tags would remove.
+    if (!pattern.test(html)) fail(`${file}: ${label} is no longer stated`)
+  }
+}
+
+/* ----------------------------------------------------------------- security */
+
+for (const path of ['.well-known/security.txt', 'security.txt']) {
+  if (!(await exists(path))) {
+    fail(`${path} is missing, so there is no published disclosure route`)
+    continue
+  }
+  const body = await readFile(join(DIST, path), 'utf8')
+  if (!/^Contact: mailto:/m.test(body)) fail(`${path}: no Contact field`)
+  if (!/^Expires: \d{4}-\d{2}-\d{2}T/m.test(body)) {
+    fail(`${path}: no valid Expires field`)
+    continue
+  }
+  const expires = new Date(body.match(/^Expires: (.+)$/m)[1])
+  if (Number.isNaN(expires.valueOf())) fail(`${path}: Expires is not a date`)
+  else if (expires < new Date()) fail(`${path}: expired on ${expires.toISOString().slice(0, 10)}`)
+}
+
+/* ------------------------------------------------------------------- result */
+
+if (failures.length) {
+  console.error('The published site no longer matches the regulatory position:')
+  for (const failure of failures) console.error(`  - ${failure}`)
+  process.exit(1)
+}
+
+console.log(
+  `${projects.length} tool pages state their device status and limits; the privacy, disclaimer and accessibility pages carry every required disclosure; security.txt is current.`,
+)

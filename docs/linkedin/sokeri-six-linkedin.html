@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sokeri Labs — LinkedIn card</title>
+    <style>
+      @font-face {
+        font-family: 'Inter Tight';
+        src: url('../../src/fonts/inter-tight.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: 'Instrument Serif';
+        src: url('../../src/fonts/instrument-serif-italic.woff2') format('woff2');
+        font-style: italic;
+        font-display: block;
+      }
+
+      :root {
+        --paper: #f7f6f2;
+        --ink: #111514;
+        --muted: #5c645f;
+        --line: rgba(17, 21, 20, 0.12);
+        --teal: #0e9c82;
+        --teal-ink: #086354;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1350px;
+      }
+
+      body {
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Inter Tight', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        padding: 46px 62px 40px;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(620px 420px at 88% 2%, rgba(14, 156, 130, 0.11), transparent 70%),
+          radial-gradient(540px 380px at 4% 0%, rgba(154, 97, 15, 0.07), transparent 72%);
+      }
+
+      /* top bar */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .brand svg {
+        width: 25px;
+        height: 25px;
+      }
+      .chip {
+        margin-left: 3px;
+        padding: 2px 8px 1px;
+        border: 1px solid var(--teal);
+        border-radius: 999px;
+        color: var(--teal-ink);
+        font-size: 10.5px;
+        font-weight: 650;
+        letter-spacing: 0.16em;
+      }
+      .top .right {
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        color: var(--muted);
+      }
+      .top .right b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* lede */
+      .lede {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 34px;
+        align-items: center;
+        padding-top: 34px;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 10.5px;
+        font-weight: 650;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--teal-ink);
+      }
+      .eyebrow i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--teal);
+        display: block;
+      }
+      h1 {
+        margin-top: 13px;
+        font-size: 52px;
+        line-height: 1.03;
+        letter-spacing: -0.038em;
+        font-weight: 640;
+      }
+      h1 em {
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        background: linear-gradient(100deg, #0e9c82, #1f5bb8 42%, #5646be 68%, #a83650);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .sub {
+        margin-top: 15px;
+        max-width: 545px;
+        font-size: 16.5px;
+        line-height: 1.52;
+        color: var(--muted);
+      }
+      .sub b {
+        color: var(--ink);
+        font-weight: 620;
+      }
+
+      /* screenshot card */
+      .shot {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+        overflow: hidden;
+        box-shadow: 0 22px 44px -26px rgba(17, 21, 20, 0.45);
+      }
+      .shot__bar {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .shot__dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #d9d7cf;
+      }
+      .shot__url {
+        margin-left: 6px;
+        font-size: 9.5px;
+        letter-spacing: 0.02em;
+        color: #8a908c;
+      }
+      .shot__img {
+        position: relative;
+        width: 298px;
+        height: 316px;
+        overflow: hidden;
+        background: #eef3f1;
+      }
+      .shot__img img {
+        position: absolute;
+        width: 900px;
+        height: 562.5px;
+        left: -520px;
+        top: -100px;
+      }
+      .shot__cap {
+        margin-top: 9px;
+        font-size: 10.5px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      /* section heads */
+      .sect {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 34px 0 13px;
+      }
+      .sect h2 {
+        font-size: 12px;
+        font-weight: 660;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+      }
+      .sect span {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      /* tool grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 11px;
+      }
+      .tool {
+        position: relative;
+        overflow: hidden;
+        padding: 12px 14px 13px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+      .tool::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 3px;
+        background: var(--accent);
+      }
+      .tool__i {
+        font-size: 10px;
+        font-weight: 660;
+        letter-spacing: 0.13em;
+        color: var(--accent);
+      }
+      .tool__n {
+        margin-top: 1px;
+        font-size: 18.5px;
+        font-weight: 640;
+        letter-spacing: -0.025em;
+      }
+      .tool__m {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.38;
+        color: var(--muted);
+      }
+      .tool__p {
+        margin-top: 7px;
+        font-size: 9.5px;
+        font-weight: 560;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: #7b827e;
+      }
+
+      /* proof strip */
+      .proof {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        overflow: hidden;
+        background: var(--line);
+      }
+      .proof > div {
+        padding: 15px 16px 16px;
+        background: #fbfbf8;
+      }
+
+      /* principles */
+      .principles {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+      .principle {
+        padding: 12px 12px 13px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.6);
+      }
+      .principle i {
+        display: block;
+        width: 16px;
+        height: 2px;
+        background: var(--teal);
+        border-radius: 2px;
+      }
+      .principle h3 {
+        margin-top: 9px;
+        font-size: 12.5px;
+        line-height: 1.25;
+        font-weight: 640;
+        letter-spacing: -0.01em;
+      }
+      .principle p {
+        margin-top: 5px;
+        font-size: 11px;
+        line-height: 1.38;
+        color: var(--muted);
+      }
+
+      /* where the data lives */
+      .data {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 16px;
+        padding: 15px 18px;
+        border: 1px solid rgba(14, 156, 130, 0.28);
+        border-left: 3px solid var(--teal);
+        border-radius: 12px;
+        background: rgba(14, 156, 130, 0.06);
+      }
+      .data h3 {
+        flex: none;
+        font-size: 10.5px;
+        font-weight: 660;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--teal-ink);
+      }
+      .data p {
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .data b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .proof b {
+        display: block;
+        font-size: 25px;
+        font-weight: 650;
+        letter-spacing: -0.035em;
+      }
+      .proof small {
+        display: block;
+        margin-top: 3px;
+        font-size: 10.5px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      /* footer */
+      .foot {
+        margin-top: auto;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .foot p {
+        font-size: 11.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .foot p + p {
+        margin-top: 2px;
+      }
+      .foot b {
+        color: var(--ink);
+        font-weight: 620;
+      }
+      .foot .right {
+        text-align: right;
+        white-space: nowrap;
+        font-size: 11.5px;
+        color: var(--ink);
+        font-weight: 560;
+      }
+      .foot .right span {
+        display: block;
+        margin-top: 3px;
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <polygon
+              points="16,3 28,10 28,22 16,29 4,22 4,10"
+              fill="none"
+              stroke="#0E9C82"
+              stroke-width="2"
+            />
+            <circle cx="16" cy="16" r="2.6" fill="#0E9C82" />
+          </svg>
+          Sokeri <span class="chip">SIX</span>
+        </div>
+        <div class="right">
+          <b>erdalbirinci.github.io/Sokeri</b> &nbsp;·&nbsp; MIT licence &nbsp;·&nbsp; static, no
+          backend
+        </div>
+      </div>
+
+      <section class="lede">
+        <div>
+          <div class="eyebrow"><i></i>Six tools · type 1 diabetes · no server</div>
+          <h1>Six tools for type 1. Not one of them phones <em>home</em>.</h1>
+          <p class="sub">
+            The marketing site for six independent, free tools — a cockpit, a toolbar, two PWAs, a
+            clinic report and a day you can replay. One static page that helps you find the one to
+            start with. <b>No accounts, no analytics, no backend anywhere.</b>
+          </p>
+        </div>
+        <div>
+          <div class="shot">
+            <div class="shot__bar">
+              <i class="shot__dot"></i><i class="shot__dot"></i><i class="shot__dot"></i>
+              <span class="shot__url">erdalbirinci.github.io/Sokeri</span>
+            </div>
+            <div class="shot__img">
+              <img src="../screenshots/hero.png" alt="" />
+            </div>
+          </div>
+          <p class="shot__cap">
+            The hero: a three.js constellation of the six tools, in their six colours.
+          </p>
+        </div>
+      </section>
+
+      <div class="sect">
+        <h2>The six</h2>
+        <span>each owns one moment · each runs on your device</span>
+      </div>
+
+      <section class="grid">
+        <article class="tool" style="--accent: #0b7f6b">
+          <div class="tool__i">01</div>
+          <div class="tool__n">SokeriPilot</div>
+          <p class="tool__m">Glucose beside the map, sized for the driver</p>
+          <p class="tool__p">Android 8+ · Android Auto</p>
+        </article>
+        <article class="tool" style="--accent: #1f5bb8">
+          <div class="tool__i">02</div>
+          <div class="tool__n">SokeriExtension</div>
+          <p class="tool__m">Libre and Dexcom readings in the toolbar</p>
+          <p class="tool__p">Chrome MV3 · Libre &amp; Dexcom</p>
+        </article>
+        <article class="tool" style="--accent: #9a610f">
+          <div class="tool__i">03</div>
+          <div class="tool__n">SokeriSport</div>
+          <p class="tool__m">A pre-exercise plan from one deterministic engine</p>
+          <p class="tool__p">Installable PWA · offline</p>
+        </article>
+        <article class="tool" style="--accent: #a83650">
+          <div class="tool__i">04</div>
+          <div class="tool__n">SokeriPlate</div>
+          <p class="tool__m">A meal journal built around the delayed rise</p>
+          <p class="tool__p">React · IndexedDB</p>
+        </article>
+        <article class="tool" style="--accent: #5646be">
+          <div class="tool__i">05</div>
+          <div class="tool__n">SokeriReport</div>
+          <p class="tool__m">One clinic page from a CGM export, in ten seconds</p>
+          <p class="tool__p">Browser · no install</p>
+        </article>
+        <article class="tool" style="--accent: #237a45">
+          <div class="tool__i">06</div>
+          <div class="tool__n">SokeriQuest</div>
+          <p class="tool__m">Seventeen simulated days, scored and debriefed</p>
+          <p class="tool__p">HTML / CSS / JS · offline</p>
+        </article>
+      </section>
+
+      <div class="sect">
+        <h2>How it ships</h2>
+        <span>every claim on the page is a check in CI</span>
+      </div>
+
+      <section class="proof">
+        <div>
+          <b>5</b>
+          <small>browser tests: cache rules, plus axe on both pages</small>
+        </div>
+        <div>
+          <b>1,200 KiB</b>
+          <small>weight budget, enforced · 1,136 KiB measured</small>
+        </div>
+        <div>
+          <b>39</b>
+          <small>links checked · 4 internal, 35 live · every Monday</small>
+        </div>
+        <div>
+          <b>0</b>
+          <small>cookies, analytics, accounts, third-party requests</small>
+        </div>
+      </section>
+
+      <div class="sect">
+        <h2>The principles</h2>
+        <span>the same five habits in all six tools</span>
+      </div>
+
+      <section class="principles">
+        <article class="principle">
+          <i></i>
+          <h3>Privacy as architecture</h3>
+          <p>Nothing to consent to, because nothing is collected.</p>
+        </article>
+        <article class="principle">
+          <i></i>
+          <h3>Deterministic over clever</h3>
+          <p>Same input, same answer. No hidden coefficients.</p>
+        </article>
+        <article class="principle">
+          <i></i>
+          <h3>Confidence as a sample</h3>
+          <p>Every pattern arrives with its n attached.</p>
+        </article>
+        <article class="principle">
+          <i></i>
+          <h3>Alerts that earn it</h3>
+          <p>A stated limit, not a stream of pings.</p>
+        </article>
+        <article class="principle">
+          <i></i>
+          <h3>Limits out loud</h3>
+          <p>No CE mark, no FDA clearance — every limit stated.</p>
+        </article>
+      </section>
+
+      <section class="data">
+        <h3>Where the data lives</h3>
+        <p>
+          Phone storage, <b>chrome.storage</b>, <b>localStorage</b>, <b>IndexedDB</b>, a tab’s
+          memory. Nothing is uploaded, there is no account to delete, and the site itself sets a
+          single key: your light or dark theme.
+        </p>
+      </section>
+
+      <footer class="foot">
+        <div>
+          <p>
+            <b>React 18 · TypeScript · Vite 5 · three.js</b> and one hand-written stylesheet.
+            Self-hosted fonts, hashed offline cache, GitHub Pages.
+          </p>
+          <p>
+            Screenshots, budget and links are gates in GitHub Actions, so the page cannot quietly go
+            stale.
+          </p>
+        </div>
+        <div class="right">
+          github.com/ErdalBirinci/Sokeri
+          <span>Free · MIT · not a certified device</span>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

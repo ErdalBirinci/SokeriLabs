@@ -13,7 +13,7 @@ const points = [
   },
   {
     title: 'It says what it is not',
-    body: 'Every project names its limits: not a medical device, not a dosing calculator. SokeriQuest publishes the equations its model simplifies; SokeriShield says its rules are not clinically reviewed yet.',
+    body: 'Every project names its limits: no CE mark, no UKCA mark, no FDA clearance — and the four that return dosing-related output label it as an educational estimate. SokeriQuest publishes the equations its model simplifies; SokeriShield says its rules are not clinically reviewed yet.',
   },
 ]
 

@@ -1,3 +1,7 @@
+import { projects } from '../data/projects'
+
+const mit = projects.filter((project) => project.licence === 'MIT').length
+
 const pillars = [
   {
     title: 'No account, by design',
@@ -8,8 +12,8 @@ const pillars = [
     body: 'Deterministic engines, visible formulas, and confidence shown as a sample size instead of a mood.',
   },
   {
-    title: 'Free, and MIT-licensed',
-    body: 'Open repositories. Fork them, translate them, or send the improvement back.',
+    title: 'Free, with its source open',
+    body: `All ${projects.length} repositories are public. ${mit} carry the MIT licence — each tool page names its own — so the code can be read, and what allows it can be forked and translated.`,
   },
 ]
 
