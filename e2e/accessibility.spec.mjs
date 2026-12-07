@@ -18,6 +18,8 @@ const pages = [
   './disclaimer.html',
   './privacy.html',
   './accessibility.html',
+  './disclaimer-tr.html',
+  './clinic/one-pager.html',
   './tools/',
   ...projects.map((project) => `./tools/${project.id}/`),
 ];
