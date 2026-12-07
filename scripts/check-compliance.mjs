@@ -236,6 +236,46 @@ for (const [file, checks] of Object.entries(DERIVED)) {
   }
 }
 
+/* ---------------------------------------------------------- clinic one-pager */
+
+// The one-pager is a hand-out a person prints; it cannot import projects.json, so
+// its table is the one place where a new tool, a renamed one or a reordered family
+// goes silently stale. Compare it against the data that builds the hub.
+{
+  const html = await read('clinic/one-pager.html')
+  if (html) {
+    const rows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+      .map((match) => [...match[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((cell) => text(cell[1])))
+      .filter((cells) => cells.length === 4)
+
+    const listed = rows.map((cells) => cells[0])
+    const expected = projects.map((project) => project.name)
+
+    if (listed.join('|') !== expected.join('|')) {
+      const at = expected.findIndex((name, index) => listed[index] !== name)
+      fail(
+        `clinic/one-pager.html: the table no longer matches projects.json — position ${at + 1} is "${
+          listed[at] ?? 'nothing'
+        }", the data says "${expected[at] ?? 'nothing'}"`,
+      )
+    }
+
+    for (const project of projects) {
+      const cells = rows.find((row) => row[0] === project.name)
+      if (!cells) {
+        fail(`clinic/one-pager.html: ${project.name} has no row, so a printed page would omit it`)
+        continue
+      }
+      for (const [index, label] of ['Does', 'Does not', 'Data stays'].entries()) {
+        if (!cells[index + 1]) fail(`clinic/one-pager.html: ${project.name} has an empty "${label}" cell`)
+      }
+      if (DOSING_OUTPUT.has(project.id) && !/dose|dosing|bolus|basal|prescri/i.test(cells[2])) {
+        fail(`clinic/one-pager.html: ${project.name} returns dosing-related output but its "Does not" cell does not say so`)
+      }
+    }
+  }
+}
+
 /* ----------------------------------------------------------------- security */
 
 for (const path of ['.well-known/security.txt', 'security.txt']) {

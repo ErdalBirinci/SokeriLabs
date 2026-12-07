@@ -665,7 +665,7 @@
     "docsLink": "https://github.com/ErdalBirinci/SokeriCycle#how-the-engine-works",
     "storage": "An encrypted vault in your browser",
     "leavesDevice": "No",
-    "licence": null,
+    "licence": "MIT",
     "moment": {
       "hour": 10,
       "note": "A cycle day"
