@@ -247,6 +247,8 @@ const urls = [
   `${SITE}${BASE}privacy.html`,
   `${SITE}${BASE}disclaimer.html`,
   `${SITE}${BASE}accessibility.html`,
+  `${SITE}${BASE}disclaimer-tr.html`,
+  `${SITE}${BASE}clinic/one-pager.html`,
 ]
 
 await write(

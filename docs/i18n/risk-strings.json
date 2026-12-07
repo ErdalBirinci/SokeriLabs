@@ -1,0 +1,17 @@
+{
+  "note": "Safety wording that must survive translation. Tools may copy these; keep the meaning, not the sentence.",
+  "en": {
+    "notADevice": "Not a certified medical device: no CE mark, no UKCA mark, no FDA clearance.",
+    "dosingOutput": "This returns a dosing-related estimate. It is educational and must be checked with your diabetes team.",
+    "emergency": "In an emergency, contact your local emergency number.",
+    "notAnAlarm": "This is not an alarm. Your sensor's own alerts stay authoritative.",
+    "dataStays": "Your data stays on this device. There is no account, no server and no backup unless you export one."
+  },
+  "tr": {
+    "notADevice": "Onaylı bir tıbbi cihaz değildir: CE işareti, UKCA işareti ve FDA onayı yoktur.",
+    "dosingOutput": "Dozla ilgili bir tahmin üretir. Eğitici amaçlıdır; mutlaka diyabet ekibinizle birlikte değerlendirin.",
+    "emergency": "Acil bir durumda bulunduğunuz yerdeki acil numarayı arayın.",
+    "notAnAlarm": "Bu bir alarm değildir. Sensörünüzün kendi uyarıları esas alınır.",
+    "dataStays": "Verileriniz bu cihazda kalır. Hesap, sunucu ve siz yedek almadıkça yedek yoktur."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "sokeri",
+  "version": "1.0",
+  "generator": { "tool": "sokerireport", "version": "1.4.0" },
+  "exportedAt": "2026-12-07T09:30:00Z",
+  "units": { "glucose": "mmol/L", "insulin": "U", "carbohydrate": "g", "ketones": "mmol/L" },
+  "subject": { "type": "self", "timeZone": "Europe/Helsinki" },
+  "readings": [
+    { "at": "2026-12-07T07:12:00Z", "mmol": 6.4, "source": "cgm", "trend": "flat" },
+    { "at": "2026-12-07T07:27:00Z", "mmol": 6.1, "source": "cgm", "trend": "falling" }
+  ],
+  "meals": [
+    { "at": "2026-12-06T17:40:00Z", "carbsG": 62, "bolusU": 5.5, "note": "pizza" }
+  ],
+  "doses": [
+    { "at": "2026-12-06T22:00:00Z", "units": 12, "kind": "basal" }
+  ],
+  "cycles": [
+    { "date": "2026-12-06", "phase": "luteal", "day": 21 }
+  ],
+  "notes": []
+}

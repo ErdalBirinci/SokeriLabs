@@ -22,6 +22,7 @@
     "screenshots:accept": "node scripts/check-screenshots.mjs --write",
     "check:pages": "node scripts/check-pages.mjs",
     "check:compliance": "node scripts/check-compliance.mjs",
+    "check:format": "node scripts/check-format.mjs",
     "check:links": "node .github/actions/doc-links/check-links.mjs --dir dist --base /SokeriLabs/"
   },
   "dependencies": {

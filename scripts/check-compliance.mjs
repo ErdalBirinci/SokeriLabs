@@ -208,6 +208,34 @@ for (const [file, checks] of Object.entries(LEGAL)) {
   }
 }
 
+// A translation and a print sheet carry the same claims as the page they come
+// from, so they are checked for the same load-bearing sentences.
+const DERIVED = {
+  'disclaimer-tr.html': [
+    ['the MDR', /2017\/745/],
+    ['the FDA', /FDA/],
+    ['the emergency route', /acil numarayı/],
+    ['the dosing-output tools', /SokeriShield/],
+  ],
+  'clinic/one-pager.html': [
+    ['the device status', /certified medical device/i],
+    ['the MDR', /2017\/745/],
+    ['the FDA', /FDA/],
+    ['the data position', /Data stays/i],
+  ],
+};
+
+for (const [file, checks] of Object.entries(DERIVED)) {
+  const html = await read(file);
+  if (!html) continue;
+  if (!html.includes(`<link rel="canonical" href="${SITE}/${file}" />`)) {
+    fail(`${file}: no canonical URL`);
+  }
+  for (const [label, pattern] of checks) {
+    if (!pattern.test(html)) fail(`${file}: ${label} is no longer stated`);
+  }
+}
+
 /* ----------------------------------------------------------------- security */
 
 for (const path of ['.well-known/security.txt', 'security.txt']) {

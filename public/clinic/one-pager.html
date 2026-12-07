@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sokeri Labs for clinicians — one page</title>
+    <meta
+      name="description"
+      content="A one-page introduction for clinicians and school nurses: what each of the fourteen Sokeri tools does, what it explicitly does not do, where the data lives, and why none is a certified medical device."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/clinic/one-pager.html" />
+    <style>
+      :root {
+        --ink: #111318;
+        --muted: #5b6372;
+        --line: #d9d6cf;
+        --accent: #0b7f6b;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0 auto;
+        max-width: 820px;
+        padding: 28px 28px 40px;
+        background: #fff;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 10px;
+        text-align: right;
+      }
+
+      h2 {
+        margin: 18px 0 6px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      p {
+        margin: 0 0 8px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+
+      th,
+      td {
+        padding: 4px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-weight: 600;
+        background: #f6f5f1;
+      }
+
+      td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .no {
+        color: #8a3b2e;
+      }
+
+      .box {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--accent);
+        background: #faf9f6;
+      }
+
+      .box p:last-child {
+        margin-bottom: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      footer {
+        margin-top: 18px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 9.5px;
+      }
+
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          font-size: 9.4px;
+        }
+        table {
+          font-size: 8.2px;
+        }
+        a {
+          color: var(--ink);
+          text-decoration: none;
+        }
+        .box {
+          background: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sokeri Labs — fourteen tools, one page</h1>
+      <div class="meta">
+        For clinicians, school nurses and carers<br />
+        Reviewed 7 December 2026
+      </div>
+    </header>
+
+    <p style="margin-top: 10px">
+      Fourteen small, free, source-published tools for type 1 diabetes. Each runs entirely on the
+      patient's own device: no account, no server, no telemetry. They are not a clinic system and they do
+      not replace one. This page is what to check before recommending any of them.
+    </p>
+
+    <h2>What each one does, and what it does not</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Tool</th>
+          <th scope="col">Does</th>
+          <th scope="col">Does not</th>
+          <th scope="col">Data stays</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>SokeriPilot</td><td>Shows CGM value and trend on an Android Auto screen</td><td class="no">Alarm, or replace sensor alerts</td><td>Phone storage</td></tr>
+        <tr><td>SokeriExtension</td><td>Libre/Dexcom readings in the browser toolbar</td><td class="no">Calculate insulin</td><td><code>chrome.storage</code></td></tr>
+        <tr><td>SokeriSport</td><td>Pre-exercise plan: carbohydrate, temporary basal, 3-hour projection</td><td class="no">Prescribe a dose — estimate only</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriPlate</td><td>Meal journal with 2- and 4-hour paired outcomes</td><td class="no">Count carbs or suggest a bolus</td><td>IndexedDB</td></tr>
+        <tr><td>SokeriReport</td><td>One-page AGP-style summary from an export you import</td><td class="no">Interpret — the clinician does</td><td>Memory, cleared with the tab</td></tr>
+        <tr><td>SokeriQuest</td><td>Simulated day for practising decisions</td><td class="no">Model the patient's own body</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriID</td><td>Lock screen, wallet card and NFC medical notice</td><td class="no">Replace emergency services or a medical-ID service</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriJet</td><td>Hour-by-hour basal timing ladder across time zones</td><td class="no">Prescribe — confirm before injecting</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriShield</td><td>Paediatric sick-day disposition from a published rule table</td><td class="no">Replace the family's sick-day plan; not clinically reviewed</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriTune</td><td>Replays CGM history with changed ISF/ICR/basal</td><td class="no">Apply a setting; a hypothesis to discuss</td><td>Memory</td></tr>
+        <tr><td>SokeriBLE</td><td>Reads a meter's stored history over Web Bluetooth</td><td class="no">Interpret the result</td><td>Memory, exported by the patient</td></tr>
+        <tr><td>SokeriPeer</td><td>Live view for one paired carer, peer-to-peer</td><td class="no">Remote monitoring or alerting</td><td>Memory only</td></tr>
+        <tr><td>SokeriSynth</td><td>Sonifies the CGM trend</td><td class="no">Act as an alarm</td><td><code>localStorage</code> (settings)</td></tr>
+        <tr><td>SokeriCycle</td><td>Associates insulin need with cycle day</td><td class="no">Predict a day or set a dose</td><td>Encrypted local vault</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box">
+      <p>
+        <strong>Regulatory status.</strong> None of the fourteen is a certified medical device: there is no
+        CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance, no notified-body
+        certificate, no clinical evaluation and no post-market surveillance. Four of them (Sport, Jet,
+        Shield, Tune) return dosing-related output; in the EU, the UK and the US, software that supports a
+        dosing decision is regulated as a medical device, and these are not certified as one. Their output
+        is an educational estimate that belongs in a conversation with the patient's diabetes team.
+      </p>
+      <p>
+        <strong>What this means in practice.</strong> Do not enter patient-identifiable data into any of
+        them, do not treat their output as a clinical record, and do not use them to set or change a dose
+        without the team's own plan. For a family that wants to try one, the useful framing is: it can make
+        a mechanism visible between appointments, it cannot make a decision.
+      </p>
+      <p>
+        <strong>Where the detail is.</strong> The full position, tool by tool, is at
+        <a href="https://erdalbirinci.github.io/SokeriLabs/disclaimer.html">the disclaimer</a>; the data
+        handling is at <a href="https://erdalbirinci.github.io/SokeriLabs/privacy.html">the privacy notice</a>.
+        Every tool page carries the same device-status line and its own "Limits" box.
+      </p>
+    </div>
+
+    <h2>How to check any claim yourself</h2>
+    <p>
+      Source is public and MIT-licensed. Each repository's README states its build and its limits. The hub
+      runs <code>npm run check:compliance</code>, <code>npm run check:family</code> and a WCAG 2.2 axe pass
+      on every page, so the claims fail loudly when they drift rather than quietly staying wrong.
+    </p>
+
+    <footer>
+      Sokeri Labs · Publisher: Erdal Birinci, Espoo, Finland · erdalbirinci@gmail.com · Free, MIT, no
+      accounts, no servers. Print this page to A4; it is designed to fit one sheet.
+    </footer>
+  </body>
+</html>
