@@ -335,6 +335,14 @@ in `.github/actions/doc-links/`, a composite action the other Sokeri repositorie
     base: /SokeriSport/
 ```
 
+`.github/workflows/versions.yml` (daily) and `.github/workflows/live.yml` (weekly) update
+`public/versions.json` and `public/live.json`, and open a pull request when a version, a push date or an
+answer changes. Both need **Settings → Actions → General → Workflow permissions → “Allow GitHub Actions
+to create and approve pull requests”** to be on. When it is off, both runs fail at the pull-request step
+with `GitHub Actions is not permitted to create or approve pull requests.` The `pull-requests: write`
+permission in each workflow file is not enough on its own; the repository setting is a second gate. The
+default workflow permission can stay read-only, and the setting is changed once by a repository admin.
+
 The offline cache name is no longer a number edited by hand: `vite.config.ts` hashes the build output
 and writes that hash into `dist/sw.js`, so a new build always invalidates the old cache.
 
