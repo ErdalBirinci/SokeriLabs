@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, TouchEvent } from 'react'
 import type { Project } from '../data/projects'
 import { toolPage } from '../data/projects'
+import { categoryLabels } from '../data/categories'
 
 type Props = {
   project: Project | null
@@ -220,6 +221,9 @@ export default function ProjectModal({ project, onClose }: Props) {
               </h3>
               <p className="modal__tagline">{project.tagline}</p>
               <p className="modal__platform">{project.platform}</p>
+              <p className="modal__needs">
+                Help with: {categoryLabels(project.categories).join(' · ')}
+              </p>
               <p className="modal__desc">{project.description}</p>
 
               <ul className="modal__features">

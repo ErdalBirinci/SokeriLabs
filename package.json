@@ -10,6 +10,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/build-pages.mjs",
     "versions": "node scripts/build-versions.mjs",
+    "versions:refresh": "node scripts/refresh-versions.mjs",
+    "build:share": "node scripts/build-share.mjs",
     "build:og": "node scripts/build-og.mjs",
     "build:icons": "node scripts/build-icons.mjs",
     "preview": "vite preview",
@@ -21,6 +23,8 @@
     "check:screenshots": "node scripts/check-screenshots.mjs",
     "screenshots:accept": "node scripts/check-screenshots.mjs --write",
     "check:pages": "node scripts/check-pages.mjs",
+    "check:data": "node scripts/check-data.mjs",
+    "check:live": "node scripts/check-live.mjs",
     "check:compliance": "node scripts/check-compliance.mjs",
     "check:format": "node scripts/check-format.mjs",
     "check:links": "node .github/actions/doc-links/check-links.mjs --dir dist --base /SokeriLabs/"

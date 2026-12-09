@@ -1,4 +1,5 @@
 import records from './projects.json'
+import type { CategoryId } from './categories'
 
 export type Preview = { src: string; caption: string }
 
@@ -30,6 +31,8 @@ export type Project = {
   /** Where the tool sits in an ordinary day: used by the day map and the card. */
   moment: { hour: number; note: string }
   groups: Group[]
+  /** The problems this tool answers, from `categories.json`. */
+  categories: CategoryId[]
   preview: Preview[]
 }
 

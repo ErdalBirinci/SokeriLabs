@@ -217,7 +217,7 @@
           A dated statement of what this website aims for, what is verified on every build, where it still
           fails, and how to report a barrier.
         </p>
-        <p class="updated">Statement date: 6 December 2026 · Next review: June 2027</p>
+        <p class="updated">Statement date: 9 December 2026 · Next review: June 2027</p>
 
         <div class="summary">
           <p>
@@ -233,8 +233,9 @@
         <p>
           This statement covers the pages served from
           <a href="https://erdalbirinci.github.io/SokeriLabs/">erdalbirinci.github.io/SokeriLabs/</a>: the hub,
-          the index of tools, the fourteen generated tool pages, and the
-          <a href="./privacy.html">privacy notice</a>, <a href="./disclaimer.html">disclaimer</a> and this page.
+          the index of tools, the changelog, the clinic one-pager, the fourteen generated tool pages, the
+          <a href="./privacy.html">privacy notice</a>, <a href="./disclaimer.html">disclaimer</a>, the
+          <a href="./disclaimer-tr.html">Turkish disclaimer</a> and this page.
         </p>
         <p>
           It does not cover the fourteen applications themselves, which are separate projects on their own
@@ -258,7 +259,7 @@
         <h2>3. What is in place and verified</h2>
         <ul>
           <li>Semantic landmarks — <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code> — one <code>h1</code>, ordered headings and a skip link on every page.</li>
-          <li>Axe runs in continuous integration against all nineteen published pages — the hub, the three legal pages, the tools index and every one of the fourteen tool pages — with the WCAG 2.2 A/AA rule sets; a serious or critical violation fails the build.</li>
+          <li>Axe runs in continuous integration against every page the site publishes — the hub, the tools index, the changelog, the clinic one-pager, the legal pages and each of the fourteen tool pages — with the WCAG 2.2 A/AA rule sets; a serious or critical violation fails the build.</li>
           <li>Visible keyboard focus everywhere; the preview dialog is a native <code>dialog</code> labelled by the tool's heading, closes with Escape, returns focus to the card that opened it, and is operable with arrow keys.</li>
           <li>The tool matcher and the filter row work from the keyboard, can be skipped, and keep their state in the URL so a shared result needs no repeating.</li>
           <li>Contrast measured at 17.9:1 for body text, 5.1:1 for secondary text and 7.8:1 for links on the page background in the light theme.</li>
@@ -281,8 +282,8 @@
               <td>The hub (<code>/</code>)</td>
               <td>
                 It is a client-rendered React application, so with JavaScript disabled there is no content
-                (WCAG 4.1.1 and 1.3.1 in practice). The legal pages and all fifteen generated pages are plain
-                HTML and do render.
+                (WCAG 4.1.1 and 1.3.1 in practice). The legal pages and every generated page are plain HTML
+                and do render.
               </td>
             </tr>
             <tr>
@@ -296,6 +297,13 @@
             <tr>
               <td>The three hero stills</td>
               <td>Decorative images with empty alternative text; they repeat information that is in the copy, but a screen-reader user gets no equivalent for the visual layering.</td>
+            </tr>
+            <tr>
+              <td>Offline visits</td>
+              <td>
+                A page kept by the service worker can be older than the live site. A banner says so and the
+                next online visit replaces it, but the cached copy itself is not refreshed while offline.
+              </td>
             </tr>
             <tr>
               <td>The applications themselves</td>

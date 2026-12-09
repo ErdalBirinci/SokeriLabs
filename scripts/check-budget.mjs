@@ -24,7 +24,10 @@ const BUDGET = {
   // Raised from 1790 KiB when the fourteen per-tool pages, the tools index and
   // the sitemap were generated: they are small HTML files with no new images or
   // dependencies, and the hub itself did not grow by more than a few kilobytes.
-  total: 1980 * KIB,
+  // Raised from 1980 KiB when each tool page gained its own 1200×630 link
+  // preview (14 JPEGs, ~280 KiB). Only a link unfurler fetches those, never a
+  // visitor, but they are still published bytes, so they count.
+  total: 2300 * KIB,
   scripts: 780 * KIB,
   asset: 512 * KIB,
   preview: 60 * KIB,
@@ -32,7 +35,9 @@ const BUDGET = {
   // the gallery grows with every new tool, so the ceiling tracks it rather than
   // pretending the set stays the same size.
   previews: 1360 * KIB,
-  social: 300 * KIB,
+  // The site card plus one card per tool, from public/share/.
+  social: 390 * KIB,
+  share: 32 * KIB,
   icon: 32 * KIB,
 }
 
@@ -62,7 +67,8 @@ const kib = (bytes) => `${(bytes / KIB).toFixed(1)} KiB`
 
 const scripts = measured.filter((file) => ['.js', '.css'].includes(extname(file.path)))
 const previews = measured.filter((file) => file.path.startsWith('preview/'))
-const social = measured.filter((file) => file.path === 'og.jpg')
+const shares = measured.filter((file) => file.path.startsWith('share/'))
+const social = measured.filter((file) => file.path === 'og.jpg').concat(shares)
 const icons = measured.filter((file) => /^(?:apple-touch-icon|favicon-32|icon-[\w-]+)\.png$/.test(file.path))
 
 const failures = []
@@ -85,7 +91,8 @@ for (const file of measured) {
   if (extname(file.path) === '.js' || extname(file.path) === '.css') check(file.path, file.bytes, BUDGET.asset)
 }
 for (const file of previews) check(file.path, file.bytes, BUDGET.preview)
-for (const file of social) check(file.path, file.bytes, BUDGET.social)
+check('all link-preview images', sum(social), BUDGET.social)
+for (const file of shares) check(file.path, file.bytes, BUDGET.share)
 for (const file of icons) check(file.path, file.bytes, BUDGET.icon)
 
 if (failures.length) {

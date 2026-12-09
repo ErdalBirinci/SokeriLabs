@@ -47,6 +47,10 @@
         "file": "pilot-2.webp",
         "caption": "Target range settings"
       }
+    ],
+    "categories": [
+      "glucose",
+      "safety"
     ]
   },
   {
@@ -89,6 +93,9 @@
         "file": "extension-live.webp",
         "caption": "Toolbar reading and chart"
       }
+    ],
+    "categories": [
+      "glucose"
     ]
   },
   {
@@ -137,6 +144,9 @@
         "file": "sport-2.webp",
         "caption": "The plan"
       }
+    ],
+    "categories": [
+      "exercise"
     ]
   },
   {
@@ -185,6 +195,9 @@
         "file": "plate-2.webp",
         "caption": "History"
       }
+    ],
+    "categories": [
+      "food"
     ]
   },
   {
@@ -229,6 +242,10 @@
         "file": "report-live.webp",
         "caption": "The one-page report"
       }
+    ],
+    "categories": [
+      "glucose",
+      "daily"
     ]
   },
   {
@@ -277,6 +294,10 @@
         "file": "quest-1.webp",
         "caption": "A simulated day"
       }
+    ],
+    "categories": [
+      "learning",
+      "food"
     ]
   },
   {
@@ -329,6 +350,9 @@
         "file": "id-2.webp",
         "caption": "The exports and the NFC tag writer"
       }
+    ],
+    "categories": [
+      "safety"
     ]
   },
   {
@@ -381,6 +405,9 @@
         "file": "jet-2.webp",
         "caption": "The dose ladder, home clock and destination clock"
       }
+    ],
+    "categories": [
+      "daily"
     ]
   },
   {
@@ -433,6 +460,10 @@
         "file": "shield-2.webp",
         "caption": "Step 2: glucose, ketones and the values behind the dose"
       }
+    ],
+    "categories": [
+      "safety",
+      "daily"
     ]
   },
   {
@@ -483,6 +514,9 @@
         "file": "tune-2.webp",
         "caption": "An autotune proposal applied to the same day"
       }
+    ],
+    "categories": [
+      "glucose"
     ]
   },
   {
@@ -533,6 +567,9 @@
         "file": "ble-2.webp",
         "caption": "The history table, each row with its raw frame"
       }
+    ],
+    "categories": [
+      "glucose"
     ]
   },
   {
@@ -584,6 +621,9 @@
         "file": "peer-2.webp",
         "caption": "The pairing: one code, one reply, one verified channel"
       }
+    ],
+    "categories": [
+      "daily"
     ]
   },
   {
@@ -636,6 +676,9 @@
         "file": "synth-2.webp",
         "caption": "The pitch ladder: direction, rate and urgency"
       }
+    ],
+    "categories": [
+      "glucose"
     ]
   },
   {
@@ -688,6 +731,9 @@
         "file": "cycle-2.webp",
         "caption": "Where the requirement rises, by cycle day"
       }
+    ],
+    "categories": [
+      "daily"
     ]
   }
 ]

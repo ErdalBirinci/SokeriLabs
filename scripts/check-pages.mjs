@@ -9,8 +9,49 @@ import { readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const DIST = 'dist'
+const SITE = 'https://erdalbirinci.github.io/SokeriLabs'
 const projects = JSON.parse(await readFile('src/data/projects.json', 'utf8'))
+const categories = JSON.parse(await readFile('src/data/categories.json', 'utf8'))
+const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tools
+const live = await readFile('public/live.json', 'utf8')
+  .then((text) => JSON.parse(text))
+  .catch(() => null)
 const failures = []
+
+const date = (value) =>
+  value
+    ? new Date(`${value}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    : null
+
+const escapeHtml = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+
+// A category nobody uses renders an empty filter, and a tool without one cannot
+// be found by problem at all — both are silent failures in the browser.
+const categoryIds = new Set(categories.map((category) => category.id))
+const usedCategories = new Set()
+for (const project of projects) {
+  if (!Array.isArray(project.categories) || !project.categories.length) {
+    failures.push(`${project.id}: no categories, so it cannot be found by problem`)
+    continue
+  }
+  if (new Set(project.categories).size !== project.categories.length) {
+    failures.push(`${project.id}: a category is listed twice`)
+  }
+  for (const id of project.categories) {
+    if (!categoryIds.has(id)) failures.push(`${project.id}: "${id}" is not a category in categories.json`)
+    usedCategories.add(id)
+  }
+}
+for (const category of categories) {
+  if (!usedCategories.has(category.id)) {
+    failures.push(`categories.json: "${category.id}" has no tools, so its filter would be empty`)
+  }
+}
 
 const exists = async (path) => {
   try {
@@ -38,12 +79,37 @@ for (const project of projects) {
   if (!page.includes(project.name)) failures.push(`${project.id}: the page does not name the tool`)
   if (!page.includes(`${project.id}/`)) failures.push(`${project.id}: the canonical URL is wrong`)
   if (!page.includes('application/ld+json')) failures.push(`${project.id}: no structured data`)
+  const needs = project.categories
+    .map((id) => categories.find((category) => category.id === id)?.label)
+    .filter(Boolean)
+    .map(escapeHtml)
+    .join(', ')
+  if (!page.includes(`<dt>Help with</dt><dd>${needs}</dd>`)) {
+    failures.push(`${project.id}: the page does not list its categories`)
+  }
   const licence = project.licence ?? 'Not published'
   if (!page.includes(`<dt>Licence</dt><dd>${licence}</dd>`)) {
     failures.push(`${project.id}: the licence row does not say ${licence}`)
   }
   for (const shot of project.preview) {
     if (!page.includes(shot.file)) failures.push(`${project.id}: screenshot ${shot.file} is not on the page`)
+  }
+  if (!(await exists(join(DIST, 'share', `${project.id}.jpg`)))) {
+    failures.push(`${project.id}: dist/share/${project.id}.jpg is missing`)
+  }
+  if (!page.includes(`property="og:image" content="${SITE}/share/${project.id}.jpg"`)) {
+    failures.push(`${project.id}: the page does not point og:image at its share card`)
+  }
+  const liveEntry = live?.tools?.[project.id]
+  if (live && !liveEntry) {
+    failures.push(`live.json has no entry for ${project.id}`)
+  } else if (liveEntry) {
+    const sentence = liveEntry.reachable
+      ? `Reachable on ${date(live.checked)}`
+      : `No answer on ${date(live.checked)}`
+    if (!page.includes(`<dt>Live check</dt><dd>${sentence}</dd>`)) {
+      failures.push(`${project.id}: the live check row does not say "${sentence}"`)
+    }
   }
   if (hubCss && !page.includes(hubCss)) failures.push(`${project.id}: the page does not use the built stylesheet`)
 }
@@ -58,12 +124,45 @@ if (!(await exists(toolsIndex))) {
   }
 }
 
+const changelog = join(DIST, 'changelog', 'index.html')
+if (!(await exists(changelog))) {
+  failures.push('dist/changelog/index.html is missing')
+} else {
+  const page = await readFile(changelog, 'utf8')
+  if (!page.includes(`<link rel="canonical" href="${SITE}/changelog/" />`)) {
+    failures.push('the changelog has no canonical URL')
+  }
+  if (hubCss && !page.includes(hubCss)) failures.push('the changelog does not use the built stylesheet')
+  // Checked per row, not by presence anywhere on the page: seven tools publish
+  // v1.0.0, so one missing version would otherwise be hidden by another row.
+  for (const project of projects) {
+    const href = `${project.repo}/releases`
+    const occurrences = page.split(`href="${href}"`).length - 1
+    if (occurrences !== 1) {
+      failures.push(`the changelog has ${occurrences} rows for ${project.name}, expected 1`)
+      continue
+    }
+    const row = page.slice(page.indexOf(`href="${href}"`)).split('</a>')[0]
+    const entry = versions[project.id] ?? {}
+    if (entry.version && !row.includes(`v${entry.version}`)) {
+      failures.push(`the changelog row for ${project.name} does not show its published version (${entry.version})`)
+    }
+    if (entry.source && !row.includes(`version from ${entry.source}`)) {
+      failures.push(`the changelog row for ${project.name} does not say where its version came from`)
+    }
+    const liveEntry = live?.tools?.[project.id]
+    if (liveEntry && !liveEntry.reachable && !row.includes(`No answer on ${date(live.checked)}`)) {
+      failures.push(`the changelog row for ${project.name} does not say it did not answer`)
+    }
+  }
+}
+
 const sitemap = await readFile(join(DIST, 'sitemap.xml'), 'utf8').catch(() => '')
 for (const project of projects) {
   if (!sitemap.includes(`tools/${project.id}/`)) failures.push(`sitemap.xml does not list ${project.id}`)
 }
+if (!sitemap.includes(`${SITE}/changelog/`)) failures.push('sitemap.xml does not list the changelog')
 
-const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tools
 for (const project of projects) {
   if (!(project.id in versions)) failures.push(`versions.json has no entry for ${project.id}`)
 }
@@ -75,5 +174,5 @@ if (failures.length) {
 }
 
 console.log(
-  `${projects.length} tool pages, the tools index, sitemap.xml and the ItemList match the project list.`,
+  `${projects.length} tool pages, the tools index, the changelog, their share cards and live rows, sitemap.xml and the ItemList match the project list.`,
 )

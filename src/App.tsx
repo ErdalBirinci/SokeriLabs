@@ -9,12 +9,24 @@ import Approach from './components/Approach'
 import Closing from './components/Closing'
 import Footer from './components/Footer'
 import ProjectModal from './components/ProjectModal'
+import OfflineNotice from './components/OfflineNotice'
 import { projectById, projects } from './data/projects'
 import { useVersions } from './lib/versions'
 
+/** ?tool=<id> opens a preview, so one tool can be linked from a chat. */
+function syncToolParam(id: string | null) {
+  const url = new URL(window.location.href)
+  if (id) url.searchParams.set('tool', id)
+  else url.searchParams.delete('tool')
+  window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
+}
+
 export default function App() {
   const [focusId, setFocusId] = useState<string | null>(null)
-  const [activeId, setActiveId] = useState<string | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(() => {
+    const id = new URLSearchParams(window.location.search).get('tool')
+    return id && projectById(id) ? id : null
+  })
   const highlightTimer = useRef<number | undefined>(undefined)
   const versions = useVersions()
 
@@ -27,6 +39,16 @@ export default function App() {
     element.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' })
     window.clearTimeout(highlightTimer.current)
     highlightTimer.current = window.setTimeout(() => setFocusId(null), 2800)
+  }, [])
+
+  const openTool = useCallback((id: string) => {
+    setActiveId(id)
+    syncToolParam(id)
+  }, [])
+
+  const closeTool = useCallback(() => {
+    setActiveId(null)
+    syncToolParam(null)
   }, [])
 
   useEffect(() => {
@@ -72,17 +94,18 @@ export default function App() {
       </a>
       <div className="grain" aria-hidden="true" />
       <Nav />
+      <OfflineNotice />
       <main id="main">
         <Hero onSelect={select} />
         <Mission />
-        <ToolFinder onOpen={setActiveId} />
-        <Projects focusId={focusId} versions={versions} onOpen={setActiveId} />
+        <ToolFinder onOpen={openTool} />
+        <Projects focusId={focusId} versions={versions} onOpen={openTool} />
         <System />
         <Approach />
         <Closing />
       </main>
       <Footer />
-      <ProjectModal project={projectById(activeId) ?? null} onClose={() => setActiveId(null)} />
+      <ProjectModal project={projectById(activeId) ?? null} onClose={closeTool} />
     </div>
   )
 }

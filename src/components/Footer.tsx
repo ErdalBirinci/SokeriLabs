@@ -41,6 +41,7 @@ export default function Footer() {
           <a href="./privacy.html">Privacy</a>
           <a href="./accessibility.html">Accessibility</a>
           <a href={`${import.meta.env.BASE_URL}tools/`}>All tools</a>
+          <a href={`${import.meta.env.BASE_URL}changelog/`}>Changelog</a>
         </div>
       </div>
 

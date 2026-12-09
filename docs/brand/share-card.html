@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sokeri Labs — share card</title>
+    <!--
+      The source of public/share/<tool>.jpg. `npm run build:share` fills this
+      card from projects.json, fits the name and the tagline, renders it at
+      1200×630 with headless Chromium and writes one JPEG per tool.
+    -->
+    <style>
+      @font-face {
+        font-family: 'Inter Tight';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: block;
+        src: url('../../src/fonts/inter-tight.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: italic;
+        font-weight: 400;
+        font-display: block;
+        src: url('../../src/fonts/instrument-serif-italic.woff2') format('woff2');
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        background: #f6f2ea;
+        color: #171410;
+        font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 58px 72px 46px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .glow {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(720px 500px at 90% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%),
+          radial-gradient(620px 460px at 2% 100%, rgba(154, 106, 44, 0.09), transparent 64%);
+      }
+
+      .rule {
+        position: relative;
+        height: 4px;
+        width: 74px;
+        margin-top: 26px;
+        background: var(--accent);
+      }
+
+      .brand {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand svg {
+        display: block;
+      }
+
+      .word {
+        font-size: 29px;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1;
+      }
+
+      .word em {
+        font-style: normal;
+        font-weight: 500;
+        color: #0b5a49;
+      }
+
+      .name {
+        position: relative;
+        margin: 26px 0 0;
+        max-width: 1040px;
+        font-size: 92px;
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.048em;
+      }
+
+      .tagline {
+        position: relative;
+        margin: 20px 0 0;
+        max-width: 960px;
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 38px;
+        line-height: 1.18;
+        letter-spacing: -0.012em;
+        color: #2f2a23;
+      }
+
+      .foot {
+        position: relative;
+        margin-top: auto;
+        padding-top: 18px;
+        border-top: 1px solid rgba(23, 20, 16, 0.14);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .facts {
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #7d7466;
+      }
+
+      .url {
+        font-size: 14px;
+        color: #0b5a49;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <span class="glow" aria-hidden="true"></span>
+
+      <div class="brand">
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+          <path
+            d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z"
+            fill="none"
+            stroke="#171410"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <circle cx="32" cy="32" r="6.5" fill="#0B5A49" />
+        </svg>
+        <span class="word">Sokeri <em>Labs</em></span>
+      </div>
+
+      <div class="rule" aria-hidden="true"></div>
+      <p class="name" id="name"></p>
+      <p class="tagline" id="tagline"></p>
+
+      <div class="foot">
+        <span class="facts" id="facts"></span>
+        <span class="url">erdalbirinci.github.io/SokeriLabs</span>
+      </div>
+    </div>
+
+    <script>
+      /**
+       * Fits one element by lowering its font size until its text stays inside
+       * the measured box. Called from the build script; it returns nothing.
+       */
+      function fit(element, maximum, minimum, width, lines) {
+        for (let size = maximum; size >= minimum; size -= 2) {
+          element.style.fontSize = `${size}px`
+          const lineHeight = parseFloat(getComputedStyle(element).lineHeight)
+          const tall = element.scrollHeight > lines * lineHeight + 2
+          if (element.scrollWidth <= width && !tall) return
+        }
+      }
+
+      window.render = (data) => {
+        document.documentElement.style.setProperty('--accent', data.accent)
+        const name = document.getElementById('name')
+        const tagline = document.getElementById('tagline')
+        name.textContent = data.name
+        tagline.textContent = data.tagline
+        document.getElementById('facts').textContent = `${data.discipline} · ${data.moment}`
+        fit(name, 92, 48, 1040, 1)
+        fit(tagline, 38, 24, 960, 3)
+      }
+    </script>
+  </body>
+</html>

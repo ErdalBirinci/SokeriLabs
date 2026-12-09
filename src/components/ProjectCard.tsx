@@ -1,4 +1,5 @@
 import type { Project } from '../data/projects'
+import { categoryLabels } from '../data/categories'
 import { toolPage } from '../data/projects'
 
 type Props = {
@@ -63,6 +64,10 @@ export default function ProjectCard({ project, focused, version, onOpen }: Props
         </h3>
         <p className="card__tagline">{project.tagline}</p>
         <p className="card__platform">{project.platform}</p>
+        <p className="card__needs">
+          <span className="sr-only">Help with: </span>
+          {categoryLabels(project.categories).join(' · ')}
+        </p>
         {/* Only the printed index sees this line: it carries the facts a page of
             cards cannot show once the screenshots and links are dropped. */}
         <p className="card__printonly">

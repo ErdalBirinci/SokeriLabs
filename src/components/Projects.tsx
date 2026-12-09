@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
+import { categoryById, categoryLabels, isCategoryId, type CategoryId } from '../data/categories'
 import { projects, type Group } from '../data/projects'
+import { matchesQuery } from '../lib/search'
 import type { Versions } from '../lib/versions'
+import CategoryExplorer from './CategoryExplorer'
 import ProjectCard from './ProjectCard'
 import MomentMap from './MomentMap'
 import Latest from './Latest'
@@ -15,11 +18,19 @@ const FILTERS = [
 ] as const
 
 type FilterId = (typeof FILTERS)[number]['id']
+type Need = CategoryId | 'all'
 
 const isFilter = (value: string | null): value is FilterId =>
   FILTERS.some((filter) => filter.id === value)
 
-/** The filter and the query live in the URL, so a filtered view can be shared. */
+/** The need filter is validated against the same registry the buttons render from. */
+function initialNeed(): Need {
+  if (typeof window === 'undefined') return 'all'
+  const value = new URLSearchParams(window.location.search).get('need')
+  return value && isCategoryId(value) ? value : 'all'
+}
+
+/** The filters and the query live in the URL, so a filtered view can be shared. */
 function initialFilter(): FilterId {
   if (typeof window === 'undefined') return 'all'
   const value = new URLSearchParams(window.location.search).get('filter')
@@ -45,6 +56,7 @@ type Props = {
 export default function Projects({ focusId, versions, onOpen }: Props) {
   const [query, setQuery] = useState(initialQuery)
   const [filter, setFilter] = useState<FilterId>(initialFilter)
+  const [need, setNeed] = useState<Need>(initialNeed)
   const [compact, setCompact] = useState(initialDensity)
 
   useEffect(() => {
@@ -53,41 +65,50 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
     else params.delete('q')
     if (filter !== 'all') params.set('filter', filter)
     else params.delete('filter')
+    if (need !== 'all') params.set('need', need)
+    else params.delete('need')
     const search = params.toString()
     window.history.replaceState(
       null,
       '',
       `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`,
     )
-  }, [query, filter])
+  }, [query, filter, need])
 
   useEffect(() => {
     window.localStorage.setItem('sokeri-density', compact ? 'compact' : 'comfortable')
   }, [compact])
 
+  const needLabel = need === 'all' ? null : categoryById(need)?.label ?? null
+
   const shown = useMemo(() => {
-    const needle = query.trim().toLowerCase()
     return projects.filter((project) => {
+      if (need !== 'all' && !project.categories.includes(need)) return false
       if (filter === 'local' && project.leavesDevice !== 'No') return false
       if (filter !== 'all' && filter !== 'local' && !project.groups.includes(filter as Group)) return false
-      if (!needle) return true
+      if (!query.trim()) return true
+      // A visitor searches for the problem as often as for the name, so the
+      // category label, the description and the feature bullets are searchable.
+      // The matcher tolerates a typo and a few everyday synonyms.
       const haystack = [
         project.name,
         project.discipline,
         project.tagline,
+        project.description,
         project.platform,
         project.moment.note,
+        categoryLabels(project.categories).join(' '),
+        ...project.features,
         ...project.tags,
-      ]
-        .join(' ')
-        .toLowerCase()
-      return haystack.includes(needle)
+      ].join(' ')
+      return matchesQuery(haystack, query)
     })
-  }, [query, filter])
+  }, [query, filter, need])
 
   const reset = () => {
     setQuery('')
     setFilter('all')
+    setNeed('all')
   }
 
   return (
@@ -118,6 +139,8 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
           </div>
         </div>
 
+        <CategoryExplorer value={need} onChange={setNeed} />
+
         <MomentMap onOpen={onOpen} />
 
         <div className="projects__controls reveal">
@@ -143,7 +166,7 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
               id="tool-search"
               type="search"
               value={query}
-              placeholder="Search a tool, a moment, a tag"
+              placeholder="Search a tool, a problem, a tag"
               autoComplete="off"
               onChange={(event) => setQuery(event.target.value)}
             />
@@ -162,6 +185,7 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
           <div className="projects__view">
             <span className="projects__found" role="status">
               {shown.length} of {projects.length}
+              {needLabel ? ` · ${needLabel}` : ''}
             </span>
             <button
               type="button"

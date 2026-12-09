@@ -69,6 +69,11 @@ jobs:
       - name: Generated tool pages are complete
         run: npm run check:pages
 
+      # projects.json feeds every page and every share card; check its shape
+      # before a mistyped field can publish as an empty space.
+      - name: Project data matches its schema
+        run: npm run check:data
+
       # The device status, dosing-output and privacy wording is the part of this
       # site a regulator would read first, so it is checked, not trusted.
       - name: Regulatory surface is intact
