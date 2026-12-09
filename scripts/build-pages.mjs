@@ -7,6 +7,7 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
+import { changelogPage } from './changelog-page.mjs'
 
 const DIST = 'dist'
 const BASE = '/SokeriLabs/'
@@ -14,7 +15,13 @@ const SITE = 'https://erdalbirinci.github.io'
 const PROJECTS = 'src/data/projects.json'
 
 const projects = JSON.parse(await readFile(PROJECTS, 'utf8'))
+const categories = JSON.parse(await readFile('src/data/categories.json', 'utf8'))
+const categoryLabel = (id) => categories.find((category) => category.id === id)?.label
 const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tools
+// Optional: written by the weekly live check, absent until it has run once.
+const live = await readFile('public/live.json', 'utf8')
+  .then((text) => JSON.parse(text))
+  .catch(() => null)
 const hub = await readFile(join(DIST, 'index.html'), 'utf8')
 
 // Vite renames the stylesheet on every build, so the generated pages borrow the
@@ -40,6 +47,7 @@ const date = (value) =>
 function page(project) {
   const url = `${SITE}${BASE}tools/${project.id}/`
   const entry = versions[project.id]
+  const liveEntry = live?.tools?.[project.id]
   const licence = project.licence ?? null
   const shots = project.preview
     .map(
@@ -57,14 +65,24 @@ function page(project) {
     .join('\n')
 
   const data = [
+    ['Help with', project.categories.map(categoryLabel).filter(Boolean).join(', ')],
     ['The moment', `${clock(project.moment.hour)} — ${project.moment.note}`],
     ['Runs on', project.platform],
     ['Stored in', project.storage],
     ['Leaves your device', project.leavesDevice],
     ['Device status', 'Not CE-marked, UKCA-marked or FDA-cleared'],
+    [
+      'Live check',
+      liveEntry
+        ? liveEntry.reachable
+          ? `Reachable on ${date(live.checked)}`
+          : `No answer on ${date(live.checked)}`
+        : null,
+    ],
     ['Version', entry?.version ? `v${entry.version}` : 'Not published'],
     ['Licence', licence ?? 'Not published'],
   ]
+    .filter(([, value]) => Boolean(value))
     .map(
       ([term, value]) =>
         `          <div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`,
@@ -102,7 +120,10 @@ function page(project) {
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${escapeHtml(`${project.name} — ${project.tagline}`)}" />
     <meta property="og:description" content="${escapeHtml(project.description.slice(0, 190))}" />
-    <meta property="og:image" content="${SITE}${BASE}og.jpg" />
+    <meta property="og:image" content="${SITE}${BASE}share/${project.id}.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(`${project.name} — ${project.tagline}`)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">${json(structured)}</script>
   </head>
@@ -193,6 +214,7 @@ const list = projects
     (project) => `        <a href="${BASE}tools/${project.id}/">
           <strong>${escapeHtml(project.name)}</strong>
           <span>${clock(project.moment.hour)} · ${escapeHtml(project.discipline)} — ${escapeHtml(project.tagline)}</span>
+          <span>${project.categories.map(categoryLabel).filter(Boolean).map(escapeHtml).join(' · ')}</span>
         </a>`,
   )
   .join('\n')
@@ -230,6 +252,7 @@ await write(
         <p class="tp__eyebrow">The index</p>
         <h1 class="tp__title">Every tool</h1>
         <p class="tp__tagline">${projects.length} small tools, one moment each.</p>
+        <p><a class="tp__back" href="${BASE}changelog/" style="display: inline-block; margin-top: 8px">Changelog →</a></p>
         <div class="tp__list">
 ${list}
         </div>
@@ -239,10 +262,16 @@ ${list}
 `,
 )
 
+await write(
+  join(DIST, 'changelog', 'index.html'),
+  changelogPage({ projects, versions, live, base: BASE, site: SITE, cssHref }),
+)
+
 const today = new Date().toISOString().slice(0, 10)
 const urls = [
   `${SITE}${BASE}`,
   `${SITE}${BASE}tools/`,
+  `${SITE}${BASE}changelog/`,
   ...projects.map((project) => `${SITE}${BASE}tools/${project.id}/`),
   `${SITE}${BASE}privacy.html`,
   `${SITE}${BASE}disclaimer.html`,
@@ -281,4 +310,4 @@ if (!hub.includes('application/ld+json')) {
   )
 }
 
-console.log(`Wrote ${projects.length} tool pages, the tools index, sitemap.xml and the ItemList.`)
+console.log(`Wrote ${projects.length} tool pages, the tools index, the changelog, sitemap.xml and the ItemList.`)

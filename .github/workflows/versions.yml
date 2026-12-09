@@ -1,0 +1,45 @@
+name: Refresh versions
+
+# The hub's version chips come from public/versions.json. Nothing fails when that
+# snapshot is old — it just becomes a quiet lie — so a scheduled run reads each
+# repository and opens a pull request only when a value moved.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    name: Read the tool repositories
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Refresh the snapshot
+        run: npm run versions:refresh
+
+      # A pull request, not a push: the same checks run on it as on any change,
+      # and a version that moved because a repository was archived is reviewed.
+      - name: Open a pull request when a value moved
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/versions
+          delete-branch: true
+          add-paths: public/versions.json
+          commit-message: Refresh the published version snapshot
+          title: Refresh the published version snapshot
+          body: |
+            `public/versions.json` now matches the version and last push date each
+            tool repository publishes.
+
+            This pull request was opened by the scheduled refresh. Check that the
+            changes are real, then merge it.

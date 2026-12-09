@@ -77,6 +77,25 @@ what that means and why they are not certified as devices.
 This repository contains only the marketing site. Each tool lives in its own repository and is deployed to
 its own GitHub Pages address.
 
+### Find by need
+
+A visitor usually arrives with a problem, not a product name, so the shelf is also indexed by what type 1
+makes hard: **glucose and monitoring**, **food and nutrition**, **exercise and activity**, **daily life and
+organisation**, **safety and emergency**, and **learning and education**. A tool can answer more than one,
+and the mapping is data rather than copy: `src/data/categories.json` defines the six categories (id, label,
+a one-line blurb) and each record in `src/data/projects.json` lists the categories it answers in
+`categories`.
+
+The search box is local and forgiving: it matches a name, a tag, a category label or a word from the
+description, accepts a prefix, one or two typos and a small synonym list (`workout` finds the exercise
+planner), and never sends the query anywhere. The rules live in `src/lib/search.ts`.
+
+The explorer above the grid derives its counts from that list, narrows the same cards, keeps the choice in
+the URL (`?need=food`, combinable with `?filter=offline` and `?q=`), and repeats the categories on every
+card, in the preview dialog and on the generated tool page. `npm run check:pages` fails when a tool has no
+category, names one that does not exist, repeats one, or when a category ends up with no tools — an empty
+filter is a silent dead end in the browser.
+
 ## The page, section by section
 
 | Section | Anchor | What happens there | Component |
@@ -84,7 +103,7 @@ its own GitHub Pages address.
 | Hero | `#top` | Headline, two calls to action, three layered interface stills that open their tools, a meta row (the tool count, `00 accounts`, `00 servers`, `MIT`), and a strip linking all fourteen tools | `Hero.tsx` |
 | 01 — The idea | `#mission` | The problem statement and three commitments: no account, numbers you can argue with, free, with public source and a stated licence | `Mission.tsx` |
 | 02 — Find your tool | `#finder` | An interactive three-question matcher (moment, goal, device) that scores the tools, names a runner-up, allows a question to be skipped and puts the answers in the URL so the result can be shared | `ToolFinder.tsx`, `data/toolFinder.ts` |
-| 03 — The tools | `#projects` | A six-band day map placing every tool at its hour, a filter and search row with its state in the URL, a comfortable/compact switch and a print stylesheet, then one card per tool — the whole card opens a preview dialog, and each card links to the tool's own page | `Projects.tsx`, `MomentMap.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `Latest.tsx` |
+| 03 — The tools | `#projects` | A problem explorer (six categories, counts derived from the registry, the choice in the URL), a six-band day map placing every tool at its hour, a filter and search row with its state in the URL, a comfortable/compact switch and a print stylesheet, then one card per tool — the whole card opens a preview dialog, and each card links to the tool's own page | `Projects.tsx`, `CategoryExplorer.tsx`, `MomentMap.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `Latest.tsx` |
 | 04 — The spine | `#system` | Three shared privacy rules, a two-column "where the data lives" ledger for all fourteen tools, and a demo time-in-range chart you can drag | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
 | 05 — The principles | `#approach` | Five habits the tools share: privacy as architecture, deterministic over clever, confidence as a sample size, alerts that earn an interruption, limits stated out loud | `Approach.tsx` |
 | 06 — Contact | `#contact` | Closing statement, contact links, licence and the "not a medical device" note | `Closing.tsx` |
@@ -95,20 +114,29 @@ the tool's own heading, with gallery arrows, dots, swipe on touch, a counter, pr
 click, Escape handling that closes the zoom first and the dialog second, and focus returned to the card
 that opened it.
 
+The open preview is part of the URL: opening a card writes `?tool=<id>` and closing it removes the
+parameter. `?tool=sokerijet` therefore opens SokeriJet from a chat or a note, and the filter, need and
+search parameters are kept beside it.
+
 ## Tool pages
 
 Every tool has a static page beside the hub, written by `scripts/build-pages.mjs` at the end of
 `npm run build` from the same `src/data/projects.json`:
 
 - `dist/tools/<id>/index.html` — the tool's own title, tagline, three screenshots, description, features,
-  a data table (stored in, leaves the device, version, and the licence its repository publishes), links to the app and repository, and
-  `SoftwareApplication` structured data.
+  a data table (the categories it answers, stored in, leaves the device, live-check date when one has
+  been recorded, version, and the licence its repository publishes), links to the app and repository,
+  `SoftwareApplication` structured data, and its own `og:image` from `public/share/<id>.jpg`.
 - `dist/tools/index.html` — all fourteen, one line each, for anyone who prefers a list to a grid.
+- `dist/changelog/index.html` — every tool's published version and the date its repository last moved,
+  read from `public/versions.json`, each row linking to that repository's releases. It lists what is
+  published and nothing else: no planned items, features or dates are invented.
 - `dist/sitemap.xml` and an `ItemList` in the hub's `<head>` — the machine-readable version of the same list.
 
 The pages are plain HTML that links the built stylesheet: they render without JavaScript, share as their
-own link, and keep the hub's design. `npm run check:pages` verifies that all fourteen exist, use the
-current hashed stylesheet, reference their screenshots and appear in the sitemap.
+own link, and keep the hub's design. `npm run check:pages` verifies that the fourteen pages and the
+changelog exist, use the current hashed stylesheet, reference their screenshots and share cards, carry
+their categories, match the live-check record and appear in the sitemap.
 
 ## Screenshots
 
@@ -127,10 +155,16 @@ The matcher — three questions, one tool to start with, no account:
   <img src="docs/screenshots/finder.png" alt="The Find your tool section: a card asking Where does type 1 ask the most of you, with seven answer buttons." width="880">
 </p>
 
+The same shelf indexed by problem — six categories, with counts derived from the registry:
+
+<p align="center">
+  <img src="docs/screenshots/needs.png" alt="The problem explorer: the heading What do you need help with today above six cards — Glucose and monitoring, Food and nutrition, Exercise and activity, Daily life and organisation, Safety and emergency, and Learning and education — each with a one-line description and a tool count." width="880">
+</p>
+
 The cards, each with a screen of the real interface:
 
 <p align="center">
-  <img src="docs/screenshots/projects.png" alt="The tools section: the heading 14 small tools, each owning one moment, above a six-band day map that places all fourteen tools between 00:00 and 24:00, from SokeriPeer at night to SokeriTune at 22:00." width="880">
+  <img src="docs/screenshots/projects.png" alt="The tool cards: SokeriPilot, SokeriExtension and SokeriSport, each with a screenshot of the real interface, its platform, a version chip, the problems it answers, a short description and feature list, and links to Try it, GitHub and its own page." width="880">
 </p>
 
 The preview dialog — screenshot gallery, features, storage note, and links out:
@@ -161,15 +195,18 @@ site with Playwright at 1280×800 and encoded with ffmpeg; click the still to pl
 | Fonts | Self-hosted WOFF2 (`src/fonts`) | No font CDN, so no third-party request and no IP transfer |
 | Analytics | None | There is nothing to consent to |
 
-Production bundle: ~201 kB of JavaScript (65 kB gzipped) and ~45 kB of CSS (9.4 kB gzipped). The
-three.js hero was removed with the 2026 redesign, so there is no second chunk to download; the fourteen
-tool pages add about 57 kB of HTML in total and no new dependency.
+Production bundle: ~215 kB of JavaScript (68 kB gzipped) and ~48 kB of CSS (10 kB gzipped). The
+three.js hero was removed with the 2026 redesign, so there is no second chunk to download; the generated
+pages add HTML only, and the fourteen link previews add 278 kB that a visitor never downloads — only the
+service that unfurls a shared link asks for one.
 
 ## Project structure
 
 ```
 .
 ├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
+├── .github/workflows/versions.yml # daily version snapshot refresh, as a pull request
+├── .github/workflows/live.yml     # weekly "does each tool address answer" record
 ├── docs/brand/                    # the mark, the lockups, the link-preview source, the LinkedIn copy
 ├── docs/screenshots/              # images used by this README
 ├── docs/media/                    # the tour clip and its poster frame
@@ -187,7 +224,9 @@ tool pages add about 57 kB of HTML in total and no new dependency.
 │   ├── accessibility.html         # dated WCAG 2.2 AA conformance statement
 │   ├── security.txt               # vulnerability disclosure contact (RFC 9116)
 │   ├── robots.txt                 # points crawlers at the sitemap
-│   ├── versions.json              # version snapshot written by `npm run versions`
+│   ├── versions.json              # version snapshot, refreshed by the scheduled workflow
+│   ├── live.json                  # last live check of the fourteen addresses
+│   ├── share/                     # one 1200×630 link preview per tool
 │   ├── sw.js                      # offline shell, scoped to its own base path
 │   └── preview/                   # interface screenshots used by the site
 ├── src/
@@ -205,6 +244,7 @@ tool pages add about 57 kB of HTML in total and no new dependency.
 │   ├── fonts/                     # Inter Tight (variable) and Instrument Serif italic
 │   └── lib/
 │       ├── useTheme.ts            # light/dark, remembered in localStorage
+│       ├── search.ts              # local typo-tolerant search
 │       └── versions.ts            # one shared read of public/versions.json
 ├── scripts/                       # budgets, icons, screenshots, versions, generated pages
 ├── package.json
@@ -225,20 +265,24 @@ npm run dev        # http://127.0.0.1:5173
 | --- | --- |
 | `npm run dev` | Vite dev server on `127.0.0.1:5173`, base `/` |
 | `npm run build` | `tsc --noEmit`, `vite build` into `dist/` (base `/SokeriLabs/`), then the per-tool pages, sitemap and ItemList |
-| `npm run versions` | Reads every tool's `status.json` or `package.json` and rewrites `public/versions.json` (the one file the cards read) |
+| `npm run versions` | Takes a full snapshot: reads every tool's `status.json` or `package.json` and rewrites `public/versions.json` (the one file the cards read) |
+| `npm run versions:refresh` | Updates only the version and last-push date, keeps the old value when a repository cannot be read; the scheduled workflow runs it and opens a pull request |
+| `npm run build:share` | Renders one 1200×630 link preview per tool into `public/share/` from `docs/brand/share-card.html` |
 | `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
 | `npm run build:icons` | Renders the PNG icons (32, 180, 192, 512, maskable 512) from the mark |
 | `npm run check:icons` | Proves every declared favicon, Apple touch icon and manifest icon exists at its size |
 | `npm run check:status` | Compares the version snapshot with what each tool publishes, so a chip cannot go stale silently |
+| `npm run check:data` | Validates `projects.json`, `categories.json` and `versions.json` against the fields, types and URLs the builders expect |
+| `npm run check:live` | Asks each published tool address for an answer and writes `public/live.json` when an answer differs; the weekly workflow commits it |
 | `npm run check:family` | Verifies every installable, offline and licence claim in `projects.json` against the manifest, service worker and licence file each tool publishes |
-| `npm run check:pages` | Proves all fourteen generated pages, the tools index, the sitemap and the ItemList exist and match the data |
+| `npm run check:pages` | Proves the fourteen generated pages, the tools index, the changelog, the sitemap, the ItemList, the share cards and the live-check rows exist and match the data |
 | `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
 | `npm run check:screenshots` | Fails when the README images no longer match the build they came from |
 | `npm run screenshots:accept` | Records the current images and build hash after a re-capture |
 | `npm run check:links` | Checks every internal path and external URL the built site publishes |
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
-| `npm run e2e` | Playwright: service worker cache rules, axe accessibility, the day map, filters and the whole-card preview target, against the production build |
+| `npm run e2e` | Playwright: service worker cache rules, axe accessibility, the day map, filters, the `?tool=` link, the offline notice, generated-page layout at 1440 and 390 px, the printed tool sheet and the whole-card preview target, against the production build |
 
 Because the production base is a sub-path, a local check of the real build is:
 
@@ -309,9 +353,14 @@ Almost all copy lives in data files rather than components:
 
 - **`src/data/projects.json`** — for each tool: name, index, discipline, platform, tagline, description,
   three feature bullets, tags, accent colour, live/repo/try/docs links, where data is stored, what leaves
-  the device, the moment it owns (`moment.hour` and a note), the filter groups it belongs to, the licence its repository publishes (`null` when none), and
+  the device, the moment it owns (`moment.hour` and a note), the filter groups it belongs to, the problem
+  categories it answers (`categories`), the licence its repository publishes (`null` when none), and
   the preview screenshot files. `src/data/projects.ts` adds the deployed base path and the types; the build
   scripts read the JSON directly.
+- **`src/data/categories.json`** — the six problem categories: their ids (the contract with
+  `projects.json`), the labels shown on the cards, and a one-line blurb. Adding a category means adding an
+  id here, to the union in `src/data/categories.ts`, and to the tools that answer it; the explorer, the
+  filters and the tool pages all read the same file.
 - **`src/data/toolFinder.ts`** — the three matcher questions, their options and the score each option
   adds to each tool. `scoreAnswers`, `rankMatches` and `bestMatch` turn selections into a recommendation
   and a runner-up.
@@ -323,8 +372,15 @@ Almost all copy lives in data files rather than components:
   as SokeriID's lock screen are recognised by their ratio and displayed uncropped.
 - **`public/og.jpg`** — the 1200×630 link preview, rendered from `docs/brand/og-card.html`
   with `npm run build:og`.
-- **`public/versions.json`** — the snapshot the cards read for their version chips, written by
-  `npm run versions`. Commit it after a run; the weekly check compares it with the live sources.
+- **`public/versions.json`** — the snapshot the cards read for their version chips. `npm run versions`
+  takes a full snapshot; the daily workflow runs `npm run versions:refresh` and opens a pull request only
+  when a version or a push date moved. The changelog reads the same file.
+- **`public/share/*.jpg`** — one 1200×630 link preview per tool, rendered from
+  `docs/brand/share-card.html` by `npm run build:share`. Re-run it when a tool name or a tagline changes;
+  each tool page points its `og:image` at its own card.
+- **`public/live.json`** — the last live check: the date and whether each tool address answered, written by
+  `npm run check:live` in the weekly workflow. The tool pages and the changelog state it; nothing invents
+  a status when the file is absent.
 - **`public/icon.svg` and the PNG icons** — the mark, and the sizes iOS and Android ask for;
   `npm run build:icons` redraws the PNGs from the same geometry rather than from a separate file.
 
@@ -345,6 +401,9 @@ Section headings, eyebrows and the principles list are inline in their component
   for reduced motion.
 - **The day map:** six four-hour bands with a hairline ruler, one button per tool at its hour; on narrow
   screens it becomes a horizontal snap strip instead of six squeezed columns.
+- **Problem explorer:** six cards, three columns down to two at 1120 px and one at 680 px, each with a
+  label, a blurb and a count derived from the registry. The pressed state is carried by `aria-pressed`, a
+  tick and a tinted surface, so it does not rely on colour alone, and it is hidden from the print index.
 - **Browse controls:** filter pills, a search field, a comfortable/compact switch (remembered in
   `localStorage` under `sokeri-density`) and a print stylesheet that turns the grid into an A4 index.
 - **Responsive breakpoints:** 1120 px (cards drop to two columns), 960 px (navigation collapses, hero
@@ -376,6 +435,9 @@ The site is built to make a consent banner unnecessary rather than to fake one:
   failures. `public/security.txt` and `public/.well-known/security.txt` publish the disclosure contact.
 - `npm run check:compliance` fails the build when any of that wording drifts, or when the old blanket
   "not a dosing calculator" claim comes back.
+- The scheduled `live.yml` run records which tool addresses answered and when. A site that is down is
+  shown as "No answer on <date>" rather than silently linked as if it were up; the build never waits for
+  a third-party site.
 
 <p align="center">
   <img src="docs/screenshots/privacy.png" alt="The privacy, legal and accessibility notice: a summary card stating that the site sets no cookies and runs no analytics, followed by a numbered section on who is responsible." width="720">
@@ -395,6 +457,8 @@ Target: **WCAG 2.2 AA**, stated publicly with its known failures in
 - The matcher allows a question to be skipped and writes its result into the URL, so a shared result does
   not require the recipient to answer again.
 - The fourteen tool pages are plain HTML: they render without JavaScript, unlike the hub.
+- A tool preview is a link (`?tool=<id>`), and an offline visit carries a status banner saying the cached
+  copy may be older than the live site.
 - Contrast measured at 17.9:1 for body text, 5.1:1 for secondary text and 7.8:1 for links on the page
   background in the light theme.
 - `prefers-reduced-motion` disables the reveal animations and every transition.

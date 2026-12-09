@@ -1,0 +1,32 @@
+[
+  {
+    "id": "glucose",
+    "label": "Glucose & monitoring",
+    "blurb": "See a reading, keep a record, understand the pattern behind it."
+  },
+  {
+    "id": "food",
+    "label": "Food & nutrition",
+    "blurb": "Meals, the delayed rise, and counting what is on the plate."
+  },
+  {
+    "id": "exercise",
+    "label": "Exercise & activity",
+    "blurb": "Plan the glucose side before training, not after it."
+  },
+  {
+    "id": "daily",
+    "label": "Daily life & organisation",
+    "blurb": "Travel, appointments, cycles and letting someone follow along."
+  },
+  {
+    "id": "safety",
+    "label": "Safety & emergency",
+    "blurb": "For the warnings and the moments you cannot speak for yourself."
+  },
+  {
+    "id": "learning",
+    "label": "Learning & education",
+    "blurb": "Practise the day, or the decision, before it happens."
+  }
+]
