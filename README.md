@@ -141,12 +141,12 @@ their categories, match the live-check record and appear in the sitemap.
 
 ## Screenshots
 
-A short tour of the home page, from the hero to the cards, recorded before SokeriMenu joined
+A short tour of the home page, from the hero to the cards
 ([`docs/media/tour.mp4`](docs/media/tour.mp4)):
 
 <p align="center">
   <a href="docs/media/tour.mp4">
-    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Small tools for type 1. Not one of them phones home, with three layered app stills on the right and the counters 14 tools (the clip predates SokeriMenu), 00 accounts, 00 servers, MIT licence along the bottom." width="880">
+    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Small tools for type 1. Not one of them phones home, with three layered app stills on the right and the counters 15 tools, 00 accounts, 00 servers, MIT licence along the bottom." width="880">
   </a>
 </p>
 
