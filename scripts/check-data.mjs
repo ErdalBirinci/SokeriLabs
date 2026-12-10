@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * `projects.json` feeds the hub, the modal, fourteen static pages, the changelog,
+ * `projects.json` feeds the hub, the modal, fifteen static pages, the changelog,
  * the sitemap and the share cards. A missing or mistyped field is only visible
  * as a blank space on one page, so the shape is checked here before a build can
  * publish it. This is a schema check, not a style check: it does not judge copy.

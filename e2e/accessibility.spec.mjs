@@ -9,7 +9,7 @@ const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', im
  * The privacy notice promises the site is usable with a keyboard and readable
  * with a screen reader, and nothing else checks that. This runs the WCAG 2.2 A
  * and AA rules on every page the site publishes — the hub, the three legal
- * pages, the tools index and all fourteen generated tool pages — and fails on
+ * pages, the tools index and all fifteen generated tool pages — and fails on
  * the two severities that mean a person is blocked, not merely inconvenienced.
  */
 // Relative to the /SokeriLabs/ base path the preview server publishes under.

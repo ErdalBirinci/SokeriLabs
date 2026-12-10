@@ -1,6 +1,6 @@
 # Continuity: what happens if I am not here
 
-Fourteen tools for type 1 diabetes run without a server, a company or a subscription. That is good for
+Fifteen tools for type 1 diabetes run without a server, a company or a subscription. That is good for
 the people using them and bad for the project: there is exactly one maintainer. This file is the
 recovery plan, written so that someone else — or a future me — can keep the tools working.
 
@@ -8,8 +8,8 @@ recovery plan, written so that someone else — or a future me — can keep the 
 
 | Thing | Where it lives | What breaks without it |
 | --- | --- | --- |
-| Hub and fourteen tool sites | GitHub Pages, deployed by Actions on push to `main` | Nothing immediately: Pages keeps serving the last artifact even if Actions stops |
-| Source of every tool | Fourteen repositories under `github.com/ErdalBirinci` | Nobody can fix a bug or ship a change |
+| Hub and fifteen tool sites | GitHub Pages, deployed by Actions on push to `main` | Nothing immediately: Pages keeps serving the last artifact even if Actions stops |
+| Source of every tool | Fifteen repositories under `github.com/ErdalBirinci` | Nobody can fix a bug or ship a change |
 | Domain | No custom domain; `erdalbirinci.github.io` | Losing the GitHub account takes every URL with it |
 | Contact address | `erdalbirinci@gmail.com`, in `src/data/contact.ts` and the legal pages | Privacy requests and safety reports have nowhere to go |
 

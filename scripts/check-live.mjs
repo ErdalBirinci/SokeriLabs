@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The hub links fourteen addresses it does not host. A weekly run asks each one
+ * The hub links fifteen addresses it does not host. A weekly run asks each one
  * for an answer and records it in public/live.json, which the changelog and the
  * tool pages read. A check that fails because a third-party site is down is a
  * warning for the reader, not a reason to fail a build, so this is a separate
@@ -89,7 +89,7 @@ if (checkOnly) {
     const now = tools[project.id].reachable
     if (was !== now) problems.push(`${project.name}: recorded ${was ? 'reachable' : 'unreachable'}, now ${now ? 'reachable' : 'unreachable'}`)
   }
-  if (!reachable) problems.push('no tool answered, so the network is the likely cause rather than fourteen sites')
+  if (!reachable) problems.push('no tool answered, so the network is the likely cause rather than fifteen sites')
   if (problems.length) {
     console.error('The live check record no longer matches:')
     for (const problem of problems) console.error(`  - ${problem}`)

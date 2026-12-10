@@ -3,7 +3,7 @@
  * A hash on the hub is not a page: it cannot be shared as a card, read without
  * JavaScript or found by a search engine. After Vite builds the hub, this writes
  * one static page per tool from the same projects.json, plus an index, a
- * sitemap and the ItemList that names all fourteen.
+ * sitemap and the ItemList that names all fifteen.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -289,7 +289,7 @@ ${urls.map((url) => `  <url><loc>${url}</loc><lastmod>${today}</lastmod></url>`)
 `,
 )
 
-// The hub already ranks; this only tells a crawler what the fourteen pages are.
+// The hub already ranks; this only tells a crawler what the fifteen pages are.
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',

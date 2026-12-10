@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "tools": {
     "sokeripilot": {
       "reachable": true,
@@ -54,6 +54,10 @@
       "status": 200
     },
     "sokericycle": {
+      "reachable": true,
+      "status": 200
+    },
+    "sokerimenu": {
       "reachable": true,
       "status": 200
     }

@@ -35,7 +35,7 @@ export default function Hero({ onSelect }: Props) {
           </h1>
 
           <p className="hero__lede">
-            Fourteen small, explainable tools for the decisions type 1 diabetes makes you repeat every
+            Fifteen small, explainable tools for the decisions type 1 diabetes makes you repeat every
             day: behind the wheel, on a flight, three hours after dinner, at 3 a.m. on a sick day. No
             accounts, no analytics, nothing uploaded — none of them has a server to upload to.
           </p>
