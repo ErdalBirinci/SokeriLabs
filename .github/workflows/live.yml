@@ -1,6 +1,6 @@
 name: Live check
 
-# Fourteen addresses this site links are hosted elsewhere. This asks each one
+# Fifteen addresses this site links are hosted elsewhere. This asks each one
 # once a week and records the answer in public/live.json, which the tool pages
 # and the changelog read. It is separate from the build: a third-party site that
 # is down should not block a deploy, but the page should stop implying it is up.
@@ -37,7 +37,7 @@ jobs:
           commit-message: Refresh the live address record
           title: Refresh the live address record
           body: |
-            `public/live.json` records which of the fourteen published tool
+            `public/live.json` records which of the fifteen published tool
             addresses answered, and when.
 
             This pull request was opened by the scheduled live check.

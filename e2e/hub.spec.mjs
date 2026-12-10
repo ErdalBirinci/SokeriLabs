@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * The hub gained three ways to move through the same fourteen tools: the day
+ * The hub gained three ways to move through the same fifteen tools: the day
  * map, the filter row and the per-tool pages. Each one is only useful if it
  * actually narrows the grid or lands on a real page, so that is what is checked
  * here rather than a screenshot of the result.
@@ -12,7 +12,7 @@ test('the day map places every tool and opens one', async ({ page }) => {
 
   const map = page.locator('.days');
   await expect(map.locator('.dayband')).toHaveCount(6);
-  await expect(map.locator('button')).toHaveCount(14);
+  await expect(map.locator('button')).toHaveCount(15);
 
   await map.getByRole('button', { name: /SokeriJet/ }).click();
   const dialog = page.getByRole('dialog');
@@ -42,37 +42,39 @@ test('a filter and a search narrow the grid and stay in the URL', async ({ page 
 test('the need explorer narrows the shelf and keeps the choice in the URL', async ({ page }) => {
   await page.goto('./');
   const cards = page.locator('.projects__grid .card');
-  await expect(cards).toHaveCount(14);
+  await expect(cards).toHaveCount(15);
 
   const food = page.getByRole('button', { name: /Food & nutrition/ });
   await food.click();
   await expect(food).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(3);
+  await expect(cards.filter({ hasText: 'SokeriMenu' })).toHaveCount(1);
   await expect(page).toHaveURL(/need=food/);
   await expect(page.locator('.projects__found')).toContainText('Food & nutrition');
 
   // The choice survives a reload, because it is part of the shareable URL.
   await page.reload();
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(3);
 
   await page.getByRole('button', { name: /Show every need/ }).click();
-  await expect(cards).toHaveCount(14);
+  await expect(cards).toHaveCount(15);
   await expect(page).not.toHaveURL(/need=/);
 });
 
 test('a tool can be found by the problem its category names', async ({ page }) => {
   await page.goto('./?q=nutrition');
   const cards = page.locator('.projects__grid .card');
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(3);
   await expect(cards.filter({ hasText: 'SokeriPlate' })).toHaveCount(1);
   await expect(cards.filter({ hasText: 'SokeriQuest' })).toHaveCount(1);
+  await expect(cards.filter({ hasText: 'SokeriMenu' })).toHaveCount(1);
 });
 
 test('the offline filter only offers tools that publish a service worker', async ({ page }) => {
   await page.goto('./?filter=offline');
   const cards = page.locator('.projects__grid .card');
 
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
   await expect(cards.filter({ hasText: 'SokeriTune' })).toHaveCount(0);
   await expect(cards.filter({ hasText: 'SokeriShield' })).toHaveCount(1);
 });
@@ -94,7 +96,7 @@ test('a tool has a static page of its own', async ({ page }) => {
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('SokeriJet');
   await expect(page.locator('.tp__shot')).toHaveCount(3);
-  await expect(page.getByRole('link', { name: /All 14 tools/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /All 15 tools/ })).toBeVisible();
 });
 
 test('a mistyped name still finds the tool', async ({ page }) => {

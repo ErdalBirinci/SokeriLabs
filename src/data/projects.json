@@ -735,5 +735,60 @@
     "categories": [
       "daily"
     ]
+  },
+  {
+    "id": "sokerimenu",
+    "index": "15",
+    "name": "SokeriMenu",
+    "discipline": "Choose",
+    "platform": "Installable PWA · local OCR",
+    "tagline": "Know the plate, not just the number.",
+    "safety": "An educational food tool, not a medical device. It returns a carbohydrate range from incomplete menu data, so confirm it against your own records and your diabetes team, and never set a dose from it.",
+    "description": "Reads a restaurant menu — the camera, several photos or a PDF — with text recognition that runs on the device, then parses the sections, dishes, prices and descriptions. Every estimate is a carbohydrate range with a confidence level and the information the menu leaves out, and up to four dishes can be compared per serving or per 100 g.",
+    "features": [
+      "Camera, multiple photos or a PDF read by local OCR, then parsed into sections, dishes and prices",
+      "A range, a confidence level and the missing information — never one confident number",
+      "Portion adjuster, four-dish comparison, meal totals and a printable summary, all on the device"
+    ],
+    "tags": [
+      "Local OCR",
+      "Carbohydrate ranges",
+      "IndexedDB"
+    ],
+    "accent": "#2E6B45",
+    "accentSoft": "rgba(46, 107, 69, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriMenu/",
+    "repo": "https://github.com/ErdalBirinci/SokeriMenu",
+    "tryLink": "https://erdalbirinci.github.io/SokeriMenu/",
+    "docsLink": "https://erdalbirinci.github.io/SokeriMenu/landing.html",
+    "storage": "IndexedDB on your device",
+    "leavesDevice": "Only a photo you confirm for the optional AI",
+    "licence": "MIT",
+    "moment": {
+      "hour": 13,
+      "note": "Before you order"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      {
+        "file": "menu-live.webp",
+        "caption": "The dashboard: a day of dishes and their ranges"
+      },
+      {
+        "file": "menu-1.webp",
+        "caption": "The scanner: a menu read into sections and dishes"
+      },
+      {
+        "file": "menu-2.webp",
+        "caption": "The comparison: four dishes, per serving and per 100 g"
+      }
+    ],
+    "categories": [
+      "food"
+    ]
   }
 ]

@@ -5,12 +5,12 @@ them. Nothing here is posted automatically.
 
 ## One line
 
-> Fourteen free, offline-first tools for type 1 diabetes — no accounts, no servers, nothing uploaded.
+> Fifteen free, offline-first tools for type 1 diabetes — no accounts, no servers, nothing uploaded.
 > Source and limits at https://erdalbirinci.github.io/SokeriLabs/
 
 ## For a Nightscout or open-source diabetes community
 
-> I maintain a family of fourteen small type 1 tools that run entirely on the device: an Android Auto
+> I maintain a family of fifteen small type 1 tools that run entirely on the device: an Android Auto
 > cockpit that reads the CGM notification, a Web Bluetooth meter reader, a sick-day checker for
 > paediatric ketones, a time-zone basal planner, a CGM replay lab and others. No accounts, no analytics,
 > no backend; several read Nightscout if you point them at your own server. Each one states on its own

@@ -3,7 +3,7 @@
     "sokeripilot": {
       "version": "1.2.1",
       "source": "status.json",
-      "updated": "2026-12-06"
+      "updated": "2026-12-09"
     },
     "sokeriextension": {
       "version": "1.1.0",
@@ -69,6 +69,11 @@
       "version": "1.1.0",
       "source": "package.json",
       "updated": "2026-12-09"
+    },
+    "sokerimenu": {
+      "version": "1.0.0",
+      "source": "package.json",
+      "updated": "2026-12-10"
     }
   }
 }
