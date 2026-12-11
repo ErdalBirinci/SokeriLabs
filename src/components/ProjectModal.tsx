@@ -3,6 +3,9 @@ import type { KeyboardEvent, TouchEvent } from 'react'
 import type { Project } from '../data/projects'
 import { toolPage } from '../data/projects'
 import { categoryLabels } from '../data/categories'
+import { useVersions } from '../lib/versions'
+import { useLive } from '../lib/live'
+import { healthLine } from '../lib/health'
 
 type Props = {
   project: Project | null
@@ -16,6 +19,8 @@ export default function ProjectModal({ project, onClose }: Props) {
   const [imageIndex, setImageIndex] = useState(0)
   const [shape, setShape] = useState<'wide' | 'phone'>('wide')
   const [zoomed, setZoomed] = useState(false)
+  const versions = useVersions()
+  const live = useLive()
 
   useEffect(() => {
     const node = dialog.current
@@ -221,6 +226,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               </h3>
               <p className="modal__tagline">{project.tagline}</p>
               <p className="modal__platform">{project.platform}</p>
+              <p className="modal__health">{healthLine(project.id, versions, live)}</p>
               <p className="modal__needs">
                 Help with: {categoryLabels(project.categories).join(' · ')}
               </p>
