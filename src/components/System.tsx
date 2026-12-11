@@ -19,7 +19,7 @@ const points = [
 
 export default function System() {
   return (
-    <section className="section system" id="system" data-num="04">
+    <section className="section system" id="system" data-num="05">
       <div className="shell">
         <div className="system__head">
           <div>

@@ -3,6 +3,7 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Mission from './components/Mission'
 import ToolFinder from './components/ToolFinder'
+import Paths from './components/Paths'
 import Projects from './components/Projects'
 import System from './components/System'
 import Approach from './components/Approach'
@@ -99,6 +100,7 @@ export default function App() {
         <Hero onSelect={select} />
         <Mission />
         <ToolFinder onOpen={openTool} />
+        <Paths />
         <Projects focusId={focusId} versions={versions} onOpen={openTool} />
         <System />
         <Approach />

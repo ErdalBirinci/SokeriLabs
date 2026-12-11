@@ -112,7 +112,7 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
   }
 
   return (
-    <section className="section projects" id="projects" data-num="03">
+    <section className="section projects" id="projects" data-num="04">
       <div className="shell">
         <div className="projects__head">
           <div>

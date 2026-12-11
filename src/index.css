@@ -3298,3 +3298,251 @@ input:focus-visible {
     break-inside: avoid;
   }
 }
+
+/* ---------- starting paths and a device check ---------- */
+
+.paths__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+}
+
+.paths__lede {
+  padding-bottom: 6px;
+  color: var(--muted);
+}
+
+.paths__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(36px, 4.5vw, 56px);
+}
+
+.path {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.path__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.path__index {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.path__label {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.path__intro {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.path__steps {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.path__step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.path__step:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.path__step-index {
+  padding-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.path__link {
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.path__link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.path__reason {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.paths__note {
+  max-width: 74ch;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.device {
+  margin-top: clamp(40px, 5vw, 60px);
+  padding: clamp(22px, 3.4vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+}
+
+.device__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.device__title {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.device__lede {
+  max-width: 62ch;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.device__button {
+  flex: none;
+}
+
+.device__output {
+  margin-top: 22px;
+}
+
+.device__idle {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.device__list {
+  border-top: 1px solid var(--line);
+}
+
+.device__item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 190px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.device__state {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.device__state--works {
+  color: var(--accent);
+}
+
+.device__state--limited {
+  color: var(--gold);
+}
+
+.device__state--no {
+  color: var(--muted);
+}
+
+.device__name {
+  font-weight: 600;
+}
+
+.device__reason {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .paths__head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .paths__grid {
+    grid-template-columns: 1fr;
+  }
+  .device__item {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+  .device__reason {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .path {
+    padding: 22px 20px;
+  }
+  .device__head {
+    display: block;
+  }
+  .device__button {
+    margin-top: 16px;
+  }
+  .device__item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .device__reason {
+    grid-column: 1;
+  }
+}
+
+@media print {
+  .paths__grid {
+    display: block;
+  }
+  .path {
+    break-inside: avoid;
+    margin-bottom: 10pt;
+    box-shadow: none;
+  }
+  .device {
+    display: none;
+  }
+}
