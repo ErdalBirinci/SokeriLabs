@@ -163,6 +163,20 @@ for (const project of projects) {
 }
 if (!sitemap.includes(`${SITE}/changelog/`)) failures.push('sitemap.xml does not list the changelog')
 
+const limitsFile = join(DIST, 'limits.html')
+if (!(await exists(limitsFile))) {
+  failures.push('dist/limits.html is missing')
+} else {
+  const page = await readFile(limitsFile, 'utf8')
+  for (const project of projects) {
+    if (!page.includes(project.name)) failures.push(`the limits page does not list ${project.name}`)
+  }
+  if (!page.includes('Not CE/UKCA/FDA cleared')) failures.push('the limits page has no device status column')
+  if (!page.includes('mailto:erdalbirinci@gmail.com')) failures.push('the limits page has no contact address')
+  if (hubCss && !page.includes(hubCss)) failures.push('the limits page does not use the built stylesheet')
+}
+if (!sitemap.includes(`${SITE}/limits.html`)) failures.push('sitemap.xml does not list the limits page')
+
 for (const project of projects) {
   if (!(project.id in versions)) failures.push(`versions.json has no entry for ${project.id}`)
 }

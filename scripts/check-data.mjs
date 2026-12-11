@@ -11,6 +11,7 @@ import { join } from 'node:path'
 const projects = JSON.parse(await readFile('src/data/projects.json', 'utf8'))
 const categories = JSON.parse(await readFile('src/data/categories.json', 'utf8'))
 const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tools
+const limits = JSON.parse(await readFile('src/data/limits.json', 'utf8'))
 const groups = new Set(['browser', 'android', 'installable', 'offline'])
 const failures = []
 const fail = (id, message) => failures.push(`${id}: ${message}`)
@@ -97,6 +98,13 @@ for (const project of projects) {
   if (entry.updated !== null && !isDay(entry.updated)) {
     fail(id, 'versions.json updated must be YYYY-MM-DD')
   }
+}
+
+for (const project of projects) {
+  if (!isText(limits[project.id])) fail(project.id, 'limits.json needs one short limit sentence')
+}
+for (const id of Object.keys(limits)) {
+  if (!ids.has(id)) failures.push(`limits.json: "${id}" is not a project`)
 }
 
 if (failures.length) {
