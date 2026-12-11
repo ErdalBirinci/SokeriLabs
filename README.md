@@ -277,7 +277,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run check:status` | Compares the version snapshot with what each tool publishes, so a chip cannot go stale silently |
 | `npm run check:data` | Validates `projects.json`, `categories.json` and `versions.json` against the fields, types and URLs the builders expect |
 | `npm run check:live` | Asks each published tool address for an answer and writes `public/live.json` when an answer differs; the weekly workflow commits it |
-| `npm run check:family` | Verifies every installable, offline and licence claim in `projects.json` against the manifest, service worker and licence file each tool publishes |
+| `npm run check:family` | Verifies every installable, offline, licence, storage and platform claim in `projects.json` against the manifest, service worker, licence file and README each tool publishes |
 | `npm run check:pages` | Proves the fifteen generated pages, the tools index, the changelog, the sitemap, the ItemList, the share cards and the live-check rows exist and match the data |
 | `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
@@ -332,7 +332,7 @@ manual dispatch:
 external URLs (including every tool's site and repository) against the network. It also runs every
 Monday, so a renamed repository or a site that stops answering is noticed without a push; on that run it
 also checks `public/versions.json` against each tool's published `status.json` or `package.json`, because a
-stale version chip is otherwise silent. The same run calls `npm run check:family`, which verifies the claims `projects.json` makes about other repositories: every tool called installable must publish a manifest and a service worker, every tool called offline must answer `sw.js`, and every repository called MIT must have a `LICENSE` file. A tool that drops its service worker fails the weekly run instead of keeping a chip that is no longer true. A missing back link, `og:image` or canonical URL is listed as a follow-up, because those live in the tool repositories. All fifteen tools publish a version, so every card carries a chip. A mismatch fails that run, and
+stale version chip is otherwise silent. The same run calls `npm run check:family`, which verifies the claims `projects.json` makes about other repositories: every tool called installable must publish a manifest and a service worker, every tool called offline must answer `sw.js`, and every repository called MIT must have a `LICENSE` file. It also checks the platform and storage lines: "no install" cannot sit beside an installable tool, and a storage line that names localStorage, IndexedDB or memory must match what the tool's README says it keeps, including a README that only says it does *not* store there. A tool that drops its service worker fails the weekly run instead of keeping a chip that is no longer true. A missing back link, `og:image` or canonical URL is listed as a follow-up, because those live in the tool repositories. All fifteen tools publish a version, so every card carries a chip. A mismatch fails that run, and
 `npm run versions` rewrites the snapshot. The link checker lives
 in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
 
