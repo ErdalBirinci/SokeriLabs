@@ -206,7 +206,8 @@ service that unfurls a shared link asks for one.
 
 ```
 .
-├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
+├── .github/workflows/deploy.yml   # checks, then build + deploy to GitHub Pages
+├── .github/workflows/checks.yml   # browser, weight, page and compliance checks
 ├── .github/workflows/versions.yml # daily version snapshot refresh, as a pull request
 ├── .github/workflows/live.yml     # weekly "does each tool address answer" record
 ├── docs/brand/                    # the mark, the lockups, the link-preview source, the LinkedIn copy
@@ -298,20 +299,25 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs on every push to `main` (and on manual dispatch):
+`.github/workflows/deploy.yml` runs on every push to `main` (and on manual dispatch). It calls
+`.github/workflows/checks.yml` first, and starts the build only when every check passes. A failed
+budget, page or accessibility check therefore stops the release:
 
-1. `actions/checkout` and `actions/setup-node` (Node 24, npm cache)
-2. `npm ci`
-3. `npm run build`
-4. `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`)
-5. `actions/deploy-pages` into the `github-pages` environment
+1. Checks: the browser suite (service worker and axe accessibility), weight, generated pages,
+   project data, compliance and README screenshots
+2. `actions/checkout` and `actions/setup-node` (Node 24, npm cache)
+3. `npm ci`
+4. `npm run build`
+5. `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`)
+6. `actions/deploy-pages` into the `github-pages` environment
 
-`.github/workflows/checks.yml` runs on every push and pull request:
+`.github/workflows/checks.yml` runs on every pull request, when the deploy workflow calls it, and on
+manual dispatch:
 
 1. **`npm run e2e`** — the service worker decides what a returning visitor is served offline, so its
    cache rules (`sw.js`) are checked in a real browser rather than by reading the file. The same run
-   checks the hub, both legal pages and two generated tool pages with axe for the WCAG 2.1 A/AA
-   failures that block someone (missing names, contrast, labels), and exercises the day map, the filter
+   checks the hub, the legal pages, the tools index and every generated tool page with axe for the
+   WCAG 2.2 A/AA failures that block someone (missing names, contrast, labels), and exercises the day map, the filter
    row and the whole-card preview target.
 2. **`npm run check:budget`** — the published weight is a budget in `scripts/check-budget.mjs`: total
    size, scripts and styles, the largest single asset and the preview images. A new dependency or an
