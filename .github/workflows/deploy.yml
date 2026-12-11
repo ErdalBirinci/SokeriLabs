@@ -15,7 +15,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The release waits for the same checks a pull request runs: the browser
+  # suite (service worker and axe accessibility) and the weight, page,
+  # compliance and screenshot checks. A red check stops the deploy.
+  checks:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/checks.yml
+
   build:
+    needs: checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

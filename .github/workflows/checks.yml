@@ -3,12 +3,12 @@ name: Checks
 # Two things a visitor depends on that nothing else in this repository proves:
 # the service worker decides what a returning visitor is served offline, and the
 # page's weight and README decide what they see first. Everything here runs on
-# the same production build that Pages publishes.
+# the same production build that Pages publishes, and the deploy workflow calls
+# this file first, so a failed check stops the release instead of following it.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
