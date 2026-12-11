@@ -200,6 +200,9 @@ test('the tool modal shows its version and live check', async ({ page }) => {
 });
 
 test('the tool modal says when version and live data are missing', async ({ page }) => {
+  // A service worker answers with its own cache before page.route sees the
+  // request, so this test runs without one; otherwise it reads the real file.
+  await page.route('**/sw.js', (route) => route.abort());
   await page.route('**/versions.json', (route) => route.fulfill({ json: { tools: {} } }));
   await page.route('**/live.json', (route) =>
     route.fulfill({
