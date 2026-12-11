@@ -1,0 +1,17 @@
+{
+  "sokeripilot": "It shows one reading, trend and age from the CGM app you already use. It does not predict glucose, calculate insulin, or replace your sensor's own alarms.",
+  "sokeriextension": "It mirrors Libre or Dexcom data in the browser toolbar. It does not calculate insulin, and its notifications are a convenience, not a medical alarm.",
+  "sokerisport": "It returns a carbohydrate and temporary-basal suggestion from a fixed rule engine. That is an educational estimate, not a prescription, and it does not measure your body.",
+  "sokeriplate": "It records meals you have already eaten and the result at two and four hours. It is not a carbohydrate counter or a bolus calculator, and it cannot tell you how a new meal will affect you.",
+  "sokerireport": "It lays out a CGM export you provide. It does not diagnose, recommend treatment, or fill gaps in incomplete data.",
+  "sokeriquest": "It simulates a fictional body. It is not a model of yours, and a decision that scores well in a scenario is not dosing advice for a real day.",
+  "sokeriid": "It carries text you wrote on a lock screen, a wallet card or an NFC tag. It does not call emergency services and is not a recognised medical-ID service.",
+  "sokerijet": "It builds a timing ladder for a once-daily basal dose across time zones. It is an educational calculation, not a prescription, and it cannot see illness or a change of plan.",
+  "sokerishield": "Its sick-day disposition comes from a rule table that has not been clinically reviewed. It does not replace your sick-day plan, your clinician or emergency care, and it can include a correction dose only as an estimate.",
+  "sokeritune": "It replays past days through a pharmacokinetic model. A proposed setting is a hypothesis to review with your diabetes team, never a change to apply on its own.",
+  "sokerible": "It reads and decodes records a meter already stores. It does not interpret the result, flag a trend or recommend treatment.",
+  "sokeripeer": "It shares a convenience view with one browser you paired with. It is not remote monitoring or an alerting service, and it adds delay.",
+  "sokerisynth": "It turns the trend into sound. It is ambient audio, not an alarm, and it must never replace your CGM's own alerts.",
+  "sokericycle": "It reports a statistical association inside your own history. It cannot predict a particular day and is not a basis for changing a dose without your clinician.",
+  "sokerimenu": "It estimates a carbohydrate range from incomplete menu text. It cannot know the recipe, the portion weight or hidden sugar, and it never sets a dose."
+}

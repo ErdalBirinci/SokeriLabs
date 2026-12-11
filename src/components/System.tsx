@@ -55,6 +55,10 @@ export default function System() {
           <DataMatrix />
         </div>
 
+        <p className="system__limits reveal">
+          Every limit is written down. <a href="./limits.html">What these tools cannot do, tool by tool →</a>
+        </p>
+
         <div className="demo reveal">
           <div className="demo__head">
             <p className="eyebrow">

@@ -18,6 +18,7 @@ const projects = JSON.parse(await readFile(PROJECTS, 'utf8'))
 const categories = JSON.parse(await readFile('src/data/categories.json', 'utf8'))
 const categoryLabel = (id) => categories.find((category) => category.id === id)?.label
 const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tools
+const limits = JSON.parse(await readFile('src/data/limits.json', 'utf8'))
 // Optional: written by the weekly live check, absent until it has run once.
 const live = await readFile('public/live.json', 'utf8')
   .then((text) => JSON.parse(text))
@@ -200,6 +201,107 @@ ${data}
 `
 }
 
+function limitsPage() {
+  const rows = projects
+    .map(
+      (project) => `            <tr>
+              <th scope="row"><a href="${BASE}tools/${project.id}/">${escapeHtml(project.name)}</a></th>
+              <td>${escapeHtml(limits[project.id] ?? '')}</td>
+              <td>Not CE/UKCA/FDA cleared</td>
+              <td>${escapeHtml(project.storage)}</td>
+              <td>${escapeHtml(project.leavesDevice)}</td>
+            </tr>`,
+    )
+    .join('\n')
+
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What these tools cannot do — Sokeri Labs</title>
+    <meta name="description" content="One honest limit for each of the fifteen Sokeri tools: what it does not do, where its data stays and its device status." />
+    <link rel="canonical" href="${SITE}${BASE}limits.html" />
+    <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="${cssHref}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="tp">
+      <div class="tp__top">
+        <a class="brand" href="${BASE}">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="24" height="24">
+              <path class="brand__ring" d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" />
+              <circle class="brand__dot" cx="32" cy="32" r="6.5" />
+            </svg>
+          </span>
+          <span class="brand__word">Sokeri</span>
+          <span class="brand__badge">Labs</span>
+        </a>
+        <a class="tp__back" href="${BASE}">← Home</a>
+      </div>
+    </header>
+
+    <main class="tp" id="main">
+        <p class="tp__eyebrow">The limits</p>
+        <h1 class="tp__title">What these tools cannot do</h1>
+        <p class="tp__tagline">Fifteen small tools, and one honest list of the lines they do not cross.</p>
+
+        <div class="tp__body">
+          <div>
+            <p class="tp__desc">
+              Each tool states its own limits in its own screens. This page puts them side by side, so you can
+              see what a tool will not do before you rely on it. The list follows the same order as the hub.
+            </p>
+            <p class="tp__safety">
+              <strong>Not a medical device</strong>
+              None of these projects is a certified medical device: no CE mark under Regulation (EU) 2017/745, no
+              UKCA mark and no FDA clearance. Nothing here is medical advice. Four tools return dosing-related
+              estimates, and each says plainly that the estimate is educational and must be checked with your
+              diabetes team.
+            </p>
+          </div>
+        </div>
+
+        <div class="limits-table__wrap">
+          <table class="limits-table">
+            <caption>One row per tool. Data stays on your device unless the last column says otherwise.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                <th scope="col">What it does not do</th>
+                <th scope="col">Device status</th>
+                <th scope="col">Data stays</th>
+                <th scope="col">Leaves your device</th>
+              </tr>
+            </thead>
+            <tbody>
+${rows}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="tp__back" style="margin-top: 32px">
+          <a href="${BASE}disclaimer.html">Disclaimer and limits</a> ·
+          <a href="${BASE}privacy.html">Privacy</a> ·
+          <a href="${BASE}accessibility.html">Accessibility</a> ·
+          <a href="${BASE}clinic/one-pager.html">Clinic one-pager</a>
+        </p>
+        <p class="tp__back">Corrections and safety reports: <a href="mailto:erdalbirinci@gmail.com">erdalbirinci@gmail.com</a>.</p>
+    </main>
+
+    <footer class="tp__foot">
+      <p>
+        The tools are personal, independent and educational. They do not replace your diabetes team, your
+        sensor's alarms or emergency services.
+      </p>
+    </footer>
+  </body>
+</html>
+`
+}
+
 async function write(path, contents) {
   await mkdir(dirname(path), { recursive: true })
   await writeFile(path, contents)
@@ -208,6 +310,8 @@ async function write(path, contents) {
 for (const project of projects) {
   await write(join(DIST, 'tools', project.id, 'index.html'), page(project))
 }
+
+await write(join(DIST, 'limits.html'), limitsPage())
 
 const list = projects
   .map(
@@ -278,6 +382,7 @@ const urls = [
   `${SITE}${BASE}accessibility.html`,
   `${SITE}${BASE}disclaimer-tr.html`,
   `${SITE}${BASE}clinic/one-pager.html`,
+  `${SITE}${BASE}limits.html`,
 ]
 
 await write(
@@ -310,4 +415,4 @@ if (!hub.includes('application/ld+json')) {
   )
 }
 
-console.log(`Wrote ${projects.length} tool pages, the tools index, the changelog, sitemap.xml and the ItemList.`)
+console.log(`Wrote ${projects.length} tool pages, the limits page, the tools index, the changelog, sitemap.xml and the ItemList.`)

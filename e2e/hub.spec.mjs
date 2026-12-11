@@ -190,3 +190,26 @@ test('the device check answers from the browser, not the network', async ({ page
   // The answer comes from the browser: the click adds no request at all.
   expect(requests.length).toBe(before);
 });
+
+test('the tool modal shows its version and live check', async ({ page }) => {
+  await page.goto('./?tool=sokerijet');
+
+  const line = page.locator('.modal__health');
+  await expect(line).toContainText(/v\d+\.\d+\.\d+/);
+  await expect(line).toContainText(/reachable, checked/);
+});
+
+test('the tool modal says when version and live data are missing', async ({ page }) => {
+  await page.route('**/versions.json', (route) => route.fulfill({ json: { tools: {} } }));
+  await page.route('**/live.json', (route) =>
+    route.fulfill({
+      json: { checked: '2026-12-10', tools: { sokerijet: { reachable: false, status: 0 } } },
+    }),
+  );
+
+  await page.goto('./?tool=sokerijet');
+
+  await expect(page.locator('.modal__health')).toHaveText(
+    'Version not published · no answer on 10 Dec 2026',
+  );
+});
