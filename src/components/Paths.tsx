@@ -1,4 +1,5 @@
 import { paths, stepsOf } from '../data/paths'
+import DeviceCheck from './DeviceCheck'
 
 /**
  * The finder answers “which one?”. These four paths answer “in what order?”,
@@ -68,6 +69,7 @@ export default function Paths() {
           replaces your care team.
         </p>
 
+        <DeviceCheck />
       </div>
     </section>
   )
