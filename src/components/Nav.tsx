@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { projects } from '../data/projects'
 import { useTheme } from '../lib/useTheme'
 
@@ -15,7 +15,20 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [progress, setProgress] = useState(0)
   const [active, setActive] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const { theme, toggle } = useTheme()
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButton.current?.focus()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   useEffect(() => {
     const onScroll = () => {
@@ -106,8 +119,39 @@ export default function Nav() {
             {projects.length} tools
             <span aria-hidden="true">→</span>
           </a>
+
+          <button
+            ref={menuButton}
+            className="nav__menu"
+            type="button"
+            aria-label={menuOpen ? 'Close sections' : 'Open sections'}
+            aria-expanded={menuOpen}
+            aria-controls="nav-mobile"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              {menuOpen ? (
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+
+      <nav id="nav-mobile" className="nav__mobile" aria-label="Sections" hidden={!menuOpen}>
+        {links.map((link) => (
+          <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+            {link.label}
+            <span aria-hidden="true">↓</span>
+          </a>
+        ))}
+        <a className="nav__mobile-cta" href="#projects" onClick={() => setMenuOpen(false)}>
+          All {projects.length} tools
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
 
       <span className="nav__progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
     </header>

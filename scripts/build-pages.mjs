@@ -39,6 +39,14 @@ const escapeHtml = (value) =>
 
 const json = (value) => JSON.stringify(value).replaceAll('<', '\\u003c')
 
+/** Cut at a word boundary, so a share card never ends mid-word. */
+const truncate = (value, limit) => {
+  if (value.length <= limit) return value
+  const cut = value.slice(0, limit)
+  const space = cut.lastIndexOf(' ')
+  return `${(space > limit * 0.6 ? cut.slice(0, space) : cut).replace(/[.,;:]$/, '')}…`
+}
+
 const clock = (hour) =>
   `${String(Math.floor(hour)).padStart(2, '0')}:${hour % 1 ? '30' : '00'}`
 
@@ -63,6 +71,24 @@ function page(project) {
 
   const features = project.features
     .map((feature) => `          <li>${escapeHtml(feature)}</li>`)
+    .join('\n')
+
+  const position = projects.findIndex((item) => item.id === project.id)
+  const previous = projects[(position - 1 + projects.length) % projects.length]
+  const next = projects[(position + 1) % projects.length]
+  const related = projects
+    .filter(
+      (item) =>
+        item.id !== project.id && item.categories.some((category) => project.categories.includes(category)),
+    )
+    .slice(0, 2)
+  const relatedLinks = related
+    .map(
+      (item) => `            <a href="${BASE}tools/${item.id}/">
+              <strong>${escapeHtml(item.name)}</strong>
+              <span>${escapeHtml(item.tagline)}</span>
+            </a>`,
+    )
     .join('\n')
 
   const data = [
@@ -111,7 +137,7 @@ function page(project) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(project.name)} — ${escapeHtml(project.discipline)} · Sokeri Labs</title>
-    <meta name="description" content="${escapeHtml(`${project.tagline} ${project.platform}. ${project.description}`.slice(0, 190))}" />
+    <meta name="description" content="${escapeHtml(truncate(`${project.tagline} ${project.platform}. ${project.description}`, 190))}" />
     <meta name="theme-color" content="#F6F2EA" />
     <link rel="canonical" href="${url}" />
     <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
@@ -120,7 +146,7 @@ function page(project) {
     <meta property="og:site_name" content="Sokeri Labs" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${escapeHtml(`${project.name} — ${project.tagline}`)}" />
-    <meta property="og:description" content="${escapeHtml(project.description.slice(0, 190))}" />
+    <meta property="og:description" content="${escapeHtml(truncate(project.description, 190))}" />
     <meta property="og:image" content="${SITE}${BASE}share/${project.id}.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -179,6 +205,17 @@ ${features}
 ${data}
           </dl>
         </div>
+
+        <nav class="tp__more" aria-label="More tools">
+          <div class="tp__more-group">
+            <span class="tp__more-label">Related tools</span>
+${relatedLinks}
+          </div>
+          <div class="tp__more-group tp__more-pager">
+            <a href="${BASE}tools/${previous.id}/"><span aria-hidden="true">←</span> ${escapeHtml(previous.name)}</a>
+            <a href="${BASE}tools/${next.id}/">${escapeHtml(next.name)} <span aria-hidden="true">→</span></a>
+          </div>
+        </nav>
 
         <p class="tp__back" style="margin-top: 32px">
           <a href="${BASE}#projects">← Back to the hub</a> ·

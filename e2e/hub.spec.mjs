@@ -20,6 +20,25 @@ test('the day map places every tool and opens one', async ({ page }) => {
   await expect(dialog.getByRole('heading', { level: 3, name: 'SokeriJet' })).toBeVisible();
 });
 
+test('the mobile menu reaches the sections and closes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+
+  const button = page.locator('.nav__menu');
+  await expect(button).toBeVisible();
+  await expect(button).toHaveAttribute('aria-label', 'Open sections');
+  await expect(page.locator('.nav__links')).toBeHidden();
+
+  await button.click();
+  const panel = page.locator('#nav-mobile');
+  await expect(panel).toBeVisible();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+
+  await panel.getByRole('link', { name: 'Tools', exact: true }).click();
+  await expect(panel).toBeHidden();
+  await expect(page).toHaveURL(/#projects$/);
+});
+
 test('a filter and a search narrow the grid and stay in the URL', async ({ page }) => {
   await page.goto('./');
   const cards = page.locator('.projects__grid .card');
