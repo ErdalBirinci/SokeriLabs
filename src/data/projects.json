@@ -205,7 +205,7 @@
     "index": "05",
     "name": "SokeriReport",
     "discipline": "Summarise",
-    "platform": "Runs in the browser · no install",
+          "platform": "Installable PWA · works offline",
     "tagline": "A glycemic summary before your appointment.",
     "safety": "Lays out data you imported. The clinical interpretation stays with you and your clinician; the page does not diagnose or recommend treatment.",
     "description": "Drop in a LibreView, Dexcom Clarity or Nightscout export — CSV, JSON, or a PDF with a readings table — and get a one-page A4 report in about ten seconds: time in range, variability, GMI, the dawn phenomenon and your most frequent low hours.",
@@ -225,7 +225,7 @@
     "repo": "https://github.com/ErdalBirinci/SokeriReport",
     "tryLink": "https://erdalbirinci.github.io/SokeriReport/",
     "docsLink": "https://github.com/ErdalBirinci/SokeriReport#readme",
-    "storage": "Memory, cleared with the tab",
+          "storage": "IndexedDB, with display preferences in localStorage",
     "leavesDevice": "No",
     "licence": "MIT",
     "moment": {
@@ -491,7 +491,7 @@
     "repo": "https://github.com/ErdalBirinci/SokeriTune",
     "tryLink": "https://erdalbirinci.github.io/SokeriTune/",
     "docsLink": "https://github.com/ErdalBirinci/SokeriTune#how-the-simulation-works",
-    "storage": "Memory, with settings in localStorage",
+          "storage": "Memory, cleared with the tab",
     "leavesDevice": "No",
     "licence": "MIT",
     "moment": {
