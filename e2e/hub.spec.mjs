@@ -145,3 +145,48 @@ test('an offline visit says the copy may be old', async ({ page, context }) => {
   await context.setOffline(false);
   await expect(page.locator('.offline')).toHaveCount(0);
 });
+
+test('four starting paths sit between the finder and the grid', async ({ page }) => {
+  await page.goto('./');
+
+  const paths = page.locator('.path');
+  await expect(paths).toHaveCount(4);
+  for (const path of await paths.all()) {
+    await expect(path.locator('.path__step')).toHaveCount(3);
+  }
+
+  const first = paths.first();
+  await expect(first.getByRole('heading', { level: 3 })).toHaveText('Newly diagnosed');
+  await expect(first.getByRole('link', { name: /SokeriQuest/ })).toHaveAttribute(
+    'href',
+    'https://erdalbirinci.github.io/SokeriQuest/',
+  );
+  await expect(page.locator('.paths__note')).toContainText('not medical advice');
+
+  const finder = await page.locator('#finder').boundingBox();
+  const section = await page.locator('#paths').boundingBox();
+  const grid = await page.locator('#projects').boundingBox();
+  expect(finder.y).toBeLessThan(section.y);
+  expect(section.y).toBeLessThan(grid.y);
+});
+
+test('the device check answers from the browser, not the network', async ({ page }) => {
+  const requests = [];
+  page.on('request', (request) => requests.push(request.url()));
+
+  await page.goto('./');
+  const button = page.getByRole('button', { name: 'Check this device' });
+  await button.focus();
+  const before = requests.length;
+  await page.keyboard.press('Enter');
+
+  const results = page.locator('.device__item');
+  await expect(results).toHaveCount(6);
+  await expect(page.locator('.device__list')).toBeVisible();
+  await expect(results.filter({ hasText: 'SokeriPilot' })).toContainText('Limited');
+  await expect(page.locator('.device__button')).toHaveText('Check again');
+  await expect(page.locator('.device__output')).toHaveAttribute('aria-live', 'polite');
+
+  // The answer comes from the browser: the click adds no request at all.
+  expect(requests.length).toBe(before);
+});

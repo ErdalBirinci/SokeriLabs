@@ -5,7 +5,7 @@ export default function Closing() {
   const mit = projects.filter((project) => project.licence === 'MIT').length
 
   return (
-    <section className="closing" id="contact" data-num="06">
+    <section className="closing" id="contact" data-num="07">
       <div className="shell">
         <div className="closing__panel reveal">
           <div className="closing__glow" aria-hidden="true" />

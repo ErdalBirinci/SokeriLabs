@@ -23,7 +23,7 @@ const principles = [
 
 export default function Approach() {
   return (
-    <section className="section approach" id="approach" data-num="05">
+    <section className="section approach" id="approach" data-num="06">
       <div className="shell">
         <div className="approach__head">
           <p className="eyebrow reveal">
