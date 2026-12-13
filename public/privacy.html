@@ -6,7 +6,7 @@
     <title>Privacy, legal and accessibility — Sokeri Labs</title>
     <meta
       name="description"
-      content="How this site handles data: no cookies, no analytics, self-hosted fonts, hosting logs, your rights under the GDPR, and the accessibility and medical-device position of the tools."
+      content="How this site handles data: no cookies, a cookieless visit counter, self-hosted fonts, hosting logs, your rights under the GDPR, and the accessibility and medical-device position of the tools."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F7F6F2" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Privacy, legal and accessibility — Sokeri Labs" />
     <meta
       property="og:description"
-      content="No cookies, no analytics, self-hosted fonts, hosting logs, GDPR and non-EU rights, retention, security reporting and the medical-device position of the tools."
+      content="No cookies, a cookieless visit counter, self-hosted fonts, hosting logs, GDPR and non-EU rights, retention, security reporting and the medical-device position of the tools."
     />
     <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
     <link
@@ -214,10 +214,10 @@
           This page explains what happens to your data when you open this site, what it deliberately does
           not do, and where the tools stand under European rules.
         </p>
-        <p class="updated">Last updated: 6 December 2026 · Applies to this website only.</p>
+        <p class="updated">Last updated: 14 December 2026 · Applies to this website only.</p>
 
         <div class="summary">
-          <p><strong>In one paragraph:</strong> this site sets no cookies, runs no analytics or advertising, and loads nothing from third parties. The only data involved is the technical log kept by the hosting provider, and two browser preferences: the light/dark switch and the card density. The tools run on your own device; nothing you enter in them reaches this site.</p>
+          <p><strong>In one paragraph:</strong> this site sets no cookies and runs no advertising or tracking. It counts page views with GoatCounter, a small cookieless counter: no identifiers, no profile, only separate daily tables of which page, which referrer, browser, system, country, language and screen width. Everything else is kept here: the technical log of the hosting provider and two browser preferences, the light/dark switch and the card density. The tools run on your own device; nothing you enter in them reaches this site.</p>
         </div>
 
         <h2>1. Who is responsible</h2>
@@ -240,14 +240,16 @@
         <h2>2. What this site does not do</h2>
         <ul>
           <li>No cookies are set — not for statistics, not for preferences server-side, not for anything else.</li>
-          <li>No analytics, tag manager, heat-map, A/B testing or advertising script is loaded.</li>
+          <li>No tag manager, heat-map, A/B testing or advertising script is loaded.</li>
+          <li>No profile of a visitor is built. Visits are counted by GoatCounter, described in section 3: no cookies, no identifiers, aggregate numbers only.</li>
           <li>No tracking pixels, social plug-ins, embedded videos or comment systems.</li>
           <li>No user accounts, newsletters, contact forms or uploads.</li>
           <li>No profiling and no automated decision-making.</li>
         </ul>
         <p class="note">
-          Because nothing optional is stored and nothing is tracked, there is no consent banner. A banner
-          would be asking permission for processing that does not happen.
+          Because nothing is stored on your device and no identifier is used, there is no consent banner. A
+          banner exists to ask permission for writing to or reading from your device; the counter does
+          neither.
         </p>
 
         <h2>3. What is processed when you open the page</h2>
@@ -275,6 +277,11 @@
               <td>Remembering whether the tool cards show their full description</td>
               <td>The same basis: it only stores the presentation you chose</td>
             </tr>
+            <tr>
+              <td>One page view sent to GoatCounter: page path, referrer, browser and system strings, country derived from the IP address, language and screen width</td>
+              <td>Knowing which pages are read, so a page is fixed where it is actually used</td>
+              <td>Art. 6(1)(f) GDPR — legitimate interest in anonymous usage measurement; no consent under Art. 5(3) ePrivacy Directive, because nothing is stored on or read from your device</td>
+            </tr>
           </tbody>
         </table>
         <p class="note">
@@ -301,15 +308,22 @@
           Retention of those logs is set by GitHub, not by this site.
         </p>
         <p>
-          Fonts, images, styles and scripts are served from this same domain. No font CDN, no content
-          delivery network and no third-party request is involved, so no other company receives your IP
-          address when you read this page.
+          Fonts, images and styles are served from this same domain: there is no font CDN and no content
+          delivery network. One request leaves this site — the counter script at <code>gc.zgo.at</code> and
+          the page view it sends to GoatCounter, a service operated by Martin Tournoij in the European
+          Union. GoatCounter receives the page path, the referrer, your browser and system strings, a
+          country derived from your IP address, your language and your screen width. It stores no IP
+          address, no user agent and no cookie, and keeps each of those facts in its own table, so they
+          cannot be recombined into a visit or a person. Its own notice is at
+          <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noreferrer">goatcounter.com/privacy</a>.
         </p>
         <p>
           <strong>Retention.</strong> The publisher keeps no copy of those logs and has no ability to search
           them; they exist only inside the hosting provider's infrastructure and are deleted on GitHub's
-          schedule, which the publisher does not set. The two browser preferences stay until you clear them,
-          and there is no other store on the server side at all.
+          schedule, which the publisher does not set. The two browser preferences stay until you clear them.
+          The counter keeps daily aggregate counts and nothing that identifies a visitor; a visitor is
+          counted with a hash held in memory for at most eight hours and then discarded. A request that
+          sends Do Not Track is not counted at all.
         </p>
 
         <h2>5. The tools</h2>
@@ -442,8 +456,8 @@
             recommendations.
           </li>
           <li>
-            <strong>ePrivacy Directive:</strong> no cookies and no tracking, so no consent is collected and
-            none is needed.
+            <strong>ePrivacy Directive:</strong> no cookies and no identifier stored on or read from your
+            device, so no consent is collected and none is needed.
           </li>
         </ul>
 
@@ -458,8 +472,9 @@
 
         <h2>12. Changes to this notice</h2>
         <p>
-          If the site starts doing something new — a contact form, a newsletter, a statistics tool — this
-          page will say so before that feature goes live, and the date at the top will change. The current
+          If the site starts doing something new — a contact form, a newsletter, another statistics tool —
+          this page will say so before that feature goes live, and the date at the top will change. The
+          cookieless visit counter described in section 3 was added on 14 December 2026. The current
           version is the one you are reading.
         </p>
 

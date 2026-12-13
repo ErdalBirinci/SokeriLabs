@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # The traffic page is built from a snapshot, so it needs a fresh one even when
+  # no code changed.
+  schedule:
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +30,9 @@ jobs:
   build:
     needs: checks
     runs-on: ubuntu-latest
+    env:
+      GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+      GOATCOUNTER_CODE: ${{ secrets.GOATCOUNTER_CODE }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -33,6 +40,14 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+
+      # The traffic page is rendered from public/traffic.json. The API token is
+      # a repository secret because a token in a public page is a token for
+      # everyone; without it the page keeps the last snapshot.
+      - name: Fetch the traffic snapshot
+        if: env.GOATCOUNTER_TOKEN != ''
+        run: node scripts/fetch-traffic.mjs
+
       - run: npm run build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

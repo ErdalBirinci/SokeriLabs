@@ -39,7 +39,7 @@ SokeriQuest replays a day in three dimensions, so patterns are easier to see tha
 SokeriID turns the lock screen you already have into an emergency medical notice, and writes the same record to an offline NFC tag.
 
 How we build
-No accounts. No servers. No analytics, no third-party requests, nothing uploaded. Each tool runs on your device and keeps its data there; if a tool can send anything anywhere, it says so plainly and only after you configure it. Every project is MIT-licensed and public on GitHub.
+No accounts. No servers behind the tools. Nothing uploaded. Each tool runs on your device and keeps its data there; if a tool can send anything anywhere, it says so plainly and only after you configure it. The site counts page views with a cookieless counter that stores no identifier. Every project is MIT-licensed and public on GitHub.
 
 The tools are personal and educational. None is a certified medical device — no CE mark, no UKCA mark, no FDA clearance — and nothing here is medical advice. Four of them return dosing-related estimates, and each says so.
 

@@ -5,9 +5,11 @@
  * one static page per tool from the same projects.json, plus an index, a
  * sitemap and the ItemList that names every tool.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
+import { analytics, analyticsTag, hasAnalytics } from './analytics.mjs'
 import { changelogPage } from './changelog-page.mjs'
+import { trafficPage } from './traffic-page.mjs'
 import { toolCount, toolCountWord, toolCountWordCapitalized } from './tool-count.mjs'
 
 const DIST = 'dist'
@@ -22,6 +24,11 @@ const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tool
 const limits = JSON.parse(await readFile('src/data/limits.json', 'utf8'))
 // Optional: written by the weekly live check, absent until it has run once.
 const live = await readFile('public/live.json', 'utf8')
+  .then((text) => JSON.parse(text))
+  .catch(() => null)
+// Optional: written by the traffic fetch before the build, empty until the
+// counter has been connected.
+const traffic = await readFile('public/traffic.json', 'utf8')
   .then((text) => JSON.parse(text))
   .catch(() => null)
 const hub = await readFile(join(DIST, 'index.html'), 'utf8')
@@ -466,4 +473,32 @@ if (!hub.includes('application/ld+json')) {
   )
 }
 
-console.log(`Wrote ${projects.length} tool pages, the limits page, the tools index, the changelog, sitemap.xml and the ItemList.`)
+// The dashboard lives at /traffic/ with no link from the site, no sitemap entry
+// and a robots.txt line, so the numbers stay with the publisher.
+await write(join(DIST, 'traffic', 'index.html'), trafficPage({ traffic, analytics }))
+
+// Every page counts itself, and the tag is added in one place: a page written
+// by a template and a page copied straight from public/ both get it, once.
+const tag = analyticsTag()
+
+async function addAnalytics(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) {
+      await addAnalytics(path)
+      continue
+    }
+    if (!entry.name.endsWith('.html')) continue
+    // The traffic page is the one page that does not count itself.
+    if (/[\\/]traffic[\\/]index\.html$/.test(path)) continue
+    const html = await readFile(path, 'utf8')
+    if (hasAnalytics(html) || !html.includes('</head>')) continue
+    await writeFile(path, html.replace('</head>', `    ${tag}\n  </head>`))
+  }
+}
+
+await addAnalytics(DIST)
+
+console.log(
+  `Wrote ${projects.length} tool pages, the limits page, the tools index, the changelog, the traffic page, sitemap.xml and the ItemList, and gave every page the counter.`,
+)

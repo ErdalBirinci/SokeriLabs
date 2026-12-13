@@ -1,0 +1,7 @@
+{
+  "provider": "GoatCounter",
+  "site": "sokerilabs",
+  "dashboard": "https://sokerilabs.goatcounter.com",
+  "script": "https://gc.zgo.at/count.js",
+  "note": "One row per page view, counted by GoatCounter: no cookies, no identifiers, aggregate numbers only. The site code is public because the script needs it; the API token is not."
+}

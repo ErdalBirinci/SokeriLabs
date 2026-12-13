@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /SokeriLabs/traffic/
 
 Sitemap: https://erdalbirinci.github.io/SokeriLabs/sitemap.xml
