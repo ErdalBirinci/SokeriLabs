@@ -69,11 +69,17 @@ async function ask(url) {
   return last
 }
 
-// A build on Windows writes CRLF where the Linux runner writes LF, so a text
-// file that is identical apart from its line endings is not a broken publish.
-// Binary files are compared byte for byte.
+// A build on Windows writes CRLF where the Linux runner writes LF, and its
+// service worker names the cache after a hash of that output. A text file that
+// is identical apart from its line endings and that cache name is not a broken
+// publish, so both are normalised before the comparison. Binary files are
+// compared byte for byte.
 const isText = (bytes) => !bytes.includes(0)
-const asText = (bytes) => new TextDecoder().decode(bytes).replace(/\r\n/g, '\n')
+const asText = (bytes) =>
+  new TextDecoder()
+    .decode(bytes)
+    .replace(/\r/g, '')
+    .replace(/sokeri-labs-[0-9a-f]{12}/g, 'sokeri-labs-<build>')
 
 const files = (await listFiles(DIST)).sort()
 const failures = []
