@@ -3,5 +3,6 @@
   "site": "sokerilabs",
   "dashboard": "https://sokerilabs.goatcounter.com",
   "script": "https://gc.zgo.at/count.js",
-  "note": "One row per page view, counted by GoatCounter: no cookies, no identifiers, aggregate numbers only. The site code is public because the script needs it; the API token is not."
+  "enabled": false,
+  "note": "Set enabled to true only after the sokerilabs site exists at goatcounter.com: until then the count request would answer 400 and the privacy notice would claim a counter that is not there. The site code is public because the script needs it; the API token never is."
 }

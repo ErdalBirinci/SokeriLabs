@@ -7,7 +7,7 @@
  */
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { analytics, analyticsTag, hasAnalytics } from './analytics.mjs'
+import { analytics, analyticsLoader, hasAnalytics } from './analytics.mjs'
 import { changelogPage } from './changelog-page.mjs'
 import { trafficPage } from './traffic-page.mjs'
 import { toolCount, toolCountWord, toolCountWordCapitalized } from './tool-count.mjs'
@@ -477,9 +477,9 @@ if (!hub.includes('application/ld+json')) {
 // and a robots.txt line, so the numbers stay with the publisher.
 await write(join(DIST, 'traffic', 'index.html'), trafficPage({ traffic, analytics }))
 
-// Every page counts itself, and the tag is added in one place: a page written
+// Every page counts itself, and the guard is added in one place: a page written
 // by a template and a page copied straight from public/ both get it, once.
-const tag = analyticsTag()
+const tag = analyticsLoader()
 
 async function addAnalytics(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -493,6 +493,8 @@ async function addAnalytics(dir) {
     if (/[\\/]traffic[\\/]index\.html$/.test(path)) continue
     const html = await readFile(path, 'utf8')
     if (hasAnalytics(html) || !html.includes('</head>')) continue
+    // The count request is made by the guard's own script, so it must stay
+    // outside the HTML that a browser parses as markup.
     await writeFile(path, html.replace('</head>', `    ${tag}\n  </head>`))
   }
 }
