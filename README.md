@@ -279,6 +279,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run check:live` | Asks each published tool address for an answer and writes `public/live.json` when an answer differs; the weekly workflow commits it |
 | `npm run check:family` | Verifies every installable, offline, licence, storage and platform claim in `projects.json` against the manifest, service worker, licence file and README each tool publishes |
 | `npm run check:pages` | Proves the fifteen generated pages, the tools index, the changelog, the sitemap, the ItemList, the share cards and the live-check rows exist and match the data |
+| `npm run check:publish` | Reads every published file back from the live site and fails when one is missing, empty or a different size from the build; `deploy.yml` runs it after publishing and publishes again when it fails |
 | `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
 | `npm run check:screenshots` | Fails when the README images no longer match the build they came from |
@@ -308,8 +309,12 @@ budget, page or accessibility check therefore stops the release:
 2. `actions/checkout` and `actions/setup-node` (Node 24, npm cache)
 3. `npm ci`
 4. `npm run build`
-5. `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`)
+5. `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`), and a second copy of `dist/`
+   as the `site` artifact
 6. `actions/deploy-pages` into the `github-pages` environment
+7. `npm run check:publish` against the live address: every file the build produced must answer with
+   the same number of bytes. GitHub Pages has stored an intact artifact as 0-byte files before, so a
+   mismatched publish is deployed again (up to three times), and the run fails if it is still broken.
 
 `.github/workflows/checks.yml` runs on every pull request, when the deploy workflow calls it, and on
 manual dispatch:
