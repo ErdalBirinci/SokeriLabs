@@ -118,7 +118,7 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
           <div>
             <p className="eyebrow reveal">
               <span className="eyebrow__dot" aria-hidden="true" />
-              03 — The tools
+              04 — The tools
             </p>
             <h2 className="h2 reveal">
               {projects.length} small tools, each owning

@@ -28,7 +28,7 @@ export default function Approach() {
         <div className="approach__head">
           <p className="eyebrow reveal">
             <span className="eyebrow__dot" aria-hidden="true" />
-            05 — The principles
+            06 — The principles
           </p>
           <h2 className="h2 reveal">
             Five habits behind

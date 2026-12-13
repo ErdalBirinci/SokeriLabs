@@ -22,6 +22,7 @@ const pages = [
   './clinic/one-pager.html',
   './tools/',
   './changelog/',
+  './limits.html',
   ...projects.map((project) => `./tools/${project.id}/`),
 ];
 

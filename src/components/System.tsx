@@ -25,7 +25,7 @@ export default function System() {
           <div>
             <p className="eyebrow reveal">
               <span className="eyebrow__dot" aria-hidden="true" />
-              04 — The shared spine
+              05 — The shared spine
             </p>
             <h2 className="h2 reveal">
               {projects.length} tools.

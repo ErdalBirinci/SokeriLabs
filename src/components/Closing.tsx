@@ -11,7 +11,7 @@ export default function Closing() {
           <div className="closing__glow" aria-hidden="true" />
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow__dot" aria-hidden="true" />
-            06 — Contact
+            07 — Contact
           </p>
 
           <h2 className="closing__title">

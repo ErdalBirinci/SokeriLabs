@@ -6,9 +6,11 @@ import { useTheme } from '../lib/useTheme'
 const links = [
   { href: '#mission', label: 'The idea' },
   { href: '#finder', label: 'Find yours' },
+  { href: '#paths', label: 'Paths' },
   { href: '#projects', label: 'Tools' },
   { href: '#system', label: 'Privacy' },
-  { href: '#approach', label: 'Principles' },
+  { href: '#approach', label: 'Principles' }, 
+  { href: '#contact', label: 'Contact' },
 ]
 
 export default function Nav() {
@@ -17,15 +19,41 @@ export default function Nav() {
   const [active, setActive] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const mobilePanel = useRef<HTMLElement>(null)
   const { theme, toggle } = useTheme()
 
   useEffect(() => {
     if (!menuOpen) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
+    const panel = mobilePanel.current
+    if (!panel) return
+    const items = Array.from(panel.querySelectorAll<HTMLElement>('a'))
+    items[0]?.focus()
+
+    const closeWithFocus = () => {
       setMenuOpen(false)
-      menuButton.current?.focus()
+      window.requestAnimationFrame(() => menuButton.current?.focus())
     }
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        closeWithFocus()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const focusables = [menuButton.current, ...items].filter(Boolean) as HTMLElement[]
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (!first || !last) return
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [menuOpen])
@@ -140,7 +168,26 @@ export default function Nav() {
         </div>
       </div>
 
-      <nav id="nav-mobile" className="nav__mobile" aria-label="Sections" hidden={!menuOpen}>
+      {menuOpen ? (
+        <button
+          type="button"
+          className="nav__scrim"
+          tabIndex={-1}
+          aria-label="Close sections"
+          onClick={() => {
+            setMenuOpen(false)
+            menuButton.current?.focus()
+          }}
+        />
+      ) : null}
+
+      <nav
+        ref={mobilePanel}
+        id="nav-mobile"
+        className="nav__mobile"
+        aria-label="Sections"
+        hidden={!menuOpen}
+      >
         {links.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
             {link.label}

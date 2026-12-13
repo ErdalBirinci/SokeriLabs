@@ -24,6 +24,7 @@ const live = await readFile('public/live.json', 'utf8')
   .then((text) => JSON.parse(text))
   .catch(() => null)
 const hub = await readFile(join(DIST, 'index.html'), 'utf8')
+const themeScript = `<script>(function(){try{var stored=localStorage.getItem('sokeri-theme');var dark=stored?stored==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(dark)document.documentElement.dataset.theme='dark'}catch(error){}})();</script>`
 
 // Vite renames the stylesheet on every build, so the generated pages borrow the
 // exact link the hub was given instead of guessing a hashed name.
@@ -138,7 +139,10 @@ function page(project) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(project.name)} — ${escapeHtml(project.discipline)} · Sokeri Labs</title>
     <meta name="description" content="${escapeHtml(truncate(`${project.tagline} ${project.platform}. ${project.description}`, 190))}" />
-    <meta name="theme-color" content="#F6F2EA" />
+    <meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    ${themeScript}
     <link rel="canonical" href="${url}" />
     <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="${cssHref}" />
@@ -186,6 +190,7 @@ function page(project) {
           <a class="btn btn--ghost" href="${project.repo}" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
 
+        <h2 class="tp__h2">Screens</h2>
         <div class="tp__gallery">
 ${shots}
         </div>
@@ -206,6 +211,7 @@ ${data}
           </dl>
         </div>
 
+        <h2 class="tp__h2">More tools</h2>
         <nav class="tp__more" aria-label="More tools">
           <div class="tp__more-group">
             <span class="tp__more-label">Related tools</span>
@@ -224,6 +230,11 @@ ${relatedLinks}
           <a href="${BASE}disclaimer.html">Disclaimer and limits</a>
         </p>
     </main>
+
+    <div class="tp__dock">
+      <a class="btn btn--primary" href="${project.tryLink}" target="_blank" rel="noreferrer">Try ${escapeHtml(project.name)} <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost" href="${BASE}">All tools</a>
+    </div>
 
     <footer class="tp__foot">
         <p>
@@ -258,6 +269,8 @@ function limitsPage() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>What these tools cannot do — Sokeri Labs</title>
     <meta name="description" content="One honest limit for each of the fifteen Sokeri tools: what it does not do, where its data stays and its device status." />
+    <meta name="color-scheme" content="light dark" />
+    ${themeScript}
     <link rel="canonical" href="${SITE}${BASE}limits.html" />
     <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="${cssHref}" />

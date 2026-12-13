@@ -11,6 +11,7 @@ import Closing from './components/Closing'
 import Footer from './components/Footer'
 import ProjectModal from './components/ProjectModal'
 import OfflineNotice from './components/OfflineNotice'
+import BackToTop from './components/BackToTop'
 import { projectById, projects } from './data/projects'
 import { useVersions } from './lib/versions'
 
@@ -97,7 +98,7 @@ export default function App() {
       <Nav />
       <OfflineNotice />
       <main id="main">
-        <Hero onSelect={select} />
+        <Hero onSelect={select} onOpen={openTool} />
         <Mission />
         <ToolFinder onOpen={openTool} />
         <Paths />
@@ -107,6 +108,7 @@ export default function App() {
         <Closing />
       </main>
       <Footer />
+      <BackToTop />
       <ProjectModal project={projectById(activeId) ?? null} onClose={closeTool} />
     </div>
   )
