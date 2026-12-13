@@ -281,7 +281,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run check:family` | Verifies every installable, offline, licence, storage and platform claim in `projects.json` against the manifest, service worker, licence file and README each tool publishes |
 | `npm run check:pages` | Proves the fifteen generated pages, the tools index, the changelog, the sitemap, the ItemList, the share cards and the live-check rows exist and match the data |
 | `npm run check:publish` | Reads every published file back from the live site and fails when one is missing, empty or a different size from the build; `deploy.yml` runs it after publishing and publishes again when it fails |
-| `npm run traffic` | Reads the GoatCounter API with `GOATCOUNTER_TOKEN` and rewrites `public/traffic.json`, which `/traffic` is rendered from. Without a token it leaves the last snapshot in place |
+| `npm run traffic` | Reads the GoatCounter API with `GOATCOUNTER_TOKEN` and rewrites `public/traffic.json`, which `/traffic` is rendered from: today, this hour, the last 24 hours and the 28-day tables. Without a token, or while the counter is switched off, it leaves the last snapshot in place |
 | `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
 | `npm run check:screenshots` | Fails when the README images no longer match the build they came from |
