@@ -218,20 +218,26 @@ test('the tool modal shows its version and live check', async ({ page }) => {
   await expect(line).toContainText(/reachable, checked/);
 });
 
-test('the tool modal says when version and live data are missing', async ({ page }) => {
-  // A service worker answers with its own cache before page.route sees the
-  // request, so this test runs without one; otherwise it reads the real file.
-  await page.route('**/sw.js', (route) => route.abort());
-  await page.route('**/versions.json', (route) => route.fulfill({ json: { tools: {} } }));
-  await page.route('**/live.json', (route) =>
-    route.fulfill({
-      json: { checked: '2026-12-10', tools: { sokerijet: { reachable: false, status: 0 } } },
-    }),
-  );
+// A service worker answers from its own cache before page.route sees the
+// request, and it claims the page while the page is still loading. Aborting
+// sw.js only stops the registration, not a worker that has already claimed the
+// page, so whether these mocks win was a matter of timing. Blocking the worker
+// for this test removes the race.
+test.describe('with the service worker blocked', () => {
+  test.use({ serviceWorkers: 'block' });
 
-  await page.goto('./?tool=sokerijet');
+  test('the tool modal says when version and live data are missing', async ({ page }) => {
+    await page.route('**/versions.json', (route) => route.fulfill({ json: { tools: {} } }));
+    await page.route('**/live.json', (route) =>
+      route.fulfill({
+        json: { checked: '2026-12-10', tools: { sokerijet: { reachable: false, status: 0 } } },
+      }),
+    );
 
-  await expect(page.locator('.modal__health')).toHaveText(
-    'Version not published · no answer on 10 Dec 2026',
-  );
+    await page.goto('./?tool=sokerijet');
+
+    await expect(page.locator('.modal__health')).toHaveText(
+      'Version not published · no answer on 10 Dec 2026',
+    );
+  });
 });
