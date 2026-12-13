@@ -319,6 +319,13 @@ budget, page or accessibility check therefore stops the release:
    the same number of bytes. GitHub Pages has stored an intact artifact as 0-byte files before, so a
    mismatched publish is deployed again (up to three times), and the run fails if it is still broken.
 
+A published page is not the end of a deploy: GitHub Pages lets a browser keep the HTML for ten minutes,
+and every build renames the hashed bundle. A visitor who reloads inside that window gets the old HTML
+and asks for a file the new deploy has removed, which is a blank page and no error. The hub therefore
+reloads itself once with a fresh address when its bundle does not run (`index.html` holds the guard,
+`src/main.tsx` clears the flag so a real outage cannot loop), and `e2e/boot.spec.mjs` keeps that path
+working.
+
 `.github/workflows/checks.yml` runs on every pull request, when the deploy workflow calls it, and on
 manual dispatch:
 

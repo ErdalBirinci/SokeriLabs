@@ -32,6 +32,38 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // A deploy renames the hashed bundle, and the hosting provider lets a
+      // browser keep this HTML for ten minutes. A visitor who reloads inside
+      // that window gets the old HTML, asks for a bundle the new deploy has
+      // removed, and sees a blank page with no error to report. One reload with
+      // a fresh URL fixes that; the session flag stops a loop when the file is
+      // really gone. src/main.tsx clears the flag once the page has started.
+      (function () {
+        function reloadOnce() {
+          try {
+            if (sessionStorage.getItem('sokeri-boot')) return
+            sessionStorage.setItem('sokeri-boot', '1')
+          } catch (error) {
+            return
+          }
+          location.replace(location.pathname + '?boot=' + Date.now())
+        }
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var target = event.target
+            if (target && target.tagName === 'SCRIPT') reloadOnce()
+          },
+          true
+        )
+
+        setTimeout(function () {
+          if (!window.__sokeriStarted) reloadOnce()
+        }, 8000)
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
