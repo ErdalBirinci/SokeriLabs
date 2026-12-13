@@ -3,6 +3,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { toolCount, toolCountWord, toolCountWordCapitalized } from './scripts/tool-count.mjs'
 
 const SW_PLACEHOLDER = '__BUILD_HASH__'
 
@@ -56,11 +57,28 @@ function serviceWorkerCacheVersion(): Plugin {
   }
 }
 
+// The tool count is written once in projects.json. The HTML tokens keep the
+// title and the share card in step with it, in dev and in the build.
+function toolCountTokens(): Plugin {
+  return {
+    name: 'tool-count-tokens',
+    transformIndexHtml(html) {
+      return html
+        .split('__TOOL_COUNT__')
+        .join(String(toolCount))
+        .split('__TOOL_COUNT_WORD_CAPITALIZED__')
+        .join(toolCountWordCapitalized)
+        .split('__TOOL_COUNT_WORD__')
+        .join(toolCountWord)
+    },
+  }
+}
+
 // GitHub Pages serves this project from /SokeriLabs/, so the built asset URLs need
 // that prefix. The dev server stays at the root.
 export default defineConfig(({ mode }) => ({
   base: mode === 'production' ? '/SokeriLabs/' : '/',
-  plugins: [react(), serviceWorkerCacheVersion()],
+  plugins: [react(), toolCountTokens(), serviceWorkerCacheVersion()],
   server: {
     host: '127.0.0.1',
     port: 5173,
