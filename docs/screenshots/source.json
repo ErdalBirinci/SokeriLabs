@@ -1,5 +1,5 @@
 {
-  "sourceSha": "6163a7e76b8c59611bc663311cd0f0bdbf552d32c5305dcd7aeb3673ba306fe6",
+  "sourceSha": "ef7ea6573531fcf38be4b3822c8d318b1676a3bac3607d8c59a50735ca0dc725",
   "images": {
     "finder.png": "c772481837084d46c29a049a3a6e7acd0411a522e712471647ae6d5ab55b64e1",
     "hero.png": "5d80af44576eb4fc383a2e43041a9a3438d67cef0fd6121235efd9e185c7de26",
@@ -7,6 +7,6 @@
     "modal.png": "453c886243b956435f5166c46b04dbfe15b5ed487eec0dc7b5cfad26b8c0339c",
     "needs.png": "232d61cfc99bdd12da32d69c1d6537e4f8d8076e4bb338ceedc82dc5dc367f7a",
     "privacy.png": "465bed87962e6f7b8629a4b077a9a443842af55db69272da584ae62eaf29d29c",
-    "projects.png": "2530d1924ebde4dfa5720cad437cce3680d3bf5d0f1539a8967485dec5e69899"
+    "projects.png": "fa3d1b1c4d82376ccc8477a3735a78dab212e2715182060a143d19b67ef31227"
   }
 }
