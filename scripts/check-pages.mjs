@@ -188,6 +188,22 @@ if (!(await exists(limitsFile))) {
 }
 if (!sitemap.includes(`${SITE}/limits.html`)) failures.push('sitemap.xml does not list the limits page')
 
+// The traffic page is for the publisher alone. A sitemap entry, an indexable
+// page or a dropped robots line would publish the numbers by accident, so each
+// of those is checked rather than remembered.
+const traffic = join(DIST, 'traffic', 'index.html')
+if (!(await exists(traffic))) {
+  failures.push('dist/traffic/index.html is missing')
+} else {
+  const page = await readFile(traffic, 'utf8')
+  if (!page.includes('content="noindex, nofollow, noarchive"')) {
+    failures.push('the traffic page does not ask search engines to stay out')
+  }
+}
+if (sitemap.includes('/traffic/')) failures.push('sitemap.xml lists the traffic page, which is meant to stay unlisted')
+const robots = await readFile(join(DIST, 'robots.txt'), 'utf8').catch(() => '')
+if (!robots.includes('Disallow: /SokeriLabs/traffic/')) failures.push('robots.txt does not disallow the traffic page')
+
 for (const project of projects) {
   if (!(project.id in versions)) failures.push(`versions.json has no entry for ${project.id}`)
 }

@@ -9,7 +9,7 @@ const points = [
   },
   {
     title: 'No servers of mine',
-    body: 'No analytics, no ads, no backend to breach. When a tool reaches the network it is to your sensor provider, your own Nightscout — or, in SokeriPeer, the other browser you paired with.',
+    body: 'No ads and no backend of mine to breach. The hub counts page views without cookies or identifiers; the tools talk to nothing. When a tool reaches the network it is to your sensor provider, your own Nightscout — or, in SokeriPeer, the other browser you paired with.',
   },
   {
     title: 'It says what it is not',

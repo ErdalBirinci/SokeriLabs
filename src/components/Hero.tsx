@@ -37,8 +37,7 @@ export default function Hero({ onSelect, onOpen }: Props) {
           <p className="hero__lede">
             {projects.length} small, explainable tools for the decisions type 1 diabetes makes you repeat
             every day: behind the wheel, on a flight, three hours after dinner, at 3 a.m. on a sick day.
-            No accounts, no analytics, nothing uploaded — not one of them has a server of its own to
-            upload to.
+            No accounts, nothing uploaded — not one of them has a server of its own to upload to.
           </p>
 
           <div className="hero__actions">

@@ -42,8 +42,11 @@ Anyone with repository admin can keep the sites alive.
   fails when that wording drifts.
 - `npm run check:family` compares the hub's claims with what each repository actually publishes. A
   claim that cannot be verified should be removed, not softened.
-- Nothing collects data. Adding analytics, a form or an account would invalidate the privacy notice,
-  the "no consent banner" position and the trust the tools are built on.
+- The only measurement is GoatCounter, chosen for what it refuses to store: no cookie, no IP address,
+  no user agent, no row that can be joined to another. Adding a second tracker, a form or an account
+  would invalidate the privacy notice and the "no consent banner" position the tools are built on.
+  `src/data/analytics.json` is the single place the counter is configured, and `/traffic` is the only
+  page that shows the numbers; it stays out of the sitemap, out of robots and out of every link.
 
 ## Drill
 

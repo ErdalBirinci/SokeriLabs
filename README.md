@@ -42,8 +42,9 @@ analytics and no backend.
 ## What this is
 
 A single-page site that introduces separate projects and lets a visitor work out which one to start
-with. It is deliberately not a product: there is no sign-up, no dashboard, no server, no database, no
-tracking and no build-time dependency on a third-party service.
+with. It is deliberately not a product: there is no sign-up, no dashboard, no server, no database and
+no profile of a visitor. The one measurement is a cookieless page counter, and the publisher's own
+dashboard for it is a hidden page built at deploy time.
 
 Everything the page states about the tools is a claim about the tools themselves — an Android Auto app
 that reads the CGM notification, a Manifest V3 extension, installable PWAs, a browser-only report
@@ -195,7 +196,7 @@ site with Playwright at 1280×800 and encoded with ffmpeg; click the still to pl
 | Styling | One hand-written `src/index.css` (~2.4k lines) | Design tokens, light and dark themes, no CSS framework |
 | Routing | One hub page, generated pages beside it | No client router: filters and the matcher keep state in the query string, and `scripts/build-pages.mjs` writes a plain-HTML page per tool |
 | Fonts | Self-hosted WOFF2 (`src/fonts`) | No font CDN, so no third-party request and no IP transfer |
-| Analytics | None | There is nothing to consent to |
+| Analytics | GoatCounter, cookieless | Page views without cookies or identifiers: separate daily tables that cannot be recombined, so there is no profile and nothing to consent to. The dashboard is built from its API at deploy time (`/traffic`) |
 
 Production bundle: ~215 kB of JavaScript (68 kB gzipped) and ~48 kB of CSS (10 kB gzipped). The
 three.js hero was removed with the 2026 redesign, so there is no second chunk to download; the generated
@@ -280,6 +281,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run check:family` | Verifies every installable, offline, licence, storage and platform claim in `projects.json` against the manifest, service worker, licence file and README each tool publishes |
 | `npm run check:pages` | Proves the fifteen generated pages, the tools index, the changelog, the sitemap, the ItemList, the share cards and the live-check rows exist and match the data |
 | `npm run check:publish` | Reads every published file back from the live site and fails when one is missing, empty or a different size from the build; `deploy.yml` runs it after publishing and publishes again when it fails |
+| `npm run traffic` | Reads the GoatCounter API with `GOATCOUNTER_TOKEN` and rewrites `public/traffic.json`, which `/traffic` is rendered from. Without a token it leaves the last snapshot in place |
 | `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
 | `npm run check:screenshots` | Fails when the README images no longer match the build they came from |
@@ -308,7 +310,8 @@ budget, page or accessibility check therefore stops the release:
    project data, compliance and README screenshots
 2. `actions/checkout` and `actions/setup-node` (Node 24, npm cache)
 3. `npm ci`
-4. `npm run build`
+4. `npm run traffic` when `GOATCOUNTER_TOKEN` is set, which refreshes `public/traffic.json`
+5. `npm run build`
 5. `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`), and a second copy of `dist/`
    as the `site` artifact
 6. `actions/deploy-pages` into the `github-pages` environment
@@ -435,9 +438,12 @@ Section headings, eyebrows and the principles list are inline in their component
 
 The site is built to make a consent banner unnecessary rather than to fake one:
 
-- No cookies, no analytics, no tag manager, no advertising, no social embeds, no tracking pixels.
-- No third-party requests at all. Fonts are self-hosted; images, scripts and styles come from the same
-  origin. There is no font CDN and no external widget.
+- No cookies, no tag manager, no advertising, no social embeds, no tracking pixels, no profile.
+- Visits are counted by [GoatCounter](https://www.goatcounter.com/), one script and one page-view
+  request. It sets no cookie, stores no IP address or user agent, and keeps each fact in its own daily
+  table, so no row can be linked to another. A visitor who sends Do Not Track is not counted.
+- Every other request stays on this origin. Fonts are self-hosted; images and styles come from the same
+  domain. There is no font CDN and no external widget.
 - The only stored value is `sokeri-theme` in `localStorage` (the light/dark choice), which is strictly
   functional and never leaves the browser.
 - Hosting is GitHub Pages, which keeps technical request logs as the hosting provider; that, the legal
@@ -461,7 +467,7 @@ The site is built to make a consent banner unnecessary rather than to fake one:
   a third-party site.
 
 <p align="center">
-  <img src="docs/screenshots/privacy.png" alt="The privacy, legal and accessibility notice: a summary card stating that the site sets no cookies and runs no analytics, followed by a numbered section on who is responsible." width="720">
+  <img src="docs/screenshots/privacy.png" alt="The privacy, legal and accessibility notice: a summary card stating that the site sets no cookies and counts visits with a cookieless counter, followed by a numbered section on who is responsible." width="720">
 </p>
 
 If you add a feature that touches personal data — a form, a newsletter, statistics — update

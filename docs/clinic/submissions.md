@@ -12,8 +12,8 @@ them. Nothing here is posted automatically.
 
 > I maintain a family of fifteen small type 1 tools that run entirely on the device: an Android Auto
 > cockpit that reads the CGM notification, a Web Bluetooth meter reader, a sick-day checker for
-> paediatric ketones, a time-zone basal planner, a CGM replay lab and others. No accounts, no analytics,
-> no backend; several read Nightscout if you point them at your own server. Each one states on its own
+> paediatric ketones, a time-zone basal planner, a CGM replay lab and others. No accounts, no
+> trackers, no backend; several read Nightscout if you point them at your own server. Each one states on its own
 > page what it is not — none is a certified medical device, and the four that produce dosing-related
 > estimates say so. MIT, source on GitHub: https://erdalbirinci.github.io/SokeriLabs/
 
