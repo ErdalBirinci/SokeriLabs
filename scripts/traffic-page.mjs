@@ -334,7 +334,8 @@ ${
       <p class="meta">Live numbers, including the last visitors: <a href="${escapeHtml(traffic.dashboard)}" target="_blank" rel="noreferrer">open the GoatCounter dashboard</a>.</p>`
     : `      <p class="meta">
         The counter is not connected yet. Once the site code and the API token are in place, the next
-        deploy writes this snapshot.
+        deploy writes this snapshot. The dashboard link appears here after the first snapshot, so this
+        page never points at an address that does not answer.
       </p>`
 }
 
@@ -392,7 +393,11 @@ ${rowsTable('Screen width in pixels, so a layout can be judged by real use', tra
 
     <footer>
       <p>
-        Source: <a href="${escapeHtml(traffic?.dashboard ?? analytics.dashboard)}" target="_blank" rel="noreferrer">${escapeHtml(traffic?.provider ?? analytics.provider)}</a>
+        Source: ${
+          connected
+            ? `<a href="${escapeHtml(traffic.dashboard)}" target="_blank" rel="noreferrer">${escapeHtml(traffic.provider)}</a>`
+            : escapeHtml(traffic?.provider ?? analytics.provider)
+        }
         · <a href="../privacy.html">Privacy</a>
         · <a href="../">Back to the hub</a>
       </p>
