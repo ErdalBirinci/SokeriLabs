@@ -3856,3 +3856,74 @@ nav.nav__mobile a[aria-current='page'] {
     display: none !important;
   }
 }
+
+/* ---------- a phone card stops at the tagline ---------- */
+
+.card__quick,
+.card__details {
+  display: none;
+}
+
+.card__more {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+@media (max-width: 680px) {
+  .card__body {
+    padding: 16px 18px 18px;
+  }
+  .card__media {
+    aspect-ratio: 16 / 9;
+  }
+  .card__head {
+    display: none;
+  }
+  .card__title {
+    margin-top: 0;
+  }
+  .card__quick {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .card__quick-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .card__details {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .card__details:hover {
+    color: var(--ink);
+  }
+  .card__more {
+    display: none;
+  }
+  .card__more.is-open {
+    display: flex;
+  }
+}
