@@ -3736,3 +3736,123 @@ input:focus-visible {
     text-align: left;
   }
 }
+
+/* ---------- third pass: menu layer, full strip, tool-page dock ---------- */
+
+.nav__scrim {
+  position: fixed;
+  inset: var(--nav-h) 0 0;
+  z-index: 55;
+  border: 0;
+  padding: 0;
+  background: rgba(18, 16, 13, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  cursor: default;
+}
+
+.nav__mobile:not([hidden]) {
+  z-index: 61;
+  max-height: calc(100vh - var(--nav-h));
+  overflow-y: auto;
+}
+
+nav.nav__mobile a[aria-current='page'] {
+  color: var(--accent);
+}
+
+.hero__strip-inner {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 10px 26px;
+  padding-block: 14px;
+  scrollbar-width: auto;
+}
+
+.hero__strip-inner::-webkit-scrollbar {
+  display: initial;
+  height: 6px;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-lg);
+  font-size: 18px;
+  line-height: 1;
+}
+.back-to-top:hover {
+  background: var(--accent-ink);
+}
+[data-theme='dark'] .back-to-top {
+  background: var(--accent);
+  color: #0d1512;
+}
+
+.modal__panel {
+  position: relative;
+}
+.modal__grid {
+  scrollbar-width: thin;
+}
+
+.tp__eyebrow {
+  margin-top: clamp(24px, 4vw, 44px);
+}
+
+.tp__h2 {
+  margin: clamp(34px, 5vw, 50px) 0 14px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tp__dock {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .tp {
+    padding-bottom: 124px;
+  }
+  .tp__dock {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-lg);
+  }
+  .tp__dock .btn {
+    flex: 1;
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+}
+
+@media print {
+  .tp__dock,
+  .back-to-top,
+  .nav__scrim {
+    display: none !important;
+  }
+}

@@ -205,7 +205,7 @@
     "index": "05",
     "name": "SokeriReport",
     "discipline": "Summarise",
-          "platform": "Installable PWA · works offline",
+    "platform": "Installable PWA · works offline",
     "tagline": "A glycemic summary before your appointment.",
     "safety": "Lays out data you imported. The clinical interpretation stays with you and your clinician; the page does not diagnose or recommend treatment.",
     "description": "Drop in a LibreView, Dexcom Clarity or Nightscout export — CSV, JSON, or a PDF with a readings table — and get a one-page A4 report in about ten seconds: time in range, variability, GMI, the dawn phenomenon and your most frequent low hours.",
@@ -225,7 +225,7 @@
     "repo": "https://github.com/ErdalBirinci/SokeriReport",
     "tryLink": "https://erdalbirinci.github.io/SokeriReport/",
     "docsLink": "https://github.com/ErdalBirinci/SokeriReport#readme",
-          "storage": "IndexedDB, with display preferences in localStorage",
+    "storage": "IndexedDB, with display preferences in localStorage",
     "leavesDevice": "No",
     "licence": "MIT",
     "moment": {
@@ -256,7 +256,7 @@
     "platform": "Plain HTML/CSS/JS · offline",
     "tagline": "Practice the day before it happens.",
     "safety": "A game about a simulated body, not a model of yours. Decisions that work in a scenario are not dosing advice for a real day.",
-    "description": "A browser simulation of a full day with type 1 diabetes. Seventeen scenarios — a late dinner, a fever, a night shift, a pump failure — each with its own trap, scored with clinical metrics and a debrief that names the decision behind every low.",
+    "description": "A browser simulation of a full day with type 1 diabetes. Eighteen scenarios — a late dinner, a fever, a night shift, a pump failure — each with its own trap, scored with clinical metrics and a debrief that names the decision behind every low.",
     "features": [
       "Insulin action curves, delayed gastric emptying and counter-regulation in one model",
       "Deterministic days: replay any decision and see the counterfactual line",
@@ -394,16 +394,16 @@
     ],
     "preview": [
       {
-        "file": "jet-live.webp",
-        "caption": "The landing page, on a sample route"
-      },
-      {
         "file": "jet-1.webp",
         "caption": "The planner: route, flight and basal settings"
       },
       {
         "file": "jet-2.webp",
         "caption": "The dose ladder, home clock and destination clock"
+      },
+      {
+        "file": "jet-live.webp",
+        "caption": "The landing page, on a sample route"
       }
     ],
     "categories": [
@@ -491,7 +491,7 @@
     "repo": "https://github.com/ErdalBirinci/SokeriTune",
     "tryLink": "https://erdalbirinci.github.io/SokeriTune/",
     "docsLink": "https://github.com/ErdalBirinci/SokeriTune#how-the-simulation-works",
-          "storage": "Memory, cleared with the tab",
+    "storage": "Memory, cleared with the tab",
     "leavesDevice": "No",
     "licence": "MIT",
     "moment": {
@@ -503,16 +503,16 @@
     ],
     "preview": [
       {
-        "file": "tune-live.webp",
-        "caption": "The landing page, with a live demo chart"
-      },
-      {
         "file": "tune-1.webp",
         "caption": "The simulator: recorded day, scenario trace, five metrics"
       },
       {
         "file": "tune-2.webp",
         "caption": "An autotune proposal applied to the same day"
+      },
+      {
+        "file": "tune-live.webp",
+        "caption": "The landing page, with a live demo chart"
       }
     ],
     "categories": [
@@ -556,16 +556,16 @@
     ],
     "preview": [
       {
-        "file": "ble-live.webp",
-        "caption": "The landing page: a reader for GLP 0x1808"
-      },
-      {
         "file": "ble-1.webp",
         "caption": "After a sync: meter identity, battery and four summaries"
       },
       {
         "file": "ble-2.webp",
         "caption": "The history table, each row with its raw frame"
+      },
+      {
+        "file": "ble-live.webp",
+        "caption": "The landing page: a reader for GLP 0x1808"
       }
     ],
     "categories": [
@@ -610,16 +610,16 @@
     ],
     "preview": [
       {
-        "file": "peer-live.webp",
-        "caption": "The landing page: follow glucose without the cloud"
-      },
-      {
         "file": "peer-1.webp",
         "caption": "The follower dashboard and its delivery counters"
       },
       {
         "file": "peer-2.webp",
         "caption": "The pairing: one code, one reply, one verified channel"
+      },
+      {
+        "file": "peer-live.webp",
+        "caption": "The landing page: follow glucose without the cloud"
       }
     ],
     "categories": [
@@ -665,16 +665,16 @@
     ],
     "preview": [
       {
-        "file": "synth-live.webp",
-        "caption": "The landing page: hear the trend, skip the alarm"
-      },
-      {
         "file": "synth-1.webp",
         "caption": "The session summary: average, CV, TIR and GMI"
       },
       {
         "file": "synth-2.webp",
         "caption": "The pitch ladder: direction, rate and urgency"
+      },
+      {
+        "file": "synth-live.webp",
+        "caption": "The landing page: hear the trend, skip the alarm"
       }
     ],
     "categories": [
@@ -720,16 +720,16 @@
     ],
     "preview": [
       {
-        "file": "cycle-live.webp",
-        "caption": "The landing page: a cycle map for insulin needs"
-      },
-      {
         "file": "cycle-1.webp",
         "caption": "The learned window, mean uplift and insulin index"
       },
       {
         "file": "cycle-2.webp",
         "caption": "Where the requirement rises, by cycle day"
+      },
+      {
+        "file": "cycle-live.webp",
+        "caption": "The landing page: a cycle map for insulin needs"
       }
     ],
     "categories": [
@@ -775,16 +775,16 @@
     ],
     "preview": [
       {
-        "file": "menu-live.webp",
-        "caption": "The landing page: know the plate, not just the number"
-      },
-      {
         "file": "menu-1.webp",
         "caption": "The scanner: a menu read into sections and dishes"
       },
       {
         "file": "menu-2.webp",
         "caption": "The comparison: four dishes, per serving and per 100 g"
+      },
+      {
+        "file": "menu-live.webp",
+        "caption": "The landing page: know the plate, not just the number"
       }
     ],
     "categories": [

@@ -14,7 +14,7 @@ analytics and no backend.
 - **Status:** deployed by GitHub Actions on every push to `main`
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Small tools for type 1. Not one of them phones home, next to three layered interface stills from SokeriJet, SokeriSynth and SokeriCycle, and the counters 15 tools, 00 accounts, 00 servers and MIT licence." width="880">
+  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Small tools for type 1. Not one of them phones home, next to three layered interface stills from SokeriJet, SokeriSynth and SokeriCycle, and the counters 15 tools, 00 accounts, 00 own servers and MIT licence." width="880">
 </p>
 
 ---

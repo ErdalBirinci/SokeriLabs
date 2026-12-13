@@ -3,11 +3,11 @@ import { projects } from '../data/projects'
 const meta = [
   { value: String(projects.length).padStart(2, '0'), label: 'Tools' },
   { value: '00', label: 'Accounts' },
-  { value: '00', label: 'Servers' },
+  { value: '00', label: 'Own servers' },
   { value: 'MIT', label: 'Licence' },
 ]
 
-type Props = { onSelect: (id: string) => void }
+type Props = { onSelect: (id: string) => void; onOpen: (id: string) => void }
 
 const stills = [
   { file: 'jet-1.webp', label: 'SokeriJet', caption: 'A basal ladder across nine time zones' },
@@ -15,7 +15,7 @@ const stills = [
   { file: 'cycle-1.webp', label: 'SokeriCycle', caption: 'The days your insulin need rises' },
 ]
 
-export default function Hero({ onSelect }: Props) {
+export default function Hero({ onSelect, onOpen }: Props) {
   return (
     <section className="hero" id="top">
       <div className="hero__backdrop" aria-hidden="true" />
@@ -35,9 +35,10 @@ export default function Hero({ onSelect }: Props) {
           </h1>
 
           <p className="hero__lede">
-            Fifteen small, explainable tools for the decisions type 1 diabetes makes you repeat every
-            day: behind the wheel, on a flight, three hours after dinner, at 3 a.m. on a sick day. No
-            accounts, no analytics, nothing uploaded — none of them has a server to upload to.
+            {projects.length} small, explainable tools for the decisions type 1 diabetes makes you repeat
+            every day: behind the wheel, on a flight, three hours after dinner, at 3 a.m. on a sick day.
+            No accounts, no analytics, nothing uploaded — not one of them has a server of its own to
+            upload to.
           </p>
 
           <div className="hero__actions">
@@ -66,8 +67,9 @@ export default function Hero({ onSelect }: Props) {
               key={still.label}
               type="button"
               className={`still still--${index + 1}`}
-              onClick={() => onSelect(projects.find((project) => project.name === still.label)?.id ?? 'sokerijet')}
+              onClick={() => onOpen(projects.find((project) => project.name === still.label)?.id ?? 'sokerijet')}
             >
+              <span className="sr-only">Preview </span>
               <span className="still__frame">
                 <img src={`${import.meta.env.BASE_URL}preview/${still.file}`} alt="" loading="eager" decoding="async" />
               </span>
