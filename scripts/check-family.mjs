@@ -38,19 +38,43 @@ const fetchWith = (url, init = {}) =>
   fetch(url, {
     redirect: 'follow',
     cache: 'no-store',
-    headers: { 'user-agent': 'Sokeri family check (+https://erdalbirinci.github.io/SokeriLabs/)' },
+    headers: {
+      'user-agent': 'Sokeri family check (+https://erdalbirinci.github.io/SokeriLabs/)',
+      // GitHub Pages keeps one cached copy per Accept-Encoding. Its gzip copy of
+      // a page can be a 0-byte document while the identity copy is complete,
+      // which reads as a missing tool. Ask for the plain document instead.
+      'accept-encoding': 'identity',
+    },
     signal: AbortSignal.timeout(20_000),
     ...init,
   })
 
+// A tool site can answer with a 5xx, a timeout or an empty document while a
+// deployment rolls over. That is a moment, not a claim failure, so a fetch is
+// tried again before it counts against the tool.
+const ATTEMPTS = 3
+const TRANSIENT = new Set([408, 425, 429, 500, 502, 503, 504])
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
 async function get(url) {
-  try {
-    const response = await fetchWith(url)
-    if (!response.ok) return { ok: false, status: response.status }
-    return { ok: true, status: response.status, body: await response.text() }
-  } catch (error) {
-    return { ok: false, status: 0, error: error.message }
+  let last = { ok: false, status: 0 }
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetchWith(url)
+      if (!response.ok) {
+        last = { ok: false, status: response.status }
+        if (!TRANSIENT.has(response.status)) return last
+      } else {
+        const body = await response.text()
+        if (body.trim().length > 0) return { ok: true, status: response.status, body }
+        last = { ok: false, status: response.status, error: 'empty response body' }
+      }
+    } catch (error) {
+      last = { ok: false, status: 0, error: error.message }
+    }
+    if (attempt < ATTEMPTS) await sleep(attempt * 1000)
   }
+  return last
 }
 
 const repoName = (project) => project.repo.replace(/\/+$/, '').split('/').pop()
