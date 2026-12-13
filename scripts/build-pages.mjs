@@ -3,11 +3,12 @@
  * A hash on the hub is not a page: it cannot be shared as a card, read without
  * JavaScript or found by a search engine. After Vite builds the hub, this writes
  * one static page per tool from the same projects.json, plus an index, a
- * sitemap and the ItemList that names all fifteen.
+ * sitemap and the ItemList that names every tool.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { changelogPage } from './changelog-page.mjs'
+import { toolCount, toolCountWord, toolCountWordCapitalized } from './tool-count.mjs'
 
 const DIST = 'dist'
 const BASE = '/SokeriLabs/'
@@ -268,7 +269,7 @@ function limitsPage() {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>What these tools cannot do — Sokeri Labs</title>
-    <meta name="description" content="One honest limit for each of the fifteen Sokeri tools: what it does not do, where its data stays and its device status." />
+    <meta name="description" content="One honest limit for each of the ${toolCountWord} Sokeri tools: what it does not do, where its data stays and its device status." />
     <meta name="color-scheme" content="light dark" />
     ${themeScript}
     <link rel="canonical" href="${SITE}${BASE}limits.html" />
@@ -296,7 +297,7 @@ function limitsPage() {
     <main class="tp" id="main">
         <p class="tp__eyebrow">The limits</p>
         <h1 class="tp__title">What these tools cannot do</h1>
-        <p class="tp__tagline">Fifteen small tools, and one honest list of the lines they do not cross.</p>
+        <p class="tp__tagline">${toolCountWordCapitalized} small tools, and one honest list of the lines they do not cross.</p>
 
         <div class="tp__body">
           <div>
@@ -444,7 +445,7 @@ ${urls.map((url) => `  <url><loc>${url}</loc><lastmod>${today}</lastmod></url>`)
 `,
 )
 
-// The hub already ranks; this only tells a crawler what the fifteen pages are.
+// The hub already ranks; this only tells a crawler what the ${toolCount} pages are.
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',

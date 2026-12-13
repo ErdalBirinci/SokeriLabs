@@ -7,6 +7,7 @@
  */
 import { readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
+import { toolCountWord, toolCountWordCapitalized } from './tool-count.mjs'
 
 const DIST = 'dist'
 const SITE = 'https://erdalbirinci.github.io/SokeriLabs'
@@ -65,6 +66,13 @@ const hub = await readFile(join(DIST, 'index.html'), 'utf8')
 const hubCss = hub.match(/<link[^>]+href="([^"]+\.css)"/)?.[1] ?? ''
 
 if (!hub.includes('"@type":"ItemList"')) failures.push('dist/index.html has no ItemList structured data')
+if (hub.includes('__TOOL_COUNT__')) failures.push('dist/index.html still has an unreplaced tool-count token')
+if (!hub.includes(`<title>Sokeri Labs — ${projects.length} small tools`)) {
+  failures.push(`the hub title does not use the current tool count (${projects.length})`)
+}
+if (!hub.includes(`${toolCountWordCapitalized} independent tools`)) {
+  failures.push(`the hub meta description does not use "${toolCountWordCapitalized}"`)
+}
 if (hubCss && !(await exists(join(DIST, hubCss.replace(/^\/SokeriLabs\//, ''))))) {
   failures.push(`the hub links ${hubCss}, which is not in dist`)
 }
@@ -172,6 +180,9 @@ if (!(await exists(limitsFile))) {
     if (!page.includes(project.name)) failures.push(`the limits page does not list ${project.name}`)
   }
   if (!page.includes('Not CE/UKCA/FDA cleared')) failures.push('the limits page has no device status column')
+  if (!page.includes(`${toolCountWordCapitalized} small tools`)) {
+    failures.push(`the limits page does not use the current tool count (${toolCountWordCapitalized})`)
+  }
   if (!page.includes('mailto:erdalbirinci@gmail.com')) failures.push('the limits page has no contact address')
   if (hubCss && !page.includes(hubCss)) failures.push('the limits page does not use the built stylesheet')
 }
