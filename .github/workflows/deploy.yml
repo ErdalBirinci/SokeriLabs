@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
   # The traffic page is built from a snapshot, so it needs a fresh one even when
-  # no code changed.
+  # no code changed. Hourly keeps "right now" inside the hour it claims.
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:

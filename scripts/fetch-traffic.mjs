@@ -61,6 +61,25 @@ const [total, hits, referrers, browsers, systems, locations, languages, sizes] =
   rows('sizes'),
 ])
 
+// GoatCounter keeps one row per hour, so "right now" is the current hour and
+// today is the day that row belongs to. Everything is UTC, because that is what
+// the API reports; the page says so rather than guessing a time zone.
+const hourly = []
+for (const day of total.stats ?? []) {
+  const midnight = new Date(`${day.day}T00:00:00Z`).getTime()
+  ;(day.hourly ?? []).forEach((views, hour) => {
+    hourly.push({ at: new Date(midnight + hour * 3_600_000).toISOString(), views })
+  })
+}
+hourly.sort((a, b) => a.at.localeCompare(b.at))
+const now = new Date()
+const thisHourKey = now.toISOString().slice(0, 13)
+const todayKey = now.toISOString().slice(0, 10)
+const today = (total.stats ?? [])
+  .filter((day) => day.day === todayKey)
+  .reduce((sum, day) => sum + (day.daily ?? 0), 0)
+const thisHour = hourly.find((hour) => hour.at.slice(0, 13) === thisHourKey)?.views ?? 0
+
 const snapshot = {
   generated: new Date().toISOString(),
   provider: analytics.provider,
@@ -68,6 +87,9 @@ const snapshot = {
   dashboard: base,
   range: { start: hour(start), end: hour(end), days: DAYS },
   total: total.total ?? 0,
+  today,
+  thisHour,
+  hours: hourly.slice(-24),
   daily: (total.stats ?? []).map((day) => ({ day: day.day, views: day.daily ?? 0 })),
   paths: (hits.hits ?? []).map((hit) => ({ path: hit.path, title: hit.title ?? '', views: hit.count ?? 0 })),
   referrers,

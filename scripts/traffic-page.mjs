@@ -90,6 +90,19 @@ ${days
     views: row.views,
   }))
 
+  // The last 24 hours, oldest on the left. The bars are relative to the busiest
+  // hour, so a quiet night still shows its shape.
+  const hours = traffic?.hours ?? []
+  const maxHour = Math.max(...hours.map((hour) => hour.views), 1)
+  const hourBars = hours.length
+    ? `      <div class="hours" aria-hidden="true">
+${hours
+  .map((hour) => `        <span style="height: ${Math.max(Math.round((hour.views / maxHour) * 100), 2)}%" title="${hour.at.slice(11, 13)}:00 UTC: ${hour.views}"></span>`)
+  .join('\n')}
+      </div>
+      <p class="hours-labels"><span>${hours[0] ? `${hours[0].at.slice(11, 13)}:00` : ''} UTC</span><span>${hours.length ? `${hours[hours.length - 1].at.slice(11, 13)}:00` : ''} UTC (now)</span></p>`
+    : '<p class="empty">No hours recorded yet.</p>'
+
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -310,9 +323,40 @@ ${days
       footer a {
         color: var(--teal);
       }
+
+      .now {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin: 0 0 8px;
+      }
+
+      .hours {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 72px;
+        margin: 12px 0 4px;
+      }
+
+      .hours span {
+        flex: 1;
+        background: var(--teal);
+        border-radius: 3px 3px 0 0;
+        min-height: 2px;
+        opacity: 0.7;
+      }
+
+      .hours-labels {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 0.8125rem;
+        margin: 0 0 8px;
+      }
     </style>
   </head>
-  <body>
+  <body data-snapshot="${escapeHtml(traffic?.generated ?? '')}">
     <header>
       <a class="brand" href="../">Sokeri <span>Labs</span></a>
     </header>
@@ -331,7 +375,7 @@ ${
         (${date(traffic.range?.start)} to ${date(traffic.range?.end)}) · collected by
         <a href="${escapeHtml(traffic.dashboard)}" target="_blank" rel="noreferrer">GoatCounter</a>
       </p>
-      <p class="meta">Live numbers, including the last visitors: <a href="${escapeHtml(traffic.dashboard)}" target="_blank" rel="noreferrer">open the GoatCounter dashboard</a>.</p>`
+      <p class="meta">The freshest figures: <a href="${escapeHtml(traffic.dashboard)}" target="_blank" rel="noreferrer">open the GoatCounter dashboard</a>.</p>`
     : `      <p class="meta">
         The counter is not connected yet. Once the site code and the API token are in place, the next
         deploy writes this snapshot. The dashboard link appears here after the first snapshot, so this
@@ -339,6 +383,18 @@ ${
       </p>`
 }
 
+      <h2>Right now</h2>
+      <div class="now">
+        <div class="kpi"><b>${traffic?.today ?? 0}</b><span>views today (UTC)</span></div>
+        <div class="kpi"><b>${traffic?.thisHour ?? 0}</b><span>views this hour</span></div>
+      </div>
+${hourBars}
+      <p class="meta">
+        The last 24 hours, oldest on the left. This page looks for a newer snapshot every five minutes and
+        reloads when one is published; the deploy refreshes the snapshot every hour.
+      </p>
+
+      <h2>Totals</h2>
       <div class="kpis">
         <div class="kpi"><b>${traffic?.total ?? 0}</b><span>page views</span></div>
         <div class="kpi"><b>${days.length}</b><span>days recorded</span></div>
@@ -384,6 +440,12 @@ ${rowsTable('Screen width in pixels, so a layout can be judged by real use', tra
           visit. Bots are filtered, but a little noise is normal.
         </p>
         <p>
+          <strong>How fresh this is.</strong> GoatCounter stores counts, not sessions, so there is no
+          "3 people on the site" number to show: nobody is followed while they read. "Right now" comes
+          from the newest snapshot, which the deploy refreshes every hour, and the 24 bars are whole UTC
+          hours. For the freshest figures, open the GoatCounter dashboard, which reads the store directly.
+        </p>
+        <p>
           <strong>This page.</strong> It is not linked from the site, it asks search engines not to index
           it, and it is listed as disallowed in robots.txt. That keeps it quiet, not secret: anyone who
           guesses the address can read these numbers.
@@ -402,6 +464,25 @@ ${rowsTable('Screen width in pixels, so a layout can be judged by real use', tra
         · <a href="../">Back to the hub</a>
       </p>
     </footer>
+    <script>
+      // The page is static, so it watches for a newer snapshot instead of asking
+      // the API: the token that reads the API stays out of the browser. The
+      // deploy rewrites traffic.json every hour; a reload picks it up.
+      (function () {
+        var stamp = document.body.getAttribute('data-snapshot') || ''
+        function check() {
+          fetch('../traffic.json?check=' + Date.now(), { cache: 'no-store' })
+            .then(function (response) {
+              return response.ok ? response.json() : null
+            })
+            .then(function (next) {
+              if (next && next.generated && next.generated !== stamp) location.reload()
+            })
+            .catch(function () {})
+        }
+        setInterval(check, 300000)
+      })()
+    </script>
   </body>
 </html>
 `
