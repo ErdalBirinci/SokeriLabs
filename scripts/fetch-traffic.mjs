@@ -9,12 +9,17 @@
  * token the snapshot is left alone, so a local build and a fork still work.
  */
 import { writeFile } from 'node:fs/promises'
-import { analytics } from './analytics.mjs'
+import { analytics, analyticsEnabled } from './analytics.mjs'
 
 const OUTPUT = 'public/traffic.json'
 const DAYS = 28
 const code = process.env.GOATCOUNTER_CODE?.trim() || analytics.site
 const token = process.env.GOATCOUNTER_TOKEN?.trim()
+
+if (!analyticsEnabled) {
+  console.log('The counter is switched off in src/data/analytics.json, so no traffic is fetched.')
+  process.exit(0)
+}
 
 if (!token) {
   console.log('No GOATCOUNTER_TOKEN is set, so public/traffic.json is left as it is.')

@@ -449,6 +449,10 @@ The site is built to make a consent banner unnecessary rather than to fake one:
 - Visits are counted by [GoatCounter](https://www.goatcounter.com/), one script and one page-view
   request. It sets no cookie, stores no IP address or user agent, and keeps each fact in its own daily
   table, so no row can be linked to another. A visitor who sends Do Not Track is not counted.
+- The counter has one switch, `enabled` in `src/data/analytics.json`, and it is off until the GoatCounter
+  account exists: a count sent to a site that is not there only leaves a 400 in the console. The script
+  is loaded by a guard in each page rather than by a plain tag, so a page that reloads itself into a new
+  build is not counted twice; `e2e/analytics.spec.mjs` checks both rules.
 - Every other request stays on this origin. Fonts are self-hosted; images and styles come from the same
   domain. There is no font CDN and no external widget.
 - The only stored value is `sokeri-theme` in `localStorage` (the light/dark choice), which is strictly
