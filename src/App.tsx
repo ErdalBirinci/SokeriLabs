@@ -12,6 +12,7 @@ import Footer from './components/Footer'
 import ProjectModal from './components/ProjectModal'
 import OfflineNotice from './components/OfflineNotice'
 import BackToTop from './components/BackToTop'
+import Thanks from './components/Thanks'
 import { projectById, projects } from './data/projects'
 import { useVersions } from './lib/versions'
 
@@ -97,6 +98,7 @@ export default function App() {
       <div className="grain" aria-hidden="true" />
       <Nav />
       <OfflineNotice />
+      <Thanks />
       <main id="main">
         <Hero onSelect={select} onOpen={openTool} />
         <Mission />
