@@ -12,5 +12,5 @@ export const contact = {
    * the receipt. Empty hides every donate button again, and the site makes no
    * request to Stripe until one of them is clicked.
    */
-  donate: 'https://buy.stripe.com/4gMcN6daT22O04P6ip1ZS01',
+  donate: 'https://donate.stripe.com/aFabJ2daT7n8g3N5el1ZS02',
 }
