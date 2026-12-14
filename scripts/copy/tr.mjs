@@ -1,4 +1,8 @@
 export default {
+  "sources": "Sayılar nereden geliyor",
+  "sourcesGuideline": "Bu aracın kullandığı sayıları bu belgeler belirliyor. Sayıların çevresindeki model aracın kendisine ait.",
+  "sourcesOwn": "Bu sayıları bir klinik kılavuz belirlemiyor: aracın kendi aritmetiği bunlar. Aşağıdakiler dayandığı belgeler.",
+  "sourcesChecked": "Bu belgelere göre son kontrol: {date}. Eğitim amaçlı bir tahmin, asla reçete değil.",
   "languageAria": "Dil",
   "skip": "İçeriğe geç",
   "backAllTools": "← Tüm {count} araç",

@@ -1,4 +1,8 @@
 export default {
+  "sources": "De dónde vienen los números",
+  "sourcesGuideline": "Los números que usa esta herramienta están fijados por estos documentos. El modelo que los rodea es de la propia herramienta.",
+  "sourcesOwn": "Ninguna guía clínica fija estos números: son la aritmética propia de esta herramienta, y estos son los documentos en los que se basa.",
+  "sourcesChecked": "Última comprobación con estos documentos: {date}. Una estimación educativa, nunca una prescripción.",
   "languageAria": "Idioma",
   "skip": "Saltar al contenido",
   "backAllTools": "← Las {count} herramientas",

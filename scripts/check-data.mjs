@@ -107,6 +107,31 @@ for (const id of Object.keys(limits)) {
   if (!ids.has(id)) failures.push(`limits.json: "${id}" is not a project`)
 }
 
+// Every tool whose output is a dose-ish figure names the document behind its
+// numbers, the year of that document and the day it was last checked.
+const sources = JSON.parse(await readFile('src/data/sources.json', 'utf8')).tools ?? {}
+for (const id of ['sokerisport', 'sokerijet', 'sokerishield', 'sokeritune', 'hypotimer']) {
+  if (!sources[id]) failures.push(`sources.json: ${id} needs the sources of its numbers`)
+}
+for (const [id, entry] of Object.entries(sources)) {
+  if (!ids.has(id)) failures.push(`sources.json: "${id}" is not a project`)
+  if (!isDay(entry.reviewed)) fail(id, 'sources.json needs a reviewed date as YYYY-MM-DD')
+  if (entry.kind !== 'guideline' && entry.kind !== 'own') {
+    fail(id, 'sources.json kind must be "guideline" or "own"')
+  }
+  if (!Array.isArray(entry.sources) || entry.sources.length === 0) {
+    fail(id, 'sources.json needs at least one source')
+    continue
+  }
+  for (const source of entry.sources) {
+    if (!isText(source.name)) fail(id, 'every source needs a name')
+    if (!Number.isInteger(source.year) || source.year < 1900 || source.year > 2100) {
+      fail(id, 'every source needs a year as a number')
+    }
+    if (!/^https:\/\//.test(source.url ?? '')) fail(id, 'every source needs an https address')
+  }
+}
+
 if (failures.length) {
   console.error('The project data does not match the schema:')
   for (const failure of failures) console.error(`  - ${failure}`)
