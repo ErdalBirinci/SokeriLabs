@@ -7,10 +7,10 @@ export const contact = {
   github: 'https://github.com/ErdalBirinci',
   linkedin: 'https://www.linkedin.com/company/sokerilabs',
   /**
-   * A Stripe payment link, so the donation needs no server of ours: Stripe
-   * hosts the page, takes the card and sends the receipt. Empty hides every
-   * donate button again, and the site makes no request to Stripe until one of
-   * them is clicked.
+   * A Stripe payment link with a price the visitor chooses, so the donation
+   * needs no server of ours: Stripe hosts the page, takes the card and sends
+   * the receipt. Empty hides every donate button again, and the site makes no
+   * request to Stripe until one of them is clicked.
    */
-  donate: 'https://donate.stripe.com/aFa5kE6Mv22O3h136d1ZS00',
+  donate: 'https://buy.stripe.com/4gMcN6daT22O04P6ip1ZS01',
 }
