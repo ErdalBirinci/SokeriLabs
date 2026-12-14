@@ -125,6 +125,9 @@ for (const [id, entry] of Object.entries(sources)) {
   }
   for (const source of entry.sources) {
     if (!isText(source.name)) fail(id, 'every source needs a name')
+    if (source.expect !== undefined && !isText(source.expect)) {
+      fail(id, 'sources.json expect must be text when it is given')
+    }
     if (!Number.isInteger(source.year) || source.year < 1900 || source.year > 2100) {
       fail(id, 'every source needs a year as a number')
     }

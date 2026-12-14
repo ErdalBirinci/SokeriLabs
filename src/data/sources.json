@@ -7,21 +7,25 @@
       "sources": [
         {
           "name": "Riddell MC et al. Exercise management in type 1 diabetes: a consensus statement. Lancet Diabetes & Endocrinology 5(5):377–390",
+          "expect": "Exercise management in type 1 diabetes: a consensus statement",
           "year": 2017,
           "url": "https://doi.org/10.1016/S2213-8587(17)30014-1"
         },
         {
           "name": "Moser O et al. Glucose management for exercise using CGM: EASD/ISPAD position statement. Diabetologia 63(12):2501–2520",
+          "expect": "Glucose management for exercise using continuous glucose monitoring",
           "year": 2020,
           "url": "https://doi.org/10.1007/s00125-020-05263-9"
         },
         {
           "name": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes—2026. Diabetes Care 49 (Suppl 1)",
+          "expect": "Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises",
           "year": 2026,
           "url": "https://doi.org/10.2337/dc26-S006"
         },
         {
           "name": "Walsh J, Roberts R. Pumping Insulin, 5th edition — insulin action curves and insulin on board",
+          "expect": "Pumping Insulin",
           "year": 2018,
           "url": "https://www.diabetesnet.com/pumping-insulin-5th-edition"
         }
@@ -33,11 +37,13 @@
       "sources": [
         {
           "name": "SokeriJet: How the ladder is calculated — the clock shift split over whole days, and the 48 hours past landing",
+          "expect": "SokeriJet",
           "year": 2026,
           "url": "https://github.com/ErdalBirinci/SokeriJet#how-the-ladder-is-calculated"
         },
         {
           "name": "9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes—2026 — once-daily basal insulin. Diabetes Care 49 (Suppl 1)",
+          "expect": "Pharmacologic Approaches to Glycemic Treatment",
           "year": 2026,
           "url": "https://doi.org/10.2337/dc26-S009"
         }
@@ -49,6 +55,7 @@
       "sources": [
         {
           "name": "Phelan H, Hanas R, Hofer SE, James S, et al. ISPAD Clinical Practice Consensus Guidelines 2022: Sick day management in children and adolescents with diabetes. Pediatric Diabetes 23(7):912–925",
+          "expect": "Sick day management in children and adolescents with diabetes",
           "year": 2022,
           "url": "https://doi.org/10.1111/pedi.13415"
         },
@@ -59,11 +66,13 @@
         },
         {
           "name": "NICE NG18: Diabetes (type 1 and type 2) in children and young people — diagnosis and management",
+          "expect": "Diabetes (type 1 and type 2) in children and young people",
           "year": 2015,
           "url": "https://www.nice.org.uk/guidance/ng18"
         },
         {
           "name": "Children with Diabetes: 2025 Sick Day Guidelines — ISPAD monitoring targets and hydration advice",
+          "expect": "2025 Sick Day Guidelines",
           "year": 2025,
           "url": "https://childrenwithdiabetes.com/cwd-news/sick-day-guidelines-2025"
         }
@@ -75,11 +84,13 @@
       "sources": [
         {
           "name": "Walsh J, Roberts R. Pumping Insulin, 5th edition — rapid insulin action curves, peak and duration of insulin action",
+          "expect": "Pumping Insulin",
           "year": 2018,
           "url": "https://www.diabetesnet.com/pumping-insulin-5th-edition"
         },
         {
           "name": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes—2026 — the 70–180 mg/dL target band. Diabetes Care 49 (Suppl 1)",
+          "expect": "Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises",
           "year": 2026,
           "url": "https://doi.org/10.2337/dc26-S006"
         }
@@ -91,11 +102,13 @@
       "sources": [
         {
           "name": "Abraham MB, Karges B, Dovc K, et al. ISPAD Clinical Practice Consensus Guidelines 2022: Assessment and management of hypoglycemia in children and adolescents with diabetes. Pediatric Diabetes 23(8):1322–1340",
+          "expect": "Assessment and management of hypoglycemia in children and adolescents with diabetes",
           "year": 2022,
           "url": "https://doi.org/10.1111/pedi.13443"
         },
         {
           "name": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes—2026. Diabetes Care 49 (Suppl 1)",
+          "expect": "Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises",
           "year": 2026,
           "url": "https://doi.org/10.2337/dc26-S006"
         }
