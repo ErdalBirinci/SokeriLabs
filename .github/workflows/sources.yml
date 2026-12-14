@@ -6,8 +6,9 @@ name: Source links
 # week, and again when the source list changes, and fails when one is dead or
 # answers with another document.
 #
-# Bot protection is not a broken link. A 401, 403 or 429 is recorded and the run
-# goes on; scripts/check-sources.mjs says why.
+# Bot protection is not a broken link, but it is not a pass either. A 401, 403 or
+# 429 sends the address to a real Chromium, which reads the page title or the file
+# it downloads; scripts/check-sources.mjs says which.
 on:
   schedule:
     - cron: "52 5 * * 1"
@@ -24,7 +25,7 @@ jobs:
   sources:
     name: Every source is the document it names
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -35,6 +36,12 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      # Two sources answer bot protection to Node's fetch: the ACDC PDF and the
+      # Children with Diabetes page. A browser gets past it, so the check carries
+      # one.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
 
       - name: Ask every DOI and every address
         run: npm run check:sources
