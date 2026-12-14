@@ -676,5 +676,52 @@
     "categories": [
       "food"
     ]
+  },
+  {
+    "id": "hypotimer",
+    "index": "16",
+    "name": "Hypo Timer",
+    "discipline": "Esperar",
+    "platform": "PWA instalable · funciona sin conexión",
+    "tagline": "Una guía tranquila para los primeros minutos de una bajada.",
+    "safety": "Un temporizador y un registro, no un plan de tratamiento. No calcula insulina ni una cantidad de tratamiento, no es un producto sanitario y no sustituye las alarmas de tu sensor ni la atención de urgencia.",
+    "description": "Un temporizador para un episodio de glucosa baja: registra la lectura, marca lo que has tomado y deja que una cuenta atrás grande mantenga visible la espera hasta la nueva medición. El episodio se queda en tu dispositivo como un registro que puedes imprimir para tu consulta, con una tendencia de ocho semanas, una copia de seguridad en JSON y un bloqueo opcional de cuatro dígitos.",
+    "features": [
+      "Una cuenta atrás calculada desde una hora de fin guardada, así que recargar la página o bloquear el teléfono no reinicia la espera",
+      "Ajustes de hidratos con un toque, total de la ronda, deshacer y un aviso tranquilo cuando la ronda pasa tu objetivo",
+      "Una tendencia de ocho semanas, un resumen clínico imprimible y una copia de seguridad en JSON que tú inicias"
+    ],
+    "tags": [
+      "PWA instalable",
+      "Web Audio",
+      "Registro local"
+    ],
+    "accent": "#B0452F",
+    "accentSoft": "rgba(176, 69, 47, 0.12)",
+    "live": "https://erdalbirinci.github.io/hypo-timer/",
+    "repo": "https://github.com/ErdalBirinci/hypo-timer",
+    "tryLink": "https://erdalbirinci.github.io/hypo-timer/app.html",
+    "docsLink": "https://github.com/ErdalBirinci/hypo-timer#safety-and-scope",
+    "storage": "localStorage en tu dispositivo",
+    "leavesDevice": "No",
+    "licence": "MIT",
+    "moment": {
+      "hour": 3,
+      "note": "Los primeros minutos de una bajada"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "La pantalla de inicio: dos toques hasta un temporizador en marcha",
+      "La pantalla de tratamiento: una cuenta atrás y los hidratos hasta ahora",
+      "La página de inicio: una guía tranquila para los primeros minutos"
+    ],
+    "categories": [
+      "safety",
+      "glucose"
+    ]
   }
 ]

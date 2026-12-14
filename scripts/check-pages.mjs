@@ -307,6 +307,8 @@ if (!(await exists(traffic))) {
   if (!page.includes('data-snapshot=')) failures.push('the traffic page has no snapshot stamp')
   if (!page.includes("traffic.json?check=")) failures.push('the traffic page never looks for a newer snapshot')
   if (!page.includes('views this hour')) failures.push('the traffic page has no current-hour figure')
+  if (!page.includes('/live')) failures.push('the traffic page never asks the counter for the live figures')
+  if (!page.includes('sokeri-visitor')) failures.push('the traffic page does not say what the visitor id is')
 }
 if (sitemap.includes('/traffic/')) failures.push('sitemap.xml lists the traffic page, which is meant to stay unlisted')
 const robots = await readFile(join(DIST, 'robots.txt'), 'utf8').catch(() => '')

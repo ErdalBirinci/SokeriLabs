@@ -42,8 +42,8 @@ const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tool
 const live = await readFile('public/live.json', 'utf8')
   .then((text) => JSON.parse(text))
   .catch(() => null)
-// Optional: written by the traffic fetch before the build, empty until the
-// counter has been connected.
+// Optional: written by the traffic fetch before the build, empty until our own
+// counter has been deployed and its address is set.
 const traffic = await readFile('public/traffic.json', 'utf8')
   .then((text) => JSON.parse(text))
   .catch(() => null)
@@ -599,6 +599,23 @@ if (!hub.includes('application/ld+json')) {
 // no JavaScript.
 const hubSource = await readFile(join(DIST, 'index.html'), 'utf8')
 
+// A language other than English is its own chunk. The hub copy for that
+// language asks the browser to fetch the chunk at the same time as the entry
+// bundle, so the first paint does not wait for a second round trip. The file
+// name carries a hash, and the manifest Vite writes is the only place it is
+// written down.
+const manifest = JSON.parse(await readFile(join(DIST, '.vite', 'manifest.json'), 'utf8'))
+
+function languagePreload(locale) {
+  const entry = manifest[`src/i18n/bundles/${locale}.ts`]
+  if (!entry) {
+    throw new Error(
+      `the build has no ${locale} language chunk, so /${locale}/ would wait for a second request.`,
+    )
+  }
+  return `<link rel="modulepreload" href="${BASE}${entry.file}" crossorigin="anonymous" />`
+}
+
 for (const locale of PAGE_LOCALES) {
   if (locale === 'en') continue
   const info = localeInfo(locale)
@@ -647,6 +664,11 @@ for (const locale of PAGE_LOCALES) {
     throw new Error(
       `The ${info.english} hub could not be built from dist/index.html, so a reload at /${locale}/ would fall back to English.`,
     )
+  }
+
+  const preload = languagePreload(locale)
+  if (!localized.includes(preload)) {
+    localized = localized.replace('</head>', `    ${preload}\n  </head>`)
   }
 
   await write(join(DIST, localePrefix(locale), 'index.html'), localized)

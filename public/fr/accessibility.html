@@ -286,17 +286,17 @@
 
         <div class="summary">
           <p>
-            <strong>État de conformité : conformité partielle au niveau AA de WCAG 2.2.</strong> Le hub, les quinze pages d’outil et les pages légales sont construits pour cette cible et testés contre les règles WCAG 2.1 A/AA en intégration continue, mais les échecs connus de la section 4 font qu’une déclaration de conformité totale serait fausse.
+            <strong>État de conformité : conformité partielle au niveau AA de WCAG 2.2.</strong> Le hub, les seize pages d’outil et les pages légales sont construits pour cette cible et testés contre les règles WCAG 2.1 A/AA en intégration continue, mais les échecs connus de la section 4 font qu’une déclaration de conformité totale serait fausse.
           </p>
           <p>Aucun test automatisé et aucune auto-évaluation ne remplacent des tests avec les personnes qui utilisent le site. Rien ici n’a encore été testé avec un lecteur d’écran réel.</p>
         </div>
 
         <h2>1. Périmètre</h2>
         <p>
-          Cette déclaration couvre les pages servies depuis <a href="https://erdalbirinci.github.io/SokeriLabs/">erdalbirinci.github.io/SokeriLabs/</a> : le hub, l’index des outils, le changelog, le résumé pour la consultation, les quinze pages d’outil générées, la <a href="./privacy.html">politique de confidentialité</a>, l’<a href="./disclaimer.html">avertissement</a>, l’<a href="../tr/disclaimer.html" hreflang="tr" lang="tr">avertissement en turc</a> et cette page.
+          Cette déclaration couvre les pages servies depuis <a href="https://erdalbirinci.github.io/SokeriLabs/">erdalbirinci.github.io/SokeriLabs/</a> : le hub, l’index des outils, le changelog, le résumé pour la consultation, les seize pages d’outil générées, la <a href="./privacy.html">politique de confidentialité</a>, l’<a href="./disclaimer.html">avertissement</a>, l’<a href="../tr/disclaimer.html" hreflang="tr" lang="tr">avertissement en turc</a> et cette page.
         </p>
         <p>
-          Elle ne couvre pas les quinze applications elles-mêmes, qui sont des projets séparés sur leurs propres adresses et dans leurs propres dépôts. Chacune est responsable de sa propre accessibilité.
+          Elle ne couvre pas les seize applications elles-mêmes, qui sont des projets séparés sur leurs propres adresses et dans leurs propres dépôts. Chacune est responsable de sa propre accessibilité.
         </p>
 
         <h2>2. La norme, et pourquoi celle-là</h2>
@@ -310,7 +310,7 @@
         <h2>3. Ce qui est en place et vérifié</h2>
         <ul>
           <li>Des repères sémantiques — <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code> — un seul <code>h1</code>, des titres hiérarchisés et un lien d’évitement sur chaque page.</li>
-          <li>Axe s’exécute en intégration continue sur chaque page publiée par le site — le hub, l’index des outils, le changelog, le résumé pour la consultation, les pages légales et chacune des quinze pages d’outil — avec les jeux de règles WCAG 2.2 A/AA ; une violation sérieuse ou critique fait échouer le build.</li>
+          <li>Axe s’exécute en intégration continue sur chaque page publiée par le site — le hub, l’index des outils, le changelog, le résumé pour la consultation, les pages légales et chacune des seize pages d’outil — avec les jeux de règles WCAG 2.2 A/AA ; une violation sérieuse ou critique fait échouer le build.</li>
           <li>Un focus clavier visible partout ; la fenêtre d’aperçu est un <code>dialog</code> natif étiqueté par le titre de l’outil, se ferme avec Échap, rend le focus à la carte qui l’a ouvert et se pilote avec les flèches.</li>
           <li>Le sélecteur d’outil et la rangée de filtres fonctionnent au clavier, peuvent être ignorés et gardent leur état dans l’URL, pour qu’un résultat partagé n’ait pas à être saisi de nouveau.</li>
           <li>Contraste mesuré à 17,9:1 pour le texte courant, 5,1:1 pour le texte secondaire et 7,8:1 pour les liens sur le fond de page dans le thème clair.</li>

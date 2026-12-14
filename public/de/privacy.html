@@ -6,7 +6,7 @@
     <title>Datenschutz, rechtliche Einordnung und Barrierefreiheit — Sokeri Labs</title>
     <meta
       name="description"
-      content="Wie diese Seite Daten behandelt: keine Cookies, ein cookieloser Besuchszähler, selbst gehostete Schriften, Hosting-Protokolle, Ihre Rechte nach der DSGVO sowie die Barrierefreiheit und der Medizinprodukt-Status der Werkzeuge."
+      content="Wie diese Seite Daten behandelt: ein eigenes Cookie für den Besuchszähler der Seite, selbst gehostete Schriften, Hosting-Protokolle, Ihre Rechte nach der DSGVO sowie die Barrierefreiheit und der Medizinprodukt-Status der Werkzeuge."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F7F6F2" />
@@ -25,7 +25,7 @@
     <meta property="og:title" content="Datenschutz, rechtliche Einordnung und Barrierefreiheit — Sokeri Labs" />
     <meta
       property="og:description"
-      content="Keine Cookies, ein cookieloser Besuchszähler, selbst gehostete Schriften, Hosting-Protokolle, DSGVO und Rechte außerhalb der EU, Speicherdauer, Sicherheitsmeldungen und der Medizinprodukt-Status der Werkzeuge."
+      content="Ein eigenes Cookie für den Besuchszähler der Seite, selbst gehostete Schriften, Hosting-Protokolle, DSGVO und Rechte außerhalb der EU, Speicherdauer, Sicherheitsmeldungen und der Medizinprodukt-Status der Werkzeuge."
     />
     <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
     <link
@@ -251,12 +251,49 @@
       .langmenu a[aria-current='page'] {
         color: var(--muted);
       }
+      .counter {
+        margin-top: 12px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .counter button {
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .counter button:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+
+      .counter button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .counter p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
       @media print {
-        .langmenu {
+        .langmenu,
+        .counter {
           display: none;
         }
       }
     </style>
+    <script src="../analytics.js" data-counter="control" defer></script>
   </head>
   <body>
     <div class="wrap">
@@ -291,7 +328,7 @@
         <p class="updated">Zuletzt aktualisiert: 14. Dezember 2026 · Gilt nur für diese Website.</p>
 
         <div class="summary">
-          <p><strong>In einem Absatz:</strong> Diese Seite setzt keine Cookies und betreibt keine Werbung und kein Tracking. Sie zählt Seitenaufrufe mit GoatCounter, einem kleinen cookielosen Zähler: keine Kennungen, kein Profil, nur getrennte Tagestabellen darüber, welche Seite, welcher Verweis, Browser, System, Land, Sprache und Bildschirmbreite. Alles andere bleibt hier: das technische Protokoll des Hosting-Anbieters und zwei Browsereinstellungen, der Hell-/Dunkel-Schalter und die Kartendichte. Die Werkzeuge laufen auf Ihrem eigenen Gerät; nichts, was Sie dort eingeben, erreicht diese Seite.</p>
+          <p><strong>In einem Absatz:</strong> Diese Seite betreibt keine Werbung und kein Tracking durch Dritte. Sie zählt Seitenaufrufe und Klicks mit ihrem eigenen Zähler, einem kleinen Programm, das der Herausgeber betreibt: Ein eigenes Cookie enthält eine zufällige Besucherkennung, damit ein erster Besuch von einem wiederkehrenden unterschieden werden kann, und der Zähler speichert die Seite, den Klick, den Verweis-Host, das Land, den Browser, das System, die Sprache und die Bildschirmbreite. Er speichert keine IP-Adresse und keine User-Agent-Zeichenfolge und löscht seine Zeilen nach 90 Tagen. Alles andere bleibt hier: das technische Protokoll des Hosting-Anbieters und zwei Browsereinstellungen, der Hell-/Dunkel-Schalter und die Kartendichte. Die Werkzeuge laufen auf Ihrem eigenen Gerät; nichts, was Sie dort eingeben, erreicht diese Seite.</p>
         </div>
 
         <h2>1. Wer verantwortlich ist</h2>
@@ -313,18 +350,35 @@
 
         <h2>2. Was diese Seite nicht tut</h2>
         <ul>
-          <li>Es werden keine Cookies gesetzt — nicht für Statistiken, nicht für Einstellungen auf dem Server, nicht für irgendetwas anderes.</li>
+          <li>Höchstens zwei Cookies: <code>sokeri-visitor</code>, eine Zufallszahl, mit der der Zähler einen ersten Besuch von einem wiederkehrenden unterscheidet, und — nur wenn Sie den Zähler abschalten — <code>sokeri-optout</code>, das diese Wahl festhält. Keines enthält einen Namen, eine Adresse oder einen Messwert, und beide gelten ein Jahr.</li>
           <li>Es wird kein Tag-Manager, keine Heatmap, kein A/B-Test und kein Werbeskript geladen.</li>
-          <li>Es wird kein Profil eines Besuchers erstellt. Besuche zählt GoatCounter, beschrieben in Abschnitt 3: keine Cookies, keine Kennungen, nur aggregierte Zahlen.</li>
+          <li>Es wird kein Profil eines Besuchers erstellt. Der Zähler, beschrieben in Abschnitt 3, speichert eine zufällige Kennung und die Seiten und Links, die diese Kennung berührt hat; er enthält keinen Namen, keine Adresse, keine Gesundheitsdaten und keinen Verlauf von anderen Seiten, und er löscht die Zeilen nach 90 Tagen.</li>
           <li>Keine Tracking-Pixel, keine Social-Plug-ins, keine eingebetteten Videos und keine Kommentarsysteme.</li>
           <li>Keine Benutzerkonten, keine Newsletter, keine Kontaktformulare, keine Uploads.</li>
           <li>Keine Profilbildung und keine automatisierte Entscheidungsfindung.</li>
         </ul>
         <p class="note">
-          Weil nichts auf Ihrem Gerät gespeichert wird und keine Kennung verwendet wird, gibt es kein
-          Einwilligungsbanner. Ein Banner fragt die Erlaubnis, auf Ihrem Gerät zu speichern oder von dort
-          zu lesen; der Zähler tut weder das eine noch das andere.
+          Es gibt kein Einwilligungsbanner, und diese Erklärung fragt keine Einwilligung ab. Der Zähler ist
+          ein Mess-Cookie von dieser Seite mit einer zufälligen Kennung: Es dient nicht der Werbung, wird
+          nicht weitergegeben, und der Zähler speichert keine Adresse. Die Seite funktioniert auch ohne ihn,
+          deshalb können Sie ihn ablehnen. Der Zähler ist beim ersten Besuch an. Die Schaltfläche unten
+          schaltet ihn für diesen Browser ab: Sie löscht <code>sokeri-visitor</code> und hält Ihre Wahl ein
+          Jahr lang in <code>sokeri-optout</code> fest. Danach geht von diesem Browser kein Seitenaufruf und
+          kein Klick mehr aus, weder auf dieser Seite noch auf einer anderen Seite dieser Website. Wer Do
+          Not Track sendet, wird gar nicht gezählt; ohne JavaScript läuft der Zähler nicht.
         </p>
+        <div class="counter">
+          <button
+            type="button"
+            data-counter-toggle
+            aria-pressed="false"
+            data-label-off="Zähler abschalten"
+            data-label-on="Zähler wieder einschalten"
+          >
+            Zähler abschalten
+          </button>
+          <p>Diese Wahl bleibt nur in diesem Browser. Löschen Sie die Websitedaten für diese Domain, zählt die Seite wieder.</p>
+        </div>
 
         <h2>3. Was verarbeitet wird, wenn Sie die Seite öffnen</h2>
         <table>
@@ -352,15 +406,20 @@
               <td>Dieselbe Grundlage: gespeichert wird nur die von Ihnen gewählte Darstellung</td>
             </tr>
             <tr>
-              <td>Ein Seitenaufruf an GoatCounter: Pfad der Seite, Verweis, Browser- und Systemzeichenfolgen, aus der IP-Adresse abgeleitetes Land, Sprache und Bildschirmbreite</td>
-              <td>Wissen, welche Seiten gelesen werden, damit eine Seite dort verbessert wird, wo sie tatsächlich genutzt wird</td>
-              <td>Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse an anonymer Nutzungsmessung; keine Einwilligung nach Art. 5 Abs. 3 ePrivacy-Richtlinie, weil nichts auf Ihrem Gerät gespeichert oder von dort gelesen wird</td>
+              <td>Ein Seitenaufruf oder Klick an den eigenen Zähler der Seite: Pfad der Seite, der angeklickte Link, der Verweis-Host, das am Rand ermittelte Land, Namen von Browser und System, die Sprache, die Bildschirmbreite und die zufällige Besucherkennung aus dem Cookie <code>sokeri-visitor</code></td>
+              <td>Wissen, welche Seiten und Links genutzt werden, damit eine Seite dort verbessert wird, wo sie tatsächlich genutzt wird</td>
+              <td>Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse an der Messung der Nutzung dieser Seite; das Cookie stammt von dieser Seite, enthält eine Zufallszahl und wird nicht weitergegeben</td>
+            </tr>
+            <tr>
+              <td>Das Cookie <code>sokeri-visitor</code>: eine Zufallszahl, ein Jahr lang gespeichert</td>
+              <td>Einen ersten Besuch von einem wiederkehrenden unterscheiden, damit der Zähler beides berichten kann</td>
+              <td>Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse an aggregierter Messung; von dieser Seite gesetzt, nicht weitergegeben und mit den Websitedaten gelöscht</td>
             </tr>
           </tbody>
         </table>
         <p class="note">
-          Beide Einträge bleiben in Ihrem Browser, werden nirgendwohin gesendet und lassen sich jederzeit
-          entfernen, indem Sie die Websitedaten für diese Domain löschen. Ohne sie öffnet sich die Seite im
+          Die beiden Einträge im lokalen Speicher bleiben in Ihrem Browser, werden nirgendwohin gesendet
+          und lassen sich jederzeit entfernen, indem Sie die Websitedaten für diese Domain löschen. Ohne sie öffnet sich die Seite im
           hellen Thema mit dem bequemen Kartenlayout.
         </p>
         <p class="note">
@@ -395,25 +454,24 @@
         </p>
         <p>
           Schriften, Bilder und Stile kommen von derselben Domain: Es gibt kein Schrift-CDN und kein
-          Content-Delivery-Netzwerk. Eine Anfrage verlässt diese Seite — das Zählerskript unter
-          <code>gc.zgo.at</code> und der Seitenaufruf, den es an GoatCounter sendet, einen Dienst von
-          Martin Tournoij in der Europäischen Union. GoatCounter erhält den Pfad der Seite, den Verweis,
-          Ihre Browser- und Systemzeichenfolgen, ein aus Ihrer IP-Adresse abgeleitetes Land, Ihre Sprache
-          und Ihre Bildschirmbreite. Es speichert keine IP-Adresse, keinen User-Agent und kein Cookie und
-          legt jede dieser Angaben in einer eigenen Tabelle ab, sodass sie sich nicht zu einem Besuch oder
-          einer Person zusammensetzen lassen. Ein Seitenaufruf wird nur gesendet, solange das Konto des
-          Zählers besteht; besteht es nicht, wird das Skript nicht geladen und nichts gesendet. Der eigene
-          Hinweis steht unter
-          <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noreferrer">goatcounter.com/privacy</a>.
+          Content-Delivery-Netzwerk. Auch das Zählerskript wird von dieser Seite ausgeliefert. Eine Anfrage
+          verlässt sie — der Seitenaufruf oder Klick an den eigenen Zähler der Seite, einen Cloudflare
+          Worker, der das Ereignis in eine Cloudflare-D1-Datenbank schreibt. Cloudflare erhält die Anfrage
+          und gibt das Land aus der Verbindung an seinem Rand weiter; der Worker speichert dieses Land und
+          verwirft die Adresse, und er speichert keine User-Agent-Zeichenfolge. Cloudflare handelt bei
+          dieser Anfrage als Auftragsverarbeiter; wie es sie behandelt, steht in der
+          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare Privacy Policy</a>.
+          Der Code des Zählers liegt im öffentlichen Repository unter <code>analytics/</code>, sodass
+          nachgelesen werden kann, was er speichert.
         </p>
         <p>
           <strong>Speicherdauer.</strong> Der Herausgeber bewahrt keine Kopie dieser Protokolle auf und
           kann sie nicht durchsuchen; sie existieren nur in der Infrastruktur des Hosting-Anbieters und
           werden nach dem Zeitplan von GitHub gelöscht, den der Herausgeber nicht festlegt. Die beiden
-          Browsereinstellungen bleiben, bis Sie sie löschen. Der Zähler behält tägliche Sammelzahlen und
-          nichts, was einen Besucher identifiziert; ein Besucher wird mit einem Hash gezählt, der höchstens
-          acht Stunden im Arbeitsspeicher liegt und dann verworfen wird. Eine Anfrage, die Do Not Track
-          sendet, wird gar nicht gezählt.
+          Browsereinstellungen bleiben, bis Sie sie löschen. Der Zähler behält einen Datensatz pro
+          Seitenaufruf oder Klick 90 Tage lang und löscht ihn dann; ein geplanter Lauf entfernt alles
+          Ältere. Die Besucherkennung im Cookie bleibt ein Jahr in Ihrem Browser oder bis Sie die
+          Websitedaten löschen. Wer Do Not Track sendet, wird gar nicht gezählt.
         </p>
 
         <h2>5. Die Werkzeuge</h2>
@@ -443,9 +501,11 @@
           <li>keiner ausschließlich automatisierten Entscheidung unterworfen zu werden (Art. 22).</li>
         </ul>
         <p>
-          In der Praxis hält diese Seite keine eigenen personenbezogenen Daten, eine Anfrage wird daher
-          meist damit beantwortet, was der Hosting-Anbieter protokolliert — die Rechte gelten aber, und Sie
-          können sie über den obigen Kontakt ausüben.
+          In der Praxis hält diese Seite keinen Namen, keine Adresse und keine Gesundheitsdaten von sich
+          aus. Der Zähler speichert eine zufällige Besucherkennung und die Seiten und Links, die diese
+          Kennung berührt hat; das sind pseudonyme Daten. Eine Anfrage dazu wird beantwortet, indem erklärt
+          wird, was gespeichert ist, und indem die Zeilen für diese Kennung gelöscht werden. Die Rechte
+          gelten, und Sie können sie über den obigen Kontakt ausüben.
         </p>
         <p>
           Sie haben außerdem das Recht, sich bei einer Aufsichtsbehörde zu beschweren. In Finnland ist das
@@ -480,8 +540,8 @@
         <h2>7. Kinder</h2>
         <p>
           Die Seite ist für Erwachsene geschrieben, die Typ-1-Diabetes managen, und für die Menschen um sie
-          herum. Sie erhebt von niemandem personenbezogene Daten, auch nicht von Kindern, daher ist keine
-          Altersprüfung nötig. Ein junger Leser sollte die Werkzeuge trotzdem mit dem Erwachsenen nutzen,
+          herum. Sie erhebt keinen Namen, keine Adresse und keine Gesundheitsdaten von niemandem, auch nicht
+          von Kindern, daher ist keine Altersprüfung nötig. Ein junger Leser sollte die Werkzeuge trotzdem mit dem Erwachsenen nutzen,
           der bei seiner Diabetesversorgung hilft.
         </p>
 
@@ -508,7 +568,7 @@
 
         <h2>9. Gesundheitsinformationen und Medizinprodukte</h2>
         <p>
-          Dies ist eine Informationswebsite über persönliche, unabhängige, pädagogische Projekte. Keines
+          Dies ist eine Informationswebsite über persönliche, unabhängige, didaktische Projekte. Keines
           der Werkzeuge ist ein zertifiziertes Medizinprodukt: Keines trägt eine CE-Kennzeichnung nach
           Verordnung (EU) 2017/745 (MDR) oder nach den UK Medical Devices Regulations 2002, keines ist von
           der U.S. Food and Drug Administration freigegeben oder zugelassen, und keines wurde von Health
@@ -518,13 +578,13 @@
         </p>
         <p>
           Vier Werkzeuge liefern tatsächlich dosierungsbezogene Ausgaben —
-          <a href="./tools/sokerisport/">SokeriSport</a> (ein Kohlenhydrat- und ein Vorschlag für ein
-          temporäres Basal), <a href="./tools/sokerijet/">SokeriJet</a> (eine Zeitplanleiter für das
+          <a href="./tools/sokerisport/">SokeriSport</a> (ein Kohlenhydratvorschlag und ein Vorschlag für
+          ein temporäres Basal), <a href="./tools/sokerijet/">SokeriJet</a> (eine Zeitplanleiter für das
           Basal), <a href="./tools/sokerishield/">SokeriShield</a> (eine pädiatrische Einschätzung für den
           Krankheitstag) und <a href="./tools/sokeritune/">SokeriTune</a> (Vorschläge zu ISF, ICR und
           Basal). Software, die eine Dosierungsentscheidung unterstützt, ist in der EU, im Vereinigten
           Königreich, in den USA und in den meisten anderen Märkten als Medizinprodukt reguliert, und diese
-          Werkzeuge sind nicht als ein solches zertifiziert. Ihre Ausgabe ist eine pädagogische Schätzung,
+          Werkzeuge sind nicht als ein solches zertifiziert. Ihre Ausgabe ist eine didaktische Schätzung,
           die in ein Gespräch mit Ihrem Diabetesteam gehört, nie eine Verordnung. Der
           <a href="./disclaimer.html">Haftungsausschluss</a> legt die vollständige Position Werkzeug für
           Werkzeug dar.
@@ -561,9 +621,10 @@
             Text, keine generierten Bilder, keine Empfehlungen.
           </li>
           <li>
-            <strong>ePrivacy-Richtlinie:</strong> Keine Cookies und keine Kennung, die auf Ihrem Gerät
-            gespeichert oder von dort gelesen wird, es wird also keine Einwilligung eingeholt und keine
-            gebraucht.
+            <strong>ePrivacy-Richtlinie:</strong> Der Zähler nutzt höchstens zwei Cookies von dieser Seite,
+            eine zufällige Besucherkennung und einen Vermerk, dass der Zähler abgelehnt wurde. Keines dient
+            der Werbung, und keines wird mit jemandem geteilt; Abschnitt 2 sagt, was sie enthalten, wie
+            lange sie gelten und wie Sie den Zähler ablehnen.
           </li>
         </ul>
 
@@ -581,8 +642,8 @@
         <p>
           Wenn die Seite etwas Neues tut — ein Kontaktformular, einen Newsletter, ein weiteres
           Statistikwerkzeug —, sagt diese Seite es, bevor die Funktion live geht, und das Datum oben ändert
-          sich. Der cookielose Besuchszähler aus Abschnitt 3 wurde am 14. Dezember 2026 hinzugefügt. Die
-          aktuelle Fassung ist die, die Sie lesen.
+          sich. Der eigene Zähler der Seite mit dem in Abschnitt 3 beschriebenen Cookie von dieser Seite hat
+          am 14. Dezember 2026 den cookielosen Zähler ersetzt. Die aktuelle Fassung ist die, die Sie lesen.
         </p>
 
         <footer class="doc">

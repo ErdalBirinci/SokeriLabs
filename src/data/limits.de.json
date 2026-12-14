@@ -13,5 +13,6 @@
   "sokeripeer": "Es teilt eine Ansicht zur Erleichterung mit einem Browser, mit dem Sie gekoppelt sind. Es ist keine Fernüberwachung und kein Benachrichtigungsdienst, und es fügt Verzögerung hinzu.",
   "sokerisynth": "Es macht aus dem Trend Klang. Es ist Umgebungsaudio, kein Alarm, und darf niemals die eigenen Warnungen Ihres CGM ersetzen.",
   "sokericycle": "Es berichtet einen statistischen Zusammenhang innerhalb Ihres eigenen Verlaufs. Es kann keinen bestimmten Tag vorhersagen und ist keine Grundlage, um eine Dosis ohne Ihre Ärztin oder Ihren Arzt zu ändern.",
-  "sokerimenu": "Es schätzt eine Kohlenhydratspanne aus unvollständigem Menütext. Es kann das Rezept, das Portionsgewicht oder versteckten Zucker nicht kennen und setzt niemals eine Dosis."
+  "sokerimenu": "Es schätzt eine Kohlenhydratspanne aus unvollständigem Menütext. Es kann das Rezept, das Portionsgewicht oder versteckten Zucker nicht kennen und setzt niemals eine Dosis.",
+  "hypotimer": "Es misst die Wartezeit und hält die Episode als Protokoll fest. Es berechnet kein Insulin und keine Behandlungsmenge, und es ist kein medizinischer Alarm: Wenn Sie nicht schlucken können, verwirrt oder bewusstlos sind, rufen Sie den Notdienst."
 }

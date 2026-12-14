@@ -676,5 +676,52 @@
     "categories": [
       "food"
     ]
+  },
+  {
+    "id": "hypotimer",
+    "index": "16",
+    "name": "Hypo Timer",
+    "discipline": "Warten",
+    "platform": "Installierbare PWA · funktioniert offline",
+    "tagline": "Eine ruhige Begleitung durch die ersten Minuten einer Unterzuckerung.",
+    "safety": "Ein Timer und ein Protokoll, kein Behandlungsplan. Es berechnet kein Insulin und keine Behandlungsmenge, es ist kein Medizinprodukt, und es ersetzt weder die Alarme Ihres Sensors noch die Notfallversorgung.",
+    "description": "Ein Timer für eine Unterzuckerung: Wert erfassen, festhalten, was Sie zu sich genommen haben, und dann hält ein großer Countdown die Wartezeit sichtbar bis zur Nachkontrolle. Die Episode bleibt als Protokoll auf Ihrem Gerät, druckbar für Ihre Praxis, mit einem Acht-Wochen-Trend, einer JSON-Sicherung und einem optionalen vierstelligen Sichtschutz.",
+    "features": [
+      "Ein Countdown aus einer gespeicherten Endzeit, damit ein Neuladen oder ein gesperrtes Telefon die Wartezeit nicht neu startet",
+      "Kohlenhydrat-Voreinstellungen mit einem Fingertipp, Rundensumme, Rückgängig und eine ruhige Warnung, wenn die Runde Ihr Ziel überschreitet",
+      "Ein Acht-Wochen-Trend, eine druckbare Zusammenfassung für die Praxis und eine JSON-Sicherung, die Sie selbst starten"
+    ],
+    "tags": [
+      "Installierbare PWA",
+      "Web Audio",
+      "Lokales Protokoll"
+    ],
+    "accent": "#B0452F",
+    "accentSoft": "rgba(176, 69, 47, 0.12)",
+    "live": "https://erdalbirinci.github.io/hypo-timer/",
+    "repo": "https://github.com/ErdalBirinci/hypo-timer",
+    "tryLink": "https://erdalbirinci.github.io/hypo-timer/app.html",
+    "docsLink": "https://github.com/ErdalBirinci/hypo-timer#safety-and-scope",
+    "storage": "localStorage auf Ihrem Gerät",
+    "leavesDevice": "Nein",
+    "licence": "MIT",
+    "moment": {
+      "hour": 3,
+      "note": "Die ersten Minuten einer Unterzuckerung"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "Der Startbildschirm: zwei Tipps bis zum laufenden Timer",
+      "Der Behandlungsbildschirm: ein Countdown und die Kohlenhydrate bisher",
+      "Die Startseite: eine ruhige Begleitung durch die ersten Minuten"
+    ],
+    "categories": [
+      "safety",
+      "glucose"
+    ]
   }
 ]

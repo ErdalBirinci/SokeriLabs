@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Sokeri Labs — {count} kleine Werkzeuge für Typ-1-Diabetes, keines davon ein Server",
-    "description": "{count} unabhängige Werkzeuge für Typ-1-Diabetes: ein Android-Auto-Cockpit, eine Browser-Erweiterung, ein Trainingsplaner, ein Mahlzeiten-Gedächtnis, ein Klinikbericht, ein Tag zum Nachspielen, ein Notfall-Sperrbildschirm, ein Basalplaner über Zeitzonen, eine Krankheitstag-Prüfung, ein Labor zum Testen von Einstellungen, ein Messgerät-Leser über Web Bluetooth, eine Peer-to-Peer-Begleitung, ein hörbarer CGM, eine Zykluskarte und ein Restaurant-Menü-Leser. Keine Konten, keine Server, nichts hochgeladen.",
+    "description": "{count} unabhängige Werkzeuge für Typ-1-Diabetes: ein Android-Auto-Cockpit, eine Browser-Erweiterung, ein Trainingsplaner, ein Mahlzeiten-Gedächtnis, ein Klinikbericht, ein Tag zum Nachspielen, ein Notfall-Sperrbildschirm, ein Basalplaner über Zeitzonen, eine Krankheitstag-Prüfung, ein Labor zum Testen von Einstellungen, ein Messgerät-Leser über Web Bluetooth, eine Peer-to-Peer-Begleitung, ein hörbarer CGM, eine Zykluskarte, ein Restaurant-Menü-Leser und ein Timer für Unterzuckerungen. Keine Konten, keine Server, nichts hochgeladen.",
     "htmlLang": "de"
   },
   "language": {
@@ -264,7 +264,7 @@
       },
       {
         "title": "Keine Server von mir",
-        "body": "Keine Werbung und kein Backend von mir, das man angreifen könnte. Die Übersicht zählt Seitenaufrufe ohne Cookies und ohne Kennungen; die Werkzeuge sprechen mit niemandem. Wenn ein Werkzeug das Netz erreicht, dann zu Ihrem Sensoranbieter, zu Ihrem eigenen Nightscout — oder in SokeriPeer zu dem anderen Browser, mit dem Sie gekoppelt haben."
+        "body": "Keine Werbung und kein Backend von mir, das man angreifen könnte. Die Übersicht zählt Seitenaufrufe und Klicks mit ihrem eigenen Zähler, der eine zufällige Besucherkennung in einem Cookie von dieser Seite speichert; die Werkzeuge sprechen mit niemandem. Wenn ein Werkzeug das Netz erreicht, dann zu Ihrem Sensoranbieter, zu Ihrem eigenen Nightscout — oder in SokeriPeer zu dem anderen Browser, mit dem Sie gekoppelt haben."
       },
       {
         "title": "Es sagt, was es nicht ist",
@@ -332,7 +332,7 @@
     "limits": "Was diese Werkzeuge nicht können",
     "allTools": "Alle Werkzeuge",
     "changelog": "Änderungen",
-    "legal": "Die Projekte sind persönlich, unabhängig und didaktisch. Keines ist ein zertifiziertes Medizinprodukt: keine CE-Kennzeichnung nach Verordnung (EU) 2017/745, keine UKCA-Kennzeichnung, keine FDA-Zulassung. Vier liefern dosierungsbezogene Schätzungen; diese sind didaktisch und müssen mit Ihrem Diabetesteam geprüft werden; nichts auf dieser Seite ist medizinische Beratung. Diese Seite setzt keine Cookies und zählt Besuche ohne Kennungen über einen cookielosen Zähler; die Datenschutzhinweise erklären, was dieser Zähler aufzeichnet, was der Hosting-Anbieter protokolliert, Ihre Rechte nach der DSGVO und wie Sie die Herausgeberin oder den Herausgeber erreichen.",
+    "legal": "Die Projekte sind persönlich, unabhängig und didaktisch. Keines ist ein zertifiziertes Medizinprodukt: keine CE-Kennzeichnung nach Verordnung (EU) 2017/745, keine UKCA-Kennzeichnung, keine FDA-Zulassung. Vier liefern dosierungsbezogene Schätzungen; diese sind didaktisch und müssen mit Ihrem Diabetesteam geprüft werden; nichts auf dieser Seite ist medizinische Beratung. Diese Seite zählt Besuche und Klicks mit ihrem eigenen Zähler, der eine zufällige Besucherkennung in einem Cookie von dieser Seite speichert; die Datenschutzhinweise erklären, was dieser Zähler aufzeichnet, was der Hosting-Anbieter protokolliert, Ihre Rechte nach der DSGVO und wie Sie die Herausgeberin oder den Herausgeber erreichen.",
     "legalInEnglish": "Die rechtlichen Dokumente werden auf Englisch veröffentlicht. Verbindlich ist der englische Text."
   },
   "notice": {

@@ -13,5 +13,6 @@
   "sokeripeer": "Partage une vue de confort avec un seul navigateur appairé. Ce n’est pas un service de surveillance à distance ni d’alerte, et cela ajoute du délai.",
   "sokerisynth": "Traduit la tendance en son. C’est un son d’ambiance, pas une alarme, et il ne doit jamais remplacer les alertes de votre CGM.",
   "sokericycle": "Signale une association statistique dans votre propre historique. Il ne peut pas prédire une journée particulière et n’est pas une base pour changer une dose sans votre médecin.",
-  "sokerimenu": "Estime une fourchette de glucides à partir d’un texte de menu incomplet. Il ne connaît ni la recette, ni le poids de la portion, ni les sucres cachés, et il n’ajuste jamais une dose."
+  "sokerimenu": "Estime une fourchette de glucides à partir d’un texte de menu incomplet. Il ne connaît ni la recette, ni le poids de la portion, ni les sucres cachés, et il n’ajuste jamais une dose.",
+  "hypotimer": "Il chronomètre l’attente et garde l’épisode comme relevé. Il ne calcule ni insuline ni quantité de traitement, et ce n’est pas une alarme médicale : si vous ne pouvez pas avaler, si vous êtes confus ou inconscient, appelez les secours."
 }

@@ -6,7 +6,7 @@
     <title>Sokeri Labs para profissionais de saúde — uma página</title>
     <meta
       name="description"
-      content="Uma introdução de uma página para profissionais de saúde e enfermeiros escolares: o que cada uma das quinze ferramentas Sokeri faz, o que explicitamente não faz, onde ficam os dados e porque nenhuma é um dispositivo médico certificado."
+      content="Uma introdução de uma página para profissionais de saúde e enfermeiros escolares: o que cada uma das dezasseis ferramentas faz, o que explicitamente não faz, onde ficam os dados e porque nenhuma é um dispositivo médico certificado."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/pt/clinic/one-pager.html" />
@@ -200,7 +200,7 @@
   </head>
   <body>
     <header>
-      <h1>Sokeri Labs — quinze ferramentas, uma página</h1>
+      <h1>Sokeri Labs — dezasseis ferramentas, uma página</h1>
       <div class="meta">
         Para profissionais de saúde, enfermeiros escolares e cuidadores<br />
         Revisão de 7 de dezembro de 2026<br />
@@ -219,7 +219,7 @@
     </header>
 
     <p style="margin-top: 10px">
-      Quinze ferramentas pequenas, gratuitas e publicadas em código-fonte, para diabetes tipo 1. Cada uma funciona
+      Dezasseis ferramentas pequenas, gratuitas e publicadas em código-fonte, para diabetes tipo 1. Cada uma funciona
       inteiramente no dispositivo do próprio doente: sem conta, sem servidor, sem telemetria. Não são um sistema
       clínico e não o substituem. Esta página é o que verificar antes de recomendar qualquer uma delas.
     </p>
@@ -250,13 +250,14 @@
         <tr><td>SokeriSynth</td><td>Transforma a tendência da MCG em som</td><td class="no">Funcionar como alarme</td><td><code>localStorage</code> (definições)</td></tr>
         <tr><td>SokeriCycle</td><td>Associa a necessidade de insulina ao dia do ciclo</td><td class="no">Prever um dia ou definir uma dose</td><td>Cofre local cifrado</td></tr>
         <tr><td>SokeriMenu</td><td>Intervalo de hidratos para um prato de restaurante, a partir de uma fotografia da ementa, de um PDF ou da tabela de alimentos</td><td class="no">Contar hidratos como um número único, ou calcular uma dose</td><td>IndexedDB</td></tr>
+        <tr><td>Hypo Timer</td><td>Marca a espera depois de uma hipoglicemia, registra o que foi tomado e pede a nova medição</td><td class="no">Calcular insulina ou uma quantidade de tratamento; substituir os cuidados de emergência</td><td><code>localStorage</code></td></tr>
       </tbody>
     </table>
 
     <div class="box">
       <p>
-        <strong>Estado regulamentar.</strong> Nenhuma das quinze é um dispositivo médico certificado: não há marcação
-        CE ao abrigo do Regulamento (UE) 2017/745, nem marcação UKCA, nem aprovação da FDA, nem certificado de
+        <strong>Estado regulamentar.</strong> Nenhuma das dezasseis é um dispositivo médico certificado: não há marcação
+        CE ao abrigo do Regulamento (UE) 2017/745, nem marcação UKCA, nem autorização da FDA, nem certificado de
         organismo notificado, nem avaliação clínica, nem vigilância pós-comercialização. Quatro delas (Sport, Jet,
         Shield, Tune) devolvem resultados relacionados com a dose; na UE, no Reino Unido e nos EUA, o software que
         apoia uma decisão sobre a dose é regulado como dispositivo médico, e estas não estão certificadas como tal. O
@@ -278,14 +279,14 @@
 
     <h2>Como verificar qualquer afirmação</h2>
     <p>
-      O código é público e tem licença MIT. O README de cada repositório indica a compilação e os limites. O hub
+      O código é público, e todos os repositórios exceto o Hypo Timer têm licença MIT. O README de cada repositório indica a compilação e os limites. O hub
       executa <code>npm run check:compliance</code>, <code>npm run check:family</code> e uma verificação axe das
       WCAG 2.2 em todas as páginas, por isso as afirmações falham ruidosamente quando se desviam em vez de ficarem
       erradas em silêncio.
     </p>
 
     <footer>
-      Sokeri Labs · Editor: Erdal Birinci, Espoo, Finlândia · erdalbirinci@gmail.com · Gratuito, MIT, sem contas, sem
+      Sokeri Labs · Editor: Erdal Birinci, Espoo, Finlândia · erdalbirinci@gmail.com · Gratuito, código aberto, sem contas, sem
       servidores. Imprima esta página em A4; foi concebida para caber numa folha.
     </footer>
   </body>

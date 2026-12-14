@@ -1,7 +1,8 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
-import { LocaleProvider } from './i18n'
+import { LocaleProvider, initialLocale } from './i18n'
+import { loadLocale } from './i18n/load'
 import './index.css'
 
 declare global {
@@ -27,13 +28,26 @@ try {
   /* storage can be blocked; the page still runs */
 }
 
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
-  <React.StrictMode>
-    <LocaleProvider>
-      <App />
-    </LocaleProvider>
-  </React.StrictMode>,
-)
+const root = document.getElementById('root') as HTMLElement
+
+// The spinner in index.html stays on screen until the words are here. English
+// is already in this bundle, so it renders at once; the five other languages
+// wait for their chunk, which the hub copy of the page preloads. Rendering
+// before the dictionary arrives would paint an English page and then replace
+// it, and that flash of the wrong language is worse than one short spinner.
+loadLocale(initialLocale())
+  .catch(() => {
+    /* the loader already falls back to English */
+  })
+  .then(() => {
+    ReactDOM.createRoot(root).render(
+      <React.StrictMode>
+        <LocaleProvider>
+          <App />
+        </LocaleProvider>
+      </React.StrictMode>,
+    )
+  })
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {

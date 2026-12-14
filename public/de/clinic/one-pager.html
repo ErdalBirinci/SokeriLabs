@@ -6,7 +6,7 @@
     <title>Sokeri Labs für die Praxis — eine Seite</title>
     <meta
       name="description"
-      content="Eine einseitige Einführung für Ärztinnen, Ärzte und Schulkrankenschwestern: was jedes der fünfzehn Sokeri-Werkzeuge tut, was es ausdrücklich nicht tut, wo die Daten liegen und warum keines ein zertifiziertes Medizinprodukt ist."
+      content="Eine einseitige Einführung für Ärztinnen, Ärzte und Schulkrankenschwestern: was jedes der sechzehn Werkzeuge tut, was es ausdrücklich nicht tut, wo die Daten liegen und warum keines ein zertifiziertes Medizinprodukt ist."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/de/clinic/one-pager.html" />
@@ -200,7 +200,7 @@
   </head>
   <body>
     <header>
-      <h1>Sokeri Labs — fünfzehn Werkzeuge, eine Seite</h1>
+      <h1>Sokeri Labs — sechzehn Werkzeuge, eine Seite</h1>
       <div class="meta">
         Für Ärztinnen, Ärzte, Schulkrankenschwestern und Betreuende<br />
         Geprüft am 7. Dezember 2026<br />
@@ -219,7 +219,7 @@
     </header>
 
     <p style="margin-top: 10px">
-      Fünfzehn kleine, kostenlose Werkzeuge für Typ-1-Diabetes, deren Quelltext veröffentlicht ist. Jedes
+      Sechzehn kleine, kostenlose Werkzeuge für Typ-1-Diabetes, deren Quelltext veröffentlicht ist. Jedes
       läuft vollständig auf dem Gerät der Patientin oder des Patienten: kein Konto, kein Server, keine
       Telemetrie. Sie sind kein Kliniksystem und ersetzen keines. Diese Seite sagt, was Sie prüfen sollten,
       bevor Sie eines davon empfehlen.
@@ -242,7 +242,7 @@
         <tr><td>SokeriPlate</td><td>Mahlzeitentagebuch mit gepaarten Ergebnissen nach 2 und 4 Stunden</td><td class="no">Kohlenhydrate zählen oder einen Bolus vorschlagen</td><td>IndexedDB</td></tr>
         <tr><td>SokeriReport</td><td>Einseitige Zusammenfassung im AGP-Stil aus einem Export, den Sie importieren</td><td class="no">Deuten — das tut die Ärztin oder der Arzt</td><td>Arbeitsspeicher, mit dem Tab gelöscht</td></tr>
         <tr><td>SokeriQuest</td><td>Simulierter Tag zum Üben von Entscheidungen</td><td class="no">Den Körper der Patientin oder des Patienten modellieren</td><td><code>localStorage</code></td></tr>
-        <tr><td>SokeriID</td><td>Sperrbildschirm, Wallet-Karte und NFC-Notfallhinweis</td><td class="no">Notruf oder einen medizinischen Notfalldienst ersetzen</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriID</td><td>Sperrbildschirm, Wallet-Karte und NFC-Notfallhinweis</td><td class="no">Notruf oder einen Dienst für medizinische Notfallausweise ersetzen</td><td><code>localStorage</code></td></tr>
         <tr><td>SokeriJet</td><td>Stundenweiser Zeitplan für das Basal über Zeitzonen hinweg</td><td class="no">Verordnen — vor dem Spritzen bestätigen</td><td><code>localStorage</code></td></tr>
         <tr><td>SokeriShield</td><td>Pädiatrische Einschätzung für den Krankheitstag, die eine Korrekturdosis enthalten kann, aus einer veröffentlichten Regel-Tabelle</td><td class="no">Eine Dosis verordnen oder den Krankheitstag-Plan der Familie ersetzen; nicht klinisch geprüft</td><td><code>localStorage</code></td></tr>
         <tr><td>SokeriTune</td><td>Spielt den CGM-Verlauf mit geändertem ISF, ICR oder Basal erneut durch</td><td class="no">Eine Dosiseinstellung verordnen oder anwenden — eine Hypothese zum Besprechen</td><td>Arbeitsspeicher</td></tr>
@@ -251,18 +251,19 @@
         <tr><td>SokeriSynth</td><td>Macht den CGM-Verlauf hörbar</td><td class="no">Als Alarm dienen</td><td><code>localStorage</code> (Einstellungen)</td></tr>
         <tr><td>SokeriCycle</td><td>Verknüpft den Insulinbedarf mit dem Zyklustag</td><td class="no">Einen Tag vorhersagen oder eine Dosis festlegen</td><td>Verschlüsselter lokaler Tresor</td></tr>
         <tr><td>SokeriMenu</td><td>Kohlenhydratbereich für ein Restaurantgericht, aus einem Menüfoto, einer PDF-Datei oder der Lebensmitteltabelle</td><td class="no">Kohlenhydrate als eine Zahl zählen oder eine Dosis berechnen</td><td>IndexedDB</td></tr>
+        <tr><td>Hypo Timer</td><td>Misst die Wartezeit nach einer Unterzuckerung, hält fest, was genommen wurde, und erinnert an die Nachkontrolle</td><td class="no">Insulin oder eine Behandlungsmenge berechnen; Notfallversorgung ersetzen</td><td><code>localStorage</code></td></tr>
       </tbody>
     </table>
 
     <div class="box">
       <p>
-        <strong>Regulatorischer Status.</strong> Keines der fünfzehn ist ein zertifiziertes
+        <strong>Regulatorischer Status.</strong> Keines der sechzehn ist ein zertifiziertes
         Medizinprodukt: Es gibt keine CE-Kennzeichnung nach Verordnung (EU) 2017/745, keine
-        UKCA-Kennzeichnung, keine FDA-Zulassung, kein Zertifikat einer benannten Stelle, keine klinische
+        UKCA-Kennzeichnung, keine FDA-Freigabe, kein Zertifikat einer benannten Stelle, keine klinische
         Bewertung und keine Überwachung nach dem Inverkehrbringen. Vier von ihnen (Sport, Jet, Shield,
         Tune) liefern dosierungsbezogene Ausgaben; in der EU, im Vereinigten Königreich und in den USA ist
         Software, die eine Dosierungsentscheidung unterstützt, als Medizinprodukt reguliert, und diese sind
-        nicht als ein solches zertifiziert. Ihre Ausgabe ist eine pädagogische Schätzung, die in ein
+        nicht als ein solches zertifiziert. Ihre Ausgabe ist eine didaktische Schätzung, die in ein
         Gespräch mit dem Diabetesteam der Patientin oder des Patienten gehört.
       </p>
       <p>
@@ -283,14 +284,14 @@
 
     <h2>Wie Sie jede Aussage selbst prüfen</h2>
     <p>
-      Der Quelltext ist öffentlich und MIT-lizenziert. Die README jedes Repositories nennt seinen Build und
+      Der Quelltext ist öffentlich, und jedes Repository außer Hypo Timer ist MIT-lizenziert. Die README jedes Repositories nennt seinen Build und
       seine Grenzen. Der Hub führt bei jeder Seite <code>npm run check:compliance</code>,
       <code>npm run check:family</code> und einen WCAG-2.2-axe-Durchlauf aus, damit die Aussagen laut
       scheitern, wenn sie auseinanderlaufen, statt still falsch zu bleiben.
     </p>
 
     <footer>
-      Sokeri Labs · Herausgeber: Erdal Birinci, Espoo, Finnland · erdalbirinci@gmail.com · Kostenlos, MIT,
+      Sokeri Labs · Herausgeber: Erdal Birinci, Espoo, Finnland · erdalbirinci@gmail.com · Kostenlos, quelloffen,
       keine Konten, keine Server. Drucken Sie diese Seite auf A4; sie ist für ein Blatt gestaltet.
     </footer>
   </body>

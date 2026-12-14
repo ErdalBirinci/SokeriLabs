@@ -227,6 +227,14 @@ const LEGAL = {
     ['non-EU rights', /CCPA|UK GDPR/],
     ['a security route', /security\.txt/],
     ['the device position', /CE mark/],
+    // The counter is the one thing that stores something on a visitor's device,
+    // so the notice must name the cookie and its retention.
+    ['the visit counter', /sokeri-visitor/],
+    ['the counter retention', /90 days/],
+    // A first-party measurement cookie is a choice, not a given: the notice names
+    // the refusal cookie and carries the control that sets it.
+    ['the counter opt-out', /sokeri-optout/],
+    ['the opt-out control', /data-counter-toggle/],
   ],
   'disclaimer.html': [
     ['MDR', /2017\/745/],
@@ -284,6 +292,10 @@ const DERIVED = {
     ['non-EU rights', /UK GDPR/],
     ['a security route', /security\.txt/],
     ['the device position', /CE işareti/],
+    ['the visit counter', /sokeri-visitor/],
+    ['the counter retention', /90 gün/],
+    ['the counter opt-out', /sokeri-optout/],
+    ['the opt-out control', /data-counter-toggle/],
   ],
   'tr/accessibility.html': [
     ['the target standard', /WCAG 2\.2/],

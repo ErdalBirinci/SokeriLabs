@@ -676,5 +676,52 @@
     "categories": [
       "food"
     ]
+  },
+  {
+    "id": "hypotimer",
+    "index": "16",
+    "name": "Hypo Timer",
+    "discipline": "Esperar",
+    "platform": "PWA instalável · funciona offline",
+    "tagline": "Um guia calmo para os primeiros minutos de uma hipoglicemia.",
+    "safety": "Um temporizador e um registo, não um plano de tratamento. Não calcula insulina nem uma quantidade de tratamento, não é um dispositivo médico e não substitui os alarmes do seu sensor nem os cuidados de emergência.",
+    "description": "Um temporizador para um episódio de glicemia baixa: registe a leitura, marque o que tomou e deixe uma grande contagem decrescente manter a espera visível até à nova medição. O episódio fica no seu dispositivo como um registo que pode imprimir para a consulta, com uma tendência de oito semanas, uma cópia de segurança em JSON e um ecrã de privacidade opcional de quatro dígitos.",
+    "features": [
+      "Uma contagem decrescente a partir de uma hora de fim guardada, para que recarregar a página ou bloquear o telefone não reinicie a espera",
+      "Hidratos predefinidos num toque, com o total da ronda, desfazer e um aviso calmo quando a ronda passa o seu objetivo",
+      "Uma tendência de oito semanas, um resumo clínico imprimível e uma cópia de segurança em JSON que inicia o próprio utilizador"
+    ],
+    "tags": [
+      "PWA instalável",
+      "Web Audio",
+      "Registo local"
+    ],
+    "accent": "#B0452F",
+    "accentSoft": "rgba(176, 69, 47, 0.12)",
+    "live": "https://erdalbirinci.github.io/hypo-timer/",
+    "repo": "https://github.com/ErdalBirinci/hypo-timer",
+    "tryLink": "https://erdalbirinci.github.io/hypo-timer/app.html",
+    "docsLink": "https://github.com/ErdalBirinci/hypo-timer#safety-and-scope",
+    "storage": "localStorage no seu dispositivo",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 3,
+      "note": "Os primeiros minutos de uma hipoglicemia"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "O ecrã inicial: dois toques até um temporizador a contar",
+      "O ecrã de tratamento: uma contagem decrescente e os hidratos até agora",
+      "A página de entrada: um guia calmo para os primeiros minutos"
+    ],
+    "categories": [
+      "safety",
+      "glucose"
+    ]
   }
 ]

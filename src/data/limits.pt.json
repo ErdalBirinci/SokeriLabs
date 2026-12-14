@@ -13,5 +13,6 @@
   "sokeripeer": "Partilha uma vista de comodidade com um navegador que emparelhou. Não é monitorização remota nem serviço de alerta, e acrescenta atraso.",
   "sokerisynth": "Transforma a tendência em som. É áudio ambiente, não um alarme, e nunca deve substituir os alertas do seu CGM.",
   "sokericycle": "Relata uma associação estatística dentro do seu próprio histórico. Não consegue prever um dia em particular e não é base para alterar uma dose sem o seu clínico.",
-  "sokerimenu": "Estima um intervalo de hidratos a partir de um texto de menu incompleto. Não conhece a receita, o peso da porção nem o açúcar escondido, e nunca define uma dose."
+  "sokerimenu": "Estima um intervalo de hidratos a partir de um texto de menu incompleto. Não conhece a receita, o peso da porção nem o açúcar escondido, e nunca define uma dose.",
+  "hypotimer": "Marca o tempo de espera e guarda o episódio como registo. Não calcula insulina nem uma quantidade de tratamento e não é um alarme médico: se não conseguir engolir, estiver confuso ou inconsciente, ligue para os serviços de emergência."
 }

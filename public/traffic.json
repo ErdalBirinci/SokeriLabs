@@ -1,19 +1,22 @@
 {
   "generated": null,
-  "provider": "GoatCounter",
-  "site": "sokerilabs",
-  "dashboard": "https://sokerilabs.goatcounter.com",
+  "provider": "Sokeri Labs counter",
+  "endpoint": "",
+  "retentionDays": 90,
   "range": null,
   "total": 0,
   "today": 0,
   "thisHour": 0,
+  "live": { "views": 0, "visitors": 0 },
+  "visitors": { "today": 0, "returning": 0 },
   "hours": [],
   "daily": [],
   "paths": [],
+  "clicks": [],
+  "countries": [],
   "referrers": [],
   "browsers": [],
   "systems": [],
-  "locations": [],
   "languages": [],
-  "sizes": []
+  "widths": []
 }

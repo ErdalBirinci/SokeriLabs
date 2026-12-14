@@ -6,7 +6,7 @@
     <title>Sokeri Labs para clínicos — una página</title>
     <meta
       name="description"
-      content="Una introducción de una página para clínicos y enfermeras escolares: qué hace cada una de las quince herramientas Sokeri, qué no hace explícitamente, dónde viven los datos y por qué ninguna es un producto sanitario certificado."
+      content="Una introducción de una página para clínicos y enfermeras escolares: qué hace cada una de las dieciséis herramientas, qué no hace explícitamente, dónde viven los datos y por qué ninguna es un producto sanitario certificado."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/es/clinic/one-pager.html" />
@@ -200,7 +200,7 @@
   </head>
   <body>
     <header>
-      <h1>Sokeri Labs — quince herramientas, una página</h1>
+      <h1>Sokeri Labs — dieciséis herramientas, una página</h1>
       <div class="meta">
         Para clínicos, enfermeras escolares y cuidadores<br />
         Revisado el 7 de diciembre de 2026<br />
@@ -219,7 +219,7 @@
     </header>
 
     <p style="margin-top: 10px">
-      Quince herramientas pequeñas, gratuitas y de código publicado para la diabetes tipo 1. Cada una se
+      Dieciséis herramientas pequeñas, gratuitas y de código publicado para la diabetes tipo 1. Cada una se
       ejecuta por completo en el dispositivo del propio paciente: sin cuenta, sin servidor, sin telemetría. No
       son un sistema de consulta y no lo sustituyen. Esta página es lo que hay que comprobar antes de
       recomendar cualquiera de ellas.
@@ -251,12 +251,13 @@
         <tr><td>SokeriSynth</td><td>Convierte la tendencia del CGM en sonido</td><td class="no">Actuar como alarma</td><td><code>localStorage</code> (ajustes)</td></tr>
         <tr><td>SokeriCycle</td><td>Asocia la necesidad de insulina con el día del ciclo</td><td class="no">Predecir un día ni fijar una dosis</td><td>Cámara local cifrada</td></tr>
         <tr><td>SokeriMenu</td><td>Rango de hidratos de un plato de restaurante, a partir de la foto de una carta, un PDF o la tabla de alimentos</td><td class="no">Contar los hidratos como un solo número ni calcular una dosis</td><td>IndexedDB</td></tr>
+        <tr><td>Hypo Timer</td><td>Cronometra la espera tras una bajada, registra lo que se ha tomado y recuerda la nueva medición</td><td class="no">Calcular insulina o una cantidad de tratamiento ni sustituir la atención de urgencia</td><td><code>localStorage</code></td></tr>
       </tbody>
     </table>
 
     <div class="box">
       <p>
-        <strong>Situación regulatoria.</strong> Ninguna de las quince es un producto sanitario certificado: no
+        <strong>Situación regulatoria.</strong> Ninguna de las dieciséis es un producto sanitario certificado: no
         hay marcado CE según el Reglamento (UE) 2017/745, ni marcado UKCA, ni autorización de la FDA, ni
         certificado de organismo notificado, ni evaluación clínica, ni vigilancia poscomercialización. Cuatro
         de ellas (Sport, Jet, Shield, Tune) devuelven resultados relacionados con la dosis; en la UE, el Reino
@@ -281,14 +282,14 @@
 
     <h2>Cómo comprobar cualquier afirmación por tu cuenta</h2>
     <p>
-      El código es público y tiene licencia MIT. El README de cada repositorio declara su compilación y sus
+      El código es público y, salvo Hypo Timer, todos los repositorios tienen licencia MIT. El README de cada repositorio declara su compilación y sus
       límites. El hub ejecuta <code>npm run check:compliance</code>, <code>npm run check:family</code> y una
       pasada de axe WCAG 2.2 en cada página, así las afirmaciones fallan en voz alta cuando se desvían en
       lugar de quedarse mal en silencio.
     </p>
 
     <footer>
-      Sokeri Labs · Editor: Erdal Birinci, Espoo (Finlandia) · erdalbirinci@gmail.com · Gratis, MIT, sin
+      Sokeri Labs · Editor: Erdal Birinci, Espoo (Finlandia) · erdalbirinci@gmail.com · Gratis, código abierto, sin
       cuentas, sin servidores. Imprime esta página en A4; está diseñada para caber en una hoja.
     </footer>
   </body>

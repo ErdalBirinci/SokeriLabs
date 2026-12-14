@@ -1,0 +1,26 @@
+# The site's own counter: one Worker, one D1 database.
+#
+# Deployed once, on 14 December 2026:
+#
+#   npx wrangler d1 create sokeri-analytics
+#   npx wrangler d1 execute sokeri-analytics --remote --file analytics/schema.sql
+#   npx wrangler deploy --config analytics/wrangler.toml
+#
+# The Worker answers at https://sokeri-analytics.<subdomain>.workers.dev.
+# Its address lives in src/data/analytics.json, and `enabled` turns the tracker on.
+#
+# The account id and the database id are not secrets: they name a resource that
+# only the account's own token can change.
+name = "sokeri-analytics"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+account_id = "383f22a05d7395568331fad18785e105"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sokeri-analytics"
+database_id = "6463516c-8040-447f-8c64-0319cf72d451"
+
+# Rows older than the retention window are deleted by this run.
+[triggers]
+crons = ["23 4 * * *"]

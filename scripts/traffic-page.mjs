@@ -1,13 +1,15 @@
 /**
- * The /traffic page: the numbers GoatCounter holds, laid out for one reader.
+ * The /traffic page: what our own counter recorded, laid out for one reader.
  *
  * It is generated at build time from public/traffic.json, which
- * scripts/fetch-traffic.mjs writes before the build. A static page cannot call
- * the API, because the token that reads it must stay out of the browser.
+ * scripts/fetch-stats.mjs writes before the build from the Worker's /stats
+ * answer. A static page cannot query the database itself, so the snapshot is the
+ * history and a small poll of the Worker's /live address is the present.
  *
  * The page is deliberately quiet: noindex and nofollow, no link from anywhere on
- * the site, and a line in robots.txt. It publishes aggregate counts only — the
- * counter never records a person, so there is nothing more detailed to show.
+ * the site, and a line in robots.txt. It publishes aggregates only — the counter
+ * keeps a random visitor id so "returning" can be counted, and nothing that
+ * names a person.
  */
 
 const escapeHtml = (value) =>
@@ -60,16 +62,22 @@ ${body}
 
 export function trafficPage({ traffic, analytics }) {
   const connected = Boolean(traffic?.generated)
+  const endpoint = (traffic?.endpoint || analytics?.endpoint || '').replace(/\/+$/, '')
   const days = traffic?.daily ?? []
   const maxDay = Math.max(...days.map((day) => day.views), 1)
   const busiest = days.reduce((best, day) => (day.views > (best?.views ?? -1) ? day : best), null)
   const topPage = traffic?.paths?.[0] ?? null
+  const topClick = traffic?.clicks?.[0] ?? null
+  const topCountry = traffic?.countries?.[0] ?? null
+  const visitorsToday = traffic?.visitors?.today ?? 0
+  const returningToday = traffic?.visitors?.returning ?? 0
+  const newToday = Math.max(visitorsToday - returningToday, 0)
 
   const dailyTable = days.length
     ? `      <table>
         <caption>Every day in the range. Bars are relative to the busiest day.</caption>
         <thead>
-          <tr><th scope="col">Day</th><th scope="col" class="num">Views</th><th scope="col" class="bar"><span class="visually-hidden">Share</span></th></tr>
+          <tr><th scope="col">Day</th><th scope="col" class="num">Views</th><th scope="col" class="num">Visitors</th><th scope="col" class="bar"><span class="visually-hidden">Share</span></th></tr>
         </thead>
         <tbody>
 ${days
@@ -77,6 +85,7 @@ ${days
     (day) => `          <tr>
             <th scope="row">${date(day.day)}</th>
             <td class="num">${day.views}</td>
+            <td class="num">${day.visitors ?? 0}</td>
             <td class="bar" aria-hidden="true"><span style="width: ${Math.round((day.views / maxDay) * 100)}%"></span></td>
           </tr>`,
   )
@@ -84,11 +93,6 @@ ${days
         </tbody>
       </table>`
     : '<p class="empty">No days recorded in this range yet.</p>'
-
-  const paths = (traffic?.paths ?? []).map((row) => ({
-    name: row.path,
-    views: row.views,
-  }))
 
   // The last 24 hours, oldest on the left. The bars are relative to the busiest
   // hour, so a quiet night still shows its shape.
@@ -205,11 +209,16 @@ ${hours
         margin: 40px 0 12px;
       }
 
-      .kpis {
+      .kpis,
+      .now {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
         gap: 12px;
         margin: 24px 0 8px;
+      }
+
+      .now {
+        margin: 0 0 8px;
       }
 
       .kpi {
@@ -224,11 +233,16 @@ ${hours
         font-size: 1.75rem;
         line-height: 1.2;
         letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
       }
 
       .kpi span {
         color: var(--muted);
         font-size: 0.875rem;
+      }
+
+      .kpi--live b {
+        color: var(--teal);
       }
 
       table {
@@ -324,13 +338,6 @@ ${hours
         color: var(--teal);
       }
 
-      .now {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 12px;
-        margin: 0 0 8px;
-      }
-
       .hours {
         display: flex;
         align-items: flex-end;
@@ -356,7 +363,7 @@ ${hours
       }
     </style>
   </head>
-  <body data-snapshot="${escapeHtml(traffic?.generated ?? '')}">
+  <body data-snapshot="${escapeHtml(traffic?.generated ?? '')}" data-endpoint="${escapeHtml(endpoint)}">
     <header>
       <a class="brand" href="../">Sokeri <span>Labs</span></a>
     </header>
@@ -364,112 +371,152 @@ ${hours
     <main>
       <h1>Traffic</h1>
       <p class="lede">
-        What the counter recorded for this site. GoatCounter counts page views without cookies and
-        without identifiers, so these are aggregate numbers: pages, referrers, browsers, systems,
-        countries, languages and screen widths, never a person.
+        What this site's own counter recorded. It keeps page views and clicks, a country taken from the
+        connection at the edge, and a random visitor id in a first-party cookie so a returning visitor can
+        be counted. It keeps no IP address, no user agent string and no full referrer address.
       </p>
 ${
   connected
     ? `      <p class="meta">
         Snapshot ${time(traffic.generated)} · last ${traffic.range?.days ?? 28} days
-        (${date(traffic.range?.start)} to ${date(traffic.range?.end)}) · collected by
-        <a href="${escapeHtml(traffic.dashboard)}" target="_blank" rel="noreferrer">GoatCounter</a>
-      </p>
-      <p class="meta">The freshest figures: <a href="${escapeHtml(traffic.dashboard)}" target="_blank" rel="noreferrer">open the GoatCounter dashboard</a>.</p>`
+        (${date(traffic.range?.start)} to ${date(traffic.range?.end)}) · rows older than
+        ${traffic.retentionDays ?? 90} days are deleted
+      </p>`
     : `      <p class="meta">
-        The counter is not connected yet. Once the site code and the API token are in place, the next
-        deploy writes this snapshot. The dashboard link appears here after the first snapshot, so this
-        page never points at an address that does not answer.
+        The counter is not connected yet. Deploy the Worker in <code>analytics/</code>, put its address in
+        <code>src/data/analytics.json</code>, and the next deploy writes this snapshot. Until then no script
+        is loaded and nothing is sent.
       </p>`
 }
 
       <h2>Right now</h2>
       <div class="now">
-        <div class="kpi"><b>${traffic?.today ?? 0}</b><span>views today (UTC)</span></div>
-        <div class="kpi"><b>${traffic?.thisHour ?? 0}</b><span>views this hour</span></div>
+        <div class="kpi kpi--live"><b data-live="visitors">${traffic?.live?.visitors ?? 0}</b><span>visitors in the last 5 minutes</span></div>
+        <div class="kpi"><b data-live="views">${traffic?.live?.views ?? 0}</b><span>views in the last 5 minutes</span></div>
+        <div class="kpi"><b data-live="hour">${traffic?.thisHour ?? 0}</b><span>views this hour</span></div>
+        <div class="kpi"><b data-live="today">${traffic?.today ?? 0}</b><span>views today (UTC)</span></div>
       </div>
+      <p class="meta" data-live="stamp">${connected ? `Live figures last read at ${time(traffic.generated)}.` : 'Live figures appear when the counter answers.'}</p>
 ${hourBars}
       <p class="meta">
-        The last 24 hours, oldest on the left. This page looks for a newer snapshot every five minutes and
-        reloads when one is published; the deploy refreshes the snapshot every hour.
+        The last 24 hours, oldest on the left. This page asks the counter for the last five minutes every
+        30 seconds, and reloads when a newer snapshot is published.
+      </p>
+
+      <h2>Visitors</h2>
+      <div class="kpis">
+        <div class="kpi"><b>${visitorsToday}</b><span>visitors today</span></div>
+        <div class="kpi"><b>${returningToday}</b><span>returning today</span></div>
+        <div class="kpi"><b>${newToday}</b><span>first visit today</span></div>
+        <div class="kpi"><b>${traffic?.total ?? 0}</b><span>views in the range</span></div>
+      </div>
+      <p class="meta">
+        A visitor is one random id from the first-party cookie. "Returning" means the cookie was already
+        there when the page was read, so it counts a device, not a person.
       </p>
 
       <h2>Totals</h2>
       <div class="kpis">
-        <div class="kpi"><b>${traffic?.total ?? 0}</b><span>page views</span></div>
         <div class="kpi"><b>${days.length}</b><span>days recorded</span></div>
         <div class="kpi"><b>${busiest ? escapeHtml(String(busiest.views)) : 0}</b><span>busiest day${busiest ? ` (${date(busiest.day)})` : ''}</span></div>
-        <div class="kpi"><b>${topPage ? escapeHtml(String(topPage.views)) : 0}</b><span>top page${topPage ? ` (${escapeHtml(topPage.path)})` : ''}</span></div>
+        <div class="kpi"><b>${topPage ? escapeHtml(String(topPage.views)) : 0}</b><span>top page${topPage ? ` (${escapeHtml(topPage.name)})` : ''}</span></div>
+        <div class="kpi"><b>${topClick ? escapeHtml(String(topClick.views)) : 0}</b><span>top click${topClick ? ` (${escapeHtml(topClick.name)})` : ''}</span></div>
       </div>
 
       <h2>Daily views</h2>
 ${dailyTable}
 
       <h2>Pages</h2>
-${rowsTable('Every path that was read, most viewed first', paths, 'No path has been read in this range yet.')}
+${rowsTable('Every path that was read, most viewed first', traffic?.paths ?? [], 'No path has been read in this range yet.')}
+
+      <h2>Clicks</h2>
+${rowsTable('What was clicked, and where it went', traffic?.clicks ?? [], 'No click recorded yet.')}
+
+      <h2>Countries</h2>
+${rowsTable('Country, taken from the connection at the edge and stored without the address', traffic?.countries ?? [], 'No country recorded yet.')}
 
       <h2>Where visitors came from</h2>
 ${rowsTable('Referrers: the site or search that sent the visit', traffic?.referrers ?? [], 'No referrer recorded yet. A direct visit has none.')}
 
       <h2>Browsers</h2>
-${rowsTable('Browser name and version, from the request header', traffic?.browsers ?? [], 'No browser recorded yet.')}
+${rowsTable('Browser name, reduced from the request header before it is stored', traffic?.browsers ?? [], 'No browser recorded yet.')}
 
       <h2>Systems</h2>
-${rowsTable('Operating system, from the request header', traffic?.systems ?? [], 'No system recorded yet.')}
-
-      <h2>Countries</h2>
-${rowsTable('Country, derived from the IP address and then discarded', traffic?.locations ?? [], 'No country recorded yet.')}
+${rowsTable('Operating system, reduced from the request header before it is stored', traffic?.systems ?? [], 'No system recorded yet.')}
 
       <h2>Languages</h2>
 ${rowsTable('Browser language', traffic?.languages ?? [], 'No language recorded yet.')}
 
       <h2>Screen widths</h2>
-${rowsTable('Screen width in pixels, so a layout can be judged by real use', traffic?.sizes ?? [], 'No screen width recorded yet.')}
+${rowsTable('Screen width in pixels, so a layout can be judged by real use', traffic?.widths ?? [], 'No screen width recorded yet.')}
 
       <div class="limits">
         <p>
-          <strong>What this cannot tell you.</strong> There is no per-visitor view here, and none can be
-          built from this data: GoatCounter stores a separate table per day for pages, browsers, systems,
-          countries and screen widths, with no key that links one row to another. It keeps no IP address
-          and no user agent, counts a visitor with a hash held in memory for at most eight hours, and sets
-          no cookie. A visitor who sends Do Not Track is not counted at all.
+          <strong>What this cannot tell you.</strong> There is no name, no e-mail and no reading here, and
+          the counter never receives one. The visitor id is a random number in the cookie
+          <code>sokeri-visitor</code>: it links the pages one browser read, and it says nothing about who was
+          reading. An address is never stored — the
+          country is read from the connection at the edge and the address is dropped.
         </p>
         <p>
-          <strong>Reading the numbers.</strong> A view is one page load the counter accepted; a reload
-          counts again. A link opened from a preview card has no referrer, so it appears as a direct
-          visit. Bots are filtered, but a little noise is normal.
+          <strong>Reading the numbers.</strong> A view is one page load the counter accepted; a reload counts
+          again. A link opened from a preview card has no referrer, so it appears as a direct visit. Bots are
+          not filtered, so a little noise is normal.
         </p>
         <p>
-          <strong>How fresh this is.</strong> GoatCounter stores counts, not sessions, so there is no
-          "3 people on the site" number to show: nobody is followed while they read. "Right now" comes
-          from the newest snapshot, which the deploy refreshes every hour, and the 24 bars are whole UTC
-          hours. For the freshest figures, open the GoatCounter dashboard, which reads the store directly.
+          <strong>How fresh this is.</strong> "Right now" is the last five minutes, asked of the counter every
+          30 seconds. The rest is the snapshot the deploy wrote, so a quiet hour can look older than it is.
         </p>
         <p>
-          <strong>This page.</strong> It is not linked from the site, it asks search engines not to index
-          it, and it is listed as disallowed in robots.txt. That keeps it quiet, not secret: anyone who
-          guesses the address can read these numbers.
+          <strong>This page.</strong> It is not linked from the site, it asks search engines not to index it,
+          and it is listed as disallowed in robots.txt. That keeps it quiet, not secret: anyone who guesses
+          the address can read these numbers.
         </p>
       </div>
     </main>
 
     <footer>
       <p>
-        Source: ${
-          connected
-            ? `<a href="${escapeHtml(traffic.dashboard)}" target="_blank" rel="noreferrer">${escapeHtml(traffic.provider)}</a>`
-            : escapeHtml(traffic?.provider ?? analytics.provider)
-        }
+        Counter: ${escapeHtml(traffic?.provider ?? analytics?.provider ?? 'Sokeri Labs counter')}
         · <a href="../privacy.html">Privacy</a>
         · <a href="../">Back to the hub</a>
       </p>
     </footer>
     <script>
-      // The page is static, so it watches for a newer snapshot instead of asking
-      // the API: the token that reads the API stays out of the browser. The
-      // deploy rewrites traffic.json every hour; a reload picks it up.
+      // The page is static, so it asks the counter for the last five minutes and
+      // watches for a newer snapshot. Nothing secret is involved: the counter
+      // returns aggregates only.
       (function () {
-        var stamp = document.body.getAttribute('data-snapshot') || ''
+        var body = document.body
+        var stamp = body.getAttribute('data-snapshot') || ''
+        var endpoint = body.getAttribute('data-endpoint') || ''
+        var live = {
+          visitors: document.querySelector('[data-live="visitors"]'),
+          views: document.querySelector('[data-live="views"]'),
+          hour: document.querySelector('[data-live="hour"]'),
+          today: document.querySelector('[data-live="today"]'),
+          stamp: document.querySelector('[data-live="stamp"]'),
+        }
+
+        function show(data) {
+          if (!data) return
+          if (live.visitors) live.visitors.textContent = data.visitors
+          if (live.views) live.views.textContent = data.views
+          if (live.hour) live.hour.textContent = data.thisHour
+          if (live.today) live.today.textContent = data.today
+          if (live.stamp) live.stamp.textContent = 'Live figures last read at ' + new Date(data.at).toUTCString() + '.'
+        }
+
+        function poll() {
+          if (!endpoint) return
+          fetch(endpoint + '/live', { cache: 'no-store' })
+            .then(function (response) {
+              return response.ok ? response.json() : null
+            })
+            .then(show)
+            .catch(function () {})
+        }
+
         function check() {
           fetch('../traffic.json?check=' + Date.now(), { cache: 'no-store' })
             .then(function (response) {
@@ -480,6 +527,9 @@ ${rowsTable('Screen width in pixels, so a layout can be judged by real use', tra
             })
             .catch(function () {})
         }
+
+        poll()
+        setInterval(poll, 30000)
         setInterval(check, 300000)
       })()
     </script>

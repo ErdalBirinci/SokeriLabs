@@ -6,7 +6,7 @@
     <title>Sokeri Labs klinisyenler için — tek sayfa</title>
     <meta
       name="description"
-      content="Klinisyenler ve okul hemşireleri için tek sayfalık bir tanıtım: on beş Sokeri aracının her biri ne yapar, neyi açıkça yapmaz, veri nerede durur ve neden hiçbiri sertifikalı bir tıbbi cihaz değildir."
+      content="Klinisyenler ve okul hemşireleri için tek sayfalık bir tanıtım: on altı aracın her biri ne yapar, neyi açıkça yapmaz, veri nerede durur ve neden hiçbiri sertifikalı bir tıbbi cihaz değildir."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/tr/clinic/one-pager.html" />
@@ -200,7 +200,7 @@
   </head>
   <body>
     <header>
-      <h1>Sokeri Labs — on beş araç, tek sayfa</h1>
+      <h1>Sokeri Labs — on altı araç, tek sayfa</h1>
       <details class="langmenu">
           <summary aria-label="Language: Türkçe">Türkçe</summary>
           <ul>
@@ -219,7 +219,7 @@
     </header>
 
     <p style="margin-top: 10px">
-      Tip 1 diyabet için on beş küçük, ücretsiz ve kaynağı açık araç. Her biri tamamen hastanın kendi
+      Tip 1 diyabet için on altı küçük, ücretsiz ve kaynağı açık araç. Her biri tamamen hastanın kendi
       cihazında çalışır: hesap yok, sunucu yok, telemetri yok. Bir klinik sistemi değildirler ve onun
       yerini tutmazlar. Bu sayfa, herhangi birini önermeden önce nelere bakılacağını anlatır.
     </p>
@@ -250,12 +250,13 @@
         <tr><td>SokeriSynth</td><td>CGM eğilimini sese çevirir</td><td class="no">Alarm olarak çalışmaz</td><td><code>localStorage</code> (ayarlar)</td></tr>
         <tr><td>SokeriCycle</td><td>İnsülin ihtiyacını döngü günüyle ilişkilendirir</td><td class="no">Bir günü öngörmez, doz ayarlamaz</td><td>Şifreli yerel kasa</td></tr>
         <tr><td>SokeriMenu</td><td>Bir menü fotoğrafından, PDF'ten veya yemek tablosundan restoran yemeği için karbonhidrat aralığı</td><td class="no">Karbonhidratı tek sayı olarak saymaz, doz hesaplamaz</td><td>IndexedDB</td></tr>
+        <tr><td>Hypo Timer</td><td>Düşükten sonra bekleyişi zamanlar, ne alındığını kaydeder ve tekrar ölçümü hatırlatır</td><td class="no">İnsülin veya tedavi miktarı hesaplamaz; acil bakımın yerini tutmaz</td><td><code>localStorage</code></td></tr>
       </tbody>
     </table>
 
     <div class="box">
       <p>
-        <strong>Düzenleyici durum.</strong> On beşinin hiçbiri sertifikalı bir tıbbi cihaz değildir: (AB)
+        <strong>Düzenleyici durum.</strong> On altısının hiçbiri sertifikalı bir tıbbi cihaz değildir: (AB)
         2017/745 sayılı Tüzük kapsamında CE işareti, UKCA işareti, FDA onayı, onaylanmış kuruluş
         sertifikası, klinik değerlendirme ve piyasa sonrası gözetim yoktur. Dördü (Sport, Jet, Shield,
         Tune) dozla ilgili çıktı verir; AB'de, Birleşik Krallık'ta ve ABD'de doz kararını destekleyen
@@ -278,14 +279,14 @@
 
     <h2>Herhangi bir iddiayı kendiniz nasıl kontrol edersiniz</h2>
     <p>
-      Kaynak kodu herkese açık ve MIT lisanslıdır. Her deponun README dosyası derlemesini ve sınırlarını
+      Kaynak kodu herkese açık; Hypo Timer dışındaki tüm depolar MIT lisanslıdır. Her deponun README dosyası derlemesini ve sınırlarını
       yazar. Site her sayfada <code>npm run check:compliance</code>, <code>npm run check:family</code> ve
       bir WCAG 2.2 axe geçişi çalıştırır; böylece iddialar kaydığında sessizce yanlış kalmak yerine
       yüksek sesle başarısız olur.
     </p>
 
     <footer>
-      Sokeri Labs · Yayıncı: Erdal Birinci, Espoo, Finlandiya · erdalbirinci@gmail.com · Ücretsiz, MIT,
+      Sokeri Labs · Yayıncı: Erdal Birinci, Espoo, Finlandiya · erdalbirinci@gmail.com · Ücretsiz, kaynağı açık,
       hesap yok, sunucu yok. Bu sayfayı A4'e yazdırın; tek sayfaya sığacak biçimde tasarlandı.
     </footer>
   </body>

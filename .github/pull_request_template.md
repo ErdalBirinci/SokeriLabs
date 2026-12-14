@@ -9,7 +9,7 @@
 - [ ] `npm run check:budget` passes, or the new weight is explained below
 - [ ] Anything the page claims is true of the tools themselves
 - [ ] If the UI changed: screenshots re-captured and `npm run screenshots:accept` run
-- [ ] No health data or accounts added, and no new third-party request beyond the documented GoatCounter counter
+- [ ] No health data or accounts added, and no new third-party request beyond the site's own counter described in public/privacy.html
 
 ## Notes
 

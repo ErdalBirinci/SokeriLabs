@@ -1,65 +1,69 @@
 import en from './en.json'
-import tr from './tr.json'
-import es from './es.json'
-import de from './de.json'
-import fr from './fr.json'
-import pt from './pt.json'
 import projectsEn from '../data/projects.json'
-import projectsTr from '../data/projects.tr.json'
-import projectsEs from '../data/projects.es.json'
-import projectsDe from '../data/projects.de.json'
-import projectsFr from '../data/projects.fr.json'
-import projectsPt from '../data/projects.pt.json'
 import categoriesEn from '../data/categories.json'
-import categoriesTr from '../data/categories.tr.json'
-import categoriesEs from '../data/categories.es.json'
-import categoriesDe from '../data/categories.de.json'
-import categoriesFr from '../data/categories.fr.json'
-import categoriesPt from '../data/categories.pt.json'
 import { categories as liveCategories, type Category, type CategoryId } from '../data/categories'
 import { paths as pathsEn, type GuidedPath } from '../data/paths'
 import { projects, type Project } from '../data/projects'
 import { LOCALES, LOCALE_REGISTRY, localeInfo, localePrefix, type Locale } from './locales'
 
 /**
- * Six languages, one shape.
+ * Six languages, one shape, one language on the wire.
  *
- * The English files stay the source of the content: `projects.json`,
- * `categories.json` and the English dictionary are what every page has always
- * read. A translation is a second file with the same ids, and this module
- * refuses to load when an id, a feature, a caption or a question is missing — a
+ * English stays in the entry bundle: it is the source of the content, the
+ * fallback when a translation has a gap, and the language every default address
+ * serves. The five other languages are separate chunks, loaded by
+ * `src/i18n/load.ts` for the language the visitor actually reads, so a Turkish
+ * visitor never downloads the German dictionary or the Spanish tool records.
+ *
+ * A translation is a second file with the same ids, and this module refuses to
+ * register one that lost an id, a feature, a caption or a question — a
  * half-translated page is worse than an untranslated one.
  *
  * `scripts/check-i18n.mjs` runs the same comparison in Node, for every language,
- * before a build can publish, so a missing line fails CI instead of reaching a
- * visitor.
+ * before a build can publish.
  */
 
 export type { Locale }
 
 export type Dict = typeof en
 
-const DICTIONARIES: Record<string, Dict> = { en, tr, es, de, fr, pt } as Record<string, Dict>
-
-const PROJECT_COPY: Record<string, unknown> = {
-  en: projectsEn,
-  tr: projectsTr,
-  es: projectsEs,
-  de: projectsDe,
-  fr: projectsFr,
-  pt: projectsPt,
+type ProjectCopy = {
+  id: string
+  discipline: string
+  platform: string
+  tagline: string
+  safety: string
+  description: string
+  features: string[]
+  tags: string[]
+  storage: string
+  leavesDevice: string
+  moment: { note: string }
+  preview: string[]
 }
 
-const CATEGORY_COPY: Record<string, unknown> = {
-  en: categoriesEn,
-  tr: categoriesTr,
-  es: categoriesEs,
-  de: categoriesDe,
-  fr: categoriesFr,
-  pt: categoriesPt,
+type CategoryCopy = { id: string; label: string; blurb: string }
+
+type LocaleData = {
+  dict: Dict
+  projects: ProjectCopy[]
+  categories: CategoryCopy[]
 }
+
+const DATA = new Map<string, LocaleData>()
+
+DATA.set('en', {
+  dict: en,
+  projects: projectsEn as unknown as ProjectCopy[],
+  categories: categoriesEn as CategoryCopy[],
+})
 
 export { LOCALES, LOCALE_REGISTRY, localeInfo, localePrefix }
+
+const dataOf = (locale: Locale): LocaleData => DATA.get(locale) ?? (DATA.get('en') as LocaleData)
+
+/** True once that language's chunk has arrived. */
+export const hasLocale = (locale: Locale) => DATA.has(locale)
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -87,7 +91,7 @@ export type Vars = Record<string, string | number>
  * visible in the page instead of throwing a blank section.
  */
 export function translate(locale: Locale, key: string, vars?: Vars): string {
-  const value = lookup(DICTIONARIES[locale] ?? en, key) ?? lookup(en, key)
+  const value = lookup(dataOf(locale).dict, key) ?? lookup(en, key)
   if (typeof value !== 'string') return key
   if (!vars) return value
   return value.replace(/\{(\w+)\}/g, (match, name: string) =>
@@ -97,48 +101,32 @@ export function translate(locale: Locale, key: string, vars?: Vars): string {
 
 /** A list of strings for a key; a missing list is empty rather than fatal. */
 export function translateList(locale: Locale, key: string): string[] {
-  const value = lookup(DICTIONARIES[locale] ?? en, key) ?? lookup(en, key)
+  const value = lookup(dataOf(locale).dict, key) ?? lookup(en, key)
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
 }
 
 export function hasKey(locale: Locale, key: string): boolean {
-  return typeof lookup(DICTIONARIES[locale] ?? en, key) === 'string'
+  return typeof lookup(dataOf(locale).dict, key) === 'string'
 }
 
 export const htmlLang = (locale: Locale) => localeInfo(locale).htmlLang
 
 /** The whole dictionary, for the lists of objects a component maps over. */
-export const dict = (locale: Locale): Dict => DICTIONARIES[locale] ?? en
+export const dict = (locale: Locale): Dict => dataOf(locale).dict
 
 /* --------------------------------------------------------------- project copy */
-
-type ProjectCopy = {
-  id: string
-  discipline: string
-  platform: string
-  tagline: string
-  safety: string
-  description: string
-  features: string[]
-  tags: string[]
-  storage: string
-  leavesDevice: string
-  moment: { note: string }
-  preview: string[]
-}
 
 const text = (value: unknown) => typeof value === 'string' && value.trim().length > 0
 
 const FIELDS = ['discipline', 'platform', 'tagline', 'safety', 'description', 'storage', 'leavesDevice'] as const
 
 /** Every translated file must carry the same tools, ids, order and lengths. */
-function assertLocale(locale: Locale) {
+function assertLocale(locale: Locale, data: LocaleData) {
   const problems: string[] = []
-  const list = PROJECT_COPY[locale] as ProjectCopy[]
-  const categories = CATEGORY_COPY[locale] as Array<{ id: string; label: string; blurb: string }>
+  const list = data.projects
 
   if (!Array.isArray(list)) {
-    throw new Error(`src/data/projects.${locale}.json is missing`)
+    throw new Error(`the ${localeInfo(locale).english} tool records are missing`)
   }
   if (list.length !== projectsEn.length) {
     problems.push(`projects.${locale}.json has ${list.length} tools, projects.json has ${projectsEn.length}`)
@@ -169,6 +157,7 @@ function assertLocale(locale: Locale) {
     }
   }
 
+  const categories = data.categories
   if (!Array.isArray(categories) || categories.length !== categoriesEn.length) {
     problems.push(
       `categories.${locale}.json has ${categories?.length ?? 0} categories, categories.json has ${categoriesEn.length}`,
@@ -185,9 +174,10 @@ function assertLocale(locale: Locale) {
   }
 
   // The paths are lists of objects inside the dictionary, so they get their own
-  // reader, which also compares ids and step counts.
+  // reader, which also compares ids and step counts. It reads the file being
+  // checked, not the store, so a mistake is caught before it is registered.
   try {
-    readPathItems(locale)
+    readPathItems(locale, data.dict)
   } catch (error) {
     problems.push((error as Error).message)
   }
@@ -199,8 +189,24 @@ function assertLocale(locale: Locale) {
   }
 }
 
-for (const locale of LOCALES) {
-  if (locale !== 'en') assertLocale(locale)
+/**
+ * Puts a loaded language in place. The chunk is checked before it is used, so a
+ * broken translation shows the English page instead of a half-empty one.
+ */
+export function registerLocale(
+  locale: Locale,
+  data: { dict: unknown; projects: unknown; categories: unknown },
+) {
+  const entry: LocaleData = {
+    dict: data.dict as Dict,
+    projects: data.projects as ProjectCopy[],
+    categories: data.categories as CategoryCopy[],
+  }
+  if (locale !== 'en') assertLocale(locale, entry)
+  DATA.set(locale, entry)
+  projectCache.delete(locale)
+  categoryCache.delete(locale)
+  pathCache.delete(locale)
 }
 
 const projectCache = new Map<Locale, Project[]>()
@@ -210,14 +216,12 @@ export function localizedProjects(locale: Locale): Project[] {
   const cached = projectCache.get(locale)
   if (cached) return cached
 
-  if (locale === 'en') {
+  if (locale === 'en' || !DATA.has(locale)) {
     projectCache.set(locale, projects)
     return projects
   }
 
-  const copies = new Map(
-    (PROJECT_COPY[locale] as ProjectCopy[]).map((entry) => [entry.id, entry] as const),
-  )
+  const copies = new Map(dataOf(locale).projects.map((entry) => [entry.id, entry] as const))
 
   const translated = projects.map((project) => {
     const copy = copies.get(project.id) as ProjectCopy
@@ -255,10 +259,10 @@ export function localizedCategories(locale: Locale): Category[] {
   if (cached) return cached
 
   const list =
-    locale === 'en'
+    locale === 'en' || !DATA.has(locale)
       ? liveCategories
       : liveCategories.map((category, index) => {
-          const copy = (CATEGORY_COPY[locale] as Array<{ label: string; blurb: string }>)[index]
+          const copy = dataOf(locale).categories[index]
           return {
             ...category,
             label: copy?.label ?? category.label,
@@ -315,10 +319,10 @@ export function localizedPaths(locale: Locale): LocalPath[] {
 
 type PathCopy = { id: string; label: string; intro: string; reasons: string[] }
 
-function readPathItems(locale: Locale): PathCopy[] {
-  const source = (dict(locale) as Dict & { paths: { items: PathCopy[] } }).paths.items
+function readPathItems(locale: Locale, dictionary: Dict = dataOf(locale).dict): PathCopy[] {
+  const source = (dictionary as Dict & { paths: { items: PathCopy[] } }).paths.items
   if (!Array.isArray(source) || source.length !== pathsEn.length) {
-    if (locale === 'en') return []
+    if (!DATA.has(locale) || locale === 'en') return []
     throw new Error(
       `The ${localeInfo(locale).english} paths list has ${source?.length ?? 0} entries; paths.ts has ${pathsEn.length}`,
     )
@@ -343,7 +347,7 @@ export type FinderQuestion = { id: string; prompt: string; hint: string; options
 
 /** The finder's three questions, with options in the order the scores expect. */
 export function localizedQuestions(locale: Locale): FinderQuestion[] {
-  const source = (dict(locale) as Dict & { finder: { questions: FinderQuestion[] } }).finder
+  const source = (dataOf(locale).dict as Dict & { finder: { questions: FinderQuestion[] } }).finder
     .questions
   return source.map((question) => ({ ...question, options: [...question.options] }))
 }

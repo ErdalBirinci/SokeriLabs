@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Sokeri Labs — tip 1 diyabet için {count} küçük araç, hiçbiri sunucu değil",
-    "description": "Tip 1 diyabet için {count} bağımsız araç: bir Android Auto kokpiti, bir tarayıcı eklentisi, bir egzersiz planlayıcısı, bir öğün hafızası, bir klinik raporu, tekrar oynatabileceğiniz bir gün, bir acil durum kilit ekranı, zaman dilimleri arası bazal planlayıcı, bir hastalık günü kontrolü, bir karşı olgusal ayar laboratuvarı, bir Web Bluetooth ölçüm okuyucusu, eşler arası bir takip, seslendirilmiş bir CGM, bir döngü haritası ve bir restoran menüsü okuyucusu. Hesap yok, sunucu yok, hiçbir şey yüklenmiyor.",
+    "description": "Tip 1 diyabet için {count} bağımsız araç: bir Android Auto kokpiti, bir tarayıcı eklentisi, bir egzersiz planlayıcısı, bir öğün hafızası, bir klinik raporu, tekrar oynatabileceğiniz bir gün, bir acil durum kilit ekranı, zaman dilimleri arası bazal planlayıcı, bir hastalık günü kontrolü, bir karşı olgusal ayar laboratuvarı, bir Web Bluetooth ölçüm okuyucusu, eşler arası bir takip, seslendirilmiş bir CGM, bir döngü haritası, bir restoran menüsü okuyucusu ve düşük glikoz atağı için bir zamanlayıcı. Hesap yok, sunucu yok, hiçbir şey yüklenmiyor.",
     "htmlLang": "tr"
   },
   "language": {
@@ -264,7 +264,7 @@
       },
       {
         "title": "Bana ait sunucu yok",
-        "body": "Reklam yok ve sızabilecek kendi sunucum yok. Site, sayfa görüntülemelerini çerez ve tanımlayıcı olmadan sayar; araçlar hiçbir yere konuşmaz. Bir araç ağa çıktığında bu, sensör sağlayıcınıza, kendi Nightscout sunucunuza — ya da SokeriPeer'de eşleştiğiniz diğer tarayıcıyadır."
+        "body": "Reklam yok ve sızabilecek kendi sunucum yok. Site, sayfa görüntülemelerini ve tıklamaları kendi sayacıyla sayar; sayaç birinci taraf bir çerezde rastgele bir ziyaretçi kimliği tutar; araçlar hiçbir yere konuşmaz. Bir araç ağa çıktığında bu, sensör sağlayıcınıza, kendi Nightscout sunucunuza — ya da SokeriPeer'de eşleştiğiniz diğer tarayıcıyadır."
       },
       {
         "title": "Ne olmadığını söyler",
@@ -332,7 +332,7 @@
     "limits": "Bu araçların yapamadıkları",
     "allTools": "Tüm araçlar",
     "changelog": "Sürüm notları",
-    "legal": "Projeler kişisel, bağımsız ve eğitim amaçlıdır. Hiçbiri sertifikalı bir tıbbi cihaz değildir: (AB) 2017/745 sayılı Tüzük kapsamında CE işareti, UKCA işareti ve FDA onayı yoktur. Dördü dozla ilgili tahminler verir; bu tahminler eğitim amaçlıdır ve diyabet ekibinizle kontrol edilmelidir; bu sitedeki hiçbir şey tıbbi öneri değildir. Bu site çerez kullanmaz ve ziyaretleri tanımlayıcı olmadan, çerezsiz bir sayaçla sayar; gizlilik bildirimi sayacın ne kaydettiğini, barındırma sağlayıcısının neleri günlüklediğini, GDPR kapsamındaki haklarınızı ve yayıncıya nasıl ulaşacağınızı açıklar.",
+    "legal": "Projeler kişisel, bağımsız ve eğitim amaçlıdır. Hiçbiri sertifikalı bir tıbbi cihaz değildir: (AB) 2017/745 sayılı Tüzük kapsamında CE işareti, UKCA işareti ve FDA onayı yoktur. Dördü dozla ilgili tahminler verir; bu tahminler eğitim amaçlıdır ve diyabet ekibinizle kontrol edilmelidir; bu sitedeki hiçbir şey tıbbi öneri değildir. Bu site ziyaretleri ve tıklamaları kendi sayacıyla sayar; sayaç birinci taraf bir çerezde rastgele bir ziyaretçi kimliği tutar; gizlilik bildirimi sayacın ne kaydettiğini, barındırma sağlayıcısının neleri günlüklediğini, GDPR kapsamındaki haklarınızı ve yayıncıya nasıl ulaşacağınızı açıklar.",
     "legalInEnglish": "Yasal belgeler İngilizce yayımlanır. Bağlayıcı metin İngilizce olandır."
   },
   "notice": {

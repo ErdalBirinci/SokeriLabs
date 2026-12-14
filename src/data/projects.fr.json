@@ -347,5 +347,29 @@
       "La comparaison : quatre plats, par portion et pour 100 g",
       "La page d’accueil : connaître l’assiette, pas seulement le chiffre"
     ]
+  },
+  {
+    "id": "hypotimer",
+    "discipline": "Attendre",
+    "platform": "PWA installable · fonctionne hors ligne",
+    "tagline": "Un guide calme pour les premières minutes d’une hypo.",
+    "safety": "Un minuteur et un relevé, pas un plan de traitement. Il ne calcule ni insuline ni quantité de traitement, il n’est pas un dispositif médical, et il ne remplace ni les alarmes de votre capteur ni les soins d’urgence.",
+    "description": "Un minuteur pour un épisode d’hypoglycémie : notez la mesure, marquez ce que vous avez pris, puis laissez un grand compte à rebours garder l’attente visible jusqu’au contrôle. L’épisode reste sur votre appareil sous forme de relevé que vous pouvez imprimer pour votre consultation, avec une tendance sur huit semaines, une sauvegarde JSON et un écran de confidentialité à quatre chiffres facultatif.",
+    "features": [
+      "Un compte à rebours calculé depuis une heure de fin enregistrée : un rechargement ou un téléphone verrouillé ne relance pas l’attente",
+      "Des préréglages de glucides en un geste, un total par cycle, l’annulation, et un avertissement calme quand le cycle dépasse votre objectif",
+      "Une tendance sur huit semaines, un résumé imprimable pour le clinicien et une sauvegarde JSON que vous lancez vous-même"
+    ],
+    "tags": ["PWA installable", "Web Audio", "Relevé local"],
+    "storage": "localStorage sur votre appareil",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Les premières minutes d’une hypo"
+    },
+    "preview": [
+      "L’écran d’accueil : deux appuis jusqu’au minuteur en marche",
+      "L’écran de traitement : un compte à rebours et les glucides déjà pris",
+      "La page d’accueil : un guide calme pour les premières minutes"
+    ]
   }
 ]

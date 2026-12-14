@@ -13,5 +13,6 @@
   "sokeripeer": "Eşleştirdiğiniz tek bir tarayıcıyla kolaylık görünümü paylaşır. Uzaktan izleme veya uyarı hizmeti değildir ve gecikme ekler.",
   "sokerisynth": "Eğilimi sese çevirir. Ortam sesidir, alarm değildir ve CGM'nizin kendi uyarılarının yerini asla tutmamalıdır.",
   "sokericycle": "Kendi geçmişiniz içindeki istatistiksel bir ilişkiyi raporlar. Belirli bir günü öngöremez ve hekiminiz olmadan doz değiştirmek için dayanak değildir.",
-  "sokerimenu": "Eksik menü metninden bir karbonhidrat aralığı tahmin eder. Tarifi, porsiyon ağırlığını veya gizli şekeri bilemez ve asla doz ayarlamaz."
+  "sokerimenu": "Eksik menü metninden bir karbonhidrat aralığı tahmin eder. Tarifi, porsiyon ağırlığını veya gizli şekeri bilemez ve asla doz ayarlamaz.",
+  "hypotimer": "Bekleyişi zamanlar ve atağı bir kayıt olarak saklar. İnsülini veya tedavi miktarını hesaplamaz ve tıbbi alarm değildir: yutamıyor, kafanız karışmış ya da bilinciniz kapalıysa acil servisi arayın."
 }

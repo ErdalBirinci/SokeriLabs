@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Sokeri Labs — {count} small tools for type 1 diabetes, none of them a server",
-    "description": "{count} independent tools for type 1 diabetes: an Android Auto cockpit, a browser extension, an exercise planner, a meal memory, a clinic report, a day you can replay, an emergency lock screen, a time-zone basal planner, a sick-day check, a counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM, a cycle map and a restaurant menu reader. No accounts, no servers, nothing uploaded.",
+    "description": "{count} independent tools for type 1 diabetes: an Android Auto cockpit, a browser extension, an exercise planner, a meal memory, a clinic report, a day you can replay, an emergency lock screen, a time-zone basal planner, a sick-day check, a counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM, a cycle map, a restaurant menu reader and a low-glucose episode timer. No accounts, no servers, nothing uploaded.",
     "htmlLang": "en"
   },
   "language": {
@@ -264,7 +264,7 @@
       },
       {
         "title": "No servers of mine",
-        "body": "No ads and no backend of mine to breach. The hub counts page views without cookies or identifiers; the tools talk to nothing. When a tool reaches the network it is to your sensor provider, your own Nightscout — or, in SokeriPeer, the other browser you paired with."
+        "body": "No ads and no backend of mine to breach. The hub counts page views and clicks with its own counter, which keeps a random visitor id in a first-party cookie; the tools talk to nothing. When a tool reaches the network it is to your sensor provider, your own Nightscout — or, in SokeriPeer, the other browser you paired with."
       },
       {
         "title": "It says what it is not",
@@ -332,7 +332,7 @@
     "limits": "What these tools cannot do",
     "allTools": "All tools",
     "changelog": "Changelog",
-    "legal": "The projects are personal, independent and educational. None of them is a certified medical device: no CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance. Four of them return dosing-related estimates, which are educational and must be checked with your diabetes team; nothing on this site is medical advice. This site sets no cookies and counts visits without identifiers, through a cookieless counter; the privacy notice explains what that counter records, what the hosting provider logs, your rights under the GDPR, and how to reach the publisher.",
+    "legal": "The projects are personal, independent and educational. None of them is a certified medical device: no CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance. Four of them return dosing-related estimates, which are educational and must be checked with your diabetes team; nothing on this site is medical advice. This site counts visits and clicks with its own counter, which keeps a random visitor id in a first-party cookie; the privacy notice explains what that counter records, what the hosting provider logs, your rights under the GDPR, and how to reach the publisher.",
     "legalInEnglish": "The legal documents are published in English. The English text is the binding one."
   },
   "notice": {

@@ -6,7 +6,7 @@
     <title>Gizlilik, yasal konum ve erişilebilirlik — Sokeri Labs</title>
     <meta
       name="description"
-      content="Bu site veriyi nasıl işler: çerez yok, çerezsiz bir ziyaret sayacı, kendi alan adından sunulan yazı tipleri, barındırma günlükleri, GDPR kapsamındaki haklarınız ve araçların erişilebilirlik ile tıbbi cihaz konumu."
+      content="Bu site veriyi nasıl işler: sitenin kendi ziyaret sayacı için bir birinci taraf çerez, kendi alan adından sunulan yazı tipleri, barındırma günlükleri, GDPR kapsamındaki haklarınız ve araçların erişilebilirlik ile tıbbi cihaz konumu."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F7F6F2" />
@@ -25,7 +25,7 @@
     <meta property="og:title" content="Gizlilik, yasal konum ve erişilebilirlik — Sokeri Labs" />
     <meta
       property="og:description"
-      content="Çerez yok, çerezsiz bir ziyaret sayacı, kendi alan adından yazı tipleri, barındırma günlükleri, GDPR ve AB dışı haklar, saklama süreleri, güvenlik bildirimi ve araçların tıbbi cihaz konumu."
+      content="Sitenin kendi ziyaret sayacı için bir birinci taraf çerez, kendi alan adından yazı tipleri, barındırma günlükleri, GDPR ve AB dışı haklar, saklama süreleri, güvenlik bildirimi ve araçların tıbbi cihaz konumu."
     />
     <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
     <link
@@ -255,12 +255,45 @@
       .langmenu a[aria-current='page'] {
         color: var(--muted);
       }
+      .counter {
+        margin-top: 12px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .counter button {
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .counter button:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+      .counter button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .counter p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
       @media print {
-        .langmenu {
+        .langmenu,
+        .counter {
           display: none;
         }
       }
     </style>
+    <script src="../analytics.js" data-counter="control" defer></script>
   </head>
   <body>
     <div class="wrap">
@@ -295,7 +328,7 @@
         <p class="updated">Son güncelleme: 14 Aralık 2026 · Yalnızca bu web sitesi için geçerlidir.</p>
 
         <div class="summary">
-          <p><strong>Tek paragrafta:</strong> bu site çerez kullanmaz, reklam veya izleme çalıştırmaz. Sayfa görüntülemelerini GoatCounter ile, küçük ve çerezsiz bir sayaçla sayar: tanımlayıcı yok, profil yok; yalnızca hangi sayfa, hangi yönlendiren, tarayıcı, sistem, ülke, dil ve ekran genişliği için ayrı günlük tablolar. Geri kalan her şey burada kalır: barındırma sağlayıcısının teknik günlüğü ve iki tarayıcı tercihi — açık/koyu tema anahtarı ve kart yoğunluğu. Araçlar kendi cihazınızda çalışır; içlerine girdiğiniz hiçbir şey bu siteye ulaşmaz.</p>
+          <p><strong>Tek paragrafta:</strong> bu site reklam ve üçüncü taraf izleme çalıştırmaz. Sayfa görüntülemelerini ve tıklamaları kendi sayacıyla, yayıncının çalıştırdığı küçük bir programla sayar: bir birinci taraf çerez rastgele bir ziyaretçi kimliği tutar, böylece ilk ziyaret tekrar gelen ziyaretten ayırt edilebilir; sayaç sayfayı, tıklanan bağlantıyı, yönlendiren siteyi, ülkeyi, tarayıcıyı, sistemi, dili ve ekran genişliğini saklar. IP adresini ve tarayıcı bilgisi metnini saklamaz, kayıtlarını 90 gün sonra siler. Geri kalan her şey burada kalır: barındırma sağlayıcısının teknik günlüğü ve iki tarayıcı tercihi — açık/koyu tema anahtarı ve kart yoğunluğu. Araçlar kendi cihazınızda çalışır; içlerine girdiğiniz hiçbir şey bu siteye ulaşmaz.</p>
         </div>
 
         <h2>1. Kim sorumlu</h2>
@@ -316,18 +349,34 @@
 
         <h2>2. Bu sitenin yapmadığı şeyler</h2>
         <ul>
-          <li>Çerez kullanılmaz — istatistik için de, sunucu tarafında tercih için de, başka bir şey için de.</li>
+          <li>En fazla iki çerez kullanılır: <code>sokeri-visitor</code>, sayacın ilk ziyareti tekrar gelen ziyaretten ayırt etmesini sağlayan rastgele bir numara; bir de sayacı kapattığınızda bu seçimi tutan <code>sokeri-optout</code>. İçlerinde ad, adres ve ölçüm yoktur, ikisi de bir yıl kalır.</li>
           <li>Etiket yöneticisi, ısı haritası, A/B testi veya reklam betiği yüklenmez.</li>
-          <li>Ziyaretçi profili oluşturulmaz. Ziyaretler 3. bölümde anlatılan GoatCounter ile sayılır: çerez yok, tanımlayıcı yok, yalnızca toplu sayılar.</li>
+          <li>Ziyaretçi profili oluşturulmaz. 3. bölümde anlatılan sayaç rastgele bir kimlik ile o kimliğin dokunduğu sayfaları ve bağlantıları tutar; ad, adres, sağlık verisi ve başka sitelerden geçmiş yoktur ve kayıtlar 90 gün sonra silinir.</li>
           <li>İzleme pikseli, sosyal eklenti, gömülü video veya yorum sistemi yoktur.</li>
           <li>Kullanıcı hesabı, bülten, iletişim formu veya dosya yükleme yoktur.</li>
           <li>Profil çıkarma ve otomatik karar verme yoktur.</li>
         </ul>
         <p class="note">
-          Cihazınıza hiçbir şey kaydedilmediği ve hiçbir tanımlayıcı kullanılmadığı için onay afişi
-          bulunmaz. Afiş, cihazınıza yazma veya cihazınızdan okuma için izin istemek içindir; sayaç
-          ikisini de yapmaz.
+          Onay afişi bulunmaz ve bu metin onay istemez. Sayaç, rastgele bir kimlik tutan birinci taraf bir
+          ölçüm çerezidir: reklam için kullanılmaz, paylaşılmaz ve hiçbir adres saklamaz. Sayfa onunla
+          çalıştığı için gerekli değildir, bu yüzden onu reddedebilirsiniz. Sayaç geldiğinizde açıktır.
+          Aşağıdaki düğme onu bu tarayıcıda kapatır: <code>sokeri-visitor</code> çerezini siler ve seçiminizi
+          bir yıl boyunca <code>sokeri-optout</code> içinde tutar. Bundan sonra bu tarayıcıdan ne bu sitede ne
+          de sitenin başka bir sayfasında sayfa görüntülemesi ve tıklama gönderilmez. Do Not Track gönderen
+          bir ziyaretçi hiç sayılmaz; JavaScript kapalıysa sayaç hiç çalışmaz.
         </p>
+        <div class="counter">
+          <button
+            type="button"
+            data-counter-toggle
+            aria-pressed="false"
+            data-label-off="Sayacı kapat"
+            data-label-on="Sayacı yeniden aç"
+          >
+            Sayacı kapat
+          </button>
+          <p>Bu seçim yalnızca bu tarayıcıda kalır. Bu alan adının site verilerini temizlerseniz sayım yeniden açılır.</p>
+        </div>
 
         <h2>3. Sayfayı açtığınızda ne işlenir</h2>
         <table>
@@ -355,9 +404,14 @@
               <td>Aynı dayanak: yalnızca seçtiğiniz görünümü saklar</td>
             </tr>
             <tr>
-              <td>GoatCounter'a gönderilen tek bir sayfa görüntülemesi: sayfa yolu, yönlendiren, tarayıcı ve sistem metinleri, IP adresinden türetilen ülke, dil ve ekran genişliği</td>
-              <td>Hangi sayfaların okunduğunu bilmek, böylece bir sayfa gerçekten kullanıldığı yerde düzeltilsin</td>
-              <td>GDPR md. 6(1)(f) — anonim kullanım ölçümünde meşru menfaat; cihazınıza hiçbir şey kaydedilmediği veya okunmadığı için ePrivacy Direktifi md. 5(3) kapsamında onay gerekmez</td>
+              <td>Sitenin kendi sayacına gönderilen tek bir sayfa görüntülemesi veya tıklama: sayfa yolu, tıklanan bağlantı, yönlendiren site, bağlantı sırasında kenarda okunan ülke, tarayıcı ve sistem adları, dil, ekran genişliği ve <code>sokeri-visitor</code> çerezindeki rastgele ziyaretçi kimliği</td>
+              <td>Hangi sayfaların ve bağlantıların kullanıldığını bilmek, böylece bir sayfa gerçekten kullanıldığı yerde düzeltilsin</td>
+              <td>GDPR md. 6(1)(f) — sitenin kullanımını ölçmekte meşru menfaat; çerez birinci taraftır, rastgele bir numara tutar ve paylaşılmaz</td>
+            </tr>
+            <tr>
+              <td><code>sokeri-visitor</code> çerezi: rastgele bir numara, bir yıl saklanır</td>
+              <td>İlk ziyareti tekrar gelen ziyaretten ayırt etmek, böylece sayaç ikisini de bildirebilsin</td>
+              <td>GDPR md. 6(1)(f) — toplu ölçümde meşru menfaat; birinci taraf, paylaşılmaz ve site verilerini temizlediğinizde silinir</td>
             </tr>
           </tbody>
         </table>
@@ -396,24 +450,22 @@
         </p>
         <p>
           Yazı tipleri, görseller ve stiller aynı alan adından sunulur: yazı tipi CDN'i ve içerik dağıtım
-          ağı yoktur. Bu siteden dışarı tek bir istek çıkar — <code>gc.zgo.at</code> adresindeki sayaç
-          betiği ve GoatCounter'a gönderdiği sayfa görüntülemesi; GoatCounter, Avrupa Birliği'nde Martin
-          Tournoij tarafından işletilen bir hizmettir. GoatCounter sayfa yolunu, yönlendireni, tarayıcı ve
-          sistem metinlerini, IP adresinizden türetilen bir ülkeyi, dilinizi ve ekran genişliğinizi alır.
-          IP adresi, tarayıcı bilgisi ve çerez saklamaz ve bu bilgilerin her birini kendi tablosunda
-          tutar; böylece bunlar bir ziyarete veya bir kişiye geri birleştirilemez. Sayfa görüntülemesi
-          yalnızca sayacın hesabı var olduğu sürece gönderilir; olmadığında betik yüklenmez ve hiçbir şey
-          gönderilmez. Kendi bildirimi
-          <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noreferrer">goatcounter.com/privacy</a>
-          adresindedir.
+          ağı yoktur. Sayaç betiği de bu siteden sunulur. Bu siteden dışarı tek bir istek çıkar — sitenin
+          kendi sayacına gönderilen sayfa görüntülemesi veya tıklama; onu, olayı Cloudflare D1
+          veritabanına yazan bir Cloudflare Worker alır. Cloudflare isteği alır ve bağlantının kenarındaki
+          ülkeyi iletir; Worker ülkeyi yazar, adresi atar ve tarayıcı bilgisi metnini saklamaz. Cloudflare
+          bu istekte veri işleyen olarak hareket eder; bunu nasıl işlediği
+          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare Gizlilik Politikası</a>nda
+          açıklanır. Sayacın kodu herkese açık depoda <code>analytics/</code> altındadır; ne sakladığı
+          okunabilir.
         </p>
         <p>
           <strong>Saklama.</strong> Yayıncı bu günlüklerin kopyasını tutmaz ve onlarda arama yapamaz;
           günlükler yalnızca barındırma sağlayıcısının altyapısında bulunur ve yayıncının belirlemediği
-          GitHub takvimine göre silinir. İki tarayıcı tercihi siz silene kadar kalır. Sayaç günlük toplu
-          sayıları tutar, ziyaretçiyi tanımlayan hiçbir şeyi tutmaz; bir ziyaretçi en fazla sekiz saat
-          bellekte tutulan bir özetle sayılır ve sonra atılır. Do Not Track gönderen bir istek hiç
-          sayılmaz.
+          GitHub takvimine göre silinir. İki tarayıcı tercihi siz silene kadar kalır. Sayaç her sayfa
+          görüntülemesi veya tıklama için bir kayıt tutar ve o kaydı 90 gün sonra siler; zamanlanmış bir
+          çalışma daha eskileri kaldırır. Çerezdeki ziyaretçi kimliği tarayıcınızda bir yıl, siz site
+          verilerini temizleyene kadar kalır. Do Not Track gönderen bir ziyaretçi hiç sayılmaz.
         </p>
 
         <h2>5. Araçlar</h2>
@@ -441,9 +493,10 @@
           <li>yalnızca otomatik işlemeye dayanan bir karara tabi olmamak (md. 22).</li>
         </ul>
         <p>
-          Uygulamada bu site kendine ait kişisel veri tutmaz; bu yüzden bir talep genellikle barındırma
-          sağlayıcısının neleri günlüklediği açıklanarak yanıtlanır — ama haklar geçerlidir ve yukarıdaki
-          iletişim yoluyla kullanılabilir.
+          Uygulamada bu site kendine ait ad, adres veya sağlık verisi tutmaz. Sayaç rastgele bir ziyaretçi
+          kimliği ile o kimliğin dokunduğu sayfaları ve bağlantıları tutar; bu, kimliği gizlenmiş veridir.
+          Bununla ilgili bir talep, ne saklandığı açıklanarak ve o kimliğe ait kayıtlar silinerek yanıtlanır.
+          Haklar geçerlidir ve yukarıdaki iletişim yoluyla kullanılabilir.
         </p>
         <p>
           Bir denetim makamına şikâyet etme hakkınız da vardır. Finlandiya'da bu makam
@@ -473,7 +526,7 @@
         <h2>7. Çocuklar</h2>
         <p>
           Site, tip 1 diyabeti yöneten yetişkinler ve çevrelerindeki insanlar için yazılmıştır. Çocuklar
-          dahil kimseden kişisel veri toplamaz, bu yüzden yaş doğrulaması gerekmez. Araçları kullanan genç
+          dahil kimseden ad, adres veya sağlık verisi toplamaz, bu yüzden yaş doğrulaması gerekmez. Araçları kullanan genç
           bir okur bunu yine de diyabet bakımına yardım eden yetişkinle birlikte yapmalıdır.
         </p>
 
@@ -546,8 +599,10 @@
             metin, görsel veya öneri yoktur.
           </li>
           <li>
-            <strong>ePrivacy Direktifi:</strong> çerez yoktur ve cihazınızda hiçbir tanımlayıcı saklanmaz
-            veya okunmaz; bu yüzden onay toplanmaz ve gerekmez.
+            <strong>ePrivacy Direktifi:</strong> sayaç en fazla iki birinci taraf çerez kullanır: rastgele
+            bir ziyaretçi kimliği ve sayacın reddedildiğine dair bir kayıt. İkisi de reklam için kullanılmaz
+            ve kimseyle paylaşılmaz; 2. bölüm ne tuttuklarını, ne kadar kaldıklarını ve sayaç nasıl
+            kapatılır söyler.
           </li>
         </ul>
 
@@ -565,7 +620,8 @@
         <p>
           Site yeni bir şey yapmaya başlarsa — bir iletişim formu, bülten, başka bir istatistik aracı — bu
           sayfa o özellik yayına girmeden önce bunu söyler ve üstteki tarih değişir. 3. bölümde anlatılan
-          çerezsiz ziyaret sayacı 14 Aralık 2026'da eklendi. Geçerli sürüm, okumakta olduğunuz sürümdür.
+          birinci taraf çerezli kendi sayaç, 14 Aralık 2026'da çerezsiz sayacın yerini aldı. Geçerli sürüm,
+          okumakta olduğunuz sürümdür.
         </p>
 
         <footer class="doc">

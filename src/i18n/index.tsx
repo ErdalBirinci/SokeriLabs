@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
   categoryLabelsFor,
@@ -18,6 +18,7 @@ import {
   type Vars,
 } from './i18n'
 import { LOCALES, isLocale, localeInfo, localePrefix } from './locales'
+import { loadLocale } from './load'
 import type { Category, CategoryId } from '../data/categories'
 import type { Project } from '../data/projects'
 
@@ -46,7 +47,7 @@ function browserLocale(): Locale {
  * A shared `/es/` address outranks a stored choice, and both outrank the
  * browser's language. `?lang=es` still works, so an older link keeps working.
  */
-function initialLocale(): Locale {
+export function initialLocale(): Locale {
   const fromPath = pathLocale()
   if (fromPath) return fromPath
   try {
@@ -84,6 +85,8 @@ function syncAddress(locale: Locale) {
 type Context = {
   locale: Locale
   setLocale: (locale: Locale) => void
+  /** True while the chosen language is on its way; the page keeps the old one. */
+  busy: boolean
   t: (key: string, vars?: Vars) => string
   list: (key: string) => string[]
 }
@@ -92,6 +95,9 @@ const LocaleContext = createContext<Context | null>(null)
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale)
+  const [busy, setBusy] = useState(false)
+  // A slow chunk must not overwrite a language the visitor picked after it.
+  const wanted = useRef<Locale | null>(null)
 
   useEffect(() => {
     const source = translate(locale, 'meta.title', { count: localizedProjects(locale).length })
@@ -118,18 +124,31 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     syncAddress(locale)
   }, [locale])
 
+  /**
+   * Choosing a language fetches its chunk first and swaps the page when it is
+   * here. Until then the visitor keeps reading the language on screen, so a
+   * switch never empties the page or shows half of two languages.
+   */
   const setLocale = useCallback((next: Locale) => {
-    if (LOCALES.includes(next)) setLocaleState(next)
-  }, [])
+    if (!LOCALES.includes(next)) return
+    wanted.current = next
+    if (next === locale) return
+    setBusy(true)
+    void loadLocale(next).then(() => {
+      if (wanted.current === next) setLocaleState(next)
+      setBusy(false)
+    })
+  }, [locale])
 
   const value = useMemo<Context>(
     () => ({
       locale,
       setLocale,
+      busy,
       t: (key, vars) => translate(locale, key, vars),
       list: (key) => translateList(locale, key),
     }),
-    [locale, setLocale],
+    [locale, setLocale, busy],
   )
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>

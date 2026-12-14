@@ -338,5 +338,29 @@
       "Karşılaştırma: dört yemek, porsiyon ve 100 g başına",
       "Açılış sayfası: yalnızca sayıyı değil, tabağı da bil"
     ]
+  },
+  {
+    "id": "hypotimer",
+    "discipline": "Bekleme",
+    "platform": "Kurulabilir PWA · çevrimdışı çalışır",
+    "tagline": "Düşük bir değerin ilk dakikalarında sakin bir rehber.",
+    "safety": "Bir zamanlayıcı ve bir kayıt, tedavi planı değil. İnsülini veya tedavi miktarını hesaplamaz, tıbbi cihaz değildir ve sensörünüzün alarmlarının ya da acil bakımın yerini tutmaz.",
+    "description": "Düşük glikoz atağı için bir zamanlayıcı: değeri kaydedin, ne aldığınızı işaretleyin ve tekrar ölçüme kadar bekleyişi büyük tek bir geri sayım görünür tutsun. Atak, cihazınızda kliniğiniz için yazdırabileceğiniz bir kayıt olarak kalır; sekiz haftalık eğilim, JSON yedeği ve isteğe bağlı dört haneli gizlilik ekranıyla birlikte.",
+    "features": [
+      "Saklanan bitiş zamanından kurulan geri sayım; sayfayı yenilemek veya telefonu kilitlemek bekleyişi baştan başlatmaz",
+      "Tek dokunuşluk karbonhidrat hazır ayarları, tur toplamı, geri alma ve tur hedefinizi aştığında sakin bir uyarı",
+      "Sekiz haftalık eğilim, yazdırılabilir klinisyen özeti ve kendi başlattığınız JSON yedeği"
+    ],
+    "tags": ["Kurulabilir PWA", "Web Audio", "Yerel kayıt"],
+    "storage": "Cihazınızdaki localStorage",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Düşük bir değerin ilk dakikaları"
+    },
+    "preview": [
+      "Ana ekran: çalışan bir zamanlayıcıya iki dokunuş",
+      "Tedavi ekranı: geri sayım ve o ana kadarki karbonhidrat",
+      "Açılış sayfası: ilk dakikalar için sakin bir rehber"
+    ]
   }
 ]

@@ -13,5 +13,6 @@
   "sokeripeer": "It shares a convenience view with one browser you paired with. It is not remote monitoring or an alerting service, and it adds delay.",
   "sokerisynth": "It turns the trend into sound. It is ambient audio, not an alarm, and it must never replace your CGM's own alerts.",
   "sokericycle": "It reports a statistical association inside your own history. It cannot predict a particular day and is not a basis for changing a dose without your clinician.",
-  "sokerimenu": "It estimates a carbohydrate range from incomplete menu text. It cannot know the recipe, the portion weight or hidden sugar, and it never sets a dose."
+  "sokerimenu": "It estimates a carbohydrate range from incomplete menu text. It cannot know the recipe, the portion weight or hidden sugar, and it never sets a dose.",
+  "hypotimer": "It times the wait and keeps the episode as a record. It does not calculate insulin or a treatment amount, and it is not a medical alarm: if you cannot swallow, are confused or unconscious, call emergency services."
 }

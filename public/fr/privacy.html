@@ -6,7 +6,7 @@
     <title>Confidentialité, mentions légales et accessibilité — Sokeri Labs</title>
     <meta
       name="description"
-      content="Comment ce site traite les données : aucun cookie, un compteur de visites sans cookie, des polices auto-hébergées, les journaux d’hébergement, vos droits au titre du RGPD et la position des outils en matière d’accessibilité et de dispositif médical."
+      content="Comment ce site traite les données : un cookie propre au site pour son compteur de visites, des polices auto-hébergées, les journaux d’hébergement, vos droits au titre du RGPD et la position des outils en matière d’accessibilité et de dispositif médical."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F7F6F2" />
@@ -23,7 +23,7 @@
     <meta property="og:title" content="Confidentialité, mentions légales et accessibilité — Sokeri Labs" />
     <meta
       property="og:description"
-      content="Aucun cookie, un compteur sans cookie, des polices auto-hébergées, journaux d’hébergement, droits RGPD et hors UE, conservation, signalement de sécurité et position des outils en tant que dispositif médical."
+      content="Un cookie propre au site pour son compteur de visites, des polices auto-hébergées, journaux d’hébergement, droits RGPD et hors UE, conservation, signalement de sécurité et position des outils en tant que dispositif médical."
     />
     <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
     <link
@@ -243,12 +243,50 @@
       .langmenu a[aria-current='page'] {
         color: var(--muted);
       }
+      .counter {
+        margin-top: 12px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .counter button {
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .counter button:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+
+      .counter button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .counter p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
       @media print {
-        .langmenu {
+        .langmenu,
+        .counter {
           display: none;
         }
       }
     </style>
+    <script src="../analytics.js" data-counter="control" defer></script>
   </head>
   <body>
     <div class="wrap">
@@ -282,7 +320,7 @@
         <p class="updated">Dernière mise à jour : 14 décembre 2026 · S’applique à ce site web uniquement.</p>
 
         <div class="summary">
-          <p><strong>En un paragraphe :</strong> ce site ne pose aucun cookie et n’exécute ni publicité ni pistage. Il compte les pages vues avec GoatCounter, un petit compteur sans cookie : aucun identifiant, aucun profil, seulement des tableaux quotidiens séparés indiquant quelle page, quel référent, le navigateur, le système, le pays, la langue et la largeur d’écran. Le reste est conservé ici : le journal technique de l’hébergeur et deux préférences de navigateur, le choix clair/sombre et la densité des cartes. Les outils s’exécutent sur votre propre appareil ; rien de ce que vous y saisissez n’atteint ce site.</p>
+          <p><strong>En un paragraphe :</strong> ce site n’exécute ni publicité ni pistage par des tiers. Il compte les pages vues et les clics avec son propre compteur, un petit programme que l’éditeur fait tourner : un cookie propre au site contient un identifiant de visiteur aléatoire, qui permet de distinguer une première visite d’un retour, et le compteur enregistre la page, le clic, l’hôte du référent, le pays, le navigateur, le système, la langue et la largeur d’écran. Il ne conserve ni adresse IP ni chaîne d’agent utilisateur, et il supprime ses lignes au bout de 90 jours. Le reste est conservé ici : le journal technique de l’hébergeur et deux préférences de navigateur, le choix clair/sombre et la densité des cartes. Les outils s’exécutent sur votre propre appareil ; rien de ce que vous y saisissez n’atteint ce site.</p>
         </div>
 
         <h2>1. Qui est responsable</h2>
@@ -295,16 +333,38 @@
 
         <h2>2. Ce que ce site ne fait pas</h2>
         <ul>
-          <li>Aucun cookie n’est posé — ni pour les statistiques, ni pour des préférences côté serveur, ni pour autre chose.</li>
+                    <li>Deux cookies au plus : <code>sokeri-visitor</code>, un nombre aléatoire qui permet au compteur de distinguer une première visite d’un retour, et — seulement si vous coupez le compteur — <code>sokeri-optout</code>, qui garde ce choix. Aucun des deux ne contient de nom, d’adresse ou de mesure, et les deux durent un an.</li>
           <li>Aucun gestionnaire de balises, carte de chaleur, test A/B ou script publicitaire n’est chargé.</li>
-          <li>Aucun profil de visiteur n’est construit. Les visites sont comptées par GoatCounter, décrit à la section 3 : pas de cookie, pas d’identifiant, des chiffres agrégés uniquement.</li>
+          <li>Aucun profil de visiteur n’est construit. Le compteur, décrit à la section 3, garde un identifiant aléatoire et les pages et liens que cet identifiant a touchés ; il ne contient ni nom, ni adresse, ni donnée de santé, ni historique d’autres sites, et il supprime les lignes au bout de 90 jours.</li>
           <li>Aucun pixel de pistage, plug-in social, vidéo intégrée ou système de commentaires.</li>
           <li>Aucun compte utilisateur, lettre d’information, formulaire de contact ou téléversement.</li>
           <li>Aucun profilage et aucune décision automatisée.</li>
         </ul>
         <p class="note">
-          Parce que rien n’est stocké sur votre appareil et qu’aucun identifiant n’est utilisé, il n’y a pas de bandeau de consentement. Un bandeau sert à demander la permission d’écrire ou de lire sur votre appareil ; le compteur ne fait ni l’un ni l’autre.
+                    Il n’y a pas de bandeau de consentement, et cette page ne demande pas de consentement. Le compteur
+          est un cookie de mesure propre au site, avec un identifiant aléatoire : il ne sert pas à la
+          publicité, il n’est partagé avec personne, et il ne conserve aucune adresse. La page fonctionne
+          sans lui, vous pouvez donc le refuser. Le compteur est actif à votre arrivée. Le bouton ci-dessous
+          le coupe pour ce navigateur : il supprime <code>sokeri-visitor</code> et garde votre choix dans
+          <code>sokeri-optout</code> pendant un an. Ensuite, aucune page vue et aucun clic n’est envoyé depuis
+          ce navigateur, ni sur ce site ni sur une autre page de celui-ci. Un visiteur qui envoie Do Not
+          Track n’est pas compté du tout, et sans JavaScript le compteur ne fonctionne pas.
         </p>
+        <div class="counter">
+          <button
+            type="button"
+            data-counter-toggle
+            aria-pressed="false"
+            data-label-off="Couper le compteur"
+            data-label-on="Réactiver le compteur"
+          >
+            Couper le compteur
+          </button>
+          <p>
+            Ce choix reste dans ce navigateur seulement. Effacer les données du site pour ce domaine
+            réactive le comptage.
+          </p>
+        </div>
 
         <h2>3. Ce qui est traité quand vous ouvrez la page</h2>
         <table>
@@ -332,9 +392,14 @@
               <td>La même base : elle ne stocke que la présentation que vous avez choisie</td>
             </tr>
             <tr>
-              <td>Une page vue envoyée à GoatCounter : chemin de la page, référent, chaînes navigateur et système, pays déduit de l’adresse IP, langue et largeur d’écran</td>
-              <td>Savoir quelles pages sont lues, pour corriger une page là où elle est réellement utilisée</td>
-              <td>Art. 6(1)(f) RGPD — intérêt légitime à une mesure d’usage anonyme ; aucun consentement au titre de l’art. 5(3) de la directive ePrivacy, parce que rien n’est stocké sur votre appareil ni lu depuis celui-ci</td>
+              <td>Une page vue ou un clic envoyé au compteur du site : chemin de la page, lien cliqué, hôte du référent, pays tiré de la connexion en périphérie, noms du navigateur et du système, langue, largeur d’écran, et l’identifiant de visiteur aléatoire du cookie <code>sokeri-visitor</code></td>
+              <td>Savoir quelles pages et quels liens sont utilisés, pour corriger une page là où elle est réellement utilisée</td>
+              <td>Art. 6(1)(f) RGPD — intérêt légitime à mesurer l’usage du site ; le cookie est propre au site, contient un nombre aléatoire et n’est pas partagé</td>
+            </tr>
+            <tr>
+              <td>Le cookie <code>sokeri-visitor</code> : un nombre aléatoire, gardé un an</td>
+              <td>Distinguer une première visite d’un retour, pour que le compteur puisse indiquer les deux</td>
+              <td>Art. 6(1)(f) RGPD — intérêt légitime à une mesure agrégée ; propre au site, non partagé, et supprimé quand vous effacez les données du site</td>
             </tr>
           </tbody>
         </table>
@@ -353,10 +418,10 @@
           Ce site est statique et hébergé sur <strong>GitHub Pages</strong>, un service de GitHub, Inc. (une société de Microsoft) aux États-Unis. GitHub reçoit les données techniques de requête décrites ci-dessus, et ses serveurs peuvent se trouver hors de l’UE/EEE. GitHub agit comme sous-traitant pour le service d’hébergement ; son traitement de ces données, et les garanties qu’il applique aux transferts hors UE/EEE, sont décrits dans la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noreferrer">GitHub Privacy Statement</a>. La conservation de ces journaux est fixée par GitHub, pas par ce site.
         </p>
         <p>
-          Les polices, images et styles sont servis depuis ce même domaine : il n’y a ni CDN de polices ni réseau de diffusion de contenu. Une seule requête quitte ce site — le script du compteur sur <code>gc.zgo.at</code> et la page vue qu’il envoie à GoatCounter, un service exploité par Martin Tournoij dans l’Union européenne. GoatCounter reçoit le chemin de la page, le référent, vos chaînes navigateur et système, un pays déduit de votre adresse IP, votre langue et votre largeur d’écran. Il ne stocke ni adresse IP, ni agent utilisateur, ni cookie, et garde chacun de ces faits dans sa propre table, si bien qu’ils ne peuvent pas être recombinés en une visite ou une personne. Une page vue n’est envoyée que tant que le compte du compteur existe ; sinon, le script n’est pas chargé et rien n’est envoyé. Sa propre politique est sur <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noreferrer">goatcounter.com/privacy</a>.
+          Les polices, images et styles sont servis depuis ce même domaine : il n’y a ni CDN de polices ni réseau de diffusion de contenu. Le script du compteur est servi par ce site lui aussi. Une seule requête quitte ce site — la page vue ou le clic envoyé au compteur du site, un Cloudflare Worker qui écrit l’événement dans une base Cloudflare D1. Cloudflare reçoit la requête et transmet le pays depuis la connexion à sa périphérie ; le Worker écrit ce pays et abandonne l’adresse, et ne conserve aucune chaîne d’agent utilisateur. Cloudflare agit comme sous-traitant pour cette requête, et son traitement est décrit dans la <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">politique de confidentialité de Cloudflare</a>. Le code du compteur est dans le dépôt public, sous <code>analytics/</code>, donc ce qu’il stocke peut être lu.
         </p>
         <p>
-          <strong>Conservation.</strong> L’éditeur ne garde aucune copie de ces journaux et ne peut pas les interroger ; ils n’existent que dans l’infrastructure de l’hébergeur et sont supprimés selon le calendrier de GitHub, que l’éditeur ne fixe pas. Les deux préférences de navigateur restent jusqu’à ce que vous les effaciez. Le compteur conserve des totaux quotidiens agrégés et rien qui identifie un visiteur ; un visiteur est compté via un hachage gardé en mémoire pendant huit heures au maximum, puis jeté. Une requête qui envoie Do Not Track n’est pas comptée du tout.
+          <strong>Conservation.</strong> L’éditeur ne garde aucune copie de ces journaux et ne peut pas les interroger ; ils n’existent que dans l’infrastructure de l’hébergeur et sont supprimés selon le calendrier de GitHub, que l’éditeur ne fixe pas. Les deux préférences de navigateur restent jusqu’à ce que vous les effaciez. Le compteur garde une ligne par page vue ou clic pendant 90 jours, puis la supprime ; une tâche planifiée retire ce qui est plus ancien. L’identifiant de visiteur du cookie reste dans votre navigateur un an, ou jusqu’à ce que vous effaciez les données du site. Un visiteur qui envoie Do Not Track n’est pas compté du tout.
         </p>
 
         <h2>5. Les outils</h2>
@@ -378,7 +443,7 @@
           <li>ne pas faire l’objet d’une décision fondée uniquement sur un traitement automatisé (art. 22).</li>
         </ul>
         <p>
-          En pratique, ce site ne détient aucune donnée personnelle qui lui soit propre ; une demande reçoit donc souvent une explication de ce que journalise l’hébergeur — mais les droits s’appliquent et vous pouvez les exercer via le contact ci-dessus.
+          En pratique, ce site ne détient aucun nom, aucune adresse et aucune donnée de santé qui lui soient propres. Le compteur détient un identifiant de visiteur aléatoire et les pages et liens que cet identifiant a touchés, ce qui constitue une donnée pseudonyme ; une demande à ce sujet reçoit une explication de ce qui est stocké et la suppression des lignes de cet identifiant. Les droits s’appliquent et vous pouvez les exercer via le contact ci-dessus.
         </p>
         <p>
           Vous avez aussi le droit d’introduire une réclamation auprès d’une autorité de contrôle. En Finlande, c’est le <a href="https://tietosuoja.fi/en" target="_blank" rel="noreferrer">Bureau du médiateur de la protection des données</a> ; vous pouvez aussi vous adresser à l’autorité de votre propre pays de l’UE/EEE.
@@ -393,7 +458,7 @@
 
         <h2>7. Enfants</h2>
         <p>
-          Le site est écrit pour des adultes qui gèrent un diabète de type 1 et pour les personnes qui les entourent. Il ne collecte aucune donnée personnelle, y compris celle des enfants, donc aucune vérification d’âge n’est nécessaire. Un jeune lecteur qui utilise les outils devrait malgré tout le faire avec l’adulte qui l’aide dans sa prise en charge.
+          Le site est écrit pour des adultes qui gèrent un diabète de type 1 et pour les personnes qui les entourent. Il ne collecte aucun nom, aucune adresse et aucune donnée de santé, y compris pour les enfants, donc aucune vérification d’âge n’est nécessaire. Un jeune lecteur qui utilise les outils devrait malgré tout le faire avec l’adulte qui l’aide dans sa prise en charge.
         </p>
 
         <h2>8. Accessibilité</h2>
@@ -430,7 +495,10 @@
             <strong>AI Act :</strong> aucun système d’IA n’est utilisé sur ce site — pas de texte, d’image ou de recommandation générés.
           </li>
           <li>
-            <strong>Directive ePrivacy :</strong> aucun cookie et aucun identifiant stocké sur votre appareil ou lu depuis celui-ci ; aucun consentement n’est donc collecté et aucun n’est nécessaire.
+                        <strong>Directive ePrivacy :</strong> le compteur utilise au plus deux cookies propres au site, un
+            identifiant de visiteur aléatoire et une trace du refus du compteur. Ni l’un ni l’autre ne sert à
+            la publicité, et aucun n’est partagé avec quelqu’un ; la section 2 indique ce qu’ils contiennent,
+            combien de temps ils durent et comment refuser le compteur.
           </li>
         </ul>
 
@@ -441,7 +509,7 @@
 
         <h2>12. Modifications de cette politique</h2>
         <p>
-          Si le site se met à faire quelque chose de nouveau — un formulaire de contact, une lettre d’information, un autre outil de statistiques — cette page le dira avant la mise en ligne de la fonctionnalité, et la date en haut changera. Le compteur de visites sans cookie décrit à la section 3 a été ajouté le 14 décembre 2026. La version actuelle est celle que vous lisez.
+          Si le site se met à faire quelque chose de nouveau — un formulaire de contact, une lettre d’information, un autre outil de statistiques — cette page le dira avant la mise en ligne de la fonctionnalité, et la date en haut changera. Le compteur propre au site, avec le cookie décrit à la section 3, a remplacé le compteur sans cookie le 14 décembre 2026. La version actuelle est celle que vous lisez.
         </p>
 
         <footer class="doc">

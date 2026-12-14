@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * The hub gained three ways to move through the same fifteen tools: the day
+ * The hub gained three ways to move through the same sixteen tools: the day
  * map, the filter row and the per-tool pages. Each one is only useful if it
  * actually narrows the grid or lands on a real page, so that is what is checked
  * here rather than a screenshot of the result.
@@ -12,7 +12,7 @@ test('the day map places every tool and opens one', async ({ page }) => {
 
   const map = page.locator('.days');
   await expect(map.locator('.dayband')).toHaveCount(6);
-  await expect(map.locator('button')).toHaveCount(15);
+  await expect(map.locator('button')).toHaveCount(16);
 
   await map.getByRole('button', { name: /SokeriJet/ }).click();
   const dialog = page.getByRole('dialog');
@@ -61,7 +61,7 @@ test('a filter and a search narrow the grid and stay in the URL', async ({ page 
 test('the need explorer narrows the shelf and keeps the choice in the URL', async ({ page }) => {
   await page.goto('./');
   const cards = page.locator('.projects__grid .card');
-  await expect(cards).toHaveCount(15);
+  await expect(cards).toHaveCount(16);
 
   const food = page.getByRole('button', { name: /Food & nutrition/ });
   await food.click();
@@ -76,7 +76,7 @@ test('the need explorer narrows the shelf and keeps the choice in the URL', asyn
   await expect(cards).toHaveCount(3);
 
   await page.getByRole('button', { name: /Show every need/ }).click();
-  await expect(cards).toHaveCount(15);
+  await expect(cards).toHaveCount(16);
   await expect(page).not.toHaveURL(/need=/);
 });
 
@@ -93,7 +93,7 @@ test('the offline filter only offers tools that publish a service worker', async
   await page.goto('./?filter=offline');
   const cards = page.locator('.projects__grid .card');
 
-  await expect(cards).toHaveCount(10);
+  await expect(cards).toHaveCount(11);
   await expect(cards.filter({ hasText: 'SokeriTune' })).toHaveCount(0);
   await expect(cards.filter({ hasText: 'SokeriShield' })).toHaveCount(1);
 });
@@ -115,7 +115,7 @@ test('a tool has a static page of its own', async ({ page }) => {
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('SokeriJet');
   await expect(page.locator('.tp__shot')).toHaveCount(3);
-  await expect(page.getByRole('link', { name: /All 15 tools/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /All 16 tools/ })).toBeVisible();
 });
 
 test('a mistyped name still finds the tool', async ({ page }) => {
@@ -189,27 +189,6 @@ test('four starting paths sit between the finder and the grid', async ({ page })
   expect(section.y).toBeLessThan(grid.y);
 });
 
-test('the device check answers from the browser, not the network', async ({ page }) => {
-  const requests = [];
-  page.on('request', (request) => requests.push(request.url()));
-
-  await page.goto('./');
-  const button = page.getByRole('button', { name: 'Check this device' });
-  await button.focus();
-  const before = requests.length;
-  await page.keyboard.press('Enter');
-
-  const results = page.locator('.device__item');
-  await expect(results).toHaveCount(6);
-  await expect(page.locator('.device__list')).toBeVisible();
-  await expect(results.filter({ hasText: 'SokeriPilot' })).toContainText('Limited');
-  await expect(page.locator('.device__button')).toHaveText('Check again');
-  await expect(page.locator('.device__output')).toHaveAttribute('aria-live', 'polite');
-
-  // The answer comes from the browser: the click adds no request at all.
-  expect(requests.length).toBe(before);
-});
-
 test('the tool modal shows its version and live check', async ({ page }) => {
   await page.goto('./?tool=sokerijet');
 
@@ -235,8 +214,8 @@ test('the language switch moves the address and keeps the site in that language'
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Küçük araçlar');
   await expect(page.getByRole('link', { name: 'Araçlar', exact: true })).toBeVisible();
-  // The Turkish page shows the same fifteen tools, with their Turkish copy.
-  await expect(page.locator('.projects__grid .card')).toHaveCount(15);
+  // The Turkish page shows the same sixteen tools, with their Turkish copy.
+  await expect(page.locator('.projects__grid .card')).toHaveCount(16);
   await expect(page.locator('.projects__grid .card').first()).toContainText('SokeriPilot');
 
   // The language is part of the address, so a reload keeps it.
@@ -252,7 +231,7 @@ test('the language switch moves the address and keeps the site in that language'
   ]) {
     await page.locator('.nav__actions .lang select').selectOption(code);
     await expect(page).toHaveURL(new RegExp(`/SokeriLabs/${code}/$`));
-    await expect(page.locator('.projects__grid .card')).toHaveCount(15);
+    await expect(page.locator('.projects__grid .card')).toHaveCount(16);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(headline);
   }
 
@@ -262,8 +241,71 @@ test('the language switch moves the address and keeps the site in that language'
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Small tools');
 });
 
+// One language on the wire: the entry bundle carries English, and the page
+// fetches the chunk for the language it is reading. A visitor on /es/ must not
+// pay for the German, French or Portuguese words.
+test('a Spanish page downloads the Spanish words and no other language', async ({ page }) => {
+  const scripts = []
+  page.on('request', (request) => {
+    const url = request.url()
+    if (url.endsWith('.js')) scripts.push(url.split('/').pop())
+  })
+
+  await page.goto('./es/')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Herramientas pequeñas')
+
+  const chunks = scripts.filter((name) => /^(?:tr|es|de|fr|pt)-/.test(name))
+  expect(chunks).toHaveLength(1)
+  expect(chunks[0]).toMatch(/^es-/)
+})
+
+// The words arrive in a second file, so the first paint must not be an empty
+// box: the page ships a mark that paints with the HTML and leaves when the
+// dictionary is here. With JavaScript off the mark is all there is, which is
+// exactly the frame a slow connection sees.
+test('a page paints a mark before its language arrives', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  await page.goto('./es/')
+
+  await expect(page.locator('.boot')).toBeVisible()
+  const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  expect(background).not.toBe('rgba(0, 0, 0, 0)')
+
+  await context.close()
+})
+
 test.describe('with the service worker blocked', () => {
   test.use({ serviceWorkers: 'block' });
+
+  // The worker installs its shell in the background, and those requests would
+  // land inside the window this test counts. Blocking the worker leaves only
+  // what the page itself asks for.
+  test('the device check answers from the browser, not the network', async ({ page }) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(request.url()));
+
+    await page.goto('./');
+    const button = page.getByRole('button', { name: 'Check this device' });
+    await button.focus();
+    await page.waitForLoadState('networkidle');
+    // The reveal observer and the lazy screenshots keep the page busy for a
+    // moment after the first idle. Those requests belong to the page, not to the
+    // device check, so the count is taken once the page has gone quiet.
+    await page.waitForTimeout(800);
+    const before = requests.length;
+    await page.keyboard.press('Enter');
+
+    const results = page.locator('.device__item');
+    await expect(results).toHaveCount(6);
+    await expect(page.locator('.device__list')).toBeVisible();
+    await expect(results.filter({ hasText: 'SokeriPilot' })).toContainText('Limited');
+    await expect(page.locator('.device__button')).toHaveText('Check again');
+    await expect(page.locator('.device__output')).toHaveAttribute('aria-live', 'polite');
+
+    // The answer comes from the browser: the click adds no request at all.
+    expect(requests.length).toBe(before);
+  });
 
   test('the tool modal says when version and live data are missing', async ({ page }) => {
     await page.route('**/versions.json', (route) => route.fulfill({ json: { tools: {} } }));

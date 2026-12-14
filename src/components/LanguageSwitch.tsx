@@ -8,7 +8,7 @@ import { LOCALE_REGISTRY, localeInfo } from '../i18n/locales'
  * is what a screen reader announces and what the label-content rule asks for.
  */
 export default function LanguageSwitch({ className }: { className?: string }) {
-  const { locale, setLocale, t } = useI18n()
+  const { locale, setLocale, busy, t } = useI18n()
   const current = localeInfo(locale)
 
   return (
@@ -16,6 +16,7 @@ export default function LanguageSwitch({ className }: { className?: string }) {
       <select
         value={locale}
         onChange={(event) => setLocale(event.target.value)}
+        aria-busy={busy || undefined}
         aria-label={`${t('language.label')}: ${current.label}`}
         title={`${t('language.label')}: ${current.label}`}
         lang={current.htmlLang}

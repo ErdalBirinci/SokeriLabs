@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Sokeri Labs — {count} herramientas pequeñas para la diabetes tipo 1, ninguna es un servidor",
-    "description": "{count} herramientas independientes para la diabetes tipo 1: un puesto de mando para Android Auto, una extensión de navegador, un planificador de ejercicio, una memoria de comidas, un informe clínico, un día que puedes repetir, una pantalla de bloqueo de emergencia, un planificador de basal por husos horarios, una comprobación de día de enfermedad, un laboratorio de ajuste contrafactual, un lector de medidores por Web Bluetooth, un seguidor entre iguales, un MCG sonificado, un mapa del ciclo y un lector de cartas de restaurante. Sin cuentas, sin servidores y sin subir nada.",
+    "description": "{count} herramientas independientes para la diabetes tipo 1: un puesto de mando para Android Auto, una extensión de navegador, un planificador de ejercicio, una memoria de comidas, un informe clínico, un día que puedes repetir, una pantalla de bloqueo de emergencia, un planificador de basal por husos horarios, una comprobación de día de enfermedad, un laboratorio de ajuste contrafactual, un lector de medidores por Web Bluetooth, un seguidor entre iguales, un MCG sonificado, un mapa del ciclo, un lector de cartas de restaurante y un temporizador para episodios de glucosa baja. Sin cuentas, sin servidores y sin subir nada.",
     "htmlLang": "es"
   },
   "language": {
@@ -264,7 +264,7 @@
       },
       {
         "title": "Ningún servidor mío",
-        "body": "Sin anuncios y sin servidor propio que pueda ser vulnerable. El sitio cuenta páginas vistas sin cookies ni identificadores; las herramientas no hablan con nada. Cuando una herramienta sale a la red es hacia tu proveedor del sensor, tu propio Nightscout o, en SokeriPeer, el otro navegador con el que te emparejaste."
+        "body": "Sin anuncios y sin servidor propio que pueda ser vulnerable. El sitio cuenta páginas vistas y clics con su propio contador, que guarda un identificador de visitante aleatorio en una cookie propia; las herramientas no hablan con nada. Cuando una herramienta sale a la red es hacia tu proveedor del sensor, tu propio Nightscout o, en SokeriPeer, el otro navegador con el que te emparejaste."
       },
       {
         "title": "Dice lo que no es",
@@ -332,7 +332,7 @@
     "limits": "Lo que estas herramientas no pueden hacer",
     "allTools": "Todas las herramientas",
     "changelog": "Registro de cambios",
-    "legal": "Los proyectos son personales, independientes y educativos. Ninguno es un producto sanitario certificado: sin marcado CE según el Reglamento (UE) 2017/745, sin marcado UKCA y sin autorización de la FDA. Cuatro de ellos devuelven estimaciones relacionadas con la dosificación, que son educativas y deben confirmarse con tu equipo de diabetes; nada en este sitio es consejo médico. Este sitio no usa cookies y cuenta las visitas sin identificadores, mediante un contador sin cookies; el aviso de privacidad explica qué registra ese contador, qué registra el proveedor de alojamiento, tus derechos según el RGPD y cómo contactar con el editor.",
+    "legal": "Los proyectos son personales, independientes y educativos. Ninguno es un producto sanitario certificado: sin marcado CE según el Reglamento (UE) 2017/745, sin marcado UKCA y sin autorización de la FDA. Cuatro de ellos devuelven estimaciones relacionadas con la dosificación, que son educativas y deben confirmarse con tu equipo de diabetes; nada en este sitio es consejo médico. Este sitio cuenta las visitas y los clics con su propio contador, que guarda un identificador de visitante aleatorio en una cookie propia; el aviso de privacidad explica qué registra ese contador, qué registra el proveedor de alojamiento, tus derechos según el RGPD y cómo contactar con el editor.",
     "legalInEnglish": "Los documentos legales se publican en inglés. El texto en inglés es el vinculante."
   },
   "notice": {
