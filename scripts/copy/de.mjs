@@ -1,4 +1,8 @@
 export default {
+  "sources": "Woher die Zahlen kommen",
+  "sourcesGuideline": "Die Zahlen dieses Werkzeugs stehen in diesen Dokumenten. Das Modell darum herum ist das eigene des Werkzeugs.",
+  "sourcesOwn": "Keine klinische Leitlinie legt diese Zahlen fest: Sie sind die eigene Rechnung des Werkzeugs, und dies sind die Dokumente, auf denen es beruht.",
+  "sourcesChecked": "Zuletzt gegen diese Dokumente geprüft am {date}. Eine Schätzung zu Lernzwecken, kein Rezept.",
   "languageAria": "Sprache",
   "skip": "Zum Inhalt springen",
   "backAllTools": "← Alle {count} Werkzeuge",

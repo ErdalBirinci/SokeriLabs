@@ -37,6 +37,7 @@ const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'))
 const projectsEn = await readJson(PROJECTS)
 const categoriesEn = await readJson('src/data/categories.json')
 const limitsEn = await readJson('src/data/limits.json')
+const sourcesEn = await readJson('src/data/sources.json')
 const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tools
 // Optional: written by the weekly live check, absent until it has run once.
 const live = await readFile('public/live.json', 'utf8')
@@ -224,6 +225,27 @@ function page(project, locale, all, categories, limits, copy) {
   const liveDate = live?.checked ? formatDate(locale, live.checked) : null
   const updated = formatDate(locale, entry?.updated)
 
+  // Where the numbers come from, for the five tools that return a dose-ish
+  // figure: the document that fixes each number, its year, and the day the tool
+  // was last checked against it.
+  const sources = sourcesEn.tools?.[project.id] ?? null
+  const sourcesBlock = sources
+    ? `            <section class="tp__sources">
+              <h2 class="tp__h2">${escapeHtml(copy.sources)}</h2>
+              <p class="tp__sources-intro">${escapeHtml(sources.kind === 'own' ? copy.sourcesOwn : copy.sourcesGuideline)}</p>
+              <ul class="tp__source-list">
+${sources.sources
+  .map(
+    (source) =>
+      `                <li><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.name)}</a> <span aria-hidden="true">·</span> ${source.year}</li>`,
+  )
+  .join('\n')}
+              </ul>
+              <p class="tp__sources-date">${escapeHtml(fill(copy.sourcesChecked, { date: formatDate(locale, sources.reviewed) }))}</p>
+            </section>
+`
+    : ''
+
   const data = [
     [copy.helpWith, project.categories.map(categoryLabel).filter(Boolean).join(', ')],
     [copy.moment, `${clock(project.moment.hour)} — ${project.moment.note}`],
@@ -324,6 +346,7 @@ ${shots}
             <ul class="tp__features">
 ${features}
             </ul>
+${sourcesBlock}
           </div>
           <dl class="tp__data">
 ${data}

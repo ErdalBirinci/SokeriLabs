@@ -3036,6 +3036,49 @@ input:focus-visible {
   background: var(--accent);
   opacity: 0.7;
 }
+/* Where the numbers come from: a short reading list, quieter than the features. */
+.tp__sources {
+  margin-top: 26px;
+}
+.tp__sources-intro {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.tp__source-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tp__source-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.tp__source-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.45;
+}
+.tp__source-list a {
+  color: var(--ink-soft);
+  text-underline-offset: 2px;
+}
+.tp__sources-date {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
 .tp__data {
   align-self: start;
   border-top: 1px solid var(--line);

@@ -1,0 +1,105 @@
+{
+  "_comment": "Where the numbers a tool shows come from, and when they were last checked against those documents. `kind: guideline` means a clinical guideline fixes the numbers. `kind: own` means the number is the tool's own arithmetic or model, and the list holds what it is built on. A title stays in the language it was published in; the labels around it are translated in scripts/copy/.",
+  "tools": {
+    "sokerisport": {
+      "reviewed": "2026-12-14",
+      "kind": "guideline",
+      "sources": [
+        {
+          "name": "Riddell MC et al. Exercise management in type 1 diabetes: a consensus statement. Lancet Diabetes & Endocrinology 5(5):377–390",
+          "year": 2017,
+          "url": "https://doi.org/10.1016/S2213-8587(17)30014-1"
+        },
+        {
+          "name": "Moser O et al. Glucose management for exercise using CGM: EASD/ISPAD position statement. Diabetologia 63(12):2501–2520",
+          "year": 2020,
+          "url": "https://doi.org/10.1007/s00125-020-05263-9"
+        },
+        {
+          "name": "ADA Standards of Care in Diabetes—2026: Glycemic Goals and Hypoglycemia. Diabetes Care 49 (Suppl 1)",
+          "year": 2026,
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+        },
+        {
+          "name": "Walsh J, Roberts R. Pumping Insulin, 5th edition — insulin action curves and insulin on board",
+          "year": 2018,
+          "url": "https://www.diabetesnet.com/pumping-insulin-5th-edition"
+        }
+      ]
+    },
+    "sokerijet": {
+      "reviewed": "2026-12-14",
+      "kind": "own",
+      "sources": [
+        {
+          "name": "SokeriJet: How the ladder is calculated — the clock shift split over whole days, and the 48 hours past landing",
+          "year": 2026,
+          "url": "https://github.com/ErdalBirinci/SokeriJet#how-the-ladder-is-calculated"
+        },
+        {
+          "name": "ADA Standards of Care in Diabetes—2026: Pharmacologic Approaches to Glycemic Treatment — once-daily basal insulin. Diabetes Care 49 (Suppl 1)",
+          "year": 2026,
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+        }
+      ]
+    },
+    "sokerishield": {
+      "reviewed": "2026-12-05",
+      "kind": "guideline",
+      "sources": [
+        {
+          "name": "Phelan H, Hanas R, Hofer SE, James S, et al. ISPAD Clinical Practice Consensus Guidelines 2022: Sick day management in children and adolescents with diabetes. Pediatric Diabetes 23(7):912–925",
+          "year": 2022,
+          "url": "https://doi.org/10.1111/pedi.13415"
+        },
+        {
+          "name": "NHS / ACDC sick-day rules for children and young people with type 1 diabetes, including ketone-based supplemental insulin tables",
+          "year": 2020,
+          "url": "https://www.ruh.nhs.uk/patients/patient_information/DIA006_Sick_Day_Management.pdf"
+        },
+        {
+          "name": "NICE NG18: Diabetes (type 1 and type 2) in children and young people — diagnosis and management",
+          "year": 2015,
+          "url": "https://www.nice.org.uk/guidance/ng18"
+        },
+        {
+          "name": "Children with Diabetes: 2025 Sick Day Guidelines — ISPAD monitoring targets and hydration advice",
+          "year": 2025,
+          "url": "https://childrenwithdiabetes.com/cwd-news/sick-day-guidelines-2025"
+        }
+      ]
+    },
+    "sokeritune": {
+      "reviewed": "2026-12-14",
+      "kind": "own",
+      "sources": [
+        {
+          "name": "Walsh J, Roberts R. Pumping Insulin, 5th edition — rapid insulin action curves, peak and duration of insulin action",
+          "year": 2018,
+          "url": "https://www.diabetesnet.com/pumping-insulin-5th-edition"
+        },
+        {
+          "name": "ADA Standards of Care in Diabetes—2026: Glycemic Goals and Hypoglycemia — the 70–180 mg/dL target band. Diabetes Care 49 (Suppl 1)",
+          "year": 2026,
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+        }
+      ]
+    },
+    "hypotimer": {
+      "reviewed": "2026-12-14",
+      "kind": "guideline",
+      "sources": [
+        {
+          "name": "Abraham MB, Karges B, Dovc K, et al. ISPAD Clinical Practice Consensus Guidelines 2022: Assessment and management of hypoglycemia in children and adolescents with diabetes. Pediatric Diabetes 23(8):1322–1340",
+          "year": 2022,
+          "url": "https://doi.org/10.1111/pedi.13443"
+        },
+        {
+          "name": "ADA Standards of Care in Diabetes—2026: Glycemic Goals and Hypoglycemia. Diabetes Care 49 (Suppl 1)",
+          "year": 2026,
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+        }
+      ]
+    }
+  }
+}
