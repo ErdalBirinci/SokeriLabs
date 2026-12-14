@@ -1,0 +1,375 @@
+[
+  {
+    "id": "sokeripilot",
+    "discipline": "Conduire",
+    "platform": "Android 8.0+ · Android Auto",
+    "tagline": "Votre glycémie sous les yeux, les yeux sur la route.",
+    "safety": "Affiche une mesure et une tendance que l’application CGM a déjà produites. Ce n’est ni un système de sécurité, ni une alarme, ni un outil de dosage, et il ne doit jamais remplacer les alertes de votre capteur.",
+    "description": "Un cockpit Android Auto qui lit l’application CGM que vous utilisez déjà — par sa notification, une diffusion xDrip+ ou votre propre serveur Nightscout — et place une valeur unique, grande et lisible, à côté de la navigation. Pas de conseil de dose, pas de compte, et rien n’est téléversé sauf si vous le configurez.",
+    "features": [
+      "Valeur, flèche de tendance, plage et âge de la mesure, lisibles au volant d’un seul regard",
+      "« Bientôt bas » et « Bientôt haut » à partir d’une pente de 15 minutes, au plus une fois par demi-heure",
+      "Démarre quand l’écran de la voiture s’ouvre, s’arrête quand vous débranchez ; les hypos urgentes se répètent jusqu’à acquittement"
+    ],
+    "tags": ["Kotlin", "CGM", "Car App Library"],
+    "storage": "Stockage Android sur votre téléphone",
+    "leavesDevice": "Seulement si vous ajoutez Nightscout",
+    "moment": {
+      "note": "Le trajet du matin"
+    },
+    "preview": [
+      "Le cockpit, à côté de la carte",
+      "Choix de la source CGM",
+      "Réglages de la plage cible"
+    ]
+  },
+  {
+    "id": "sokeriextension",
+    "discipline": "Jeter un œil",
+    "platform": "Chrome MV3 · Libre et Dexcom",
+    "tagline": "La mesure de votre capteur, dans la barre d’outils du navigateur.",
+    "safety": "Affiche des mesures que votre fournisseur de capteur a déjà produites. Elle ne calcule pas d’insuline, et ses alertes sont un confort, pas une alarme médicale.",
+    "description": "Deux extensions Manifest V3 qui amènent les mesures FreeStyle Libre ou Dexcom dans la barre d’outils : valeur en direct, flèche de tendance, graphiques de 3/6/12/24 heures, temps dans la cible et seuils que vous pouvez reporter. Votre session reste dans votre navigateur et ne parle qu’aux serveurs de votre fournisseur de capteur.",
+    "features": [
+      "Badge dans la barre d’outils, cinq flèches de tendance et des graphiques de trois heures à sept jours",
+      "Alertes reportables avec répétition, montée nocturne et surveillance de la perte de signal",
+      "Un rapport PDF d’une page et un mode consultation en onglet plein, générés localement"
+    ],
+    "tags": ["Manifest V3", "LibreView", "Dexcom Share"],
+    "storage": "chrome.storage dans votre navigateur",
+    "leavesDevice": "Seulement vers votre fournisseur de capteur",
+    "moment": {
+      "note": "Au bureau"
+    },
+    "preview": ["Mesure et graphique dans la barre d’outils"]
+  },
+  {
+    "id": "sokerisport",
+    "discipline": "S’entraîner",
+    "platform": "PWA installable · fonctionne hors ligne",
+    "tagline": "Planifiez le côté glycémique avant de mettre vos chaussures.",
+    "safety": "Renvoie une suggestion de glucides et de basale temporaire issue d’un moteur de règles fixe. C’est une sortie liée à la dose, donc une estimation éducative : validez-la avec votre équipe diabétologique et ne fixez jamais une dose à partir d’elle seule.",
+    "description": "Un simulateur de préparation à l’effort. Glycémie, flèche de tendance, insuline active, sport et intensité passent par un seul moteur de règles déterministe et reviennent sous forme de plan : glucides avant l’effort, apport pendant la séance, basale temporaire et projection sur trois heures.",
+    "features": [
+      "Même entrée, même plan — aucune part d’aléatoire et aucun coefficient caché",
+      "Insuline active convertie en baisse projetée avec le multiplicateur de sensibilité du sport",
+      "Journal plan-contre-résultat, plus un rejeu « qu’est-ce qui changerait ceci ? »"
+    ],
+    "tags": ["JS natif", "Sans dépendances", "Profils sportifs"],
+    "storage": "localStorage sur votre appareil",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Avant l’entraînement"
+    },
+    "preview": [
+      "Le simulateur et sa projection sur 3 heures",
+      "Le plan"
+    ]
+  },
+  {
+    "id": "sokeriplate",
+    "discipline": "Manger",
+    "platform": "React · IndexedDB · PWA",
+    "tagline": "Souvenez-vous de la quatrième heure de votre repas.",
+    "safety": "Un journal des repas que vous avez déjà pris. Ce n’est pas un compteur de glucides ni un calculateur de bolus, et il ne suggère pas de dose.",
+    "description": "Un journal local-first construit autour de la montée retardée. Notez un repas, son bolus puis le résultat à 2 et 4 heures, et les paires répétées deviennent une tendance personnelle — parce qu’un dîner gras peut sembler parfait à deux heures et monter à trois.",
+    "features": [
+      "Tendance à la montée retardée à partir de vos propres paires étiquetées, taille d’échantillon jointe",
+      "Contrôles de suivi dérivés du journal, plus un fichier .ics pour les onglets fermés",
+      "Un résumé clinique imprimable et l’import d’étiquettes CGM avec une étape de vérification"
+    ],
+    "tags": ["IndexedDB", "Mémoire des repas", "Résumé clinique"],
+    "storage": "IndexedDB sur votre appareil",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "La quatrième heure"
+    },
+    "preview": [
+      "Le journal et la revue hebdomadaire",
+      "Historique"
+    ]
+  },
+  {
+    "id": "sokerireport",
+    "discipline": "Résumer",
+    "platform": "PWA installable · fonctionne hors ligne",
+    "tagline": "Un résumé glycémique avant votre rendez-vous.",
+    "safety": "Met en page des données que vous avez importées. L’interprétation clinique reste à vous et à votre soignant ; la page ne pose pas de diagnostic et ne recommande pas de traitement.",
+    "description": "Déposez un export LibreView, Dexcom Clarity ou Nightscout — CSV, JSON, ou un PDF avec un tableau de mesures — et obtenez un rapport A4 d’une page en une dizaine de secondes : temps dans la cible, variabilité, GMI, phénomène de l’aube et vos heures de survenue des hypos les plus fréquentes.",
+    "features": [
+      "Lit les exports tels qu’ils sortent de LibreView, Clarity et Nightscout",
+      "Résumés sur 14 jours, 1 mois et 3 mois sur une seule page imprimable",
+      "Zéro octet téléversé, avec une archive chiffrée que vous conservez vous-même"
+    ],
+    "tags": ["AGP", "TIR et GMI", "Sans cloud"],
+    "storage": "IndexedDB, avec les préférences d’affichage dans localStorage",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Quinze minutes avec la consultation"
+    },
+    "preview": ["Le rapport d’une page"]
+  },
+  {
+    "id": "sokeriquest",
+    "discipline": "Apprendre",
+    "platform": "HTML/CSS/JS simple · hors ligne",
+    "tagline": "Entraînez la journée avant qu’elle n’arrive.",
+    "safety": "Un jeu sur un corps simulé, pas une modélisation du vôtre. Des décisions qui fonctionnent dans un scénario ne sont pas un conseil de dose pour une vraie journée.",
+    "description": "Une simulation dans le navigateur d’une journée entière avec un diabète de type 1. Dix-huit scénarios — un dîner tardif, une fièvre, une garde de nuit, une panne de pompe — chacun avec son propre piège, notés avec des indicateurs cliniques et un débriefing qui nomme la décision derrière chaque hypo.",
+    "features": [
+      "Courbes d’action de l’insuline, vidange gastrique retardée et contre-régulation dans un seul modèle",
+      "Journées déterministes : rejouez une décision et voyez la ligne contrefactuelle",
+      "Mode classe, un exercice de comptage des glucides et une page sur les limites du modèle"
+    ],
+    "tags": ["Simulation", "Éducation", "Sans dépendances"],
+    "storage": "localStorage sur votre appareil",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "S’entraîner sur une journée"
+    },
+    "preview": [
+      "Choisir une journée",
+      "Une journée simulée"
+    ]
+  },
+  {
+    "id": "sokeriid",
+    "discipline": "Secours",
+    "platform": "React · Canvas · Web NFC",
+    "tagline": "Votre écran de verrouillage devrait parler pour vous.",
+    "safety": "Porte un texte que vous avez écrit. Sa valeur dépend de la précision et de l’actualisation que vous maintenez, et il ne remplace ni un appel aux secours ni un service de fiche médicale reconnu.",
+    "description": "Un studio qui transforme votre fond d’écran actuel en une notice médicale qu’un inconnu peut lire : l’insuline que vous prenez, celle que personne ne doit vous donner quand vous êtes inconscient, et les personnes qui peuvent répondre pour vous. La même fiche est écrite sur une étiquette NFC ordinaire, qui n’a besoin ni de batterie, ni d’application, ni de réseau.",
+    "features": [
+      "Écran de verrouillage aux pixels exacts de votre téléphone, une carte de portefeuille et une feuille A4 de huit",
+      "Contenu NFC ajusté aux NTAG213, 215 ou 216 par priorité, jamais coupé au milieu d’une phrase",
+      "Contraste mesuré sur les pixels réellement dessinés, avec un repli QR code pour les iPhone"
+    ],
+    "tags": ["Canvas", "Étiquette NFC", "Hors ligne"],
+    "storage": "localStorage sur votre appareil",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Quand vous ne pouvez pas parler pour vous"
+    },
+    "preview": [
+      "Le studio et l’écran de verrouillage qu’il exporte",
+      "L’écran de verrouillage généré",
+      "Les exports et le graveur d’étiquette NFC"
+    ]
+  },
+  {
+    "id": "sokerijet",
+    "discipline": "Voyager",
+    "platform": "Navigateur · installable, hors ligne",
+    "tagline": "Votre dose de basale ne sait pas que vous avez pris l’avion.",
+    "safety": "Construit une échelle de décalage pour une dose de basale quotidienne à travers les fuseaux horaires. C’est une sortie liée à la dose : traitez-la comme un calcul éducatif et validez tout changement avec votre équipe diabétologique avant l’injection.",
+    "description": "Un planificateur déterministe pour l’insuline basale à une injection par jour à travers les fuseaux horaires. Deux villes, un vol et votre heure d’injection habituelle deviennent une échelle heure par heure — les jours avant le départ, chaque heure en vol, les matins après l’atterrissage — plus les capteurs, aiguilles et réserves d’hypo dont le voyage a vraiment besoin.",
+    "features": [
+      "Décalages IANA réels au moment du vol, heure d’été et fuseaux de 45 minutes inclus",
+      "Les bandes de chevauchement et de trou montrent l’heure qui porte deux doses ou la couverture la plus mince",
+      "Impression, export .ics ou URL partageable, calculés entièrement dans la page"
+    ],
+    "tags": ["Arithmétique horaire", "Fuseaux horaires", "Hors ligne"],
+    "storage": "localStorage dans votre navigateur",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Le vol du matin"
+    },
+    "preview": [
+      "Le planificateur : itinéraire, vol et réglages de basale",
+      "L’échelle de doses, heure de départ et heure d’arrivée",
+      "La page d’accueil, sur un itinéraire d’exemple"
+    ]
+  },
+  {
+    "id": "sokerishield",
+    "discipline": "Jours de maladie",
+    "platform": "Application web · hors ligne · non relue cliniquement",
+    "tagline": "Un second contrôle structuré pour un jour de maladie.",
+    "safety": "Renvoie une conduite à tenir pour un jour de maladie, qui peut inclure une dose de correction, à partir d’une table de règles qui n’a pas été relue cliniquement. Ce n’est pas un dispositif médical certifié et cela ne remplace ni votre protocole de jour de maladie, ni votre soignant, ni les soins d’urgence.",
+    "description": "Un compagnon de jour de maladie pour le diabète de type 1 de l’enfant. Glycémie, cétones sanguines ou urinaires, schéma et poids passent par une table de règles publiée et reviennent en une seule conduite — donner, attendre ou rien — avec boissons, heure de recontrôle et conseils d’escalade. Chaque chiffre affiché est traçable, et l’application dit clairement qu’elle n’est pas encore relue cliniquement.",
+    "features": [
+      "Trois étapes courtes — plan, mesures, symptômes — avec une relecture avant tout dimensionnement",
+      "Une seule conduite partagée par la carte, le résumé copié, la vue imprimée et l’historique",
+      "Une fiche de transmission pour l’école, une vue réduite à 3 h et un relevé local donné/non donné"
+    ],
+    "tags": ["Moteur de règles", "Jour de maladie", "Hors ligne"],
+    "storage": "localStorage sur votre appareil",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Un jour de maladie, la nuit"
+    },
+    "preview": [
+      "Un bilan de jour de maladie, en trois étapes",
+      "La carte de résultat : dose, boissons et heure de recontrôle",
+      "Étape 2 : glycémie, cétones et les valeurs derrière la dose"
+    ]
+  },
+  {
+    "id": "sokeritune",
+    "discipline": "Ajuster",
+    "platform": "React · modèle pharmacocinétique",
+    "tagline": "Testez les réglages de demain sur les journées du mois dernier.",
+    "safety": "Propose des changements de ISF, ICR ou basale à partir d’un modèle pharmacocinétique. Traitez une proposition comme une hypothèse à revoir avec votre équipe diabétologique, jamais comme un réglage à appliquer seul.",
+    "description": "Rejoue 14 à 30 jours d’historique CGM dans un modèle d’insuline, pour que déplacer le curseur ISF, ICR ou basale montre comment ces mêmes journées se seraient passées. La trace enregistrée et la trace du scénario sont sur un seul graphique, avec le temps dans la cible, les épisodes d’hypo et chaque indicateur principal mesurés par rapport à ce qui s’est réellement produit.",
+    "features": [
+      "JSON et CSV Nightscout, Clarity, LibreView et imports génériques, analysés localement",
+      "Un autotune plafonné : les ratios bougent au plus de ±20 %, la basale de ±15 %, notés contre les hypos",
+      "Le résidu inexpliqué est rajouté, donc seule la décision d’insuline change"
+    ],
+    "tags": ["Contrefactuel", "Rejeu CGM", "Autotune"],
+    "storage": "Mémoire, effacée avec l’onglet",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Bouger un seul réglage"
+    },
+    "preview": [
+      "Le simulateur : journée enregistrée, trace du scénario, cinq indicateurs",
+      "Une proposition d’autotune appliquée à la même journée",
+      "La page d’accueil, avec un graphique de démonstration"
+    ]
+  },
+  {
+    "id": "sokerible",
+    "discipline": "Collecter",
+    "platform": "Web Bluetooth · GATT 0x1808",
+    "tagline": "Le lecteur parle déjà un standard ouvert.",
+    "safety": "Lit et décode les mesures stockées d’un lecteur. Il n’interprète pas le résultat, ne signale pas de tendance et ne recommande pas de traitement.",
+    "description": "Un lecteur dans le navigateur pour le profil Bluetooth Glucose. Il parcourt le service glucose, extrait l’historique stocké d’un lecteur capillaire ordinaire, décode chaque champ de contexte et chaque bit d’état du capteur, et exporte la session en CSV ou JSON. Pas d’application propriétaire, pas de compte, et les mesures disparaissent à la fermeture de l’onglet.",
+    "features": [
+      "Synchronisation des mesures stockées par RACP, puis notifications en direct à chaque nouvelle mesure",
+      "Décodage complet GLS 1.0.1, y compris les cas limites SFLOAT et les 12 bits d’état",
+      "Une trame GATT brute derrière chaque ligne, plus une démo qui exécute les vrais analyseurs"
+    ],
+    "tags": ["Web Bluetooth", "GLS 1.0.1", "CSV et JSON"],
+    "storage": "Mémoire, exportée en CSV ou JSON",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "La synchronisation du lecteur"
+    },
+    "preview": [
+      "Après une synchronisation : identité du lecteur, pile et quatre résumés",
+      "Le tableau d’historique, chaque ligne avec sa trame brute",
+      "La page d’accueil : un lecteur pour GLP 0x1808"
+    ]
+  },
+  {
+    "id": "sokeripeer",
+    "discipline": "Partager",
+    "platform": "WebRTC · sans serveur",
+    "tagline": "Suivez la glycémie sans le cloud.",
+    "safety": "Une vue de confort pour une personne avec qui vous avez choisi de vous appairer. Ce n’est pas une surveillance à distance, ni un service d’alerte, et cela ajoute du délai — l’appareil du lecteur reste la référence.",
+    "description": "Deux navigateurs, un code d’appairage à usage unique et un canal pair à pair chiffré : le téléphone qui a les mesures les diffuse directement à un parent ou à un partenaire. Pas de compte, pas de service de rendez-vous, pas d’historique stocké — et les deux écrans dérivent le même emoji et le même code à six chiffres, donc le canal peut être vérifié à l’œil avant qu’on lui fasse confiance.",
+    "features": [
+      "AES-256-GCM sur DTLS, avec une clé issue d’un échange ECDH P-256 éphémère",
+      "Les codes d’invitation et de réponse portent l’offre eux-mêmes ; aucun serveur de signalisation n’existe",
+      "Valeur en direct, tendance, graphique, temps dans la cible et compteurs de livraison, avec un PIN facultatif"
+    ],
+    "tags": ["WebRTC", "Chiffrement de bout en bout", "Zéro stockage"],
+    "storage": "Mémoire seulement ; préférences dans localStorage",
+    "leavesDevice": "Seulement vers le navigateur appairé",
+    "moment": {
+      "note": "Quelqu’un qui veille"
+    },
+    "preview": [
+      "Le tableau de suivi et ses compteurs de livraison",
+      "L’appairage : un code, une réponse, un canal vérifié",
+      "La page d’accueil : suivre la glycémie sans le cloud"
+    ]
+  },
+  {
+    "id": "sokerisynth",
+    "discipline": "Écouter",
+    "platform": "Web Audio · PWA installable",
+    "tagline": "Entendez la tendance, oubliez l’alarme.",
+    "safety": "Un son d’ambiance, pas une alarme. Ne comptez pas sur lui pour vous prévenir d’une hypo ou d’une hyper ; gardez les alertes de votre CGM allumées.",
+    "description": "Transforme la courbe CGM en une ligne musicale discrète : stable et dans la cible, c’est le silence, une baisse descend une échelle pentatonique, une hausse la remonte, et l’urgence resserre le pouls. Trois voix de synthé, Nightscout ou n’importe quel flux JSON, un résumé de session — un sens continu de la direction au lieu d’une alerte de plus.",
+    "features": [
+      "Hauteur tirée de la vitesse de changement, urgence tirée de la position, et le silence comme signal positif",
+      "Nightscout, n’importe quel flux JSON, mesures manuelles et six scénarios scriptés pour apprendre le son",
+      "Verrouillage de l’écran, respect de la réduction des animations et une coque hors ligne installable"
+    ],
+    "tags": ["Web Audio", "Sonification", "Nightscout"],
+    "storage": "localStorage pour les réglages ; mesures en mémoire",
+    "leavesDevice": "Seulement vers votre Nightscout, si vous en ajoutez un",
+    "moment": {
+      "note": "Une ligne qu’on peut entendre"
+    },
+    "preview": [
+      "Le résumé de session : moyenne, CV, TIR et GMI",
+      "L’échelle de hauteur : direction, vitesse et urgence",
+      "La page d’accueil : entendre la tendance, oublier l’alarme"
+    ]
+  },
+  {
+    "id": "sokericycle",
+    "discipline": "Cartographier",
+    "platform": "React · coffre local chiffré",
+    "tagline": "Trouvez les jours où vos besoins en insuline augmentent.",
+    "safety": "Signale une association statistique à l’intérieur de votre propre historique. Il ne prédit pas une journée particulière et ne constitue pas une base pour changer une dose sans votre soignant.",
+    "description": "Apparie l’historique CGM et les doses d’insuline aux jours du cycle, apprend la fenêtre lutéale personnelle derrière des besoins plus élevés et la projette sur le cycle à venir. Tout vit dans un coffre AES-256-GCM dans le navigateur, avec un audit de qualité des données avant l’affichage de la carte et un ensemble FHIR R4 pour l’équipe soignante.",
+    "features": [
+      "Un index d’insuline par jour de cycle avec effet apparié, intervalle de confiance et valeur p",
+      "Contextes naturel, contraceptif, périménopause et cycles irréguliers, chacun avec ses limites honnêtes",
+      "Transfert .sokericycle chiffré, déverrouillage rapide par clé d’accès et rapport clinicien imprimable"
+    ],
+    "tags": ["Carte du cycle", "Coffre chiffré", "FHIR R4"],
+    "storage": "Un coffre chiffré dans votre navigateur",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Un jour du cycle"
+    },
+    "preview": [
+      "La fenêtre apprise, la hausse moyenne et l’index d’insuline",
+      "Où le besoin monte, par jour de cycle",
+      "La page d’accueil : une carte du cycle pour les besoins en insuline"
+    ]
+  },
+  {
+    "id": "sokerimenu",
+    "discipline": "Choisir",
+    "platform": "PWA installable · OCR local",
+    "tagline": "Connaître l’assiette, pas seulement le chiffre.",
+    "safety": "Un outil alimentaire éducatif, pas un dispositif médical. Il renvoie une fourchette de glucides à partir de données de menu incomplètes : validez-la avec vos propres relevés et votre équipe diabétologique, et ne fixez jamais une dose à partir d’elle.",
+    "description": "Lit un menu de restaurant — la caméra, plusieurs photos ou un PDF — avec une reconnaissance de texte qui tourne sur l’appareil, puis analyse les sections, les plats, les prix et les descriptions. Chaque estimation est une fourchette de glucides avec un niveau de confiance et l’information que le menu omet, et jusqu’à quatre plats peuvent être comparés par portion ou pour 100 g.",
+    "features": [
+      "Caméra, photos multiples ou PDF lus par OCR local, puis analysés en sections, plats et prix",
+      "Une fourchette, un niveau de confiance et l’information manquante — jamais un seul chiffre sûr de lui",
+      "Ajustement de portion, comparaison de quatre plats, totaux du repas et résumé imprimable, sur l’appareil"
+    ],
+    "tags": ["OCR local", "Fourchettes de glucides", "IndexedDB"],
+    "storage": "IndexedDB sur votre appareil",
+    "leavesDevice": "Seulement une photo confirmée pour l’IA facultative",
+    "moment": {
+      "note": "Avant de commander"
+    },
+    "preview": [
+      "Le scanner : un menu lu en sections et en plats",
+      "La comparaison : quatre plats, par portion et pour 100 g",
+      "La page d’accueil : connaître l’assiette, pas seulement le chiffre"
+    ]
+  },
+  {
+    "id": "hypotimer",
+    "discipline": "Attendre",
+    "platform": "PWA installable · fonctionne hors ligne",
+    "tagline": "Un guide calme pour les premières minutes d’une hypo.",
+    "safety": "Un minuteur et un relevé, pas un plan de traitement. Il ne calcule ni insuline ni quantité de traitement, il n’est pas un dispositif médical, et il ne remplace ni les alarmes de votre capteur ni les soins d’urgence.",
+    "description": "Un minuteur pour un épisode d’hypoglycémie : notez la mesure, marquez ce que vous avez pris, puis laissez un grand compte à rebours garder l’attente visible jusqu’au contrôle. L’épisode reste sur votre appareil sous forme de relevé que vous pouvez imprimer pour votre consultation, avec une tendance sur huit semaines, une sauvegarde JSON et un écran de confidentialité à quatre chiffres facultatif.",
+    "features": [
+      "Un compte à rebours calculé depuis une heure de fin enregistrée : un rechargement ou un téléphone verrouillé ne relance pas l’attente",
+      "Des préréglages de glucides en un geste, un total par cycle, l’annulation, et un avertissement calme quand le cycle dépasse votre objectif",
+      "Une tendance sur huit semaines, un résumé imprimable pour le clinicien et une sauvegarde JSON que vous lancez vous-même"
+    ],
+    "tags": ["PWA installable", "Web Audio", "Relevé local"],
+    "storage": "localStorage sur votre appareil",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Les premières minutes d’une hypo"
+    },
+    "preview": [
+      "L’écran d’accueil : deux appuis jusqu’au minuteur en marche",
+      "L’écran de traitement : un compte à rebours et les glucides déjà pris",
+      "La page d’accueil : un guide calme pour les premières minutes"
+    ]
+  }
+]

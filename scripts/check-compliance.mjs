@@ -19,6 +19,7 @@
  */
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { join } from 'node:path'
+import { PAGE_LOCALES, legalPrefix, localeInfo, localePrefix, pageCopy } from './page-copy.mjs'
 
 const DIST = 'dist'
 const SITE = 'https://erdalbirinci.github.io/SokeriLabs'
@@ -126,11 +127,66 @@ for (const project of projects) {
   }
 }
 
+/* -------------------------------------------------------- translated tool pages */
+
+// Every translated page carries the same claims as the English one. A
+// translation that dropped the limits box or the device status would be a page
+// a visitor cannot rely on, so each language is read here too. The legal links
+// point at that language's documents, or at the English ones it borrows.
+const DOSING_WORDS = {
+  tr: /doz|bazal|insülin/i,
+  es: /dosis|basal|pauta|insulina/i,
+  de: /dosis|basal|insulin/i,
+  fr: /dose|basal|insuline/i,
+  pt: /dose|basal|insulina/i,
+}
+
+for (const locale of PAGE_LOCALES) {
+  if (locale === 'en') continue
+  const info = localeInfo(locale)
+  const copy = pageCopy(locale)
+  const prefix = localePrefix(locale)
+  const legal = legalPrefix(locale)
+  const projectsCopy = JSON.parse(await readFile(`src/data/projects.${locale}.json`, 'utf8'))
+
+  for (const [index, project] of projects.entries()) {
+    const path = `${prefix}tools/${project.id}/index.html`
+    const html = await read(path)
+    if (!html) continue
+    const page = text(html)
+    const projectCopy = projectsCopy[index]
+
+    if (!html.includes(`<html lang="${info.htmlLang}">`)) {
+      fail(`${path}: no ${info.htmlLang} language declaration`)
+    }
+    if (!html.includes(`<link rel="canonical" href="${SITE}/${prefix}tools/${project.id}/" />`)) {
+      fail(`${path}: no canonical URL`)
+    }
+    if (!html.includes('hreflang="en"')) fail(`${path}: no link to the English page`)
+    if (!page.includes(escapeHtml(copy.deviceStatus))) fail(`${path}: the device-status row is missing`)
+    if (!projectCopy || !projectCopy.safety) {
+      fail(`${path}: projects.${locale}.json has no safety text for the tool`)
+    } else if (!page.includes(text(escapeHtml(projectCopy.safety)))) {
+      fail(`${path}: the limits box does not carry the ${info.english} safety text`)
+    }
+    for (const target of [`${legal}privacy.html`, `${legal}disclaimer.html`, `${legal}accessibility.html`]) {
+      if (!html.includes(target)) fail(`${path}: does not link ${target}`)
+    }
+    if (!/CE/.test(page) || !/FDA/.test(page)) {
+      fail(`${path}: the footer does not state the CE and FDA position`)
+    }
+    if (DOSING_OUTPUT.has(project.id) && !DOSING_WORDS[locale]?.test(projectCopy.safety ?? '')) {
+      fail(`${path}: returns dosing-related output but its ${info.english} safety text does not say so`)
+    }
+  }
+}
+
 /* ------------------------------------------------------------- hub and legal */
 
 // The hub is a React shell: its links and copy are in the bundle, not in
 // dist/index.html, so the source that produces them is what gets read.
 const HUB_SOURCES = [
+  ...PAGE_LOCALES.map((locale) => `src/i18n/${locale}.json`),
   'src/components/Footer.tsx',
   'src/components/System.tsx',
   'src/components/Approach.tsx',
@@ -155,7 +211,7 @@ for (const path of HUB_SOURCES) {
   }
 }
 
-for (const target of ['./disclaimer.html', './privacy.html', './accessibility.html']) {
+for (const target of ['disclaimer.html', 'privacy.html', 'accessibility.html']) {
   if (!footer.includes(target)) fail(`the footer does not link ${target}`)
 }
 
@@ -171,6 +227,14 @@ const LEGAL = {
     ['non-EU rights', /CCPA|UK GDPR/],
     ['a security route', /security\.txt/],
     ['the device position', /CE mark/],
+    // The counter is the one thing that stores something on a visitor's device,
+    // so the notice must name the cookie and its retention.
+    ['the visit counter', /sokeri-visitor/],
+    ['the counter retention', /90 days/],
+    // A first-party measurement cookie is a choice, not a given: the notice names
+    // the refusal cookie and carries the control that sets it.
+    ['the counter opt-out', /sokeri-optout/],
+    ['the opt-out control', /data-counter-toggle/],
   ],
   'disclaimer.html': [
     ['MDR', /2017\/745/],
@@ -211,17 +275,47 @@ for (const [file, checks] of Object.entries(LEGAL)) {
 // A translation and a print sheet carry the same claims as the page they come
 // from, so they are checked for the same load-bearing sentences.
 const DERIVED = {
-  'disclaimer-tr.html': [
+  'tr/disclaimer.html': [
     ['the MDR', /2017\/745/],
     ['the FDA', /FDA/],
     ['the emergency route', /acil numarayı/],
     ['the dosing-output tools', /SokeriShield/],
+  ],
+  'tr/privacy.html': [
+    ['the controller', /Erdal Birinci/],
+    ['a contact address', /mailto:/],
+    ['a legal basis', /GDPR/],
+    ['retention', /Saklama/],
+    ['transfers outside the EU/EEA', /GitHub Pages/],
+    ['the GDPR rights', /md\. 15/],
+    ['the complaint route', /şikâyet/],
+    ['non-EU rights', /UK GDPR/],
+    ['a security route', /security\.txt/],
+    ['the device position', /CE işareti/],
+    ['the visit counter', /sokeri-visitor/],
+    ['the counter retention', /90 gün/],
+    ['the counter opt-out', /sokeri-optout/],
+    ['the opt-out control', /data-counter-toggle/],
+  ],
+  'tr/accessibility.html': [
+    ['the target standard', /WCAG 2\.2/],
+    ['a conformance status', /kısmen uyumlu/],
+    ['the harmonised standard', /EN 301 549/],
+    ['known failures', /Bilinen hatalar/],
+    ['a feedback route', /mailto:/],
+    ['a date and a review cadence', /Beyan tarihi:.*Sonraki inceleme:/s],
   ],
   'clinic/one-pager.html': [
     ['the device status', /certified medical device/i],
     ['the MDR', /2017\/745/],
     ['the FDA', /FDA/],
     ['the data position', /Data stays/i],
+  ],
+  'tr/clinic/one-pager.html': [
+    ['the device status', /sertifikalı bir tıbbi cihaz değildir/i],
+    ['the MDR', /2017\/745/],
+    ['the FDA', /FDA/],
+    ['the data position', /Veri nerede kalır/i],
   ],
 };
 

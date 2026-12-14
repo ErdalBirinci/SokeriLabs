@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/build-pages.mjs",
+    "build": "node scripts/check-i18n.mjs && tsc --noEmit && vite build && node scripts/build-pages.mjs",
     "versions": "node scripts/build-versions.mjs",
     "versions:refresh": "node scripts/refresh-versions.mjs",
     "build:share": "node scripts/build-share.mjs",
@@ -24,10 +24,12 @@
     "screenshots:accept": "node scripts/check-screenshots.mjs --write",
     "check:pages": "node scripts/check-pages.mjs",
     "check:publish": "node scripts/check-publish.mjs",
-    "traffic": "node scripts/fetch-traffic.mjs",
+    "traffic": "node scripts/fetch-stats.mjs",
+    "check:worker": "node analytics/check-worker.mjs",
     "check:data": "node scripts/check-data.mjs",
     "check:live": "node scripts/check-live.mjs",
     "check:compliance": "node scripts/check-compliance.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
     "check:format": "node scripts/check-format.mjs",
     "check:links": "node .github/actions/doc-links/check-links.mjs --dir dist --base /SokeriLabs/"
   },
@@ -42,6 +44,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^6.3.0",
+    "miniflare": "3.20250718.3",
     "typescript": "~5.6.3",
     "vite": "^8.4.0"
   }

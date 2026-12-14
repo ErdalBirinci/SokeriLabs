@@ -47,6 +47,12 @@ const builtFiles = await listFiles(dir).catch(() => {
   process.exit(1)
 })
 const htmlFiles = builtFiles.filter((file) => extname(file) === '.html')
+// The address of every page this build publishes. An absolute link to one of
+// them is not a remote link: it can only answer 404 before the deploy, and this
+// build is what that deploy publishes.
+const published = new Set(
+  htmlFiles.map((file) => `${base}${asPosix(relative(dir, file))}`),
+)
 // The tools' live and repository links are data rendered by the page, so they
 // only exist in the built script — reading it is what keeps those claims checked.
 const scriptFiles = builtFiles.filter((file) => extname(file) === '.js')
@@ -79,6 +85,10 @@ for (const file of htmlFiles) {
   for (const link of linksIn(await readFile(file, 'utf8'))) {
     const url = new URL(link, `https://site.invalid${base}${page.replace(/^\//, '')}`)
     if (url.origin !== 'https://site.invalid') {
+      if (published.has(url.pathname)) {
+        internal.set(url.pathname, [...(internal.get(url.pathname) ?? []), page])
+        continue
+      }
       if (!ignored.has(link) && !ignored.has(url.origin)) remote.add(url.href)
       continue
     }

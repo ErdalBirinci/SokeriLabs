@@ -1,4 +1,5 @@
-import { paths, stepsOf } from '../data/paths'
+import { useI18n, usePaths } from '../i18n'
+import { RichLines } from '../i18n/Rich'
 import DeviceCheck from './DeviceCheck'
 
 /**
@@ -7,6 +8,9 @@ import DeviceCheck from './DeviceCheck'
  * the tool's live site; nothing is copied or hosted here.
  */
 export default function Paths() {
+  const { t, list } = useI18n()
+  const paths = usePaths()
+
   return (
     <section className="section paths" id="paths" data-num="03">
       <div className="shell">
@@ -14,18 +18,13 @@ export default function Paths() {
           <div>
             <p className="eyebrow reveal">
               <span className="eyebrow__dot" aria-hidden="true" />
-              03 — Starting paths
+              {t('paths.eyebrow')}
             </p>
             <h2 className="h2 reveal">
-              Four ways in.
-              <br />
-              Three steps <em>each</em>.
+              <RichLines lines={list('paths.title')} />
             </h2>
           </div>
-          <p className="paths__lede reveal">
-            Pick the situation, not the feature. Each step opens the real tool, in the order it tends to
-            help — and you can leave the path at any point.
-          </p>
+          <p className="paths__lede reveal">{t('paths.lede')}</p>
         </div>
 
         <div className="paths__grid">
@@ -39,7 +38,7 @@ export default function Paths() {
               </header>
               <p className="path__intro">{path.intro}</p>
               <ol className="path__steps">
-                {stepsOf(path).map((step, stepIndex) => (
+                {path.steps.map((step, stepIndex) => (
                   <li className="path__step" key={`${path.id}-${step.toolId}`}>
                     <span className="path__step-index" aria-hidden="true">
                       {stepIndex + 1}
@@ -53,7 +52,7 @@ export default function Paths() {
                       >
                         {step.project.name}
                         <span aria-hidden="true"> ↗</span>
-                        <span className="sr-only"> — opens in a new tab</span>
+                        <span className="sr-only">{t('paths.newTab')}</span>
                       </a>
                       <p className="path__reason">{step.reason}</p>
                     </div>
@@ -64,10 +63,7 @@ export default function Paths() {
           ))}
         </div>
 
-        <p className="paths__note reveal">
-          These are suggestions, not medical advice. Each one is a separate tool, and none of them
-          replaces your care team.
-        </p>
+        <p className="paths__note reveal">{t('paths.note')}</p>
 
         <DeviceCheck />
       </div>

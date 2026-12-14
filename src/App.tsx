@@ -13,7 +13,7 @@ import ProjectModal from './components/ProjectModal'
 import OfflineNotice from './components/OfflineNotice'
 import BackToTop from './components/BackToTop'
 import Thanks from './components/Thanks'
-import { projectById, projects } from './data/projects'
+import { useI18n, useProject, useProjects } from './i18n'
 import { useVersions } from './lib/versions'
 
 /** ?tool=<id> opens a preview, so one tool can be linked from a chat. */
@@ -25,11 +25,14 @@ function syncToolParam(id: string | null) {
 }
 
 export default function App() {
+  const projects = useProjects()
+  const { t } = useI18n()
   const [focusId, setFocusId] = useState<string | null>(null)
   const [activeId, setActiveId] = useState<string | null>(() => {
     const id = new URLSearchParams(window.location.search).get('tool')
-    return id && projectById(id) ? id : null
+    return id && projects.some((project) => project.id === id) ? id : null
   })
+  const activeProject = useProject(activeId)
   const highlightTimer = useRef<number | undefined>(undefined)
   const versions = useVersions()
 
@@ -93,7 +96,7 @@ export default function App() {
   return (
     <div className="site">
       <a className="skip-link" href="#main">
-        Skip to content
+        {t('notice.skip')}
       </a>
       <div className="grain" aria-hidden="true" />
       <Nav />
@@ -111,7 +114,7 @@ export default function App() {
       </main>
       <Footer />
       <BackToTop />
-      <ProjectModal project={projectById(activeId) ?? null} onClose={closeTool} />
+      <ProjectModal project={activeProject} onClose={closeTool} />
     </div>
   )
 }

@@ -1,39 +1,21 @@
-const principles = [
-  {
-    title: 'Privacy as architecture, not a promise',
-    body: 'There is no backend to leak and no analytics to sell. SokeriReport uploads zero bytes; SokeriQuest runs on plain HTML with no dependencies at all.',
-  },
-  {
-    title: 'Deterministic over clever',
-    body: 'The same input gives the same plan in SokeriSport and SokeriJet, and a SokeriQuest day replays exactly. If you disagree with a number, you can trace the step that produced it.',
-  },
-  {
-    title: 'Confidence is a sample size',
-    body: 'SokeriPlate says “4/5 delayed · n=5”, not “high risk”. SokeriCycle shows the paired effect next to its confidence interval. Below the data, they say so instead of inventing a pattern.',
-  },
-  {
-    title: 'An alert must earn its interruption',
-    body: 'SokeriPilot allows one notification per band per ten minutes. SokeriSynth turns the trend into a quiet musical line, and silence while you are in range is the point.',
-  },
-  {
-    title: 'State the limits out loud',
-    body: 'No CE mark, no UKCA mark, no FDA clearance, and the four tools that return dosing-related output say plainly that it is an estimate to check with your team. Every one of them states its limits on its own page — including the ones still waiting for clinical review.',
-  },
-]
+import { useDict, useI18n } from '../i18n'
+import { RichLines } from '../i18n/Rich'
 
 export default function Approach() {
+  const { t, list } = useI18n()
+  const dict = useDict()
+  const principles = dict.approach.principles
+
   return (
     <section className="section approach" id="approach" data-num="06">
       <div className="shell">
         <div className="approach__head">
           <p className="eyebrow reveal">
             <span className="eyebrow__dot" aria-hidden="true" />
-            06 — The principles
+            {t('approach.eyebrow')}
           </p>
           <h2 className="h2 reveal">
-            Five habits behind
-            <br />
-            all <em>of them</em>.
+            <RichLines lines={list('approach.title')} />
           </h2>
         </div>
 

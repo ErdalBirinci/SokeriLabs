@@ -1,20 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
-import { categoryById, categoryLabels, isCategoryId, type CategoryId } from '../data/categories'
-import { projects, type Group } from '../data/projects'
+import { isCategoryId, type CategoryId } from '../data/categories'
+import type { Group } from '../data/projects'
 import { matchesQuery } from '../lib/search'
 import type { Versions } from '../lib/versions'
+import { useCategoryLabels, useCategories, useI18n, useProjects } from '../i18n'
+import { RichLines } from '../i18n/Rich'
 import CategoryExplorer from './CategoryExplorer'
 import ProjectCard from './ProjectCard'
 import MomentMap from './MomentMap'
 import Latest from './Latest'
 
 const FILTERS = [
-  { id: 'all', label: 'All' },
-  { id: 'browser', label: 'In a browser' },
-  { id: 'android', label: 'On Android' },
-  { id: 'installable', label: 'Installable' },
-  { id: 'offline', label: 'Works offline' },
-  { id: 'local', label: 'Never leaves the device' },
+  { id: 'all', key: 'projects.all' },
+  { id: 'browser', key: 'projects.browser' },
+  { id: 'android', key: 'projects.android' },
+  { id: 'installable', key: 'projects.installable' },
+  { id: 'offline', key: 'projects.offline' },
+  { id: 'local', key: 'projects.local' },
 ] as const
 
 type FilterId = (typeof FILTERS)[number]['id']
@@ -54,6 +56,10 @@ type Props = {
 }
 
 export default function Projects({ focusId, versions, onOpen }: Props) {
+  const { t, list } = useI18n()
+  const projects = useProjects()
+  const categories = useCategories()
+  const categoryLabels = useCategoryLabels()
   const [query, setQuery] = useState(initialQuery)
   const [filter, setFilter] = useState<FilterId>(initialFilter)
   const [need, setNeed] = useState<Need>(initialNeed)
@@ -79,17 +85,17 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
     window.localStorage.setItem('sokeri-density', compact ? 'compact' : 'comfortable')
   }, [compact])
 
-  const needLabel = need === 'all' ? null : categoryById(need)?.label ?? null
+  const needLabel = need === 'all' ? null : categories.find((category) => category.id === need)?.label ?? null
 
   const shown = useMemo(() => {
     return projects.filter((project) => {
       if (need !== 'all' && !project.categories.includes(need)) return false
-      if (filter === 'local' && project.leavesDevice !== 'No') return false
+      if (filter === 'local' && !project.staysOnDevice) return false
       if (filter !== 'all' && filter !== 'local' && !project.groups.includes(filter as Group)) return false
       if (!query.trim()) return true
       // A visitor searches for the problem as often as for the name, so the
       // category label, the description and the feature bullets are searchable.
-      // The matcher tolerates a typo and a few everyday synonyms.
+      // The matcher tolerates a typo, a Turkish letter and a few synonyms.
       const haystack = [
         project.name,
         project.discipline,
@@ -103,7 +109,7 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
       ].join(' ')
       return matchesQuery(haystack, query)
     })
-  }, [query, filter, need])
+  }, [projects, query, filter, need, categoryLabels])
 
   const reset = () => {
     setQuery('')
@@ -118,23 +124,17 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
           <div>
             <p className="eyebrow reveal">
               <span className="eyebrow__dot" aria-hidden="true" />
-              04 — The tools
+              {t('projects.eyebrow')}
             </p>
             <h2 className="h2 reveal">
-              {projects.length} small tools, each owning
-              <br />
-              <em>one</em> moment.
+              <RichLines lines={list('projects.title')} />
             </h2>
           </div>
           <div className="projects__intro reveal">
-            <p>
-              Independently useful, deliberately small — from a cockpit and a toolbar to a time-zone
-              ladder, a sick-day check, a cycle map and a lock screen that speaks for you. Open any card
-              to look inside.
-            </p>
+            <p>{t('projects.intro')}</p>
             <span className="projects__count">
-              <strong>{String(projects.length).padStart(2, '0')}</strong> tools · from{' '}
-              {projects[0].discipline.toLowerCase()} to rescue
+              <strong>{String(projects.length).padStart(2, '0')}</strong>{' '}
+              {t('projects.countTail', { first: projects[0].discipline.toLowerCase() })}
             </span>
           </div>
         </div>
@@ -144,7 +144,7 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
         <MomentMap onOpen={onOpen} />
 
         <div className="projects__controls reveal">
-          <div className="filter" role="group" aria-label="Filter the tools">
+          <div className="filter" role="group" aria-label={t('projects.filterGroup')}>
             {FILTERS.map((item) => (
               <button
                 key={item.id}
@@ -153,20 +153,20 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
                 className={filter === item.id ? 'is-active' : undefined}
                 onClick={() => setFilter(item.id)}
               >
-                {item.id === 'all' ? `All ${projects.length}` : item.label}
+                {item.id === 'all' ? t('projects.all', { count: projects.length }) : t(item.key)}
               </button>
             ))}
           </div>
 
           <div className="search">
             <label className="sr-only" htmlFor="tool-search">
-              Search the tools
+              {t('projects.searchLabel')}
             </label>
             <input
               id="tool-search"
               type="search"
               value={query}
-              placeholder="Search a tool, a problem, a tag"
+              placeholder={t('projects.searchPlaceholder')}
               autoComplete="off"
               onChange={(event) => setQuery(event.target.value)}
             />
@@ -175,7 +175,7 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
                 type="button"
                 className="search__clear"
                 onClick={() => setQuery('')}
-                aria-label="Clear the search"
+                aria-label={t('projects.clearSearch')}
               >
                 ✕
               </button>
@@ -184,7 +184,7 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
 
           <div className="projects__view">
             <span className="projects__found" role="status">
-              {shown.length} of {projects.length}
+              {t('projects.found', { shown: shown.length, total: projects.length })}
               {needLabel ? ` · ${needLabel}` : ''}
             </span>
             <button
@@ -193,10 +193,10 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
               aria-pressed={compact}
               onClick={() => setCompact((value) => !value)}
             >
-              {compact ? 'Comfortable' : 'Compact'}
+              {compact ? t('projects.comfortable') : t('projects.compact')}
             </button>
             <button type="button" className="projects__print" onClick={() => window.print()}>
-              Print index
+              {t('projects.print')}
             </button>
           </div>
         </div>
@@ -216,12 +216,12 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
         ) : (
           <div className="projects__empty">
             <p>
-              No tool matches{' '}
-              {query ? <strong>“{query}”</strong> : <strong>this filter</strong>}
-              {filter !== 'all' ? ' in this group' : ''}.
+              {t('projects.emptyPrefix')}{' '}
+              {query ? <strong>“{query}”</strong> : <strong>{t('projects.emptyThisFilter')}</strong>}
+              {filter !== 'all' ? t('projects.emptyInGroup') : ''}.
             </p>
             <button type="button" className="btn btn--ghost" onClick={reset}>
-              Show all {projects.length}
+              {t('projects.showAll', { count: projects.length })}
             </button>
           </div>
         )}

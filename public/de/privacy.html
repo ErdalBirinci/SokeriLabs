@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Datenschutz, rechtliche Einordnung und Barrierefreiheit — Sokeri Labs</title>
+    <meta
+      name="description"
+      content="Wie diese Seite Daten behandelt: ein eigenes Cookie für den Besuchszähler der Seite, selbst gehostete Schriften, Hosting-Protokolle, Ihre Rechte nach der DSGVO sowie die Barrierefreiheit und der Medizinprodukt-Status der Werkzeuge."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/de/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/privacy.html" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/privacy.html" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/privacy.html" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/privacy.html" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sokeri Labs" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:url" content="https://erdalbirinci.github.io/SokeriLabs/de/privacy.html" />
+    <meta property="og:title" content="Datenschutz, rechtliche Einordnung und Barrierefreiheit — Sokeri Labs" />
+    <meta
+      property="og:description"
+      content="Ein eigenes Cookie für den Besuchszähler der Seite, selbst gehostete Schriften, Hosting-Protokolle, DSGVO und Rechte außerhalb der EU, Speicherdauer, Sicherheitsmeldungen und der Medizinprodukt-Status der Werkzeuge."
+    />
+    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%230E9C82' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%230E9C82'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #f7f6f2;
+        --surface: #ffffff;
+        --ink: #0c0e14;
+        --muted: #5b6372;
+        --line: rgba(12, 14, 20, 0.12);
+        --teal: #0b7f6b;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0 20px 96px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 26px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .brand svg {
+        display: block;
+      }
+
+      .back {
+        color: var(--teal);
+        font-size: 15px;
+        text-decoration: none;
+      }
+
+      .lang {
+        color: var(--muted);
+        font-size: 14px;
+        text-decoration: none;
+      }
+
+      h1 {
+        margin: 40px 0 12px;
+        font-size: clamp(30px, 6vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      .lede {
+        margin: 0 0 8px;
+        max-width: 60ch;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .updated {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      h2 {
+        margin: 44px 0 12px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      h3 {
+        margin: 24px 0 6px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      p,
+      li {
+        max-width: 66ch;
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      a {
+        color: var(--teal);
+        text-underline-offset: 2px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      .summary {
+        margin: 28px 0 0;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .summary p {
+        margin: 0;
+      }
+
+      .summary p + p {
+        margin-top: 8px;
+      }
+
+      table {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-weight: 600;
+      }
+
+      .note {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      footer.doc {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .langmenu {
+        position: relative;
+        font-size: 14px;
+      }
+      .langmenu summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--muted);
+      }
+      .langmenu summary::-webkit-details-marker {
+        display: none;
+      }
+      .langmenu summary::after {
+        content: ' \25BE';
+        font-size: 10px;
+      }
+      .langmenu ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 40;
+        min-width: 10rem;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      }
+      .langmenu a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .langmenu a:hover {
+        background: rgba(12, 14, 20, 0.06);
+      }
+      .langmenu a[aria-current='page'] {
+        color: var(--muted);
+      }
+      .counter {
+        margin-top: 12px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .counter button {
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .counter button:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+
+      .counter button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .counter p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      @media print {
+        .langmenu,
+        .counter {
+          display: none;
+        }
+      }
+    </style>
+    <script src="../analytics.js" data-counter="control" defer></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+            <path d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="32" cy="32" r="6.5" fill="#0b7f6b" />
+          </svg>
+          Sokeri Labs
+        </a>
+        <a class="back" href="./">← Zurück zur Website</a>
+        <details class="langmenu">
+          <summary aria-label="Language: Deutsch">Deutsch</summary>
+          <ul>
+          <li><a href="../privacy.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="../tr/privacy.html" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../es/privacy.html" hreflang="es" lang="es">Español</a></li>
+          <li><a href="./privacy.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+          <li><a href="../fr/privacy.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../pt/privacy.html" hreflang="pt" lang="pt">Português</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <main id="main">
+        <h1>Datenschutz, rechtliche Einordnung und Barrierefreiheit</h1>
+        <p class="lede">
+          Diese Seite erklärt, was mit Ihren Daten geschieht, wenn Sie diese Website öffnen, was sie
+          bewusst nicht tut und wie die Werkzeuge nach europäischem Recht einzuordnen sind.
+        </p>
+        <p class="updated">Zuletzt aktualisiert: 14. Dezember 2026 · Gilt nur für diese Website.</p>
+
+        <div class="summary">
+          <p><strong>In einem Absatz:</strong> Diese Seite betreibt keine Werbung und kein Tracking durch Dritte. Sie zählt Seitenaufrufe und Klicks mit ihrem eigenen Zähler, einem kleinen Programm, das der Herausgeber betreibt: Ein eigenes Cookie enthält eine zufällige Besucherkennung, damit ein erster Besuch von einem wiederkehrenden unterschieden werden kann, und der Zähler speichert die Seite, den Klick, den Verweis-Host, das Land, den Browser, das System, die Sprache und die Bildschirmbreite. Er speichert keine IP-Adresse und keine User-Agent-Zeichenfolge und löscht seine Zeilen nach 90 Tagen. Alles andere bleibt hier: das technische Protokoll des Hosting-Anbieters und zwei Browsereinstellungen, der Hell-/Dunkel-Schalter und die Kartendichte. Die Werkzeuge laufen auf Ihrem eigenen Gerät; nichts, was Sie dort eingeben, erreicht diese Seite.</p>
+        </div>
+
+        <h2>1. Wer verantwortlich ist</h2>
+        <p>
+          Verantwortlich für diese Website ist <strong>Erdal Birinci</strong>, Espoo, Finnland. Schreiben
+          Sie an <a href="mailto:erdalbirinci@gmail.com">erdalbirinci@gmail.com</a> für alles zu dieser
+          Seite, Ihren Daten oder den Werkzeugen — auch für einen Antrag auf Auskunft, Berichtigung oder
+          Löschung nach der DSGVO. Das öffentliche Repository unter
+          <a href="https://github.com/ErdalBirinci/SokeriLabs/issues" target="_blank" rel="noreferrer">github.com/ErdalBirinci/SokeriLabs</a>
+          und das Profil unter
+          <a href="https://github.com/ErdalBirinci" target="_blank" rel="noreferrer">github.com/ErdalBirinci</a>
+          funktionieren weiterhin für alles, was Sie lieber öffentlich melden möchten.
+        </p>
+        <p class="note">
+          Ein Datenschutzbeauftragter ist nicht benannt, weil die Verarbeitung hier die Voraussetzungen
+          von Artikel 37 DSGVO nicht erfüllt: keine umfangreiche Überwachung und keine Verarbeitung
+          besonderer Kategorien personenbezogener Daten durch diese Website.
+        </p>
+
+        <h2>2. Was diese Seite nicht tut</h2>
+        <ul>
+          <li>Höchstens zwei Cookies: <code>sokeri-visitor</code>, eine Zufallszahl, mit der der Zähler einen ersten Besuch von einem wiederkehrenden unterscheidet, und — nur wenn Sie den Zähler abschalten — <code>sokeri-optout</code>, das diese Wahl festhält. Keines enthält einen Namen, eine Adresse oder einen Messwert, und beide gelten ein Jahr.</li>
+          <li>Es wird kein Tag-Manager, keine Heatmap, kein A/B-Test und kein Werbeskript geladen.</li>
+          <li>Es wird kein Profil eines Besuchers erstellt. Der Zähler, beschrieben in Abschnitt 3, speichert eine zufällige Kennung und die Seiten und Links, die diese Kennung berührt hat; er enthält keinen Namen, keine Adresse, keine Gesundheitsdaten und keinen Verlauf von anderen Seiten, und er löscht die Zeilen nach 90 Tagen.</li>
+          <li>Keine Tracking-Pixel, keine Social-Plug-ins, keine eingebetteten Videos und keine Kommentarsysteme.</li>
+          <li>Keine Benutzerkonten, keine Newsletter, keine Kontaktformulare, keine Uploads.</li>
+          <li>Keine Profilbildung und keine automatisierte Entscheidungsfindung.</li>
+        </ul>
+        <p class="note">
+          Es gibt kein Einwilligungsbanner, und diese Erklärung fragt keine Einwilligung ab. Der Zähler ist
+          ein Mess-Cookie von dieser Seite mit einer zufälligen Kennung: Es dient nicht der Werbung, wird
+          nicht weitergegeben, und der Zähler speichert keine Adresse. Die Seite funktioniert auch ohne ihn,
+          deshalb können Sie ihn ablehnen. Der Zähler ist beim ersten Besuch an. Die Schaltfläche unten
+          schaltet ihn für diesen Browser ab: Sie löscht <code>sokeri-visitor</code> und hält Ihre Wahl ein
+          Jahr lang in <code>sokeri-optout</code> fest. Danach geht von diesem Browser kein Seitenaufruf und
+          kein Klick mehr aus, weder auf dieser Seite noch auf einer anderen Seite dieser Website. Wer Do
+          Not Track sendet, wird gar nicht gezählt; ohne JavaScript läuft der Zähler nicht.
+        </p>
+        <div class="counter">
+          <button
+            type="button"
+            data-counter-toggle
+            aria-pressed="false"
+            data-label-off="Zähler abschalten"
+            data-label-on="Zähler wieder einschalten"
+          >
+            Zähler abschalten
+          </button>
+          <p>Diese Wahl bleibt nur in diesem Browser. Löschen Sie die Websitedaten für diese Domain, zählt die Seite wieder.</p>
+        </div>
+
+        <h2>3. Was verarbeitet wird, wenn Sie die Seite öffnen</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Was</th>
+              <th scope="col">Warum</th>
+              <th scope="col">Rechtsgrundlage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Technische Anfragedaten (IP-Adresse, angeforderte URL, Uhrzeit, User-Agent) in den Protokollen des Hosting-Anbieters</td>
+              <td>Die Seite ausliefern und den Dienst sicher und verfügbar halten</td>
+              <td>Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse an einer funktionierenden, sicheren Website</td>
+            </tr>
+            <tr>
+              <td>Der Eintrag <code>sokeri-theme</code> im lokalen Speicher Ihres Browsers (Wert light oder dark)</td>
+              <td>Ihre Wahl des Farbschemas zwischen Besuchen merken</td>
+              <td>Unbedingt erforderlich für die von Ihnen gewünschte Funktion; keine Einwilligung nach Art. 5 Abs. 3 ePrivacy-Richtlinie nötig</td>
+            </tr>
+            <tr>
+              <td>Der Eintrag <code>sokeri-density</code> im lokalen Speicher Ihres Browsers (Wert comfortable oder compact)</td>
+              <td>Merken, ob die Werkzeugkarten ihre volle Beschreibung zeigen</td>
+              <td>Dieselbe Grundlage: gespeichert wird nur die von Ihnen gewählte Darstellung</td>
+            </tr>
+            <tr>
+              <td>Ein Seitenaufruf oder Klick an den eigenen Zähler der Seite: Pfad der Seite, der angeklickte Link, der Verweis-Host, das am Rand ermittelte Land, Namen von Browser und System, die Sprache, die Bildschirmbreite und die zufällige Besucherkennung aus dem Cookie <code>sokeri-visitor</code></td>
+              <td>Wissen, welche Seiten und Links genutzt werden, damit eine Seite dort verbessert wird, wo sie tatsächlich genutzt wird</td>
+              <td>Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse an der Messung der Nutzung dieser Seite; das Cookie stammt von dieser Seite, enthält eine Zufallszahl und wird nicht weitergegeben</td>
+            </tr>
+            <tr>
+              <td>Das Cookie <code>sokeri-visitor</code>: eine Zufallszahl, ein Jahr lang gespeichert</td>
+              <td>Einen ersten Besuch von einem wiederkehrenden unterscheiden, damit der Zähler beides berichten kann</td>
+              <td>Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse an aggregierter Messung; von dieser Seite gesetzt, nicht weitergegeben und mit den Websitedaten gelöscht</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          Die beiden Einträge im lokalen Speicher bleiben in Ihrem Browser, werden nirgendwohin gesendet
+          und lassen sich jederzeit entfernen, indem Sie die Websitedaten für diese Domain löschen. Ohne sie öffnet sich die Seite im
+          hellen Thema mit dem bequemen Kartenlayout.
+        </p>
+        <p class="note">
+          Eine Sache verhält sich anders: Der Werkzeug-Finder und die Filterzeile behalten ihre Antworten
+          in der URL der Seite, damit ein Ergebnis geteilt werden kann — <code>?q=cycle&amp;filter=offline</code>
+          und ähnlich. Diese URL ist Teil der Anfrage, die der Hosting-Anbieter protokolliert, genau wie
+          jede andere Adresse; behandeln Sie einen geteilten Link deshalb als öffentlich. Die Antworten
+          selbst sind keine Gesundheitsdaten: Sie beschreiben ein Gerät und einen Moment, nie einen
+          Messwert, eine Dosis oder eine Diagnose.
+        </p>
+        <p class="note">
+          <strong>Spenden.</strong> Der Spenden-Button ist ein einfacher Link: Diese Seite sendet nichts an
+          Stripe, bis Sie ihn anklicken, und wer ihn nie anklickt, erreicht Stripe nie. Nach dem Klick
+          öffnet Stripe seine eigene Bezahlseite, nimmt die Kartendaten auf und sendet die Quittung; Stripe
+          verarbeitet diese Zahlung als eigenständiger Zahlungsdienst, auf dessen Seiten der eigene
+          Datenschutzhinweis gilt. Der Herausgeber sieht den Betrag, das Datum und die von Stripe
+          übergebene E-Mail-Adresse, nutzt sie nur für die Buchhaltung und zur Beantwortung Ihrer Nachricht
+          und bewahrt die Quittung so lange auf, wie es das Buchhaltungsrecht verlangt. Keine
+          Zahlungsdaten erreichen diese Seite, und eine Spende ändert nichts daran, wie die Werkzeuge
+          funktionieren.
+        </p>
+
+        <h2>4. Hosting und Übermittlungen außerhalb der EU/des EWR</h2>
+        <p>
+          Diese Seite ist statisch und wird bei <strong>GitHub Pages</strong> gehostet, einem Dienst der
+          GitHub, Inc. (einem Microsoft-Unternehmen) in den Vereinigten Staaten. GitHub erhält die oben
+          beschriebenen technischen Anfragedaten, und seine Server können außerhalb der EU/des EWR stehen.
+          GitHub handelt für den Hosting-Dienst als Auftragsverarbeiter; wie es diese Daten behandelt und
+          welche Garantien es für Übermittlungen aus der EU/dem EWR anwendet, steht in der
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noreferrer">GitHub Privacy Statement</a>.
+          Die Speicherdauer dieser Protokolle legt GitHub fest, nicht diese Seite.
+        </p>
+        <p>
+          Schriften, Bilder und Stile kommen von derselben Domain: Es gibt kein Schrift-CDN und kein
+          Content-Delivery-Netzwerk. Auch das Zählerskript wird von dieser Seite ausgeliefert. Eine Anfrage
+          verlässt sie — der Seitenaufruf oder Klick an den eigenen Zähler der Seite, einen Cloudflare
+          Worker, der das Ereignis in eine Cloudflare-D1-Datenbank schreibt. Cloudflare erhält die Anfrage
+          und gibt das Land aus der Verbindung an seinem Rand weiter; der Worker speichert dieses Land und
+          verwirft die Adresse, und er speichert keine User-Agent-Zeichenfolge. Cloudflare handelt bei
+          dieser Anfrage als Auftragsverarbeiter; wie es sie behandelt, steht in der
+          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare Privacy Policy</a>.
+          Der Code des Zählers liegt im öffentlichen Repository unter <code>analytics/</code>, sodass
+          nachgelesen werden kann, was er speichert.
+        </p>
+        <p>
+          <strong>Speicherdauer.</strong> Der Herausgeber bewahrt keine Kopie dieser Protokolle auf und
+          kann sie nicht durchsuchen; sie existieren nur in der Infrastruktur des Hosting-Anbieters und
+          werden nach dem Zeitplan von GitHub gelöscht, den der Herausgeber nicht festlegt. Die beiden
+          Browsereinstellungen bleiben, bis Sie sie löschen. Der Zähler behält einen Datensatz pro
+          Seitenaufruf oder Klick 90 Tage lang und löscht ihn dann; ein geplanter Lauf entfernt alles
+          Ältere. Die Besucherkennung im Cookie bleibt ein Jahr in Ihrem Browser oder bis Sie die
+          Websitedaten löschen. Wer Do Not Track sendet, wird gar nicht gezählt.
+        </p>
+
+        <h2>5. Die Werkzeuge</h2>
+        <p>
+          SokeriPilot, SokeriExtension, SokeriSport, SokeriPlate, SokeriReport, SokeriQuest, SokeriID,
+          SokeriJet, SokeriShield, SokeriTune, SokeriBLE, SokeriPeer, SokeriSynth, SokeriCycle und
+          SokeriMenu sind eigenständige Anwendungen unter eigenen Adressen. Sie laufen auf Ihrem Gerät:
+          Messwerte, Mahlzeiten, Pläne und Berichte bleiben im Speicher Ihres Browsers, auf Ihrem Telefon
+          oder auf einem Server, den Sie selbst einrichten. Diese Website erhält sie nie, und es gibt kein
+          Konto, keine Telemetrie und keine Synchronisierung.
+        </p>
+        <p>
+          Jedes Werkzeug hat seinen eigenen Hinweis, weil einige mit einem Dienst sprechen, den Sie
+          auswählen — Ihren Sensoranbieter oder Ihren eigenen Nightscout-Server. Folgen Sie den Links auf
+          der Seite des jeweiligen Werkzeugs. Sobald Sie diese Seite verlassen, gilt der Datenschutzhinweis
+          der Seite, die Sie öffnen.
+        </p>
+
+        <h2>6. Ihre Rechte</h2>
+        <p>Nach der DSGVO haben Sie das Recht,</p>
+        <ul>
+          <li>Auskunft darüber zu verlangen, welche personenbezogenen Daten über Sie verarbeitet werden, und eine Kopie zu erhalten (Art. 15);</li>
+          <li>unrichtige Daten berichtigen zu lassen (Art. 16);</li>
+          <li>Daten löschen zu lassen (Art. 17) und die Verarbeitung einschränken zu lassen (Art. 18);</li>
+          <li>der Verarbeitung auf Grundlage berechtigten Interesses zu widersprechen (Art. 21);</li>
+          <li>Ihre Daten in einem übertragbaren Format zu erhalten (Art. 20);</li>
+          <li>keiner ausschließlich automatisierten Entscheidung unterworfen zu werden (Art. 22).</li>
+        </ul>
+        <p>
+          In der Praxis hält diese Seite keinen Namen, keine Adresse und keine Gesundheitsdaten von sich
+          aus. Der Zähler speichert eine zufällige Besucherkennung und die Seiten und Links, die diese
+          Kennung berührt hat; das sind pseudonyme Daten. Eine Anfrage dazu wird beantwortet, indem erklärt
+          wird, was gespeichert ist, und indem die Zeilen für diese Kennung gelöscht werden. Die Rechte
+          gelten, und Sie können sie über den obigen Kontakt ausüben.
+        </p>
+        <p>
+          Sie haben außerdem das Recht, sich bei einer Aufsichtsbehörde zu beschweren. In Finnland ist das
+          die
+          <a href="https://tietosuoja.fi/en" target="_blank" rel="noreferrer">finnische Datenschutzaufsicht (Tietosuojavaltuutetun toimisto)</a>;
+          Sie können sich auch an die Behörde in Ihrem eigenen EU-/EWR-Land wenden.
+        </p>
+        <h3>Außerhalb der EU/des EWR</h3>
+        <p>
+          Dieselbe praktische Lage gilt anderswo, und die Seite verkauft oder teilt personenbezogene
+          Informationen in keinem kommerziellen Sinn: Es gibt nichts zu verkaufen und niemanden, an den man
+          es verkaufen könnte. Wenn Sie im Vereinigten Königreich sind, gibt der UK GDPR Ihnen dieselben
+          Rechte, und Sie können sich beim
+          <a href="https://ico.org.uk/" target="_blank" rel="noreferrer">Information Commissioner's Office</a>
+          beschweren. In der Schweiz gilt das DSG, und der
+          <a href="https://www.edoeb.admin.ch/" target="_blank" rel="noreferrer">Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB)</a>
+          ist die Behörde. In Kalifornien gibt der CCPA in der Fassung des CPRA Ihnen das Recht auf
+          Auskunft, Löschung, Berichtigung und Widerspruch gegen Verkauf oder Weitergabe; die Seite hat
+          personenbezogene Informationen nie verkauft oder weitergegeben und verarbeitet keine sensiblen
+          personenbezogenen Informationen, es gibt also nichts, dem Sie widersprechen könnten, und es wird
+          keine finanzielle Gegenleistung angeboten. Vergleichbare Rechte bestehen nach Brasiliens LGPD,
+          Kanadas PIPEDA, Japans APPI und Australiens Privacy Act; schreiben Sie an die obige Adresse, und
+          die Anfrage wird gleich behandelt.
+        </p>
+        <p class="note">
+          Es gibt keine automatisierte Entscheidungsfindung, keine Profilbildung, kein seitenübergreifendes
+          Tracking und keine biometrische Verarbeitung auf dieser Seite; die entsprechenden Widersprüche
+          haben also nichts, worauf sie sich richten könnten. Ein Link „Meine personenbezogenen Daten nicht
+          verkaufen oder teilen“ wird nicht angeboten, weil kein Verkauf und keine Weitergabe stattfindet.
+        </p>
+
+        <h2>7. Kinder</h2>
+        <p>
+          Die Seite ist für Erwachsene geschrieben, die Typ-1-Diabetes managen, und für die Menschen um sie
+          herum. Sie erhebt keinen Namen, keine Adresse und keine Gesundheitsdaten von niemandem, auch nicht
+          von Kindern, daher ist keine Altersprüfung nötig. Ein junger Leser sollte die Werkzeuge trotzdem mit dem Erwachsenen nutzen,
+          der bei seiner Diabetesversorgung hilft.
+        </p>
+
+        <h2>8. Barrierefreiheit</h2>
+        <p>
+          Die Seite strebt <strong>WCAG 2.2 Stufe AA</strong> an. Was vorhanden ist: semantische Bereiche
+          und ein Sprunglink, sichtbarer Tastaturfokus überall, Textkontrast auf oder über AA in beiden
+          Themen, ein Vorschaufenster, das mit der Überschrift des Werkzeugs benannt ist und eine sichtbare
+          Schließen-Schaltfläche hat, Navigation mit Pfeiltasten und Wischgesten, Rückgabe des Fokus an die
+          Karte, die das Fenster geöffnet hat, Alternativtext auf Bildschirmfotos, eine Filterzeile und
+          einen Finder, die mit der Tastatur bedienbar sind, Respekt vor
+          <code>prefers-reduced-motion</code> (die Einblendeffekte enden, wenn Ihr System weniger Bewegung
+          verlangt) und eine eigene reine HTML-Seite pro Werkzeug, die ohne JavaScript dargestellt wird.
+        </p>
+        <p class="note">
+          Bekannte Grenzen: Der Hub selbst ist eine clientseitig gerenderte React-Anwendung, er braucht
+          JavaScript zum Zeichnen (die rechtlichen Seiten und jede Werkzeugseite sind reines HTML); die
+          drei gestaffelten Hero-Bilder sind dekorativ und tragen keine Information, die nicht auch im Text
+          steht; einige dekorative Wasserzeichenzahlen werden von manchen Screenreadern als Text gelesen.
+          Wenn Sie etwas blockiert, melden Sie es im Repository, und es wird behoben. Die vollständige
+          Position — der Standard, was bei jedem Build geprüft wird und jeder bekannte Fehler — steht in
+          der <a href="./accessibility.html">Barrierefreiheitserklärung</a>.
+        </p>
+
+        <h2>9. Gesundheitsinformationen und Medizinprodukte</h2>
+        <p>
+          Dies ist eine Informationswebsite über persönliche, unabhängige, didaktische Projekte. Keines
+          der Werkzeuge ist ein zertifiziertes Medizinprodukt: Keines trägt eine CE-Kennzeichnung nach
+          Verordnung (EU) 2017/745 (MDR) oder nach den UK Medical Devices Regulations 2002, keines ist von
+          der U.S. Food and Drug Administration freigegeben oder zugelassen, und keines wurde von Health
+          Canada, der TGA, Swissmedic, ANVISA, der PMDA oder einer anderen Aufsichtsbehörde zugelassen. Für
+          keines gibt es eine klinische Bewertung, ein Zertifikat einer benannten Stelle, ein System zur
+          Überwachung nach dem Inverkehrbringen oder eine eindeutige Produktidentifikation (UDI).
+        </p>
+        <p>
+          Vier Werkzeuge liefern tatsächlich dosierungsbezogene Ausgaben —
+          <a href="./tools/sokerisport/">SokeriSport</a> (ein Kohlenhydratvorschlag und ein Vorschlag für
+          ein temporäres Basal), <a href="./tools/sokerijet/">SokeriJet</a> (eine Zeitplanleiter für das
+          Basal), <a href="./tools/sokerishield/">SokeriShield</a> (eine pädiatrische Einschätzung für den
+          Krankheitstag) und <a href="./tools/sokeritune/">SokeriTune</a> (Vorschläge zu ISF, ICR und
+          Basal). Software, die eine Dosierungsentscheidung unterstützt, ist in der EU, im Vereinigten
+          Königreich, in den USA und in den meisten anderen Märkten als Medizinprodukt reguliert, und diese
+          Werkzeuge sind nicht als ein solches zertifiziert. Ihre Ausgabe ist eine didaktische Schätzung,
+          die in ein Gespräch mit Ihrem Diabetesteam gehört, nie eine Verordnung. Der
+          <a href="./disclaimer.html">Haftungsausschluss</a> legt die vollständige Position Werkzeug für
+          Werkzeug dar.
+        </p>
+        <p>
+          Nichts auf dieser Seite ist medizinische Beratung oder ein Ersatz für Ihr Diabetesteam oder die
+          Alarme Ihres Sensors. Rufen Sie im Notfall die örtliche Notrufnummer.
+        </p>
+        <p>
+          Der Hub ist kostenlos und
+          <a href="https://github.com/ErdalBirinci/SokeriLabs/blob/main/LICENSE" target="_blank" rel="noreferrer"
+            >MIT-lizenziert</a
+          >; jede Werkzeugseite nennt die Lizenz, die ihr eigenes Repository veröffentlicht. Es gibt keine
+          Zahlung, kein Abonnement und keinen Vertrag, die Regeln für Fernabsatzverträge und das
+          Widerrufsrecht greifen daher nicht — aber nichts hier nimmt Ihnen ein Recht, das Ihnen nach
+          zwingendem Verbraucherrecht zusteht, oder die Haftung für Tod oder Körperverletzung durch
+          Fahrlässigkeit.
+        </p>
+
+        <h2>10. Weitere EU-Regeln, kurz</h2>
+        <ul>
+          <li>
+            <strong>Digital Services Act:</strong> Dies ist eine statische Seite ohne nutzergenerierte
+            Inhalte, ohne Hosting fremder Materialien, ohne Werbung und ohne Empfehlungssystem; die
+            Plattformpflichten gelten daher nicht. Ein Kontaktkanal wird trotzdem oben angeboten.
+          </li>
+          <li>
+            <strong>European Accessibility Act:</strong> Die Seite ist keiner der in Richtlinie (EU)
+            2019/882 genannten Dienste; die WCAG-Arbeit in Abschnitt 8 erfolgt als gute Praxis, nicht um
+            eine gesetzliche Pflicht zu erfüllen.
+          </li>
+          <li>
+            <strong>AI Act:</strong> Auf dieser Seite wird kein KI-System verwendet — kein generierter
+            Text, keine generierten Bilder, keine Empfehlungen.
+          </li>
+          <li>
+            <strong>ePrivacy-Richtlinie:</strong> Der Zähler nutzt höchstens zwei Cookies von dieser Seite,
+            eine zufällige Besucherkennung und einen Vermerk, dass der Zähler abgelehnt wurde. Keines dient
+            der Werbung, und keines wird mit jemandem geteilt; Abschnitt 2 sagt, was sie enthalten, wie
+            lange sie gelten und wie Sie den Zähler ablehnen.
+          </li>
+        </ul>
+
+        <h2>11. Sicherheit und Schwachstellenmeldungen</h2>
+        <p>
+          Es gibt kein Bug-Bounty und kein Sicherheitsteam, aber einen Weg: Die Datei
+          <a href="../security.txt">security.txt</a> nennt den Kontakt und den Umfang. Melden Sie alles, was
+          offenlegen könnte, was ein Werkzeug auf dem Gerät einer Person speichert — einen
+          Cross-Site-Scripting-Pfad, einen unsicheren Service Worker, eine Abhängigkeit mit bekanntem
+          Hinweis — und es wird vor der Arbeit an neuen Funktionen behandelt. Bitte fügen Sie keine
+          Gesundheitsdaten einer anderen Person in eine Meldung ein.
+        </p>
+
+        <h2>12. Änderungen an diesem Hinweis</h2>
+        <p>
+          Wenn die Seite etwas Neues tut — ein Kontaktformular, einen Newsletter, ein weiteres
+          Statistikwerkzeug —, sagt diese Seite es, bevor die Funktion live geht, und das Datum oben ändert
+          sich. Der eigene Zähler der Seite mit dem in Abschnitt 3 beschriebenen Cookie von dieser Seite hat
+          am 14. Dezember 2026 den cookielosen Zähler ersetzt. Die aktuelle Fassung ist die, die Sie lesen.
+        </p>
+
+        <footer class="doc">
+          <p>
+            Sokeri Labs · Herausgeber: Erdal Birinci, Espoo, Finnland · Inhalte lizenziert unter
+            <a href="https://github.com/ErdalBirinci/SokeriLabs/blob/main/LICENSE" target="_blank" rel="noreferrer"
+              >MIT</a
+            >
+            ·
+            <a href="./accessibility.html">Barrierefreiheit</a> ·
+            <a href="./disclaimer.html">Haftungsausschluss</a> ·
+            <a href="../security.txt">Sicherheit</a> ·
+            <a href="./">Zurück zur Website</a>
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

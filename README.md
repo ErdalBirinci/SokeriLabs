@@ -2,11 +2,11 @@
 
 **Small tools for type 1 diabetes, none of them a server.**
 
-The marketing site for fifteen independent, free tools (fifteen of them MIT-licensed): an Android Auto cockpit, a browser
+The marketing site for sixteen independent, free tools (fifteen of them MIT-licensed): an Android Auto cockpit, a browser
 extension, an exercise planner, a meal memory, a clinic report, a day you can replay, an emergency lock
 screen with an offline NFC medical ID, a time-zone basal planner, a paediatric sick-day check, a
-counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM, a cycle map
-and a restaurant menu reader. A static site: one long hub page, a generated page for every tool, and no accounts, no
+counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM, a cycle map,
+a restaurant menu reader and a low-glucose episode timer. A static site: one long hub page, a generated page for every tool, and no accounts, no
 analytics and no backend.
 
 - **Live site:** https://erdalbirinci.github.io/SokeriLabs/
@@ -14,7 +14,7 @@ analytics and no backend.
 - **Status:** deployed by GitHub Actions on every push to `main`
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Small tools for type 1. Not one of them phones home, next to three layered interface stills from SokeriJet, SokeriSynth and SokeriCycle. Under the headline sit See every tool, Find your tool and a green Donate button, then the counters 15 tools, 00 accounts, 00 own servers and MIT licence." width="880">
+  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Small tools for type 1. Not one of them phones home, next to three layered interface stills from SokeriJet, SokeriSynth and SokeriCycle. Under the headline sit See every tool, Find your tool and a green Donate button, then the counters 16 tools, 00 accounts, 00 own servers and MIT licence." width="880">
 </p>
 
 ---
@@ -31,6 +31,7 @@ analytics and no backend.
 - [Getting started](#getting-started)
 - [Deployment](#deployment)
 - [Editing the content](#editing-the-content)
+- [Languages](#languages)
 - [Design system](#design-system)
 - [Privacy and compliance](#privacy-and-compliance)
 - [Accessibility](#accessibility)
@@ -75,6 +76,7 @@ what that means and why they are not certified as devices.
 | 13 | **SokeriSynth** | Hearing the trend instead of watching it | Web Audio, installable PWA | `localStorage` for settings | [site](https://erdalbirinci.github.io/SokeriSynth/) · [repo](https://github.com/ErdalBirinci/SokeriSynth) |
 | 14 | **SokeriCycle** | The days insulin needs rise | React · encrypted local vault | AES-256-GCM vault in the browser | [site](https://erdalbirinci.github.io/SokeriCycle/) · [repo](https://github.com/ErdalBirinci/SokeriCycle) |
 | 15 | **SokeriMenu** | Reading a menu before you order | Installable PWA · local OCR | IndexedDB | [site](https://erdalbirinci.github.io/SokeriMenu/) · [repo](https://github.com/ErdalBirinci/SokeriMenu) |
+| 16 | **Hypo Timer** | The first minutes of a low | Installable PWA, offline, six languages | `localStorage` | [site](https://erdalbirinci.github.io/hypo-timer/) · [repo](https://github.com/ErdalBirinci/hypo-timer) |
 
 This repository contains only the marketing site. Each tool lives in its own repository and is deployed to
 its own GitHub Pages address.
@@ -102,12 +104,12 @@ filter is a silent dead end in the browser.
 
 | Section | Anchor | What happens there | Component |
 | --- | --- | --- | --- |
-| Hero | `#top` | Headline, two calls to action, three layered interface stills that open their tools, a meta row (the tool count, `00 accounts`, `00 servers`, `MIT`), and a strip linking all fifteen tools | `Hero.tsx` |
+| Hero | `#top` | Headline, two calls to action, three layered interface stills that open their tools, a meta row (the tool count, `00 accounts`, `00 servers`, `MIT`), and a strip linking all sixteen tools | `Hero.tsx` |
 | 01 — The idea | `#mission` | The problem statement and three commitments: no account, numbers you can argue with, free, with public source and a stated licence | `Mission.tsx` |
 | 02 — Find your tool | `#finder` | An interactive three-question matcher (moment, goal, device) that scores the tools, names a runner-up, allows a question to be skipped and puts the answers in the URL so the result can be shared | `ToolFinder.tsx`, `data/toolFinder.ts` |
 | 03 — Starting paths | `#paths` | Four situations (newly diagnosed, parent or partner, frequent traveller, an appointment) with three ordered tools each, a one-line reason per step, direct links to the live sites, and a device check that reports what this browser can do without a request or storage | `Paths.tsx`, `DeviceCheck.tsx`, `data/paths.ts`, `lib/capabilities.ts` |
 | 04 — The tools | `#projects` | A problem explorer (six categories, counts derived from the registry, the choice in the URL), a six-band day map placing every tool at its hour, a filter and search row with its state in the URL, a comfortable/compact switch and a print stylesheet, then one card per tool — the whole card opens a preview dialog, and each card links to the tool's own page | `Projects.tsx`, `CategoryExplorer.tsx`, `MomentMap.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `Latest.tsx` |
-| 05 — The spine | `#system` | Three shared privacy rules, a two-column "where the data lives" ledger for all fifteen tools, and a demo time-in-range chart you can drag | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
+| 05 — The spine | `#system` | Three shared privacy rules, a two-column "where the data lives" ledger for all sixteen tools, and a demo time-in-range chart you can drag | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
 | 06 — The principles | `#approach` | Five habits the tools share: privacy as architecture, deterministic over clever, confidence as a sample size, alerts that earn an interruption, limits stated out loud | `Approach.tsx` |
 | 07 — Contact | `#contact` | Closing statement, contact links, licence and the "not a medical device" note | `Closing.tsx` |
 | Footer | — | The tool links, the legal paragraph, the privacy notice link | `Footer.tsx` |
@@ -130,14 +132,14 @@ Every tool has a static page beside the hub, written by `scripts/build-pages.mjs
   a data table (the categories it answers, stored in, leaves the device, live-check date when one has
   been recorded, version, and the licence its repository publishes), links to the app and repository,
   `SoftwareApplication` structured data, and its own `og:image` from `public/share/<id>.jpg`.
-- `dist/tools/index.html` — all fifteen, one line each, for anyone who prefers a list to a grid.
+- `dist/tools/index.html` — all sixteen, one line each, for anyone who prefers a list to a grid.
 - `dist/changelog/index.html` — every tool's published version and the date its repository last moved,
   read from `public/versions.json`, each row linking to that repository's releases. It lists what is
   published and nothing else: no planned items, features or dates are invented.
 - `dist/sitemap.xml` and an `ItemList` in the hub's `<head>` — the machine-readable version of the same list.
 
 The pages are plain HTML that links the built stylesheet: they render without JavaScript, share as their
-own link, and keep the hub's design. `npm run check:pages` verifies that the fifteen pages and the
+own link, and keep the hub's design. `npm run check:pages` verifies that the sixteen pages and the
 changelog exist, use the current hashed stylesheet, reference their screenshots and share cards, carry
 their categories, match the live-check record and appear in the sitemap.
 
@@ -148,7 +150,7 @@ A short tour of the home page, from the hero to the cards
 
 <p align="center">
   <a href="docs/media/tour.mp4">
-    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Small tools for type 1. Not one of them phones home, with three layered app stills on the right and the counters 15 tools, 00 accounts, 00 servers, MIT licence along the bottom." width="880">
+    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Small tools for type 1. Not one of them phones home, with three layered app stills on the right and the counters 16 tools, 00 accounts, 00 servers, MIT licence along the bottom." width="880">
   </a>
 </p>
 
@@ -196,11 +198,11 @@ site with Playwright at 1280×800 and encoded with ffmpeg; click the still to pl
 | Styling | One hand-written `src/index.css` (~2.4k lines) | Design tokens, light and dark themes, no CSS framework |
 | Routing | One hub page, generated pages beside it | No client router: filters and the matcher keep state in the query string, and `scripts/build-pages.mjs` writes a plain-HTML page per tool |
 | Fonts | Self-hosted WOFF2 (`src/fonts`) | No font CDN, so no third-party request and no IP transfer |
-| Analytics | GoatCounter, cookieless | Page views without cookies or identifiers: separate daily tables that cannot be recombined, so there is no profile and nothing to consent to. The dashboard is built from its API at deploy time (`/traffic`) |
+| Analytics | Our own counter: a Cloudflare Worker and D1 | Page views and clicks in one SQLite table, with a random visitor id in the first-party cookie `sokeri-visitor`. No IP address and no user agent string. The dashboard is built from the Worker's aggregates at deploy time and asks it for the last five minutes every 30 seconds (`/traffic`) |
 
 Production bundle: ~215 kB of JavaScript (68 kB gzipped) and ~48 kB of CSS (10 kB gzipped). The
 three.js hero was removed with the 2026 redesign, so there is no second chunk to download; the generated
-pages add HTML only, and the fifteen link previews add 298 kB that a visitor never downloads — only the
+pages add HTML only, and the sixteen link previews add 318 kB that a visitor never downloads — only the
 service that unfurls a shared link asks for one.
 
 ## Project structure
@@ -229,7 +231,7 @@ service that unfurls a shared link asks for one.
 │   ├── security.txt               # vulnerability disclosure contact (RFC 9116)
 │   ├── robots.txt                 # points crawlers at the sitemap
 │   ├── versions.json              # version snapshot, refreshed by the scheduled workflow
-│   ├── live.json                  # last live check of the fifteen addresses
+│   ├── live.json                  # last live check of the sixteen addresses
 │   ├── share/                     # one 1200×630 link preview per tool
 │   ├── sw.js                      # offline shell, scoped to its own base path
 │   └── preview/                   # interface screenshots used by the site
@@ -241,7 +243,7 @@ service that unfurls a shared link asks for one.
 │   │                              # ProjectCard, ProjectModal, Latest, System, TIRChart,
 │   │                              # DataMatrix, Approach, Closing, Footer
 │   ├── data/
-│   │   ├── projects.json          # single source of truth for the fifteen tools
+│   │   ├── projects.json          # single source of truth for the sixteen tools
 │   │   ├── projects.ts            # typed view of it, with the deployed preview paths
 │   │   ├── toolFinder.ts          # three questions, their weights and the ranking
 │   │   └── contact.ts             # GitHub, LinkedIn, site, optional email
@@ -268,27 +270,28 @@ npm run dev        # http://127.0.0.1:5173
 | Script | Does |
 | --- | --- |
 | `npm run dev` | Vite dev server on `127.0.0.1:5173`, base `/` |
-| `npm run build` | `tsc --noEmit`, `vite build` into `dist/` (base `/SokeriLabs/`), then the per-tool pages, sitemap and ItemList |
+| `npm run build` | `node scripts/check-i18n.mjs`, `tsc --noEmit`, `vite build` into `dist/` (base `/SokeriLabs/`), then the per-tool pages in all six languages, sitemap and ItemList |
 | `npm run versions` | Takes a full snapshot: reads every tool's `status.json` or `package.json` and rewrites `public/versions.json` (the one file the cards read) |
 | `npm run versions:refresh` | Updates only the version and last-push date, keeps the old value when a repository cannot be read; the scheduled workflow runs it and opens a pull request |
 | `npm run build:share` | Renders one 1200×630 link preview per tool into `public/share/` from `docs/brand/share-card.html` |
 | `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
 | `npm run build:icons` | Renders the PNG icons (32, 180, 192, 512, maskable 512) from the mark |
+| `npm run check:i18n` | Proves every language's dictionary and tool data carry the same keys, lists and placeholders as English, and that no component asks for a key that is missing |
 | `npm run check:icons` | Proves every declared favicon, Apple touch icon and manifest icon exists at its size |
 | `npm run check:status` | Compares the version snapshot with what each tool publishes, so a chip cannot go stale silently |
 | `npm run check:data` | Validates `projects.json`, `categories.json` and `versions.json` against the fields, types and URLs the builders expect |
 | `npm run check:live` | Asks each published tool address for an answer and writes `public/live.json` when an answer differs; the weekly workflow commits it |
 | `npm run check:family` | Verifies every installable, offline, licence, storage and platform claim in `projects.json` against the manifest, service worker, licence file and README each tool publishes |
-| `npm run check:pages` | Proves the fifteen generated pages, the tools index, the changelog, the sitemap, the ItemList, the share cards and the live-check rows exist and match the data |
+| `npm run check:pages` | Proves the sixteen generated pages, the tools index, the changelog, the sitemap, the ItemList, the share cards and the live-check rows exist and match the data |
 | `npm run check:publish` | Reads every published file back from the live site and fails when one is missing, empty or a different size from the build; `deploy.yml` runs it after publishing and publishes again when it fails |
-| `npm run traffic` | Reads the GoatCounter API with `GOATCOUNTER_TOKEN` and rewrites `public/traffic.json`, which `/traffic` is rendered from: today, this hour, the last 24 hours and the 28-day tables. Without a token, or while the counter is switched off, it leaves the last snapshot in place |
+| `npm run traffic` | Asks our own counter for the last 28 days and rewrites `public/traffic.json`, which `/traffic` is rendered from: live visitors, returning visitors, pages, clicks, countries and the daily tables. While the counter is switched off, or when it does not answer, it leaves the last snapshot in place |
 | `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
 | `npm run check:screenshots` | Fails when the README images no longer match the build they came from |
 | `npm run screenshots:accept` | Records the current images and build hash after a re-capture |
 | `npm run check:links` | Checks every internal path and external URL the built site publishes |
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
-| `npm run e2e` | Playwright: service worker cache rules, axe accessibility, the day map, filters, the `?tool=` link, the offline notice, generated-page layout at 1440 and 390 px, the printed tool sheet and the whole-card preview target, against the production build |
+| `npm run e2e` | Playwright: service worker cache rules, axe accessibility, the day map, filters, the `?tool=` link, the offline notice, the language switch, generated-page layout at 1440 and 390 px, the printed tool sheet and the whole-card preview target, against the production build |
 
 Because the production base is a sub-path, a local check of the real build is:
 
@@ -310,7 +313,7 @@ budget, page or accessibility check therefore stops the release:
    project data, compliance and README screenshots
 2. `actions/checkout` and `actions/setup-node` (Node 24, npm cache)
 3. `npm ci`
-4. `npm run traffic` when `GOATCOUNTER_TOKEN` is set, which refreshes `public/traffic.json`
+4. `npm run traffic`, which refreshes `public/traffic.json` from our own counter
 5. `npm run build`
 5. `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`), and a second copy of `dist/`
    as the `site` artifact
@@ -347,7 +350,7 @@ manual dispatch:
 external URLs (including every tool's site and repository) against the network. It also runs every
 Monday, so a renamed repository or a site that stops answering is noticed without a push; on that run it
 also checks `public/versions.json` against each tool's published `status.json` or `package.json`, because a
-stale version chip is otherwise silent. The same run calls `npm run check:family`, which verifies the claims `projects.json` makes about other repositories: every tool called installable must publish a manifest and a service worker, every tool called offline must answer `sw.js`, and every repository called MIT must have a `LICENSE` file. It also checks the platform and storage lines: "no install" cannot sit beside an installable tool, and a storage line that names localStorage, IndexedDB or memory must match what the tool's README says it keeps, including a README that only says it does *not* store there. A tool that drops its service worker fails the weekly run instead of keeping a chip that is no longer true. A missing back link, `og:image` or canonical URL is listed as a follow-up, because those live in the tool repositories. All fifteen tools publish a version, so every card carries a chip. A mismatch fails that run, and
+stale version chip is otherwise silent. The same run calls `npm run check:family`, which verifies the claims `projects.json` makes about other repositories: every tool called installable must publish a manifest and a service worker, every tool called offline must answer `sw.js`, and every repository called MIT must have a `LICENSE` file. It also checks the platform and storage lines: "no install" cannot sit beside an installable tool, and a storage line that names localStorage, IndexedDB or memory must match what the tool's README says it keeps, including a README that only says it does *not* store there. A tool that drops its service worker fails the weekly run instead of keeping a chip that is no longer true. A missing back link, `og:image` or canonical URL is listed as a follow-up, because those live in the tool repositories. Every tool but Hypo Timer publishes a version, so its card carries a chip and Hypo Timer says "Version not published" instead. A mismatch fails that run, and
 `npm run versions` rewrites the snapshot. The link checker lives
 in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
 
@@ -398,7 +401,7 @@ Almost all copy lives in data files rather than components:
 - **`src/data/contact.ts`** — the contact e-mail, GitHub, LinkedIn and site links. The e-mail is the first
   button in the closing section; emptying the field hides that button again, and the privacy notice points
   at the same address.
-- **`public/preview/*.webp`** — the screenshots shown inside the cards and the modal: 34 WebP files,
+- **`public/preview/*.webp`** — the screenshots shown inside the cards and the modal: 37 WebP files,
   one landing shot plus one or two product screens per tool, up to 1600 px wide. Portrait exports such
   as SokeriID's lock screen are recognised by their ratio and displayed uncropped.
 - **`public/og.jpg`** — the 1200×630 link preview, rendered from `docs/brand/og-card.html`
@@ -417,6 +420,53 @@ Almost all copy lives in data files rather than components:
 
 Section headings, eyebrows and the principles list are inline in their components
 (`Mission.tsx`, `Approach.tsx`, `Closing.tsx`), because they are prose rather than structured data.
+
+## Languages
+
+The site is published in six languages: English (`/`), Turkish (`/tr/`), Spanish (`/es/`), German
+(`/de/`), French (`/fr/`) and Portuguese (`/pt/`), and every one of them has the full set of pages,
+including the four legal documents. English is the source: a string, tagline, description
+or limits line is written there first, and every translation carries the same id in the same position.
+
+- **`src/i18n/locales.json`** — the one list of languages: code, the name in its own language, the
+  `html lang`, the `og:locale`, the date format, and whether that language publishes its own legal
+  documents. The app, the page builder and every check read this file, so nothing counts to two.
+- **`src/i18n/<code>.json`** — every interface string for that language: navigation, headlines,
+  buttons, form labels, empty states, the preview dialog, the finder questions, the four paths and the
+  footer. A value may hold a `{count}` placeholder, and a headline may be a list of lines.
+  `src/i18n/i18n.ts` reads the dictionaries, `src/i18n/index.tsx` provides `useT`, `useProjects` and the
+  other hooks, and `src/i18n/Rich.tsx` renders the `*italic*` emphasis.
+- **`src/data/projects.<code>.json`**, **`categories.<code>.json`** and **`limits.<code>.json`** — the
+  copy for the sixteen tools, the six problem categories and the limits box, with the same ids and the
+  same order as the English files. Facts never move: ids, links, colours, licences and preview files
+  stay English.
+- **`public/<code>/`** — the privacy notice, disclaimer, accessibility statement and clinic one-pager
+  in Turkish, Spanish, German, French and Portuguese, each carrying the same regulation, the same device
+  position and the same dates as its English twin. Every one of the six languages publishes them, and
+  the English text stays the binding one, which each translated page states.
+- **`scripts/copy/<code>.mjs`** holds the text of the generated pages, one file per language;
+  **`scripts/build-pages.mjs`** writes `/<code>/tools/<id>/`, `/<code>/tools/`,
+  `/<code>/limits.html`, `/<code>/changelog/` and the hub copy at `dist/<code>/index.html`.
+
+A visitor downloads one language, not six. English rides in the entry bundle, because it is the source
+and the fallback; the five other languages are separate chunks built from
+**`src/i18n/bundles/<code>.ts`** and fetched by `src/i18n/load.ts` only when that language is read. The
+hub copy at `dist/<code>/index.html` preloads its own chunk, so the words arrive with the entry bundle
+instead of after it, and `index.html` paints a small mark until they do — the first frame is never an
+empty box. `npm run check:budget` fails if the entry bundle grows past 300 KiB, which is what a
+translation slipping back into it would do.
+
+The language is part of the address on the hub and on every generated page, so a translated page can be
+shared, bookmarked and indexed, and a reload keeps the language. In development, where the dev server
+has no `/es/` directory, `?lang=es` does the same. The switch in the navigation is a list of languages
+written in their own names; the generated pages use a `<details>` list, which needs no JavaScript.
+Search folds the letters each language adds (`ş` finds `s`, `é` finds `e`) and reads a short list of
+synonyms per language, so "azúcar" finds the glucose tools and "Zucker" finds the German ones.
+
+`npm run check:i18n` fails when a key is missing in any language, when a list of lines has a different
+length, when a placeholder exists on one side only, when a translated string is empty, or when a
+component asks for a key the dictionary does not have. `npm run build` runs it first, so no page can
+ship with a gap in one language.
 
 ## Design system
 
@@ -443,16 +493,27 @@ Section headings, eyebrows and the principles list are inline in their component
 
 ## Privacy and compliance
 
-The site is built to make a consent banner unnecessary rather than to fake one:
+The site keeps its measurement small enough to explain on one page:
 
-- No cookies, no tag manager, no advertising, no social embeds, no tracking pixels, no profile.
-- Visits are counted by [GoatCounter](https://www.goatcounter.com/), one script and one page-view
-  request. It sets no cookie, stores no IP address or user agent, and keeps each fact in its own daily
-  table, so no row can be linked to another. A visitor who sends Do Not Track is not counted.
-- The counter has one switch, `enabled` in `src/data/analytics.json`, and it is off until the GoatCounter
-  account exists: a count sent to a site that is not there only leaves a 400 in the console. The script
-  is loaded by a guard in each page rather than by a plain tag, so a page that reloads itself into a new
+- No tag manager, no advertising, no social embeds, no tracking pixels, no third-party script, no profile.
+- Page views and clicks are counted by the site's own counter: a Cloudflare Worker in `analytics/` that
+  writes one row per event to a D1 database. The country comes from the connection at Cloudflare's edge
+  and the address is dropped; the browser and the system are reduced to a short name before the row is
+  written. Rows older than 90 days are deleted by a scheduled run.
+- One first-party cookie, `sokeri-visitor`, holds a random number so a first visit can be told from a
+  returning one. It is not used for advertising and is not shared; clearing site data removes it. A
+  visitor who sends Do Not Track is not counted at all.
+- The counter starts on but can be refused. The privacy notice carries one button that writes
+  `sokeri-optout` for a year and deletes `sokeri-visitor`; `public/analytics.js` reads that cookie before
+  it reads or writes anything, so a refused browser sends nothing. The same file is loaded with
+  `data-counter="control"` on the privacy pages, so the button works while the counter has no address yet.
+- The counter has two settings in `src/data/analytics.json`: `endpoint` and `enabled`. While the endpoint
+  is empty nothing is loaded and nothing is sent, so a fork and a local build stay silent. The tracker is
+  loaded by a guard in each page rather than by a plain tag, so a page that reloads itself into a new
   build is not counted twice; `e2e/analytics.spec.mjs` checks both rules.
+- To deploy the counter, follow [`analytics/README.md`](analytics/README.md): one Worker, one database.
+  The site keeps working without it and simply counts nothing. `npm run check:worker` proves the
+  Worker, the schema and every endpoint against a local D1 in Cloudflare's runtime, before a deploy.
 - Every other request stays on this origin. Fonts are self-hosted; images and styles come from the same
   domain. There is no font CDN and no external widget.
 - The only stored value is `sokeri-theme` in `localStorage` (the light/dark choice), which is strictly
@@ -494,7 +555,7 @@ Target: **WCAG 2.2 AA**, stated publicly with its known failures in
   Escape and arrow keys, closes its zoom before the dialog, and returns focus to the card that opened it.
 - The matcher allows a question to be skipped and writes its result into the URL, so a shared result does
   not require the recipient to answer again.
-- The fifteen tool pages are plain HTML: they render without JavaScript, unlike the hub.
+- The sixteen tool pages are plain HTML: they render without JavaScript, unlike the hub.
 - A tool preview is a link (`?tool=<id>`), and an offline visit carries a status banner saying the cached
   copy may be older than the live site.
 - Contrast measured at 17.9:1 for body text, 5.1:1 for secondary text and 7.8:1 for links on the page
@@ -506,7 +567,7 @@ Target: **WCAG 2.2 AA**, stated publicly with its known failures in
   choice.
 
 Known gaps: the hub is a client-rendered React app, so it needs JavaScript to draw (the legal pages and
-the fifteen tool pages are plain HTML and work without it, including the skip link). The legal pages use
+the sixteen tool pages are plain HTML and work without it, including the skip link). The legal pages use
 the system font stack, the layered hero stills are decorative, and nothing has been tested with a real
 screen reader yet — reports are welcome as issues.
 
@@ -520,6 +581,6 @@ Current evergreen browsers (Chrome, Edge, Firefox, Safari, and their mobile vers
 
 The hub is released under the [MIT licence](LICENSE): use it, fork it, translate it, change the copy
 for your own projects, with the copyright notice kept in copies. Each tool page states the licence its
-repository publishes: fifteen of the fifteen are MIT, and SokeriCycle has not chosen one yet. Translations
+repository publishes: fifteen of the sixteen are MIT, and Hypo Timer has not chosen one yet. Translations
 of the site or of any tool are explicitly welcome — see [`src/data/contact.ts`](src/data/contact.ts)
 for the contact links.

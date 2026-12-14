@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useT } from '../i18n'
 
 /**
  * The service worker keeps pages you have opened, so an offline visit still
@@ -7,6 +8,7 @@ import { useEffect, useState } from 'react'
  * reader believe the page is current.
  */
 export default function OfflineNotice() {
+  const t = useT()
   const [offline, setOffline] = useState(!navigator.onLine)
 
   useEffect(() => {
@@ -24,8 +26,7 @@ export default function OfflineNotice() {
   return (
     <div className="offline" role="status">
       <span className="offline__dot" aria-hidden="true" />
-      You are offline. Pages you opened before still load from this device; version chips and images may
-      be older than the live site.
+      {t('notice.offline')}
     </div>
   )
 }

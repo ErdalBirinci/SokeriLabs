@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacidade, informação legal e acessibilidade — Sokeri Labs</title>
+    <meta
+      name="description"
+      content="Como este site trata os dados: um cookie próprio do site para o seu contador de visitas, tipos de letra servidos neste domínio, registos do alojamento, os seus direitos ao abrigo do RGPD e a posição das ferramentas em matéria de acessibilidade e de dispositivo médico."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/pt/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/privacy.html" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/privacy.html" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/privacy.html" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/privacy.html" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sokeri Labs" />
+    <meta property="og:url" content="https://erdalbirinci.github.io/SokeriLabs/pt/privacy.html" />
+    <meta property="og:title" content="Privacidade, informação legal e acessibilidade — Sokeri Labs" />
+    <meta
+      property="og:description"
+      content="Um cookie próprio do site para o seu contador de visitas, tipos de letra servidos neste domínio, registos de alojamento, RGPD e direitos fora da UE, conservação, comunicação de segurança e a posição das ferramentas como dispositivos médicos."
+    />
+    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
+<style>
+      :root {
+        --bg: #f7f6f2;
+        --surface: #ffffff;
+        --ink: #0c0e14;
+        --muted: #5b6372;
+        --line: rgba(12, 14, 20, 0.12);
+        --teal: #0b7f6b;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0 20px 96px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 26px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .brand svg {
+        display: block;
+      }
+
+      .back {
+        color: var(--teal);
+        font-size: 15px;
+        text-decoration: none;
+      }
+
+      h1 {
+        margin: 40px 0 12px;
+        font-size: clamp(30px, 6vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      .lede {
+        margin: 0 0 8px;
+        max-width: 60ch;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .updated {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      h2 {
+        margin: 44px 0 12px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      h3 {
+        margin: 24px 0 6px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      p,
+      li {
+        max-width: 66ch;
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      a {
+        color: var(--teal);
+        text-underline-offset: 2px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      .summary {
+        margin: 28px 0 0;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .summary p {
+        margin: 0;
+      }
+
+      .summary p + p {
+        margin-top: 8px;
+      }
+
+      table {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-weight: 600;
+      }
+
+      .note {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      footer.doc {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .langmenu {
+        position: relative;
+        font-size: 14px;
+      }
+      .langmenu summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--muted);
+      }
+      .langmenu summary::-webkit-details-marker {
+        display: none;
+      }
+      .langmenu summary::after {
+        content: ' \25BE';
+        font-size: 10px;
+      }
+      .langmenu ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 40;
+        min-width: 10rem;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      }
+      .langmenu a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .langmenu a:hover {
+        background: rgba(12, 14, 20, 0.06);
+      }
+      .langmenu a[aria-current='page'] {
+        color: var(--muted);
+      }
+      .counter {
+        margin-top: 12px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .counter button {
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .counter button:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+
+      .counter button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .counter p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      @media print {
+        .langmenu,
+        .counter {
+          display: none;
+        }
+      }
+    </style>
+    <script src="../analytics.js" data-counter="control" defer></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+            <path d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="32" cy="32" r="6.5" fill="#0b7f6b" />
+          </svg>
+          Sokeri Labs
+        </a>
+        <a class="back" href="./">← Voltar ao site</a>
+        <details class="langmenu">
+          <summary aria-label="Language: Português">Português</summary>
+          <ul>
+          <li><a href="../privacy.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="../tr/privacy.html" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../es/privacy.html" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../de/privacy.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/privacy.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="./privacy.html" hreflang="pt" lang="pt" aria-current="page">Português</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <main id="main">
+        <h1>Privacidade, informação legal e acessibilidade</h1>
+        <p class="lede">
+          Esta página explica o que acontece aos seus dados quando abre este site, o que o site
+          deliberadamente não faz e qual é a posição das ferramentas perante as regras europeias.
+        </p>
+        <p class="updated">Última atualização: 14 de dezembro de 2026 · Aplica-se apenas a este site.</p>
+
+        <div class="summary">
+          <p><strong>Numa frase:</strong> este site não mostra publicidade nem faz rastreio de terceiros. Conta as visualizações de página e os cliques com o seu próprio contador, um pequeno programa executado pelo editor: um cookie próprio do site guarda um identificador de visitante aleatório, para distinguir uma primeira visita de uma visita de regresso, e o contador registra a página, o clique, o domínio de origem, o país, o navegador, o sistema, o idioma e a largura do ecrã. Não guarda o endereço IP nem o agente do utilizador, e apaga os registos ao fim de 90 dias. Tudo o resto fica aqui: o registo técnico do fornecedor de alojamento e duas preferências do navegador, o seletor claro/escuro e a densidade dos cartões. As ferramentas funcionam no seu próprio dispositivo; nada do que escreve nelas chega a este site.</p>
+        </div>
+
+        <h2>1. Quem é responsável</h2>
+        <p>
+          O responsável pelo tratamento deste site é <strong>Erdal Birinci</strong>, Espoo, Finlândia. Escreva para
+          <a href="mailto:erdalbirinci@gmail.com">erdalbirinci@gmail.com</a> para qualquer assunto sobre esta página,
+          os seus dados ou as ferramentas — incluindo um pedido de acesso, retificação ou apagamento ao abrigo do
+          RGPD. O repositório público em
+          <a href="https://github.com/ErdalBirinci/SokeriLabs/issues" target="_blank" rel="noreferrer">github.com/ErdalBirinci/SokeriLabs</a>
+          e o perfil em
+          <a href="https://github.com/ErdalBirinci" target="_blank" rel="noreferrer">github.com/ErdalBirinci</a>
+          continuam disponíveis para tudo o que preferir comunicar em público.
+        </p>
+        <p class="note">
+          Não foi designado um encarregado de proteção de dados, porque o tratamento aqui não cumpre as condições do
+          artigo 37.º do RGPD: não há monitorização em grande escala nem tratamento de categorias especiais de dados
+          por este site.
+        </p>
+
+        <h2>2. O que este site não faz</h2>
+        <ul>
+          <li>No máximo dois cookies: <code>sokeri-visitor</code>, um número aleatório que permite ao contador distinguir uma primeira visita de uma visita de regresso, e — apenas se desligar o contador — <code>sokeri-optout</code>, que guarda essa escolha. Nenhum contém nome, endereço nem leitura, e ambos duram um ano.</li>
+          <li>Não é carregado qualquer gestor de etiquetas, mapa de calor, teste A/B ou script de publicidade.</li>
+          <li>Não é criado qualquer perfil de visitante. O contador, descrito na secção 3, guarda um identificador aleatório e as páginas e os links que esse identificador tocou; não contém nome, endereço, dados de saúde nem histórico de outros sites, e apaga os registos ao fim de 90 dias.</li>
+          <li>Sem pixels de rastreio, extensões sociais, vídeos incorporados ou sistemas de comentários.</li>
+          <li>Sem contas de utilizador, boletins informativos, formulários de contacto ou carregamentos de ficheiros.</li>
+          <li>Sem definição de perfis e sem decisões automatizadas.</li>
+        </ul>
+        <p class="note">
+          Não existe faixa de consentimento e este aviso não pede consentimento. O contador é um cookie de
+          medição próprio do site, com um identificador aleatório: não serve para publicidade, não é partilhado
+          e não guarda qualquer endereço. A página funciona sem ele, por isso pode recusá-lo. O contador
+          começa ligado quando chega. O botão abaixo desliga-o neste navegador: apaga
+          <code>sokeri-visitor</code> e guarda a sua escolha em <code>sokeri-optout</code> durante um ano. A
+          partir daí, nenhuma visualização de página e nenhum clique é enviado deste navegador, neste site ou em
+          qualquer outra página dele. Um visitante que envie Do Not Track não é contado de todo, e com o
+          JavaScript desligado o contador não funciona.
+        </p>
+        <div class="counter">
+          <button
+            type="button"
+            data-counter-toggle
+            aria-pressed="false"
+            data-label-off="Desligar o contador"
+            data-label-on="Voltar a ligar o contador"
+          >
+            Desligar o contador
+          </button>
+          <p>Esta escolha fica apenas neste navegador. Limpar os dados do site para este domínio volta a ligar a contagem.</p>
+        </div>
+
+        <h2>3. O que é tratado quando abre a página</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">O quê</th>
+              <th scope="col">Porquê</th>
+              <th scope="col">Fundamento jurídico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dados técnicos do pedido (endereço IP, URL pedido, hora, agente do utilizador) nos registos do fornecedor de alojamento</td>
+              <td>Entregar a página e manter o serviço seguro e disponível</td>
+              <td>Artigo 6.º, n.º 1, alínea f), do RGPD — interesse legítimo num site funcional e seguro</td>
+            </tr>
+            <tr>
+              <td>A entrada <code>sokeri-theme</code> no armazenamento local do seu navegador (o valor light ou dark)</td>
+              <td>Memorizar a sua escolha de esquema de cores entre visitas</td>
+              <td>Estritamente necessária para a funcionalidade que pediu; não exige consentimento nos termos do artigo 5.º, n.º 3, da Diretiva ePrivacy</td>
+            </tr>
+            <tr>
+              <td>A entrada <code>sokeri-density</code> no armazenamento local do seu navegador (o valor comfortable ou compact)</td>
+              <td>Memorizar se os cartões das ferramentas mostram a descrição completa</td>
+              <td>O mesmo fundamento: guarda apenas a apresentação que escolheu</td>
+            </tr>
+            <tr>
+              <td>Uma visualização de página ou um clique enviado ao contador do próprio site: caminho da página, o link em que se clicou, o domínio de origem, o país obtido a partir da ligação na periferia, os nomes do navegador e do sistema, o idioma, a largura do ecrã e o identificador de visitante aleatório do cookie <code>sokeri-visitor</code></td>
+              <td>Saber que páginas e que links são usados, para corrigir cada página onde é realmente usada</td>
+              <td>Artigo 6.º, n.º 1, alínea f), do RGPD — interesse legítimo na medição da utilização do site; o cookie é próprio do site, contém um número aleatório e não é partilhado</td>
+            </tr>
+            <tr>
+              <td>O cookie <code>sokeri-visitor</code>: um número aleatório, guardado durante um ano</td>
+              <td>Distinguir uma primeira visita de uma visita de regresso, para que o contador possa indicar ambas</td>
+              <td>Artigo 6.º, n.º 1, alínea f), do RGPD — interesse legítimo na medição agregada; próprio do site, não partilhado e removido quando limpa os dados do site</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          Ambas as entradas ficam no seu navegador, nunca são enviadas para lado nenhum e podem ser removidas a
+          qualquer momento limpando os dados do site para este domínio. Sem elas, o site abre no tema claro com a
+          disposição de cartões confortável.
+        </p>
+        <p class="note">
+          Há uma coisa que funciona de outra forma: o seletor de ferramentas e a linha de filtros guardam as
+          respostas no URL da página, para que um resultado possa ser partilhado — <code>?q=cycle&amp;filter=offline</code>
+          e semelhantes. Esse URL faz parte do pedido que o fornecedor de alojamento registra, tal como qualquer outro
+          endereço, por isso trate um link que partilha como público. As respostas em si não são dados de saúde:
+          descrevem um dispositivo e um momento, nunca uma leitura, uma dose ou um diagnóstico.
+        </p>
+        <p class="note">
+          <strong>Doações.</strong> O botão Donate é um simples link: esta página não envia nada para a Stripe até o
+          clicar, e quem nunca o clica nunca chega à Stripe. Depois do clique, a Stripe abre a sua própria página de
+          pagamento, recebe os dados do cartão e envia o recibo; a Stripe trata esse pagamento como um serviço de
+          pagamento independente, pelo que se aplica o seu próprio aviso de privacidade nas suas páginas. O editor vê
+          o montante, a data e o endereço de e-mail que a Stripe transmite, usa-os apenas para manter a contabilidade
+          e para lhe responder, e conserva o recibo durante o tempo exigido pela legislação contabilística. Nenhum
+          dado de pagamento chega a este site, e uma doação não altera em nada o funcionamento das ferramentas.
+        </p>
+
+        <h2>4. Alojamento e transferências fora da UE/EEE</h2>
+        <p>
+          Este site é estático e está alojado no <strong>GitHub Pages</strong>, um serviço da GitHub, Inc. (uma
+          empresa Microsoft) nos Estados Unidos. A GitHub recebe os dados técnicos do pedido descritos acima, e os
+          seus servidores podem estar fora da UE/EEE. A GitHub atua como subcontratante do serviço de alojamento; o
+          tratamento destes dados e as garantias que aplica às transferências para fora da UE/EEE estão descritos na
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noreferrer">GitHub Privacy Statement</a>.
+          A conservação desses registos é definida pela GitHub, não por este site.
+        </p>
+        <p>
+          Os tipos de letra, as imagens e os estilos são servidos a partir deste mesmo domínio: não há CDN de tipos de
+          letra nem rede de distribuição de conteúdos. O script do contador também é servido deste site. Sai um pedido
+          deste site — a visualização de página ou o clique enviado ao contador do próprio site, um Cloudflare Worker
+          que escreve o evento numa base de dados Cloudflare D1. A Cloudflare recebe o pedido e transmite o país a
+          partir da ligação na sua periferia; o Worker guarda esse país e descarta o endereço, e não guarda o agente do
+          utilizador. A Cloudflare atua como subcontratante para esse pedido, e o tratamento que faz dele está
+          descrito na
+          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Política de Privacidade da Cloudflare</a>.
+          O código do contador está no repositório público, em <code>analytics/</code>, para que se possa ler o que ele
+          guarda.
+        </p>
+        <p>
+          <strong>Conservação.</strong> O editor não guarda qualquer cópia desses registos nem tem forma de os
+          pesquisar; existem apenas na infraestrutura do fornecedor de alojamento e são apagados segundo o calendário
+          da GitHub, que o editor não define. As duas preferências do navegador ficam até as apagar. O contador guarda
+          um registo por visualização de página ou clique durante 90 dias e depois apaga-o; uma execução agendada
+          remove o que for mais antigo. O identificador de visitante no cookie fica no seu navegador durante um ano, ou
+          até limpar os dados do site. Um visitante que envie Do Not Track não é contado de todo.
+        </p>
+
+        <h2>5. As ferramentas</h2>
+        <p>
+          SokeriPilot, SokeriExtension, SokeriSport, SokeriPlate, SokeriReport, SokeriQuest, SokeriID, SokeriJet,
+          SokeriShield, SokeriTune, SokeriBLE, SokeriPeer, SokeriSynth, SokeriCycle e SokeriMenu são aplicações separadas, nos
+          seus próprios endereços. Funcionam no seu dispositivo: leituras, refeições, planos e relatórios ficam no
+          armazenamento do seu navegador, no seu telemóvel ou num servidor que configurar. Este site nunca os recebe,
+          e não há conta, telemetria nem sincronização.
+        </p>
+        <p>
+          Cada ferramenta tem o seu próprio aviso, porque algumas comunicam com um serviço que escolhe — o fornecedor
+          do seu sensor ou o seu próprio servidor Nightscout. Siga os links a partir da página dessa ferramenta.
+          Quando sai deste site, aplica-se o aviso de privacidade do site que abre.
+        </p>
+
+        <h2>6. Os seus direitos</h2>
+        <p>Ao abrigo do RGPD, tem o direito de:</p>
+        <ul>
+          <li>saber que dados pessoais são tratados sobre si e receber uma cópia (artigo 15.º);</li>
+          <li>obter a retificação de dados incorretos (artigo 16.º);</li>
+          <li>obter o apagamento dos dados (artigo 17.º) e a limitação do tratamento (artigo 18.º);</li>
+          <li>opor-se ao tratamento baseado em interesse legítimo (artigo 21.º);</li>
+          <li>receber os seus dados num formato portável (artigo 20.º);</li>
+          <li>não ficar sujeito a uma decisão baseada apenas em tratamento automatizado (artigo 22.º).</li>
+        </ul>
+        <p>
+          Na prática, este site não possui nomes, endereços nem dados de saúde próprios. O contador guarda um
+          identificador de visitante aleatório e as páginas e os links que esse identificador tocou, o que constitui
+          dados pseudonimizados; um pedido sobre eles é respondido com uma explicação do que está guardado e com o
+          apagamento dos registos desse identificador. Os direitos aplicam-se e pode exercê-los através do contacto
+          acima.
+        </p>
+        <p>
+          Tem também o direito de apresentar reclamação a uma autoridade de controlo. Na Finlândia, é o
+          <a href="https://tietosuoja.fi/en" target="_blank" rel="noreferrer">Office of the Data Protection Ombudsman</a>
+          (Provedoria da Proteção de Dados); pode também reclamar junto da autoridade do seu próprio país da UE/EEE.
+        </p>
+        <h3>Fora da UE/EEE</h3>
+        <p>
+          A mesma posição prática aplica-se noutros países, e o site não vende nem partilha informações pessoais em
+          qualquer sentido comercial: não há nada para vender nem ninguém a quem vender. Se estiver no Reino Unido, o
+          RGPD do Reino Unido dá-lhe os mesmos direitos e pode reclamar junto da
+          <a href="https://ico.org.uk/" target="_blank" rel="noreferrer">Information Commissioner's Office</a>.
+          Na Suíça aplica-se a LPD e a autoridade é o
+          <a href="https://www.edoeb.admin.ch/" target="_blank" rel="noreferrer">FDPIC</a>.
+          Na Califórnia, a CCPA, com as alterações da CPRA, dá-lhe o direito de saber, apagar, corrigir e recusar a
+          venda ou a partilha; o site nunca vendeu nem partilhou informações pessoais e não trata informações
+          pessoais sensíveis, por isso não há nada a recusar, e não é oferecido qualquer incentivo financeiro.
+          Existem direitos comparáveis na LGPD do Brasil, na PIPEDA do Canadá, na APPI do Japão e na Privacy Act da
+          Austrália; escreva para o endereço acima e o pedido é tratado da mesma forma.
+        </p>
+        <p class="note">
+          Não há decisões automatizadas, definição de perfis, rastreio entre sites nem tratamento biométrico neste
+          site, por isso as recusas correspondentes não têm nada sobre que atuar. Não é oferecido um link «Do Not Sell
+          or Share My Personal Information» porque não ocorre venda nem partilha.
+        </p>
+
+        <h2>7. Crianças</h2>
+        <p>
+          O site é escrito para adultos que gerem diabetes tipo 1 e para as pessoas que os rodeiam. Não recolhe nomes,
+          endereços nem dados de saúde de ninguém, incluindo crianças, por isso não é necessária qualquer verificação
+          de idade. Um leitor
+          jovem deve usar as ferramentas com o adulto que ajuda no seu tratamento da diabetes.
+        </p>
+
+        <h2>8. Acessibilidade</h2>
+        <p>
+          O site tem como objetivo o <strong>nível AA das WCAG 2.2</strong>. O que está implementado: marcos
+          semânticos e um link para saltar para o conteúdo, foco de teclado visível em todo o site, contraste de
+          texto igual ou superior a AA nos dois temas, uma caixa de pré-visualização identificada pelo título da
+          própria ferramenta com um controlo de fecho visível, navegação com setas e por deslize, foco devolvido ao
+          cartão que a abriu, texto alternativo nas capturas de ecrã, uma linha de filtros e um seletor que funcionam
+          a partir do teclado, respeito por <code>prefers-reduced-motion</code> (os efeitos de revelação param quando
+          o seu sistema pede menos movimento) e uma página HTML simples separada por ferramenta, que funciona sem
+          JavaScript.
+        </p>
+        <p class="note">
+          Limitações conhecidas: o hub é uma aplicação React renderizada no cliente, por isso precisa de JavaScript
+          para desenhar (as páginas legais e todas as páginas das ferramentas são HTML simples); as três imagens
+          sobrepostas do topo são decorativas e não trazem informação que não esteja também no texto; alguns números
+          de marca de água decorativos são lidos como texto simples por alguns leitores de ecrã. Se algo o bloquear,
+          comunique-o no repositório e será corrigido. A posição completa — a norma, o que é verificado em cada
+          compilação e todas as falhas conhecidas — está na
+          <a href="./accessibility.html">declaração de acessibilidade</a>.
+        </p>
+
+        <h2>9. Informação de saúde e dispositivos médicos</h2>
+        <p>
+          Este é um site informativo sobre projetos pessoais, independentes e educativos. Nenhuma das ferramentas é
+          um dispositivo médico certificado: nenhuma tem marcação CE ao abrigo do Regulamento (UE) 2017/745 (RDM) ou
+          dos Regulamentos dos Dispositivos Médicos do Reino Unido de 2002, nenhuma foi autorizada nem aprovada pela
+          U.S. Food and Drug Administration, e nenhuma foi autorizada pela Health Canada, pela TGA, pela Swissmedic,
+          pela ANVISA, pela PMDA ou por qualquer outro regulador. Não existe, para nenhuma delas, avaliação clínica,
+          certificado de organismo notificado, sistema de vigilância pós-comercialização nem identificação única do
+          dispositivo.
+        </p>
+        <p>
+          Quatro ferramentas devolvem resultados relacionados com a dose — a
+          <a href="./tools/sokerisport/">SokeriSport</a> (uma sugestão de hidratos de carbono e de basal temporária), a
+          <a href="./tools/sokerijet/">SokeriJet</a> (uma escada de horários para uma dose basal), a
+          <a href="./tools/sokerishield/">SokeriShield</a> (uma decisão para dias de doença em idade pediátrica) e a
+          <a href="./tools/sokeritune/">SokeriTune</a> (propostas de ISF, ICR e basal). O software que apoia uma
+          decisão sobre a dose é regulado como dispositivo médico na UE, no Reino Unido, nos EUA e na maioria dos
+          outros mercados, e estas ferramentas não estão certificadas como tal. O resultado delas é uma estimativa
+          educativa para discutir com a sua equipa de diabetes, nunca uma prescrição. O
+          <a href="./disclaimer.html">aviso legal</a> apresenta a posição completa, ferramenta a ferramenta.
+        </p>
+        <p>
+          Nada neste site é aconselhamento médico nem substitui a sua equipa de diabetes ou os alarmes do seu sensor.
+          Numa emergência, contacte o número de emergência local.
+        </p>
+        <p>
+          O hub é gratuito e tem
+          <a href="https://github.com/ErdalBirinci/SokeriLabs/blob/main/LICENSE" target="_blank" rel="noreferrer"
+            >licença MIT</a
+          >; cada página de ferramenta indica a licença que o seu próprio repositório publica. Não há pagamento,
+          subscrição nem contrato, por isso as regras de venda à distância e o direito de livre resolução não se
+          aplicam — mas nada aqui retira um direito que tenha ao abrigo da legislação imperativa de consumo, nem a
+          responsabilidade por morte ou lesão corporal causada por negligência.
+        </p>
+
+        <h2>10. Outras regras da UE, em resumo</h2>
+        <ul>
+          <li>
+            <strong>Regulamento dos Serviços Digitais:</strong> este é um site estático, sem conteúdos gerados por
+            utilizadores, alojamento de material de terceiros, publicidade ou sistema de recomendação, por isso as
+            obrigações de plataforma não se aplicam. Ainda assim, é oferecido acima um canal de contacto.
+          </li>
+          <li>
+            <strong>Ato Europeu da Acessibilidade:</strong> o site não é um dos serviços enumerados na Diretiva (UE)
+            2019/882; o trabalho nas WCAG descrito na secção 8 é feito como boa prática, não para cumprir uma
+            obrigação legal.
+          </li>
+          <li>
+            <strong>Regulamento da IA:</strong> não é usado qualquer sistema de IA neste site — nem texto, imagens
+            ou recomendações gerados.
+          </li>
+          <li>
+            <strong>Diretiva ePrivacy:</strong> o contador usa no máximo dois cookies próprios do site, um
+            identificador de visitante aleatório e um registo de que o contador foi recusado. Nenhum serve para
+            publicidade e nenhum é partilhado com ninguém; a secção 2 explica o que contêm, quanto tempo duram e
+            como recusar o contador.
+          </li>
+        </ul>
+
+        <h2>11. Segurança e comunicação de vulnerabilidades</h2>
+        <p>
+          Não há programa de recompensas nem equipa de segurança, mas há um caminho: o ficheiro
+          <a href="../security.txt">security.txt</a> indica o contacto e o âmbito. Comunique qualquer coisa que possa
+          expor o que uma ferramenta guarda no dispositivo de alguém — um caminho de cross-site scripting, um service
+          worker inseguro, uma dependência com um aviso conhecido — e é tratado antes do trabalho de novas
+          funcionalidades. Por favor, não inclua dados de saúde de outra pessoa numa comunicação.
+        </p>
+
+        <h2>12. Alterações a este aviso</h2>
+        <p>
+          Se o site começar a fazer algo novo — um formulário de contacto, um boletim informativo, outra ferramenta de
+          estatísticas — esta página dirá isso antes de a funcionalidade entrar em funcionamento, e a data no topo
+          mudará. O contador do próprio site, com o cookie descrito na secção 3, substituiu o contador sem cookies em
+          14 de dezembro de 2026. A
+          versão atual é a que está a ler.
+        </p>
+
+        <footer class="doc">
+          <p>
+            Sokeri Labs · Editor: Erdal Birinci, Espoo, Finlândia · Conteúdo com
+            <a href="https://github.com/ErdalBirinci/SokeriLabs/blob/main/LICENSE" target="_blank" rel="noreferrer"
+              >licença MIT</a
+            >
+            ·
+            <a href="./accessibility.html">Acessibilidade</a> ·
+            <a href="./disclaimer.html">Aviso legal</a> ·
+            <a href="../security.txt">Segurança</a> ·
+            <a href="./">Voltar ao site</a>
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

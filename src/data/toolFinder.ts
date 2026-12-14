@@ -10,6 +10,12 @@ export type Question = {
   options: Option[]
 }
 
+/**
+ * The scoring table. The words a visitor reads come from the dictionary; these
+ * English labels stay because every option's score is attached to its position
+ * in this list, and a shared result carries positions, never words. That is what
+ * lets one result link open correctly in either language.
+ */
 export const questions: Question[] = [
   {
     id: 'moment',
@@ -64,11 +70,16 @@ export const questions: Question[] = [
   },
 ]
 
-export function scoreAnswers(answers: Array<string | null>): Record<string, number> {
+/** One answer per question: the chosen option's position, or null for skipped. */
+export type Answers = Array<number | null>
+
+export const emptyAnswers = (): Answers => questions.map(() => null)
+
+export function scoreAnswers(answers: Answers): Record<string, number> {
   const totals: Record<string, number> = {}
   answers.forEach((answer, index) => {
-    if (!answer) return
-    const option = questions[index]?.options.find((entry) => entry.label === answer)
+    if (answer === null) return
+    const option = questions[index]?.options[answer]
     if (!option) return
     Object.entries(option.scores).forEach(([id, value]) => {
       totals[id] = (totals[id] ?? 0) + value
@@ -80,13 +91,33 @@ export function scoreAnswers(answers: Array<string | null>): Record<string, numb
 export type Match = { id: string; score: number }
 
 /** Every candidate, best first, so the result can name a runner-up. */
-export function rankMatches(answers: Array<string | null>): Match[] {
+export function rankMatches(answers: Answers): Match[] {
   return Object.entries(scoreAnswers(answers))
     .map(([id, score]) => ({ id, score }))
     .filter((match) => match.score > 0)
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
 }
 
-export function bestMatch(answers: Array<string | null>): Match | null {
+export function bestMatch(answers: Answers): Match | null {
   return rankMatches(answers)[0] ?? null
+}
+
+/** `1..0` — the positions only, so the same link means the same result in any language. */
+export const answerCode = (answers: Answers) =>
+  answers.map((answer) => (answer === null ? '' : String(answer))).join('.')
+
+/**
+ * A shared code is accepted only when it has one part per question and every
+ * position exists, so an edited address cannot point at a missing option.
+ */
+export function parseAnswerCode(code: string): Answers | null {
+  const parts = code.split('.')
+  if (parts.length !== questions.length) return null
+  const answers: Answers = parts.map((part, index) => {
+    if (part === '') return null
+    if (!/^\d+$/.test(part)) return null
+    const position = Number(part)
+    return questions[index]?.options[position] ? position : null
+  })
+  return answers.some((answer) => answer !== null) ? answers : null
 }

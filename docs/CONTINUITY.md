@@ -1,6 +1,6 @@
 # Continuity: what happens if I am not here
 
-Fifteen tools for type 1 diabetes run without a server, a company or a subscription. That is good for
+Sixteen tools for type 1 diabetes run without a server, a company or a subscription. That is good for
 the people using them and bad for the project: there is exactly one maintainer. This file is the
 recovery plan, written so that someone else — or a future me — can keep the tools working.
 
@@ -8,8 +8,8 @@ recovery plan, written so that someone else — or a future me — can keep the 
 
 | Thing | Where it lives | What breaks without it |
 | --- | --- | --- |
-| Hub and fifteen tool sites | GitHub Pages, deployed by Actions on push to `main` | Nothing immediately: Pages keeps serving the last artifact even if Actions stops |
-| Source of every tool | Fifteen repositories under `github.com/ErdalBirinci` | Nobody can fix a bug or ship a change |
+| Hub and sixteen tool sites | GitHub Pages, deployed by Actions on push to `main` | Nothing immediately: Pages keeps serving the last artifact even if Actions stops |
+| Source of every tool | Sixteen repositories under `github.com/ErdalBirinci` | Nobody can fix a bug or ship a change |
 | Domain | No custom domain; `erdalbirinci.github.io` | Losing the GitHub account takes every URL with it |
 | Contact address | `erdalbirinci@gmail.com`, in `src/data/contact.ts` and the legal pages | Privacy requests and safety reports have nowhere to go |
 
@@ -42,11 +42,19 @@ Anyone with repository admin can keep the sites alive.
   fails when that wording drifts.
 - `npm run check:family` compares the hub's claims with what each repository actually publishes. A
   claim that cannot be verified should be removed, not softened.
-- The only measurement is GoatCounter, chosen for what it refuses to store: no cookie, no IP address,
-  no user agent, no row that can be joined to another. Adding a second tracker, a form or an account
-  would invalidate the privacy notice and the "no consent banner" position the tools are built on.
-  `src/data/analytics.json` is the single place the counter is configured, and `/traffic` is the only
-  page that shows the numbers; it stays out of the sitemap, out of robots and out of every link.
+- The only measurement is the site's own counter: a Cloudflare Worker in `analytics/` that writes one
+  row per page view or click to a D1 database. It keeps a random visitor id in the first-party cookie
+  `sokeri-visitor`, no IP address and no user agent string, and deletes rows after 90 days. Run
+  `npm run check:worker` after any change to `analytics/schema.sql` or `analytics/worker.js`: it runs the
+  real Worker against a local D1 in Miniflare. It found that `RETURNING` is a keyword, so the column is
+  `is_returning`. A reader who
+  refuses it gets `sokeri-optout` from the button in the privacy notice, and the tracker then returns
+  before it touches the browser at all. Do not remove that button: the notice offers an opt-out instead
+  of claiming that a measurement cookie needs no consent. Adding a
+  second tracker, a form or an account would invalidate the privacy notice. `src/data/analytics.json` is
+  the single place the counter is configured, and `/traffic` is the only page that shows the numbers; it
+  stays out of the sitemap, out of robots and out of every link. If the Worker is lost, the site keeps
+  working and simply counts nothing.
 
 ## Drill
 

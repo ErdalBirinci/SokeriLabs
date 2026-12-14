@@ -29,15 +29,34 @@ const BUDGET = {
   // visitor, but they are still published bytes, so they count.
   // Raised from 2300 KiB when SokeriMenu joined with three preview screenshots
   // and a share card: the ceiling follows the tool count, not a new dependency.
-  total: 2400 * KIB,
+  // Raised from 2400 KiB when every page gained a Turkish twin: the extra
+  // weight is one HTML file per page (a few kilobytes each, gzipped to under
+  // two), no new image and no new dependency. The scripts budget is unchanged.
+  // Raised from 2800 KiB when the site reached six languages: ninety more HTML
+  // pages (fifteen tool pages, an index, a limits table, a changelog and a hub
+  // copy per language) and five dictionaries in the bundle. A visitor downloads
+  // one language, not six: the per-asset budgets and the preview budget did not
+  // move, and the HTML a visitor reads is still a few kilobytes gzipped.
+  // Raised from 4200 KiB when the sixteenth tool joined with three preview
+  // screenshots, its share card and its own generated pages in six languages:
+  // the ceiling follows the tool count, not a new dependency. Raised again from
+  // 4300 KiB for the site's own counter (one first-party tracker, about 5 KiB)
+  // and the longer privacy notice it needs.
+  total: 4400 * KIB,
   scripts: 780 * KIB,
   asset: 512 * KIB,
+  // The entry bundle carries the app and the English content; the five other
+  // languages are separate chunks that a visitor on that language fetches with
+  // the entry (the hub copy preloads them). One dictionary is about 50 KiB, so
+  // a translation that quietly returns to the entry bundle breaks this line.
+  entry: 300 * KIB,
   preview: 60 * KIB,
   // Raised from 480 KiB when the fifteen tools reached 37 preview screenshots:
   // the gallery grows with every new tool, so the ceiling tracks it rather than
   // pretending the set stays the same size.
-  // Raised from 1360 KiB for the fifteenth tool's three screenshots.
-  previews: 1420 * KIB,
+  // Raised from 1360 KiB for the fifteenth tool's three screenshots, and from
+  // 1420 KiB for the sixteenth's.
+  previews: 1500 * KIB,
   // The site card plus one card per tool, from public/share/.
   social: 390 * KIB,
   share: 32 * KIB,
@@ -87,7 +106,11 @@ console.log(
   )} · previews ${kib(sum(previews))} of ${kib(BUDGET.previews)}`,
 )
 
+const entry = measured.find((file) => /^assets\/index-[\w-]+\.js$/.test(file.path))
+
 check('the whole site', sum(measured), BUDGET.total)
+if (!entry) failures.push('the entry bundle is missing from assets/')
+else check(`the entry bundle (${entry.path})`, entry.bytes, BUDGET.entry)
 check('all scripts and styles', sum(scripts), BUDGET.scripts)
 check('all preview images', sum(previews), BUDGET.previews)
 for (const file of measured) {

@@ -1,6 +1,16 @@
-import { projects } from '../data/projects'
+import { useI18n, useProjects } from '../i18n'
+import { legalPrefix, localeInfo } from '../i18n/locales'
 
 export default function Footer() {
+  const { t, locale } = useI18n()
+  const projects = useProjects()
+  const prefix = locale === 'en' ? '' : `${locale}/`
+  // The four newer languages show the tools in their own words and the legal
+  // documents in English, because an unreviewed translation of a disclaimer is
+  // worse than a link to the reviewed one.
+  const legal = legalPrefix(locale)
+  const legalInEnglish = !localeInfo(locale).legal
+
   return (
     <footer className="footer">
       <div className="shell footer__grid">
@@ -15,11 +25,11 @@ export default function Footer() {
             <span className="brand__word">Sokeri</span>
             <span className="brand__badge">Labs</span>
           </a>
-          <p>Small tools for type 1 diabetes, built to keep your data where it belongs.</p>
+          <p>{t('footer.tagline')}</p>
         </div>
 
         <div className="footer__projects">
-          <span className="footer__col-title">The tools</span>
+          <span className="footer__col-title">{t('footer.tools')}</span>
           <ul>
             {projects.map((project) => (
               <li key={project.id}>
@@ -33,28 +43,22 @@ export default function Footer() {
 
         <div className="footer__meta">
           <span>© {new Date().getFullYear()} Sokeri Labs</span>
-          <span>Built in Espoo, Finland</span>
+          <span>{t('footer.builtIn')}</span>
           <a href="https://github.com/ErdalBirinci/SokeriLabs/blob/main/LICENSE" target="_blank" rel="noreferrer">
-            MIT-licensed
+            {t('footer.licence')}
           </a>
-          <a href="./disclaimer.html">Disclaimer</a>
-          <a href="./privacy.html">Privacy</a>
-          <a href="./accessibility.html">Accessibility</a>
-          <a href="./limits.html">What these tools cannot do</a>
-          <a href={`${import.meta.env.BASE_URL}tools/`}>All tools</a>
-          <a href={`${import.meta.env.BASE_URL}changelog/`}>Changelog</a>
+          <a href={`./${legal}disclaimer.html`}>{t('footer.disclaimer')}</a>
+          <a href={`./${legal}privacy.html`}>{t('footer.privacy')}</a>
+          <a href={`./${legal}accessibility.html`}>{t('footer.accessibility')}</a>
+          <a href={`./${prefix}limits.html`}>{t('footer.limits')}</a>
+          <a href={`${import.meta.env.BASE_URL}${prefix}tools/`}>{t('footer.allTools')}</a>
+          <a href={`${import.meta.env.BASE_URL}${prefix}changelog/`}>{t('footer.changelog')}</a>
+          {legalInEnglish ? <span className="footer__note">{t('footer.legalInEnglish')}</span> : null}
         </div>
       </div>
 
       <div className="shell footer__legal">
-        <p>
-          The projects are personal, independent and educational. None of them is a certified medical
-          device: no CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance. Four of them
-          return dosing-related estimates, which are educational and must be checked with your diabetes team;
-          nothing on this site is medical advice. This site sets no cookies and counts visits without
-          identifiers, through a cookieless counter; the privacy notice explains what that counter records,
-          what the hosting provider logs, your rights under the GDPR, and how to reach the publisher.
-        </p>
+        <p>{t('footer.legal')}</p>
       </div>
     </footer>
   )

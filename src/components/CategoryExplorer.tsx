@@ -1,5 +1,5 @@
-import { categories, type CategoryId } from '../data/categories'
-import { projects } from '../data/projects'
+import type { CategoryId } from '../data/categories'
+import { useCategories, useI18n, useProjects } from '../i18n'
 
 type Props = {
   value: CategoryId | 'all'
@@ -15,6 +15,10 @@ type Props = {
  * below, states the filter in the URL, and can be undone in one press.
  */
 export default function CategoryExplorer({ value, onChange }: Props) {
+  const { t } = useI18n()
+  const categories = useCategories()
+  const projects = useProjects()
+
   const count = (id: CategoryId) =>
     projects.filter((project) => project.categories.includes(id)).length
 
@@ -22,12 +26,9 @@ export default function CategoryExplorer({ value, onChange }: Props) {
     <div className="needs reveal">
       <div className="needs__head">
         <h3 className="needs__title" id="needs-title">
-          What do you need help with today?
+          {t('needs.title')}
         </h3>
-        <p className="needs__lede">
-          Six problems, {projects.length} tools. Most of them answer more than one, and none asks for an
-          account before it helps.
-        </p>
+        <p className="needs__lede">{t('needs.lede', { count: projects.length })}</p>
       </div>
 
       <div className="needs__grid" role="group" aria-labelledby="needs-title">
@@ -50,7 +51,7 @@ export default function CategoryExplorer({ value, onChange }: Props) {
               <span className="need__label">{category.label}</span>
               <span className="need__blurb">{category.blurb}</span>
               <span className="need__count">
-                {total} {total === 1 ? 'tool' : 'tools'}
+                {total === 1 ? t('needs.tool', { count: total }) : t('needs.tools', { count: total })}
               </span>
             </button>
           )
@@ -58,10 +59,10 @@ export default function CategoryExplorer({ value, onChange }: Props) {
       </div>
 
       <div className="needs__foot">
-        <span className="needs__note">Filter by problem, not by product name.</span>
+        <span className="needs__note">{t('needs.note')}</span>
         {value !== 'all' ? (
           <button className="needs__clear" type="button" onClick={() => onChange('all')}>
-            Show every need <span aria-hidden="true">→</span>
+            {t('needs.clear')} <span aria-hidden="true">→</span>
           </button>
         ) : null}
       </div>

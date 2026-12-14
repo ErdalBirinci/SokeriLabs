@@ -790,5 +790,61 @@
     "categories": [
       "food"
     ]
+  },
+  {
+    "id": "hypotimer",
+    "index": "16",
+    "name": "Hypo Timer",
+    "discipline": "Wait",
+    "platform": "Installable PWA · works offline",
+    "tagline": "A calm guide to the first minutes of a low.",
+    "safety": "A timer and a record, not a treatment plan. It does not calculate insulin or a treatment amount, it is not a medical device, and it does not replace your sensor's alarms or emergency care.",
+    "description": "A timer for a low-glucose episode: log the reading, mark what you took, then let one large countdown keep the wait visible until the recheck. The episode stays on your device as a record you can print for your clinic, with an eight-week trend, a JSON backup and an optional four-digit privacy screen.",
+    "features": [
+      "A countdown built from a stored end time, so a reload or a locked phone does not restart the wait",
+      "One-tap carb presets with a round total, undo, and a calm warning when the round passes your goal",
+      "An eight-week trend, a printable clinician summary and a JSON backup you start yourself"
+    ],
+    "tags": [
+      "Installable PWA",
+      "Web Audio",
+      "Local record"
+    ],
+    "accent": "#B0452F",
+    "accentSoft": "rgba(176, 69, 47, 0.12)",
+    "live": "https://erdalbirinci.github.io/hypo-timer/",
+    "repo": "https://github.com/ErdalBirinci/hypo-timer",
+    "tryLink": "https://erdalbirinci.github.io/hypo-timer/app.html",
+    "docsLink": "https://github.com/ErdalBirinci/hypo-timer#safety-and-scope",
+    "storage": "localStorage on your device",
+    "leavesDevice": "No",
+    "licence": "MIT",
+    "moment": {
+      "hour": 3,
+      "note": "The first minutes of a low"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      {
+        "file": "hypo-1.webp",
+        "caption": "The home screen: two taps to a running timer"
+      },
+      {
+        "file": "hypo-2.webp",
+        "caption": "The treatment screen: a countdown and the carbs so far"
+      },
+      {
+        "file": "hypo-live.webp",
+        "caption": "The landing page: a calm guide to the first minutes"
+      }
+    ],
+    "categories": [
+      "safety",
+      "glucose"
+    ]
   }
 ]

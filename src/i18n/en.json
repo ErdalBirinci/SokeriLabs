@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "title": "Sokeri Labs — {count} small tools for type 1 diabetes, none of them a server",
+    "description": "{count} independent tools for type 1 diabetes: an Android Auto cockpit, a browser extension, an exercise planner, a meal memory, a clinic report, a day you can replay, an emergency lock screen, a time-zone basal planner, a sick-day check, a counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM, a cycle map, a restaurant menu reader and a low-glucose episode timer. No accounts, no servers, nothing uploaded.",
+    "htmlLang": "en"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "nav": {
+    "sections": "Sections",
+    "idea": "The idea",
+    "finder": "Find yours",
+    "paths": "Paths",
+    "tools": "Tools",
+    "privacy": "Privacy",
+    "principles": "Principles",
+    "contact": "Contact",
+    "themeDark": "Switch to dark theme",
+    "themeLight": "Switch to light theme",
+    "toolsCount": "{count} tools",
+    "openMenu": "Open sections",
+    "closeMenu": "Close sections",
+    "allTools": "All {count} tools",
+    "home": "home"
+  },
+  "hero": {
+    "eyebrow": "Independent · type 1 diabetes · no backend",
+    "title": [
+      "Small tools for type 1.",
+      "Not one of them",
+      "phones *home*."
+    ],
+    "lede": "{count} small, explainable tools for the decisions type 1 diabetes makes you repeat every day: behind the wheel, on a flight, three hours after dinner, at 3 a.m. on a sick day. No accounts, nothing uploaded — not one of them has a server of its own to upload to.",
+    "seeAll": "See every tool",
+    "find": "Find your tool",
+    "note": "A donation keeps the tools free and without a backend. One payment, by card, through Stripe.",
+    "metaTools": "Tools",
+    "metaAccounts": "Accounts",
+    "metaServers": "Own servers",
+    "metaLicence": "Licence",
+    "stage": "Screens from three of the tools",
+    "preview": "Preview ",
+    "stills": [
+      "A basal ladder across nine time zones",
+      "The trend, as a quiet musical line",
+      "The days your insulin need rises"
+    ]
+  },
+  "mission": {
+    "eyebrow": "01 — The idea",
+    "title": [
+      "Built for the parts of the day",
+      "nobody *sees*."
+    ],
+    "body": [
+      "Type 1 diabetes is a few hundred decisions a day: at 80 km/h, over the Atlantic, before training, three hours after a late dinner, in an appointment that lasts fifteen minutes.",
+      "Each of these tools takes one of those decisions and makes it legible. Most run in a browser, a few install like an app, one lives on a car screen — and not one of them asks for an account."
+    ],
+    "pillars": [
+      {
+        "title": "No account, by design",
+        "body": "Every tool works the first time you open it. Nothing to verify, nothing to sync, nothing to forget the password for."
+      },
+      {
+        "title": "Numbers you can argue with",
+        "body": "Deterministic engines, visible formulas, and confidence shown as a sample size instead of a mood."
+      },
+      {
+        "title": "Free, with its source open",
+        "body": "All {count} repositories are public. {mit} carry the MIT licence — each tool page names its own — so the code can be read, and what allows it can be forked and translated."
+      }
+    ]
+  },
+  "finder": {
+    "eyebrow": "02 — Find your tool",
+    "title": [
+      "Three questions.",
+      "One *tool* to start with."
+    ],
+    "lede": "None of these replace a care team. But one of them probably fits your day better than the rest — answer three questions and see which.",
+    "result": "Result",
+    "step": "Step {step} of {total}",
+    "back": "← Back",
+    "skip": "Not sure — skip this one",
+    "bestFit": "Best fit",
+    "preview": "Preview it",
+    "tryNow": "Try it now",
+    "startOver": "Start over",
+    "copy": "Copy this result",
+    "copied": "Link copied",
+    "copyNote": "The three answers travel in the link.",
+    "alsoConsider": "Also consider",
+    "previewName": "Preview {name}",
+    "noFit": "No clear fit",
+    "nothing": "Nothing stood out.",
+    "noFitBody": "That usually means the answers pulled in different directions — try again and pick the moment, not the feature.",
+    "questions": [
+      {
+        "id": "moment",
+        "prompt": "Where does type 1 ask the most of you?",
+        "hint": "Pick the moment you would fix first.",
+        "options": [
+          "Behind the wheel",
+          "In front of a browser",
+          "Around a training session",
+          "Three hours after a meal",
+          "On a long flight",
+          "A sick day, at 3 a.m.",
+          "In an emergency, when I cannot speak for myself"
+        ]
+      },
+      {
+        "id": "goal",
+        "prompt": "What would you want it to do?",
+        "hint": "Not what it should measure — what it should change.",
+        "options": [
+          "Show me one number, at a glance",
+          "Give me a plan I can argue with",
+          "Remember what actually happened",
+          "Hand my clinic one page",
+          "Let me test a change before I make it",
+          "Get my own meter data out",
+          "Let someone else follow along",
+          "Help me understand why"
+        ]
+      },
+      {
+        "id": "device",
+        "prompt": "How do you want to run it?",
+        "hint": "Every one of them works without an account.",
+        "options": [
+          "On a car screen",
+          "In a browser tab",
+          "Install it like an app",
+          "Anything that works offline",
+          "Through sound, not a screen"
+        ]
+      }
+    ]
+  },
+  "paths": {
+    "eyebrow": "03 — Starting paths",
+    "title": [
+      "Four ways in.",
+      "Three steps *each*."
+    ],
+    "lede": "Pick the situation, not the feature. Each step opens the real tool, in the order it tends to help — and you can leave the path at any point.",
+    "note": "These are suggestions, not medical advice. Each one is a separate tool, and none of them replaces your care team.",
+    "newTab": " — opens in a new tab",
+    "items": [
+      {
+        "id": "newly-diagnosed",
+        "label": "Newly diagnosed",
+        "intro": "The three that explain the most, in the order a first month asks for them.",
+        "reasons": [
+          "Replay a day before you live it, so the first week is practice rather than surprise.",
+          "Keep the meals you actually ate, and let the fourth hour show up on its own.",
+          "Turn a fortnight of readings into one page for the first follow-up."
+        ]
+      },
+      {
+        "id": "parent-or-partner",
+        "label": "Parent or partner",
+        "intro": "For the person who watches, drives and worries — without an account in the middle.",
+        "reasons": [
+          "A structured sick-day check at 3 a.m., with the numbers that led to the answer.",
+          "Follow the reading from the next room over a direct, encrypted link.",
+          "Put the insulin and the emergency contact where a stranger will look first."
+        ]
+      },
+      {
+        "id": "frequent-traveller",
+        "label": "Frequent traveller",
+        "intro": "For the weeks with a clock change, a training session and an airport laptop.",
+        "reasons": [
+          "Move a once-daily basal dose across time zones, hour by hour.",
+          "Plan the fuel and the temporary basal before the first session away.",
+          "Keep the reading in the toolbar on the browser you sign in to."
+        ]
+      },
+      {
+        "id": "appointment",
+        "label": "Appointment coming up",
+        "intro": "Walk in with the last three months already sorted, and one question worth asking.",
+        "reasons": [
+          "Print the one page the clinic asks for, without uploading a file.",
+          "Bring a tested what-if instead of a hunch about a ratio.",
+          "Show which meals keep climbing at the fourth hour."
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "04 — The tools",
+    "title": [
+      "{count} small tools, each owning",
+      "*one* moment."
+    ],
+    "intro": "Independently useful, deliberately small — from a cockpit and a toolbar to a time-zone ladder, a sick-day check, a cycle map and a lock screen that speaks for you. Open any card to look inside.",
+    "countTail": "tools · from {first} to rescue",
+    "filterGroup": "Filter the tools",
+    "all": "All {count}",
+    "browser": "In a browser",
+    "android": "On Android",
+    "installable": "Installable",
+    "offline": "Works offline",
+    "local": "Never leaves the device",
+    "searchLabel": "Search the tools",
+    "searchPlaceholder": "Search a tool, a problem, a tag",
+    "clearSearch": "Clear the search",
+    "found": "{shown} of {total}",
+    "compact": "Compact",
+    "comfortable": "Comfortable",
+    "print": "Print index",
+    "emptyPrefix": "No tool matches",
+    "emptyThisFilter": "this filter",
+    "emptyInGroup": " in this group",
+    "showAll": "Show all {count}"
+  },
+  "card": {
+    "viewInterface": "View interface",
+    "screen": "{count} screen",
+    "screens": "{count} screens",
+    "version": "Version {version}",
+    "openPreview": " — open the interface preview",
+    "preview": "Preview",
+    "tryIt": "Try it",
+    "details": "Details",
+    "hideDetails": "Hide details",
+    "helpWith": "Help with: ",
+    "printMeta": "{moment} · {platform} · stored in {storage} · leaves your device: {leaves} · {live}",
+    "page": "Page"
+  },
+  "modal": {
+    "close": "Close preview",
+    "zoomIn": "Zoom in on this screenshot",
+    "zoomOut": "Zoom out",
+    "previous": "Previous screenshot",
+    "next": "Next screenshot",
+    "screenshots": "Screenshots",
+    "shotLabel": "Screenshot {index}: {caption}",
+    "oneScreen": "1 screen",
+    "counter": "{index} / {total}",
+    "hint": "← → to browse · swipe on touch · Esc to close",
+    "noShots": "No screenshots yet",
+    "helpWith": "Help with: ",
+    "data": "Your data: {storage}. Leaves your device: {leaves}.",
+    "limits": "Limits.",
+    "howItWorks": "How it works",
+    "fullPage": "Full page →"
+  },
+  "system": {
+    "eyebrow": "05 — The shared spine",
+    "title": [
+      "{count} tools.",
+      "One *stubborn* rule."
+    ],
+    "lede": "Nothing is shared between the projects except the philosophy — each one can be installed, used and deleted without leaving anything of yours behind.",
+    "points": [
+      {
+        "title": "No accounts, anywhere",
+        "body": "Not one of them asks for an email, a password or a profile. Your readings live in localStorage, IndexedDB, an encrypted vault, your own Nightscout server, or a file you keep."
+      },
+      {
+        "title": "No servers of mine",
+        "body": "No ads and no backend of mine to breach. The hub counts page views and clicks with its own counter, which keeps a random visitor id in a first-party cookie; the tools talk to nothing. When a tool reaches the network it is to your sensor provider, your own Nightscout — or, in SokeriPeer, the other browser you paired with."
+      },
+      {
+        "title": "It says what it is not",
+        "body": "Every project names its limits: no CE mark, no UKCA mark, no FDA clearance — and the four that return dosing-related output label it as an educational estimate. SokeriQuest publishes the equations its model simplifies; SokeriShield says its rules are not clinically reviewed yet."
+      }
+    ],
+    "limitsPrefix": "Every limit is written down.",
+    "limitsLink": "What these tools cannot do, tool by tool →",
+    "demoEyebrow": "Try the maths",
+    "demoTitle": "Move the band. Watch time in range change.",
+    "demoLede": "The same rule sits underneath SokeriReport and SokeriExtension: a target band, and a percentage that only means something once you know where the band is."
+  },
+  "approach": {
+    "eyebrow": "06 — The principles",
+    "title": [
+      "Five habits behind",
+      "all *of them*."
+    ],
+    "principles": [
+      {
+        "title": "Privacy as architecture, not a promise",
+        "body": "There is no backend to leak and no analytics to sell. SokeriReport uploads zero bytes; SokeriQuest runs on plain HTML with no dependencies at all."
+      },
+      {
+        "title": "Deterministic over clever",
+        "body": "The same input gives the same plan in SokeriSport and SokeriJet, and a SokeriQuest day replays exactly. If you disagree with a number, you can trace the step that produced it."
+      },
+      {
+        "title": "Confidence is a sample size",
+        "body": "SokeriPlate says “4/5 delayed · n=5”, not “high risk”. SokeriCycle shows the paired effect next to its confidence interval. Below the data, they say so instead of inventing a pattern."
+      },
+      {
+        "title": "An alert must earn its interruption",
+        "body": "SokeriPilot allows one notification per band per ten minutes. SokeriSynth turns the trend into a quiet musical line, and silence while you are in range is the point."
+      },
+      {
+        "title": "State the limits out loud",
+        "body": "No CE mark, no UKCA mark, no FDA clearance, and the four tools that return dosing-related output say plainly that it is an estimate to check with your team. Every one of them states its limits on its own page — including the ones still waiting for clinical review."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "07 — Contact",
+    "title": [
+      "Everything is free.",
+      "Everything is *open*."
+    ],
+    "lede": "{count} small tools built in Espoo, Finland, for people who live with type 1 diabetes and the people who look after them. If something here is useful, or you would like to translate one of them, get in touch.",
+    "email": "Email",
+    "builtForLabel": "Built for",
+    "builtFor": "People with type 1 diabetes, their families, and the clinicians who see them for fifteen minutes.",
+    "licenceLabel": "Licence",
+    "licence": "{mit} of the {count} repositories are MIT-licensed; each tool page names its own. Free to use, and translation is welcome.",
+    "notLabel": "Not",
+    "not": "A certified medical device, a prescription, or a replacement for your care team."
+  },
+  "footer": {
+    "tagline": "Small tools for type 1 diabetes, built to keep your data where it belongs.",
+    "tools": "The tools",
+    "builtIn": "Built in Espoo, Finland",
+    "licence": "MIT-licensed",
+    "disclaimer": "Disclaimer",
+    "privacy": "Privacy",
+    "accessibility": "Accessibility",
+    "limits": "What these tools cannot do",
+    "allTools": "All tools",
+    "changelog": "Changelog",
+    "legal": "The projects are personal, independent and educational. None of them is a certified medical device: no CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance. Four of them return dosing-related estimates, which are educational and must be checked with your diabetes team; nothing on this site is medical advice. This site counts visits and clicks with its own counter, which keeps a random visitor id in a first-party cookie; the privacy notice explains what that counter records, what the hosting provider logs, your rights under the GDPR, and how to reach the publisher.",
+    "legalInEnglish": "The legal documents are published in English. The English text is the binding one."
+  },
+  "notice": {
+    "thanksTitle": "Thank you — your donation went through.",
+    "thanksBody": "Stripe sends the receipt to the e-mail you gave, and the tools stay free and without a backend.",
+    "thanksClose": "Close the thank-you message",
+    "offline": "You are offline. Pages you opened before still load from this device; version chips and images may be older than the live site.",
+    "backToTop": "Back to top",
+    "skip": "Skip to content"
+  },
+  "needs": {
+    "title": "What do you need help with today?",
+    "lede": "Six problems, {count} tools. Most of them answer more than one, and none asks for an account before it helps.",
+    "tool": "{count} tool",
+    "tools": "{count} tools",
+    "note": "Filter by problem, not by product name.",
+    "clear": "Show every need"
+  },
+  "days": {
+    "title": "A day, in the order it happens",
+    "lede": "Six bands, one ordinary day. Each tool is placed at the hour it is built for — open one to see the interface.",
+    "bands": [
+      "Night",
+      "Dawn",
+      "Morning",
+      "Midday",
+      "Evening",
+      "Late"
+    ]
+  },
+  "latest": {
+    "label": "Recently updated",
+    "note": "From each repository's last push"
+  },
+  "device": {
+    "title": "What will run on this device?",
+    "lede": "Some tools need one browser feature. This check runs here, stores nothing and sends nothing; it only reads what your browser already reports.",
+    "check": "Check this device",
+    "again": "Check again",
+    "results": "Device check results",
+    "idle": "Six checks: calculations, Bluetooth, NFC, install, Android Auto and the browser extension.",
+    "works": "Works here",
+    "limited": "Limited",
+    "no": "Not in this browser",
+    "items": {
+      "wasm": "On-device calculations",
+      "bluetooth": "SokeriBLE meter reader",
+      "nfc": "SokeriID tag writer",
+      "install": "Installable tools",
+      "android-auto": "SokeriPilot",
+      "extension": "SokeriExtension"
+    },
+    "reasons": {
+      "wasmOk": "The page can run its own calculations, from menu OCR to the clinic report.",
+      "wasmNo": "This browser cannot run WebAssembly, so tools that calculate in the page will not start.",
+      "bluetoothOk": "Web Bluetooth is available here; the meter still has to be put in pairing mode.",
+      "bluetoothNo": "This browser hides Web Bluetooth. Chrome or Edge on desktop and Android are the usual places it works.",
+      "nfcOk": "Web NFC is available; writing a tag needs Android Chrome and a physical tap.",
+      "nfcNo": "Web NFC is not in this browser. iPhones and most desktops never expose it; the QR fallback works everywhere.",
+      "installInstalled": "This page is already running as an installed app.",
+      "installOffered": "The browser offered an install prompt; use its Install action.",
+      "installHint": "Use Add to Home Screen or Install in the browser menu. Desktop browsers vary.",
+      "androidAuto": "A web page cannot see your car screen. Install SokeriPilot on the phone that talks to Android Auto.",
+      "extension": "Extensions are installed in Chrome, not opened from this page. Add it from its own site, then pin it to the toolbar."
+    }
+  },
+  "matrix": {
+    "title": "Where the data lives",
+    "lede": "No tool on this page asks for an account. This is what each one stores, and what leaves.",
+    "stays": "Stays put"
+  },
+  "chart": {
+    "aria": "Time in range demo: drag the low and high thresholds",
+    "high": "High threshold",
+    "low": "Low threshold",
+    "unit": "{value} milligrams per decilitre",
+    "inRange": "In range",
+    "below": "Below",
+    "above": "Above",
+    "mean": "Mean",
+    "note": "A made-up day of 288 readings — drag the two handles to see how the thresholds change the numbers. Illustrative data, not your glucose and not medical advice."
+  },
+  "thanks": {
+    "close": "Close the thank-you message"
+  },
+  "donate": {
+    "label": "Donate",
+    "note": "— payment page on Stripe, opens in a new tab"
+  },
+  "health": {
+    "versionMissing": "Version not published",
+    "reachable": "reachable, checked {date}",
+    "noAnswer": "no answer on {date}"
+  },
+  "legal": {
+    "backHome": "Back to the hub",
+    "privacy": "Privacy",
+    "disclaimer": "Disclaimer and limits",
+    "accessibility": "Accessibility"
+  }
+}

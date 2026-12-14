@@ -1,7 +1,7 @@
 import { projectById, projects } from './projects'
 
 /**
- * Four ways into the same fifteen tools. A step names a project id and one
+ * Four ways into the same sixteen tools. A step names a project id and one
  * reason; the link is always the tool's own live site, never a copy here.
  * The ids are checked when this module loads, so a renamed tool breaks the
  * build instead of leaving a dead suggestion on the page.

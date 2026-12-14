@@ -1,11 +1,14 @@
-import { projects } from '../data/projects'
+import { useI18n, useProjects } from '../i18n'
 
 export default function DataMatrix() {
+  const { t } = useI18n()
+  const projects = useProjects()
+
   return (
     <div className="matrix reveal">
       <div className="matrix__head">
-        <h3>Where the data lives</h3>
-        <p>No tool on this page asks for an account. This is what each one stores, and what leaves.</p>
+        <h3>{t('matrix.title')}</h3>
+        <p>{t('matrix.lede')}</p>
       </div>
 
       <ul className="matrix__rows">
@@ -17,8 +20,8 @@ export default function DataMatrix() {
                 {project.name}
               </span>
               <span className="matrix__store">{project.storage}</span>
-              <span className={`matrix__badge${project.leavesDevice === 'No' ? ' is-no' : ''}`}>
-                {project.leavesDevice === 'No' ? 'Stays put' : project.leavesDevice}
+              <span className={`matrix__badge${project.staysOnDevice ? ' is-no' : ''}`}>
+                {project.staysOnDevice ? t('matrix.stays') : project.leavesDevice}
               </span>
             </a>
           </li>

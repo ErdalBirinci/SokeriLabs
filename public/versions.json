@@ -74,6 +74,11 @@
       "version": "1.0.0",
       "source": "package.json",
       "updated": "2026-12-10"
+    },
+    "hypotimer": {
+      "version": null,
+      "source": null,
+      "updated": "2026-12-14"
     }
   }
 }

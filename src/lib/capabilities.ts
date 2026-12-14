@@ -2,14 +2,17 @@
  * What this browser can actually do, checked in the page and never sent
  * anywhere. A web page cannot see a car screen or the extension shelf, so
  * those two are described rather than guessed.
+ *
+ * The words live in the dictionary (`device.items.*`, `device.reasons.*`) so the
+ * same six checks read in either language; this module only decides the state.
  */
 export type CapabilityState = 'works' | 'limited' | 'no'
 
 export type Capability = {
   id: string
-  label: string
   state: CapabilityState
-  reason: string
+  /** A dictionary key, not a sentence. */
+  reasonKey: string
 }
 
 export type BrowserFacts = {
@@ -36,68 +39,40 @@ export function readBrowserFacts(win: Window): BrowserFacts {
 export function capabilitiesFor(facts: BrowserFacts): Capability[] {
   const install = (): Capability => {
     if (facts.installed) {
-      return {
-        id: 'install',
-        label: 'Installable tools',
-        state: 'works',
-        reason: 'This page is already running as an installed app.',
-      }
+      return { id: 'install', state: 'works', reasonKey: 'device.reasons.installInstalled' }
     }
     if (facts.installOffered) {
-      return {
-        id: 'install',
-        label: 'Installable tools',
-        state: 'works',
-        reason: 'The browser offered an install prompt; use its Install action.',
-      }
+      return { id: 'install', state: 'works', reasonKey: 'device.reasons.installOffered' }
     }
-    return {
-      id: 'install',
-      label: 'Installable tools',
-      state: 'limited',
-      reason: 'Use Add to Home Screen or Install in the browser menu. Desktop browsers vary.',
-    }
+    return { id: 'install', state: 'limited', reasonKey: 'device.reasons.installHint' }
   }
 
   return [
     {
       id: 'wasm',
-      label: 'On-device calculations',
       state: facts.wasm ? 'works' : 'no',
-      reason: facts.wasm
-        ? 'The page can run its own calculations, from menu OCR to the clinic report.'
-        : 'This browser cannot run WebAssembly, so tools that calculate in the page will not start.',
+      reasonKey: facts.wasm ? 'device.reasons.wasmOk' : 'device.reasons.wasmNo',
     },
     {
       id: 'bluetooth',
-      label: 'SokeriBLE meter reader',
       state: facts.bluetooth ? 'works' : 'no',
-      reason: facts.bluetooth
-        ? 'Web Bluetooth is available here; the meter still has to be put in pairing mode.'
-        : 'This browser hides Web Bluetooth. Chrome or Edge on desktop and Android are the usual places it works.',
+      reasonKey: facts.bluetooth ? 'device.reasons.bluetoothOk' : 'device.reasons.bluetoothNo',
     },
     {
       id: 'nfc',
-      label: 'SokeriID tag writer',
       state: facts.nfc ? 'works' : 'no',
-      reason: facts.nfc
-        ? 'Web NFC is available; writing a tag needs Android Chrome and a physical tap.'
-        : 'Web NFC is not in this browser. iPhones and most desktops never expose it; the QR fallback works everywhere.',
+      reasonKey: facts.nfc ? 'device.reasons.nfcOk' : 'device.reasons.nfcNo',
     },
     install(),
     {
       id: 'android-auto',
-      label: 'SokeriPilot',
       state: 'limited',
-      reason:
-        'A web page cannot see your car screen. Install SokeriPilot on the phone that talks to Android Auto.',
+      reasonKey: 'device.reasons.androidAuto',
     },
     {
       id: 'extension',
-      label: 'SokeriExtension',
       state: 'limited',
-      reason:
-        'Extensions are installed in Chrome, not opened from this page. Add it from its own site, then pin it to the toolbar.',
+      reasonKey: 'device.reasons.extension',
     },
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "sokeripilot": "Muestra una lectura, la tendencia y la antigüedad de la medición de la app de MCG que ya usas. No predice la glucosa, no calcula insulina y no sustituye las alarmas de tu sensor.",
+  "sokeriextension": "Refleja los datos de Libre o Dexcom en la barra del navegador. No calcula insulina, y sus avisos son una comodidad, no una alarma médica.",
+  "sokerisport": "Devuelve una sugerencia de hidratos y de basal temporal a partir de un motor de reglas fijo. Es una estimación educativa, no una receta, y no mide tu cuerpo.",
+  "sokeriplate": "Registra comidas que ya has hecho y el resultado a las dos y a las cuatro horas. No es un contador de hidratos ni una calculadora de bolo, y no puede decirte cómo te afectará una comida nueva.",
+  "sokerireport": "Ordena una exportación de MCG que tú aportas. No diagnostica, no recomienda tratamiento y no rellena los huecos de datos incompletos.",
+  "sokeriquest": "Simula un cuerpo ficticio. No es un modelo del tuyo, y una decisión que puntúa bien en un escenario no es consejo de dosis para un día real.",
+  "sokeriid": "Lleva un texto que has escrito tú en una pantalla de bloqueo, una tarjeta o una etiqueta NFC. No llama a los servicios de emergencia y no es un servicio reconocido de identificación médica.",
+  "sokerijet": "Construye una tabla de tiempos para una dosis de basal diaria a través de husos horarios. Es un cálculo educativo, no una receta, y no puede ver una enfermedad ni un cambio de plan.",
+  "sokerishield": "Su decisión para un día de enfermedad sale de una tabla de reglas que no ha pasado revisión clínica. No sustituye tu plan de día de enfermedad, a tu médico ni la atención de urgencia, y solo puede incluir una dosis de corrección como estimación.",
+  "sokeritune": "Reproduce días pasados con un modelo farmacocinético. Un ajuste propuesto es una hipótesis para revisar con tu equipo de diabetes, nunca un cambio que aplicar por sí solo.",
+  "sokerible": "Lee y decodifica registros que el medidor ya guarda. No interpreta el resultado, no marca tendencias y no recomienda tratamiento.",
+  "sokeripeer": "Comparte una vista cómoda con un navegador con el que te has emparejado. No es monitorización remota ni un servicio de alertas, y añade retraso.",
+  "sokerisynth": "Convierte la tendencia en sonido. Es audio ambiente, no una alarma, y nunca debe sustituir los avisos de tu MCG.",
+  "sokericycle": "Informa de una asociación estadística dentro de tu propia historia. No puede predecir un día concreto y no es base para cambiar una dosis sin tu médico.",
+  "sokerimenu": "Estima un intervalo de hidratos a partir de un texto de menú incompleto. No puede conocer la receta, el peso de la ración ni el azúcar oculto, y nunca fija una dosis.",
+  "hypotimer": "Cronometra la espera y guarda el episodio como registro. No calcula insulina ni una cantidad de tratamiento, y no es una alarma médica: si no puedes tragar, estás confuso o inconsciente, llama a los servicios de emergencia."
+}

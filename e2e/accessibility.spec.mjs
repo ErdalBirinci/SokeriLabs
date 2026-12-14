@@ -9,22 +9,49 @@ const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', im
  * The privacy notice promises the site is usable with a keyboard and readable
  * with a screen reader, and nothing else checks that. This runs the WCAG 2.2 A
  * and AA rules on every page the site publishes — the hub, the three legal
- * pages, the tools index and all fifteen generated tool pages — and fails on
+ * pages, the tools index and all sixteen generated tool pages — and fails on
  * the two severities that mean a person is blocked, not merely inconvenienced.
  */
 // Relative to the /SokeriLabs/ base path the preview server publishes under.
-const pages = [
+const paths = [
   './',
+  './tr/',
   './disclaimer.html',
   './privacy.html',
   './accessibility.html',
-  './disclaimer-tr.html',
   './clinic/one-pager.html',
+  './tr/disclaimer.html',
+  './tr/privacy.html',
+  './tr/accessibility.html',
+  './tr/clinic/one-pager.html',
   './tools/',
+  './tr/tools/',
   './changelog/',
+  './tr/changelog/',
   './limits.html',
+  './tr/limits.html',
   ...projects.map((project) => `./tools/${project.id}/`),
+  // Every other language gets its hub, its index, its limits table, its
+  // changelog and two tool pages: enough to prove the translated markup keeps
+  // the same structure, without running the whole set six times.
+  ...['tr', 'es', 'de', 'fr', 'pt'].flatMap((locale) => [
+    `./${locale}/`,
+    `./${locale}/tools/`,
+    `./${locale}/limits.html`,
+    `./${locale}/changelog/`,
+    `./${locale}/tools/sokerijet/`,
+    `./${locale}/tools/sokerimenu/`,
+    `./${locale}/privacy.html`,
+    `./${locale}/disclaimer.html`,
+    `./${locale}/accessibility.html`,
+    `./${locale}/clinic/one-pager.html`,
+  ]),
+  ...projects.map((project) => `./tr/tools/${project.id}/`),
 ];
+
+// A translated tool page repeats a path another language already listed, and a
+// Playwright test title must be unique.
+const pages = [...new Set(paths)]
 
 for (const path of pages) {
   test(`no serious accessibility violations on ${path}`, async ({ page }) => {

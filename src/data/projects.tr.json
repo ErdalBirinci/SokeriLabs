@@ -1,0 +1,366 @@
+[
+  {
+    "id": "sokeripilot",
+    "discipline": "Sürüş",
+    "platform": "Android 8.0+ · Android Auto",
+    "tagline": "Glikoz değeriniz görüş alanınızda, gözünüz yolda.",
+    "safety": "CGM uygulamasının zaten ürettiği bir değeri ve eğilimi gösterir. Bir güvenlik sistemi, alarm veya doz aracı değildir ve sensörünüzün kendi uyarılarının yerini asla tutmamalıdır.",
+    "description": "Zaten kullandığınız CGM uygulamasını — bildirimi, xDrip+ yayını veya kendi Nightscout sunucunuz üzerinden — okuyan ve navigasyonun yanına büyük, okunaklı tek bir değer koyan bir Android Auto kokpiti. Doz önerisi yok, hesap yok ve siz yapılandırmadıkça hiçbir veri yüklenmiyor.",
+    "features": [
+      "Direksiyon başında okunacak boyutta değer, eğilim oku, aralık ve ölçüm yaşı",
+      "15 dakikalık eğimden “Birazdan düşük” ve “Birazdan yüksek”, en fazla yarım saatte bir",
+      "Araç ekranı açıldığında başlar, fişi çektiğinizde durur; acil düşükler onaylanana kadar tekrarlanır"
+    ],
+    "tags": ["Kotlin", "CGM", "Car App Library"],
+    "storage": "Telefonunuzdaki Android depolama alanı",
+    "leavesDevice": "Yalnızca Nightscout eklerseniz",
+    "moment": {
+      "note": "Sabah işe gidiş"
+    },
+    "preview": [
+      "Haritanın yanındaki kokpit",
+      "CGM kaynağını seçme",
+      "Hedef aralık ayarları"
+    ]
+  },
+  {
+    "id": "sokeriextension",
+    "discipline": "Bakış",
+    "platform": "Chrome MV3 · Libre ve Dexcom",
+    "tagline": "Sensör değeriniz, tarayıcı araç çubuğunda.",
+    "safety": "Sensör sağlayıcınızın zaten ürettiği değerleri gösterir. İnsülin hesaplamaz ve uyarıları bir kolaylıktır, tıbbi alarm değildir.",
+    "description": "FreeStyle Libre veya Dexcom değerlerini araç çubuğuna taşıyan iki Manifest V3 eklentisi: canlı değer, eğilim oku, 3/6/12/24 saatlik grafikler, hedef aralıkta geçen süre ve erteleyebileceğiniz eşikler. Oturumunuz kendi tarayıcınızda kalır ve yalnızca sensör sağlayıcınızın sunucularıyla konuşur.",
+    "features": [
+      "Araç çubuğu rozeti, beş eğilim oku ve üç saatten yedi güne uzanan grafikler",
+      "Tekrarlı, gece yükselen ve sinyal kaybını izleyen ertelenebilir uyarılar",
+      "Yerelde üretilen tek sayfalık PDF raporu ve tam sekme klinik modu"
+    ],
+    "tags": ["Manifest V3", "LibreView", "Dexcom Share"],
+    "storage": "Tarayıcınızdaki chrome.storage",
+    "leavesDevice": "Yalnızca sensör sağlayıcınız",
+    "moment": {
+      "note": "Masada"
+    },
+    "preview": ["Araç çubuğu değeri ve grafik"]
+  },
+  {
+    "id": "sokerisport",
+    "discipline": "Antrenman",
+    "platform": "Kurulabilir PWA · çevrimdışı çalışır",
+    "tagline": "Ayakkabınızı giymeden önce kan şekeri tarafını planlayın.",
+    "safety": "Sabit bir kural motorundan karbonhidrat ve geçici bazal önerisi üretir. Bu dozla ilgili bir çıktıdır; eğitim amaçlı bir tahmindir, diyabet ekibinizle doğrulayın ve tek başına doz ayarlamayın.",
+    "description": "Egzersiz öncesi hazırlık simülatörü. Glikoz, eğilim oku, aktif insülin, spor ve yoğunluk tek bir deterministik kural motorundan geçer ve bir plan olarak geri döner: antrenman öncesi karbonhidrat, seans içi beslenme, geçici bazal ve üç saatlik projeksiyon.",
+    "features": [
+      "Aynı girdi, aynı plan — rastgelelik yok, gizli katsayı yok",
+      "Aktif insülin, sporun duyarlılık katsayısıyla öngörülen düşüşe çevrilir",
+      "Plan–sonuç kaydı ve “bunu ne değiştirirdi?” tekrar oynatması"
+    ],
+    "tags": ["Sade JS", "Bağımlılık yok", "Spor profilleri"],
+    "storage": "Cihazınızdaki localStorage",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Antrenman öncesi"
+    },
+    "preview": ["Simülatör ve 3 saatlik projeksiyonu", "Plan"]
+  },
+  {
+    "id": "sokeriplate",
+    "discipline": "Yemek",
+    "platform": "React · IndexedDB · PWA",
+    "tagline": "Öğününüzün dördüncü saatini hatırlayın.",
+    "safety": "Zaten yediğiniz öğünlerin günlüğüdür. Karbonhidrat sayacı veya bolus hesaplayıcı değildir ve doz önerisi vermez.",
+    "description": "Gecikmeli yükseliş etrafında kurulmuş, yerelde çalışan bir günlük. Bir öğünü, bolusunu ve ardından 2. ile 4. saat sonucunu kaydedin; tekrarlanan eşleşmeler kişisel bir örüntüye dönüşür — çünkü yağlı bir akşam yemeği ikinci saatte kusursuz görünüp üçüncü saatte yükselebilir.",
+    "features": [
+      "Kendi eşleştirilmiş etiketlerinizden gecikmeli yükseliş eğilimi, örneklem büyüklüğüyle birlikte",
+      "Kayıtlardan türetilen takip kontrolleri ve kapalı sekmeler için .ics dosyası",
+      "Yazdırılabilir klinik özet ve inceleme adımlı CGM etiketi içe aktarma"
+    ],
+    "tags": ["IndexedDB", "Öğün hafızası", "Klinik özet"],
+    "storage": "Cihazınızdaki IndexedDB",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Dördüncü saat"
+    },
+    "preview": ["Günlük ve haftalık değerlendirme", "Geçmiş"]
+  },
+  {
+    "id": "sokerireport",
+    "discipline": "Özetleme",
+    "platform": "Kurulabilir PWA · çevrimdışı çalışır",
+    "tagline": "Randevunuzdan önce glisemik özet.",
+    "safety": "İçe aktardığınız verileri düzenler. Klinik yorum size ve hekiminize aittir; sayfa tanı koymaz veya tedavi önermez.",
+    "description": "Bir LibreView, Dexcom Clarity veya Nightscout dışa aktarımını — CSV, JSON veya okuma tablosu olan bir PDF — bırakın ve yaklaşık on saniyede tek sayfalık bir A4 raporu alın: hedef aralıkta geçen süre, değişkenlik, GMI, şafak olgusu ve en sık düşük saatleriniz.",
+    "features": [
+      "LibreView, Clarity ve Nightscout dosyalarını geldikleri biçimde okur",
+      "Tek yazdırılabilir sayfada 14 günlük, 1 aylık ve 3 aylık özetler",
+      "Sıfır bayt yükleme; kendi kaydettiğiniz şifreli bir arşivle"
+    ],
+    "tags": ["AGP", "TIR ve GMI", "Bulutsuz"],
+    "storage": "IndexedDB; görünüm tercihleri localStorage içinde",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Klinikle on beş dakika"
+    },
+    "preview": ["Tek sayfalık rapor"]
+  },
+  {
+    "id": "sokeriquest",
+    "discipline": "Öğrenme",
+    "platform": "Sade HTML/CSS/JS · çevrimdışı",
+    "tagline": "Günü yaşamadan önce prova edin.",
+    "safety": "Simüle edilmiş bir beden hakkında bir oyun, sizin modeliniz değil. Bir senaryoda işe yarayan kararlar, gerçek bir gün için doz önerisi değildir.",
+    "description": "Tip 1 diyabetle geçen tam bir günün tarayıcıda simülasyonu. On sekiz senaryo — geç bir akşam yemeği, ateş, gece vardiyası, pompa arızası — her biri kendi tuzağıyla, klinik ölçütlerle puanlanır ve her düşükün arkasındaki kararı adlandıran bir değerlendirmeyle kapanır.",
+    "features": [
+      "İnsülin etki eğrileri, gecikmeli mide boşalması ve karşı düzenleme tek modelde",
+      "Deterministik günler: herhangi bir kararı yeniden oynatın ve karşı olgusal çizgiyi görün",
+      "Sınıf modu, karbonhidrat sayma alıştırması ve modelin sınırlarını anlatan bir sayfa"
+    ],
+    "tags": ["Simülasyon", "Eğitim", "Bağımlılık yok"],
+    "storage": "Cihazınızdaki localStorage",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Bir günü prova etmek"
+    },
+    "preview": ["Bir gün seçin", "Simüle edilmiş bir gün"]
+  },
+  {
+    "id": "sokeriid",
+    "discipline": "Acil durum",
+    "platform": "React · Canvas · Web NFC",
+    "tagline": "Kilit ekranınız sizin adınıza konuşmalı.",
+    "safety": "Sizin yazdığınız metni taşır. Değeri, onu doğru ve güncel tutmanıza bağlıdır; acil servisi aramanın veya tanınmış bir tıbbi kimlik hizmetinin yerini tutmaz.",
+    "description": "Zaten sahip olduğunuz duvar kağıdını, bir yabancının okuyabileceği bir tıbbi nota çeviren bir stüdyo: kullandığınız insülin, baygınken kimsenin vermemesi gereken insülin ve sizin adınıza konuşabilecek kişiler. Aynı kayıt, pili, uygulaması ve ağı olmayan sıradan bir NFC etiketine yazılır.",
+    "features": [
+      "Telefonunuzun tam pikselinde kilit ekranı, cüzdan kartı ve sekizli A4 sayfa",
+      "NTAG213, 215 veya 216'ya öncelik sırasıyla sığdırılan NFC içeriği, asla cümle ortasında kesilmez",
+      "Gerçekten boyanan piksellerde ölçülen karşıtlık ve iPhone'lar için QR yedeği"
+    ],
+    "tags": ["Canvas", "NFC etiketi", "Çevrimdışı"],
+    "storage": "Cihazınızdaki localStorage",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Kendi adınıza konuşamadığınız an"
+    },
+    "preview": [
+      "Stüdyo ve dışa aktardığı kilit ekranı",
+      "Oluşturulan kilit ekranı",
+      "Dışa aktarımlar ve NFC etiket yazıcısı"
+    ]
+  },
+  {
+    "id": "sokerijet",
+    "discipline": "Seyahat",
+    "platform": "Tarayıcı · kurulabilir, çevrimdışı",
+    "tagline": "Bazal dozunuz uçtuğunuzu bilmiyor.",
+    "safety": "Zaman dilimleri arasında günde bir kez yapılan bazal doz için bir zamanlama tablosu kurar. Bu dozla ilgili bir çıktıdır: eğitim amaçlı bir hesaplama olarak görün ve her değişikliği enjeksiyondan önce diyabet ekibinizle doğrulayın.",
+    "description": "Zaman dilimleri arasında günde bir kez yapılan bazal insülin için deterministik bir planlayıcı. İki şehir, bir uçuş ve olağan enjeksiyon saatiniz saat saat bir tabloya dönüşür — kalkıştan önceki günler, havada geçen her saat, inişten sonraki sabahlar — üstelik yolculuğun gerçekten ihtiyaç duyduğu sensörler, iğneler ve hipo malzemeleriyle.",
+    "features": [
+      "Uçuş anındaki gerçek IANA ofsetleri; yaz saati ve 45 dakikalık dilimler dahil",
+      "Örtüşme ve boşluk bantları, iki dozu taşıyan saati veya en ince kapsamı gösterir",
+      "Yazdırma, .ics dışa aktarma veya paylaşılabilir adres; tümü sayfa içinde hesaplanır"
+    ],
+    "tags": ["Saat aritmetiği", "Zaman dilimleri", "Çevrimdışı"],
+    "storage": "Tarayıcınızdaki localStorage",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Sabah uçuşu"
+    },
+    "preview": [
+      "Planlayıcı: rota, uçuş ve bazal ayarları",
+      "Doz tablosu, ev saati ve varış saati",
+      "Açılış sayfası, örnek bir rotada"
+    ]
+  },
+  {
+    "id": "sokerishield",
+    "discipline": "Hastalık günleri",
+    "platform": "Web uygulaması · çevrimdışı · klinik olarak incelenmedi",
+    "tagline": "Hastalık günü için yapılandırılmış bir ikinci kontrol.",
+    "safety": "Klinik olarak incelenmemiş bir kural tablosundan, düzeltme dozu da içerebilen bir hastalık günü kararı üretir. Sertifikalı bir tıbbi cihaz değildir ve hastalık günü protokolünüzün, hekiminizin veya acil bakımın yerini tutmaz.",
+    "description": "Çocukluk çağı tip 1 diyabeti için bir bakıcı arkadaşı. Glikoz, kan veya idrar ketonu, tedavi düzeni ve kilo yayımlanmış bir kural tablosundan geçer ve tek bir karar olarak döner — ver, bekle veya hiçbiri — sıvı, yeniden kontrol saati ve yükseltme önerisiyle birlikte. Gösterdiği her sayı izlenebilir ve uygulama henüz klinik olarak incelenmediğini açıkça söyler.",
+    "features": [
+      "Üç kısa adım — plan, değerler, belirtiler — herhangi bir doz hesaplanmadan önce geri okuma ile",
+      "Kart, kopyalanan özet, yazdırma görünümü ve geçmişte aynı karar",
+      "Okul devir teslim formu, sadeleştirilmiş 03.00 görünümü ve yerel verildi/verilmedi kaydı"
+    ],
+    "tags": ["Kural motoru", "Hastalık günü bakımı", "Çevrimdışı"],
+    "storage": "Cihazınızdaki localStorage",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Gece yarısı bir hastalık günü"
+    },
+    "preview": [
+      "Üç adımda hastalık günü kontrolü",
+      "Sonuç kartı: doz, sıvı ve yeniden kontrol saati",
+      "2. adım: glikoz, keton ve dozun arkasındaki değerler"
+    ]
+  },
+  {
+    "id": "sokeritune",
+    "discipline": "Ayar",
+    "platform": "React · farmakokinetik model",
+    "tagline": "Yarının ayarlarını geçen ayın günlerinde deneyin.",
+    "safety": "Farmakokinetik modelden ISF, ICR veya bazal için değişiklik önerir. Öneriyi diyabet ekibinizle gözden geçirilecek bir hipotez olarak görün, tek başına uygulanacak bir ayar olarak değil.",
+    "description": "14–30 günlük CGM geçmişini bir insülin modelinden geçirir; böylece ISF, ICR veya bazal sürgüsünü hareket ettirdiğinizde o günlerin nasıl geçmiş olacağını görürsünüz. Kaydedilen iz ile senaryo izi tek grafikte durur; hedef aralıkta geçen süre, hipo sayısı ve tüm ana ölçütler gerçekte olanla ölçülür.",
+    "features": [
+      "Nightscout JSON ve CSV, Clarity, LibreView ve genel içe aktarımlar, yerelde ayrıştırılır",
+      "Sınırlı otomatik ayar: oranlar en çok ±%20, bazal ±%15, hipolara göre puanlanır",
+      "Açıklanamayan kalıntı geri eklenir, böylece yalnızca insülin kararı değişir"
+    ],
+    "tags": ["Karşı olgusal", "CGM tekrarı", "Otomatik ayar"],
+    "storage": "Bellek; sekme kapanınca silinir",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Tek bir ayarı değiştirmek"
+    },
+    "preview": [
+      "Simülatör: kaydedilen gün, senaryo izi, beş ölçüt",
+      "Aynı güne uygulanmış otomatik ayar önerisi",
+      "Açılış sayfası, canlı demo grafiğiyle"
+    ]
+  },
+  {
+    "id": "sokerible",
+    "discipline": "Toplama",
+    "platform": "Web Bluetooth · GATT 0x1808",
+    "tagline": "Ölçüm cihazı zaten açık bir standart konuşuyor.",
+    "safety": "Ölçüm cihazının sakladığı kayıtları okur ve çözer. Sonucu yorumlamaz, bir eğilimi işaretlemez veya tedavi önermez.",
+    "description": "Bluetooth Glikoz Profili için bir tarayıcı okuyucusu. Glikoz servisinde ilerler, sıradan bir parmak ucu ölçüm cihazının sakladığı geçmişi çeker, her bağlam alanını ve sensör durum bitini çözer, oturumu CSV veya JSON olarak dışa aktarır. Üretici uygulaması yok, hesap yok ve sekme kapanınca değerler gider.",
+    "features": [
+      "RACP saklı kayıt eşitlemesi, ardından yeni ölçümler geldikçe canlı bildirimler",
+      "SFLOAT uç durumları ve 12 durum biti dahil tam GLS 1.0.1 çözümlemesi",
+      "Her satırın arkasında ham GATT çerçevesi ve gerçek ayrıştırıcıları çalıştıran bir demo"
+    ],
+    "tags": ["Web Bluetooth", "GLS 1.0.1", "CSV ve JSON"],
+    "storage": "Bellek; CSV veya JSON olarak dışa aktarılır",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Ölçüm cihazı eşitlemesi"
+    },
+    "preview": [
+      "Eşitlemeden sonra: cihaz kimliği, pil ve dört özet",
+      "Geçmiş tablosu, her satır ham çerçevesiyle",
+      "Açılış sayfası: GLP 0x1808 için bir okuyucu"
+    ]
+  },
+  {
+    "id": "sokeripeer",
+    "discipline": "Paylaşım",
+    "platform": "WebRTC · sunucu yok",
+    "tagline": "Glikozu bulut olmadan takip edin.",
+    "safety": "Eşleşmeyi seçtiğiniz tek bir kişi için kolaylık görünümü. Uzaktan izleme değildir, uyarı hizmeti değildir ve gecikme ekler — okuyan kişinin kendi cihazı belirleyici kalır.",
+    "description": "İki tarayıcı, tek kullanımlık bir eşleştirme kodu ve şifreli bir eşler arası kanal: değerleri taşıyan telefon bunları doğrudan bir ebeveyne veya eşe aktarır. Hesap yok, aracı sunucu yok, saklanan geçmiş yok — ve iki ekran aynı emojiyi ve altı haneli kodu türetir, böylece kanal güvenilmeden önce gözle kontrol edilebilir.",
+    "features": [
+      "DTLS üzerinde AES-256-GCM, geçici ECDH P-256 anahtar değişimiyle",
+      "Davet ve yanıt kodları teklifi kendi taşır; sinyalleşme sunucusu yoktur",
+      "Canlı değer, eğilim, grafik, hedef aralıkta geçen süre ve iletim sayaçları, isteğe bağlı PIN ile"
+    ],
+    "tags": ["WebRTC", "Uçtan uca şifreleme", "Sıfır depolama"],
+    "storage": "Yalnızca bellek; tercihler localStorage içinde",
+    "leavesDevice": "Yalnızca eşleşen tarayıcıya",
+    "moment": {
+      "note": "Birinin izlemesi"
+    },
+    "preview": [
+      "Takip panosu ve iletim sayaçları",
+      "Eşleştirme: bir kod, bir yanıt, doğrulanmış bir kanal",
+      "Açılış sayfası: glikozu bulut olmadan takip et"
+    ]
+  },
+  {
+    "id": "sokerisynth",
+    "discipline": "Dinleme",
+    "platform": "Web Audio · kurulabilir PWA",
+    "tagline": "Eğilimi duyun, alarmı atlayın.",
+    "safety": "Ortam sesi, alarm değil. Düşük veya yüksek için sizi uyaracağına güvenmeyin; CGM'nizin kendi uyarılarını açık tutun.",
+    "description": "CGM eğrisini sakin bir müzikal çizgiye çevirir: hedef aralıkta sabit seyir sessizliktir, düşüş pentatonik bir merdivenden iner, yükseliş çıkar ve aciliyet nabzı sıklaştırır. Üç synth sesi, Nightscout veya herhangi bir JSON akışı, pencere özeti — bir alarm daha yerine sürekli bir yön duygusu.",
+    "features": [
+      "Perde değişim hızından, aciliyet konumdan ve sessizlik olumlu bir sinyal olarak",
+      "Nightscout, herhangi bir JSON akışı, elle okumalar ve sesi öğrenmek için altı hazır senaryo",
+      "Ekranı uyanık tutma, hareket azaltma desteği ve çevrimdışı, kurulabilir kabuk"
+    ],
+    "tags": ["Web Audio", "Sonifikasyon", "Nightscout"],
+    "storage": "Ayarlar localStorage içinde; okumalar bellekte",
+    "leavesDevice": "Yalnızca Nightscout eklerseniz",
+    "moment": {
+      "note": "Duyulabilen bir çizgi"
+    },
+    "preview": [
+      "Oturum özeti: ortalama, CV, TIR ve GMI",
+      "Perde merdiveni: yön, hız ve aciliyet",
+      "Açılış sayfası: eğilimi duy, alarmı atla"
+    ]
+  },
+  {
+    "id": "sokericycle",
+    "discipline": "Harita",
+    "platform": "React · şifreli yerel kasa",
+    "tagline": "İnsülin ihtiyacınızın yükseldiği günleri bulun.",
+    "safety": "Kendi geçmişiniz içindeki istatistiksel bir ilişkiyi raporlar. Belirli bir günü öngörmez ve hekiminiz olmadan doz değiştirmek için bir dayanak değildir.",
+    "description": "CGM geçmişini ve insülin dozlarını döngü günleriyle eşleştirir, yüksek ihtiyacın arkasındaki kişisel luteal pencereyi öğrenir ve gelen döngüye yansıtır. Her şey tarayıcıdaki AES-256-GCM kasasında durur; harita gösterilmeden önce bir veri kalitesi denetimi ve bakım ekibi için bir FHIR R4 paketi vardır.",
+    "features": [
+      "Eşleştirilmiş etki tahmini, güven aralığı ve p-değeriyle döngü günü başına insülin indeksi",
+      "Doğal, kontrasepsiyon, perimenopoz ve düzensiz döngü bağlamları, her biri dürüst sınırlarla",
+      "Şifreli .sokericycle aktarımı, geçiş anahtarıyla hızlı açma ve yazdırılabilir klinisyen raporu"
+    ],
+    "tags": ["Döngü haritası", "Şifreli kasa", "FHIR R4"],
+    "storage": "Tarayıcınızdaki şifreli bir kasa",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Bir döngü günü"
+    },
+    "preview": [
+      "Öğrenilen pencere, ortalama artış ve insülin indeksi",
+      "İhtiyacın döngü gününe göre yükseldiği yerler",
+      "Açılış sayfası: insülin ihtiyacı için döngü haritası"
+    ]
+  },
+  {
+    "id": "sokerimenu",
+    "discipline": "Seçim",
+    "platform": "Kurulabilir PWA · yerel OCR",
+    "tagline": "Yalnızca sayıyı değil, tabağı da bilin.",
+    "safety": "Eğitim amaçlı bir yemek aracı, tıbbi cihaz değil. Eksik menü verisinden bir karbonhidrat aralığı verir; kendi kayıtlarınızla ve diyabet ekibinizle doğrulayın ve ondan doz ayarlamayın.",
+    "description": "Bir restoran menüsünü — kamera, birkaç fotoğraf veya bir PDF — cihazda çalışan metin tanımayla okur, ardından bölümleri, yemekleri, fiyatları ve açıklamaları ayrıştırır. Her tahmin, güven düzeyi ve menünün atladığı bilgiyle birlikte bir karbonhidrat aralığıdır; porsiyon veya 100 g başına en çok dört yemek karşılaştırılabilir.",
+    "features": [
+      "Kamera, birden çok fotoğraf veya PDF yerel OCR ile okunur, sonra bölümlere, yemeklere ve fiyatlara ayrıştırılır",
+      "Bir aralık, bir güven düzeyi ve eksik bilgi — asla tek ve kesin bir sayı değil",
+      "Porsiyon ayarı, dört yemek karşılaştırması, öğün toplamları ve yazdırılabilir özet, tümü cihazda"
+    ],
+    "tags": ["Yerel OCR", "Karbonhidrat aralıkları", "IndexedDB"],
+    "storage": "Cihazınızdaki IndexedDB",
+    "leavesDevice": "Yalnızca isteğe bağlı yapay zekâ için onayladığınız bir fotoğraf",
+    "moment": {
+      "note": "Sipariş vermeden önce"
+    },
+    "preview": [
+      "Tarayıcı: bölümlere ve yemeklere ayrılmış bir menü",
+      "Karşılaştırma: dört yemek, porsiyon ve 100 g başına",
+      "Açılış sayfası: yalnızca sayıyı değil, tabağı da bil"
+    ]
+  },
+  {
+    "id": "hypotimer",
+    "discipline": "Bekleme",
+    "platform": "Kurulabilir PWA · çevrimdışı çalışır",
+    "tagline": "Düşük bir değerin ilk dakikalarında sakin bir rehber.",
+    "safety": "Bir zamanlayıcı ve bir kayıt, tedavi planı değil. İnsülini veya tedavi miktarını hesaplamaz, tıbbi cihaz değildir ve sensörünüzün alarmlarının ya da acil bakımın yerini tutmaz.",
+    "description": "Düşük glikoz atağı için bir zamanlayıcı: değeri kaydedin, ne aldığınızı işaretleyin ve tekrar ölçüme kadar bekleyişi büyük tek bir geri sayım görünür tutsun. Atak, cihazınızda kliniğiniz için yazdırabileceğiniz bir kayıt olarak kalır; sekiz haftalık eğilim, JSON yedeği ve isteğe bağlı dört haneli gizlilik ekranıyla birlikte.",
+    "features": [
+      "Saklanan bitiş zamanından kurulan geri sayım; sayfayı yenilemek veya telefonu kilitlemek bekleyişi baştan başlatmaz",
+      "Tek dokunuşluk karbonhidrat hazır ayarları, tur toplamı, geri alma ve tur hedefinizi aştığında sakin bir uyarı",
+      "Sekiz haftalık eğilim, yazdırılabilir klinisyen özeti ve kendi başlattığınız JSON yedeği"
+    ],
+    "tags": ["Kurulabilir PWA", "Web Audio", "Yerel kayıt"],
+    "storage": "Cihazınızdaki localStorage",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Düşük bir değerin ilk dakikaları"
+    },
+    "preview": [
+      "Ana ekran: çalışan bir zamanlayıcıya iki dokunuş",
+      "Tedavi ekranı: geri sayım ve o ana kadarki karbonhidrat",
+      "Açılış sayfası: ilk dakikalar için sakin bir rehber"
+    ]
+  }
+]

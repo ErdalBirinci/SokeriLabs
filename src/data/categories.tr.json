@@ -1,0 +1,32 @@
+[
+  {
+    "id": "glucose",
+    "label": "Glikoz ve izleme",
+    "blurb": "Bir değer görün, kayıt tutun, arkasındaki örüntüyü anlayın."
+  },
+  {
+    "id": "food",
+    "label": "Yemek ve beslenme",
+    "blurb": "Öğünler, gecikmeli yükseliş ve tabaktakini saymak."
+  },
+  {
+    "id": "exercise",
+    "label": "Egzersiz ve hareket",
+    "blurb": "Antrenmandan sonra değil, önce glikoz tarafını planlayın."
+  },
+  {
+    "id": "daily",
+    "label": "Günlük yaşam ve düzen",
+    "blurb": "Seyahat, randevular, döngüler ve birinin sizi takip etmesi."
+  },
+  {
+    "id": "safety",
+    "label": "Güvenlik ve acil durum",
+    "blurb": "Uyarılar ve kendi adınıza konuşamadığınız anlar için."
+  },
+  {
+    "id": "learning",
+    "label": "Öğrenme ve eğitim",
+    "blurb": "Günü ya da kararı, olmadan önce prova edin."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "glucose",
+    "label": "Glycémie et suivi",
+    "blurb": "Voir une mesure, garder une trace, comprendre la tendance derrière."
+  },
+  {
+    "id": "food",
+    "label": "Alimentation et nutrition",
+    "blurb": "Les repas, la montée retardée, et compter ce qui est dans l’assiette."
+  },
+  {
+    "id": "exercise",
+    "label": "Exercice et activité",
+    "blurb": "Planifiez le côté glycémique avant l’entraînement, pas après."
+  },
+  {
+    "id": "daily",
+    "label": "Vie quotidienne et organisation",
+    "blurb": "Voyages, rendez-vous, cycles et laisser quelqu’un suivre."
+  },
+  {
+    "id": "safety",
+    "label": "Sécurité et urgence",
+    "blurb": "Pour les avertissements et les moments où vous ne pouvez pas parler pour vous."
+  },
+  {
+    "id": "learning",
+    "label": "Apprentissage et éducation",
+    "blurb": "Répétez la journée, ou la décision, avant qu’elle n’arrive."
+  }
+]

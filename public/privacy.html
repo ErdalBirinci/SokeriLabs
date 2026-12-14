@@ -6,18 +6,24 @@
     <title>Privacy, legal and accessibility — Sokeri Labs</title>
     <meta
       name="description"
-      content="How this site handles data: no cookies, a cookieless visit counter, self-hosted fonts, hosting logs, your rights under the GDPR, and the accessibility and medical-device position of the tools."
+      content="How this site handles data: one first-party cookie for the site's own visit counter, self-hosted fonts, hosting logs, your rights under the GDPR, and the accessibility and medical-device position of the tools."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F7F6F2" />
     <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
-    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/privacy.html" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/privacy.html" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/privacy.html" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/privacy.html" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Sokeri Labs" />
     <meta property="og:url" content="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
     <meta property="og:title" content="Privacy, legal and accessibility — Sokeri Labs" />
     <meta
       property="og:description"
-      content="No cookies, a cookieless visit counter, self-hosted fonts, hosting logs, GDPR and non-EU rights, retention, security reporting and the medical-device position of the tools."
+      content="One first-party cookie for the site's own visit counter, self-hosted fonts, hosting logs, GDPR and non-EU rights, retention, security reporting and the medical-device position of the tools."
     />
     <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
     <link
@@ -193,7 +199,93 @@
         color: var(--muted);
         font-size: 14px;
       }
+
+      .langmenu {
+        position: relative;
+        font-size: 14px;
+      }
+      .langmenu summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--muted);
+      }
+      .langmenu summary::-webkit-details-marker {
+        display: none;
+      }
+      .langmenu summary::after {
+        content: ' \25BE';
+        font-size: 10px;
+      }
+      .langmenu ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 40;
+        min-width: 10rem;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      }
+      .langmenu a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .langmenu a:hover {
+        background: rgba(12, 14, 20, 0.06);
+      }
+      .langmenu a[aria-current='page'] {
+        color: var(--muted);
+      }
+      .counter {
+        margin-top: 12px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .counter button {
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .counter button:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+
+      .counter button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .counter p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      @media print {
+        .langmenu,
+        .counter {
+          display: none;
+        }
+      }
     </style>
+    <script src="./analytics.js" data-counter="control" defer></script>
   </head>
   <body>
     <div class="wrap">
@@ -206,6 +298,17 @@
           Sokeri Labs
         </a>
         <a class="back" href="./">← Back to the site</a>
+        <details class="langmenu">
+          <summary aria-label="Language: English">English</summary>
+          <ul>
+          <li><a href="./privacy.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+          <li><a href="./tr/privacy.html" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="./es/privacy.html" hreflang="es" lang="es">Español</a></li>
+          <li><a href="./de/privacy.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="./fr/privacy.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="./pt/privacy.html" hreflang="pt" lang="pt">Português</a></li>
+          </ul>
+        </details>
       </div>
 
       <main id="main">
@@ -217,7 +320,7 @@
         <p class="updated">Last updated: 14 December 2026 · Applies to this website only.</p>
 
         <div class="summary">
-          <p><strong>In one paragraph:</strong> this site sets no cookies and runs no advertising or tracking. It counts page views with GoatCounter, a small cookieless counter: no identifiers, no profile, only separate daily tables of which page, which referrer, browser, system, country, language and screen width. Everything else is kept here: the technical log of the hosting provider and two browser preferences, the light/dark switch and the card density. The tools run on your own device; nothing you enter in them reaches this site.</p>
+          <p><strong>In one paragraph:</strong> this site runs no advertising and no third-party tracking. It counts page views and clicks with its own counter, a small program the publisher runs: one first-party cookie holds a random visitor id, so a first visit can be told from a returning one, and the counter stores the page, the click, the referrer host, the country, the browser, the system, the language and the screen width. It keeps no IP address and no user agent string, and it deletes its rows after 90 days. Everything else is kept here: the technical log of the hosting provider and two browser preferences, the light/dark switch and the card density. The tools run on your own device; nothing you enter in them reaches this site.</p>
         </div>
 
         <h2>1. Who is responsible</h2>
@@ -239,18 +342,34 @@
 
         <h2>2. What this site does not do</h2>
         <ul>
-          <li>No cookies are set — not for statistics, not for preferences server-side, not for anything else.</li>
+          <li>Two cookies at most: <code>sokeri-visitor</code>, a random number that lets the counter tell a first visit from a returning one, and — only if you turn the counter off — <code>sokeri-optout</code>, which keeps that choice. Neither holds a name, an address or a reading, and both last a year.</li>
           <li>No tag manager, heat-map, A/B testing or advertising script is loaded.</li>
-          <li>No profile of a visitor is built. Visits are counted by GoatCounter, described in section 3: no cookies, no identifiers, aggregate numbers only.</li>
+          <li>No profile of a visitor is built. The counter, described in section 3, keeps a random id and the pages and links that id touched; it holds no name, no address, no health data and no history from other sites, and it deletes the rows after 90 days.</li>
           <li>No tracking pixels, social plug-ins, embedded videos or comment systems.</li>
           <li>No user accounts, newsletters, contact forms or uploads.</li>
           <li>No profiling and no automated decision-making.</li>
         </ul>
         <p class="note">
-          Because nothing is stored on your device and no identifier is used, there is no consent banner. A
-          banner exists to ask permission for writing to or reading from your device; the counter does
-          neither.
+          There is no consent banner, and this notice does not ask for consent. The counter is a first-party
+          measurement cookie with a random id: it is not used for advertising, it is not shared, and it
+          keeps no address. The page works without it, so you can refuse it. The counter starts on when you
+          arrive. The button below turns it off for this browser: it deletes <code>sokeri-visitor</code> and
+          keeps your choice in <code>sokeri-optout</code> for a year. After that no page view and no click is
+          sent from this browser, on this site or on any other page of it. A visitor who sends Do Not Track
+          is not counted at all, and with JavaScript off the counter does not run.
         </p>
+        <div class="counter">
+          <button
+            type="button"
+            data-counter-toggle
+            aria-pressed="false"
+            data-label-off="Turn the counter off"
+            data-label-on="Turn the counter back on"
+          >
+            Turn the counter off
+          </button>
+          <p>This choice stays in this browser only. Clearing site data for this domain turns counting back on.</p>
+        </div>
 
         <h2>3. What is processed when you open the page</h2>
         <table>
@@ -278,9 +397,14 @@
               <td>The same basis: it only stores the presentation you chose</td>
             </tr>
             <tr>
-              <td>One page view sent to GoatCounter: page path, referrer, browser and system strings, country derived from the IP address, language and screen width</td>
-              <td>Knowing which pages are read, so a page is fixed where it is actually used</td>
-              <td>Art. 6(1)(f) GDPR — legitimate interest in anonymous usage measurement; no consent under Art. 5(3) ePrivacy Directive, because nothing is stored on or read from your device</td>
+              <td>One page view or click sent to the site's own counter: page path, the link that was clicked, the referrer host, the country taken from the connection at the edge, the browser and system names, the language, the screen width, and the random visitor id from the <code>sokeri-visitor</code> cookie</td>
+              <td>Knowing which pages and links are used, so a page is fixed where it is actually used</td>
+              <td>Art. 6(1)(f) GDPR — legitimate interest in measuring use of the site; the cookie is first-party, holds a random number and is not shared</td>
+            </tr>
+            <tr>
+              <td>The cookie <code>sokeri-visitor</code>: a random number, kept for one year</td>
+              <td>Telling a first visit from a returning one, so the counter can report both</td>
+              <td>Art. 6(1)(f) GDPR — legitimate interest in aggregate measurement; first-party, not shared, and removed when you clear site data</td>
             </tr>
           </tbody>
         </table>
@@ -319,28 +443,29 @@
         </p>
         <p>
           Fonts, images and styles are served from this same domain: there is no font CDN and no content
-          delivery network. One request leaves this site — the counter script at <code>gc.zgo.at</code> and
-          the page view it sends to GoatCounter, a service operated by Martin Tournoij in the European
-          Union. GoatCounter receives the page path, the referrer, your browser and system strings, a
-          country derived from your IP address, your language and your screen width. It stores no IP
-          address, no user agent and no cookie, and keeps each of those facts in its own table, so they
-          cannot be recombined into a visit or a person. A page view is sent only while the counter's
-          account exists; when it does not, the script is not loaded and nothing is sent. Its own notice is at
-          <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noreferrer">goatcounter.com/privacy</a>.
+          delivery network. The counter script is served from this site as well. One request leaves it — the
+          page view or click sent to the site's own counter, a Cloudflare Worker that writes the event to a
+          Cloudflare D1 database. Cloudflare receives the request and passes on the country from the
+          connection at its edge; the Worker writes that country and drops the address, and stores no user
+          agent string. Cloudflare acts as a processor for that request, and its handling of it is described
+          in the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare Privacy Policy</a>.
+          The counter's code is in the public repository under <code>analytics/</code>, so what it stores can
+          be read.
         </p>
         <p>
           <strong>Retention.</strong> The publisher keeps no copy of those logs and has no ability to search
           them; they exist only inside the hosting provider's infrastructure and are deleted on GitHub's
           schedule, which the publisher does not set. The two browser preferences stay until you clear them.
-          The counter keeps daily aggregate counts and nothing that identifies a visitor; a visitor is
-          counted with a hash held in memory for at most eight hours and then discarded. A request that
-          sends Do Not Track is not counted at all.
+          The counter keeps one row per page view or click for 90 days and then deletes it; a scheduled run
+          removes anything older. The visitor id in the cookie stays in your browser for a year, or until you
+          clear site data. A visitor who sends Do Not Track is not counted at all.
         </p>
 
         <h2>5. The tools</h2>
         <p>
           SokeriPilot, SokeriExtension, SokeriSport, SokeriPlate, SokeriReport, SokeriQuest, SokeriID,
-          SokeriJet, SokeriShield, SokeriTune, SokeriBLE, SokeriPeer, SokeriSynth and SokeriCycle are
+          SokeriJet, SokeriShield, SokeriTune, SokeriBLE, SokeriPeer, SokeriSynth, SokeriCycle and
+          SokeriMenu are
           separate applications on their own addresses. They run on your device: readings, meals, plans and
           reports are kept in your browser storage, your phone or a server you configure yourself. This
           website never receives them, and there is no account, no telemetry and no sync.
@@ -362,9 +487,10 @@
           <li>not be subject to a decision based solely on automated processing (Art. 22).</li>
         </ul>
         <p>
-          In practice this site holds no personal data of its own, so a request will usually be answered by
-          explaining what the hosting provider logs — but the rights apply and you can exercise them through
-          the contact above.
+          In practice this site holds no name, address or health data of its own. The counter holds a random
+          visitor id and the pages and links that id touched, which is pseudonymous data; a request about it
+          is answered by explaining what is stored and by deleting the rows for that id. The rights apply and
+          you can exercise them through the contact above.
         </p>
         <p>
           You also have the right to lodge a complaint with a supervisory authority. In Finland that is the
@@ -394,7 +520,7 @@
         <h2>7. Children</h2>
         <p>
           The site is written for adults managing type 1 diabetes and for the people around them. It
-          collects no personal data from anyone, including children, so no age assurance is needed. A young
+          collects no name, address or health data from anyone, including children, so no age assurance is needed. A young
           reader using the tools should still do so with the adult who helps with their diabetes care.
         </p>
 
@@ -467,8 +593,10 @@
             recommendations.
           </li>
           <li>
-            <strong>ePrivacy Directive:</strong> no cookies and no identifier stored on or read from your
-            device, so no consent is collected and none is needed.
+            <strong>ePrivacy Directive:</strong> the counter uses at most two first-party cookies, one random
+            visitor id and one record that the counter was refused. Neither is used for advertising and
+            neither is shared with anyone; section 2 states what they hold, how long they last and how to
+            refuse the counter.
           </li>
         </ul>
 
@@ -485,7 +613,8 @@
         <p>
           If the site starts doing something new — a contact form, a newsletter, another statistics tool —
           this page will say so before that feature goes live, and the date at the top will change. The
-          cookieless visit counter described in section 3 was added on 14 December 2026. The current
+          site's own counter, with the first-party cookie described in section 3, replaced the cookieless
+          counter on 14 December 2026. The current
           version is the one you are reading.
         </p>
 

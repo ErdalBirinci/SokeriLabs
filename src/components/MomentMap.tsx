@@ -1,15 +1,8 @@
-import { projects } from '../data/projects'
+import { useI18n, useProjects } from '../i18n'
 
 const BAND_HOURS = 4
 
-const bands = [
-  { start: 0, label: 'Night' },
-  { start: 4, label: 'Dawn' },
-  { start: 8, label: 'Morning' },
-  { start: 12, label: 'Midday' },
-  { start: 16, label: 'Evening' },
-  { start: 20, label: 'Late' },
-]
+const bandStarts = [0, 4, 8, 12, 16, 20]
 
 const clock = (hour: number) => {
   const whole = Math.floor(hour)
@@ -26,22 +19,24 @@ type Props = { onOpen: (id: string) => void }
  * tool placed at the hour it is for.
  */
 export default function MomentMap({ onOpen }: Props) {
-  const day = bands.map((band) => ({
-    ...band,
-    end: band.start + BAND_HOURS,
+  const { t, list } = useI18n()
+  const projects = useProjects()
+  const labels = list('days.bands')
+
+  const day = bandStarts.map((start, index) => ({
+    start,
+    label: labels[index] ?? '',
+    end: start + BAND_HOURS,
     tools: projects
-      .filter((project) => project.moment.hour >= band.start && project.moment.hour < band.start + BAND_HOURS)
+      .filter((project) => project.moment.hour >= start && project.moment.hour < start + BAND_HOURS)
       .sort((a, b) => a.moment.hour - b.moment.hour),
   }))
 
   return (
     <div className="days reveal" aria-labelledby="days-title">
       <div className="days__head">
-        <h3 id="days-title">A day, in the order it happens</h3>
-        <p>
-          Six bands, one ordinary day. Each tool is placed at the hour it is built for — open one to see the
-          interface.
-        </p>
+        <h3 id="days-title">{t('days.title')}</h3>
+        <p>{t('days.lede')}</p>
       </div>
 
       <div className="days__ruler" aria-hidden="true">

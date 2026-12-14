@@ -1,0 +1,18 @@
+{
+  "sokeripilot": "Zaten kullandığınız CGM uygulamasından tek bir değer, eğilim ve ölçüm yaşı gösterir. Glikoz öngörmez, insülin hesaplamaz ve sensörünüzün kendi alarmlarının yerini tutmaz.",
+  "sokeriextension": "Libre veya Dexcom verisini tarayıcı araç çubuğunda yansıtır. İnsülin hesaplamaz ve bildirimleri bir kolaylıktır, tıbbi alarm değildir.",
+  "sokerisport": "Sabit bir kural motorundan karbonhidrat ve geçici bazal önerisi verir. Bu eğitim amaçlı bir tahmindir, reçete değildir ve bedeninizi ölçmez.",
+  "sokeriplate": "Zaten yediğiniz öğünleri ve ikinci ile dördüncü saatteki sonucu kaydeder. Karbonhidrat sayacı veya bolus hesaplayıcı değildir ve yeni bir öğünün sizi nasıl etkileyeceğini söyleyemez.",
+  "sokerireport": "Sizin verdiğiniz bir CGM dışa aktarımını düzenler. Tanı koymaz, tedavi önermez ve eksik verideki boşlukları doldurmaz.",
+  "sokeriquest": "Kurgusal bir bedeni simüle eder. Sizin modeliniz değildir ve bir senaryoda iyi puan alan karar, gerçek bir gün için doz önerisi değildir.",
+  "sokeriid": "Yazdığınız metni kilit ekranında, cüzdan kartında veya NFC etiketinde taşır. Acil servisi aramaz ve tanınmış bir tıbbi kimlik hizmeti değildir.",
+  "sokerijet": "Zaman dilimleri arasında günde bir kez yapılan bazal doz için bir zamanlama tablosu kurar. Eğitim amaçlı bir hesaplamadır, reçete değildir; hastalığı veya plan değişikliğini göremez.",
+  "sokerishield": "Hastalık günü kararı, klinik olarak incelenmemiş bir kural tablosundan gelir. Hastalık günü planınızın, hekiminizin veya acil bakımın yerini tutmaz ve düzeltme dozunu yalnızca tahmin olarak içerebilir.",
+  "sokeritune": "Geçmiş günleri farmakokinetik bir modelden geçirir. Önerilen ayar, diyabet ekibinizle gözden geçirilecek bir hipotezdir; tek başına uygulanacak bir değişiklik değildir.",
+  "sokerible": "Ölçüm cihazının zaten sakladığı kayıtları okur ve çözer. Sonucu yorumlamaz, eğilim işaretlemez veya tedavi önermez.",
+  "sokeripeer": "Eşleştirdiğiniz tek bir tarayıcıyla kolaylık görünümü paylaşır. Uzaktan izleme veya uyarı hizmeti değildir ve gecikme ekler.",
+  "sokerisynth": "Eğilimi sese çevirir. Ortam sesidir, alarm değildir ve CGM'nizin kendi uyarılarının yerini asla tutmamalıdır.",
+  "sokericycle": "Kendi geçmişiniz içindeki istatistiksel bir ilişkiyi raporlar. Belirli bir günü öngöremez ve hekiminiz olmadan doz değiştirmek için dayanak değildir.",
+  "sokerimenu": "Eksik menü metninden bir karbonhidrat aralığı tahmin eder. Tarifi, porsiyon ağırlığını veya gizli şekeri bilemez ve asla doz ayarlamaz.",
+  "hypotimer": "Bekleyişi zamanlar ve atağı bir kayıt olarak saklar. İnsülini veya tedavi miktarını hesaplamaz ve tıbbi alarm değildir: yutamıyor, kafanız karışmış ya da bilinciniz kapalıysa acil servisi arayın."
+}

@@ -6,11 +6,17 @@
     <title>Sokeri Labs for clinicians — one page</title>
     <meta
       name="description"
-      content="A one-page introduction for clinicians and school nurses: what each of the fifteen Sokeri tools does, what it explicitly does not do, where the data lives, and why none is a certified medical device."
+      content="A one-page introduction for clinicians and school nurses: what each of the sixteen tools does, what it explicitly does not do, where the data lives, and why none is a certified medical device."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/clinic/one-pager.html" />
-    <style>
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/clinic/one-pager.html" />    <style>
       :root {
         --ink: #111318;
         --muted: #5b6372;
@@ -140,19 +146,79 @@
           background: none;
         }
       }
+
+      .langmenu {
+        position: relative;
+        font-size: 14px;
+      }
+      .langmenu summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--muted);
+      }
+      .langmenu summary::-webkit-details-marker {
+        display: none;
+      }
+      .langmenu summary::after {
+        content: ' \25BE';
+        font-size: 10px;
+      }
+      .langmenu ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 40;
+        min-width: 10rem;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      }
+      .langmenu a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .langmenu a:hover {
+        background: rgba(12, 14, 20, 0.06);
+      }
+      .langmenu a[aria-current='page'] {
+        color: var(--muted);
+      }
+      @media print {
+        .langmenu {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
     <header>
-      <h1>Sokeri Labs — fifteen tools, one page</h1>
+      <h1>Sokeri Labs — sixteen tools, one page</h1>
       <div class="meta">
         For clinicians, school nurses and carers<br />
-        Reviewed 7 December 2026
+        Reviewed 7 December 2026<br />
+        <details class="langmenu">
+          <summary aria-label="Language: English">English</summary>
+          <ul>
+          <li><a href="./one-pager.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+          <li><a href="../tr/clinic/one-pager.html" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../es/clinic/one-pager.html" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../de/clinic/one-pager.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/clinic/one-pager.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../pt/clinic/one-pager.html" hreflang="pt" lang="pt">Português</a></li>
+          </ul>
+        </details>
       </div>
     </header>
 
     <p style="margin-top: 10px">
-      Fifteen small, free, source-published tools for type 1 diabetes. Each runs entirely on the
+      Sixteen small, free, source-published tools for type 1 diabetes. Each runs entirely on the
       patient's own device: no account, no server, no telemetry. They are not a clinic system and they do
       not replace one. This page is what to check before recommending any of them.
     </p>
@@ -183,12 +249,13 @@
         <tr><td>SokeriSynth</td><td>Sonifies the CGM trend</td><td class="no">Act as an alarm</td><td><code>localStorage</code> (settings)</td></tr>
         <tr><td>SokeriCycle</td><td>Associates insulin need with cycle day</td><td class="no">Predict a day or set a dose</td><td>Encrypted local vault</td></tr>
         <tr><td>SokeriMenu</td><td>Carbohydrate range for a restaurant dish, from a menu photo, a PDF or the food table</td><td class="no">Count carbohydrate as one number, or calculate a dose</td><td>IndexedDB</td></tr>
+        <tr><td>Hypo Timer</td><td>Times the wait after a low, records what was taken and prompts the recheck</td><td class="no">Calculate insulin or a treatment amount; replace emergency care</td><td><code>localStorage</code></td></tr>
       </tbody>
     </table>
 
     <div class="box">
       <p>
-        <strong>Regulatory status.</strong> None of the fifteen is a certified medical device: there is no
+        <strong>Regulatory status.</strong> None of the sixteen is a certified medical device: there is no
         CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance, no notified-body
         certificate, no clinical evaluation and no post-market surveillance. Four of them (Sport, Jet,
         Shield, Tune) return dosing-related output; in the EU, the UK and the US, software that supports a
@@ -211,13 +278,13 @@
 
     <h2>How to check any claim yourself</h2>
     <p>
-      Source is public and MIT-licensed. Each repository's README states its build and its limits. The hub
+      Source is public, and every repository but Hypo Timer is MIT-licensed. Each repository's README states its build and its limits. The hub
       runs <code>npm run check:compliance</code>, <code>npm run check:family</code> and a WCAG 2.2 axe pass
       on every page, so the claims fail loudly when they drift rather than quietly staying wrong.
     </p>
 
     <footer>
-      Sokeri Labs · Publisher: Erdal Birinci, Espoo, Finland · erdalbirinci@gmail.com · Free, MIT, no
+      Sokeri Labs · Publisher: Erdal Birinci, Espoo, Finland · erdalbirinci@gmail.com · Free, source-published, no
       accounts, no servers. Print this page to A4; it is designed to fit one sheet.
     </footer>
   </body>

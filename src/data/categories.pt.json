@@ -1,0 +1,32 @@
+[
+  {
+    "id": "glucose",
+    "label": "Glicemia e monitorização",
+    "blurb": "Ver uma leitura, guardar um registo, perceber o padrão por trás dela."
+  },
+  {
+    "id": "food",
+    "label": "Comida e nutrição",
+    "blurb": "Refeições, a subida tardia e contar o que está no prato."
+  },
+  {
+    "id": "exercise",
+    "label": "Exercício e atividade",
+    "blurb": "Planear o lado da glicemia antes do treino, não depois."
+  },
+  {
+    "id": "daily",
+    "label": "Dia a dia e organização",
+    "blurb": "Viagens, consultas, ciclos e deixar alguém acompanhar."
+  },
+  {
+    "id": "safety",
+    "label": "Segurança e emergência",
+    "blurb": "Para os avisos e para os momentos em que não pode falar por si."
+  },
+  {
+    "id": "learning",
+    "label": "Aprender e educação",
+    "blurb": "Ensaiar o dia, ou a decisão, antes de acontecer."
+  }
+]

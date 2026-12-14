@@ -43,6 +43,27 @@ jobs:
           path: playwright-report
           retention-days: 7
 
+  # The counter lives in analytics/ and is deployed by hand, so nothing else here
+  # would run its SQL. This does: the real Worker, its schema and every endpoint,
+  # against a local D1 in Cloudflare's own runtime.
+  worker:
+    name: Counter Worker and its schema
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Every endpoint answers against a local D1
+        run: npm run check:worker
+
   build:
     name: Weight and screenshots
     runs-on: ubuntu-latest
@@ -57,6 +78,11 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      # The build runs this first too, but a named step says which check failed
+      # without reading the log of the whole pipeline.
+      - name: Both languages agree
+        run: npm run check:i18n
 
       - name: Build
         run: npm run build

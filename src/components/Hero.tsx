@@ -1,22 +1,30 @@
 import Donate from './Donate'
-import { projects } from '../data/projects'
-
-const meta = [
-  { value: String(projects.length).padStart(2, '0'), label: 'Tools' },
-  { value: '00', label: 'Accounts' },
-  { value: '00', label: 'Own servers' },
-  { value: 'MIT', label: 'Licence' },
-]
+import { useI18n, useProjects } from '../i18n'
+import { RichLines } from '../i18n/Rich'
 
 type Props = { onSelect: (id: string) => void; onOpen: (id: string) => void }
 
-const stills = [
-  { file: 'jet-1.webp', label: 'SokeriJet', caption: 'A basal ladder across nine time zones' },
-  { file: 'synth-live.webp', label: 'SokeriSynth', caption: 'The trend, as a quiet musical line' },
-  { file: 'cycle-1.webp', label: 'SokeriCycle', caption: 'The days your insulin need rises' },
-]
+const stillFiles = ['jet-1.webp', 'synth-live.webp', 'cycle-1.webp']
+const stillNames = ['SokeriJet', 'SokeriSynth', 'SokeriCycle']
 
 export default function Hero({ onSelect, onOpen }: Props) {
+  const { t, list } = useI18n()
+  const projects = useProjects()
+  const captions = list('hero.stills')
+
+  const meta = [
+    { value: String(projects.length).padStart(2, '0'), label: t('hero.metaTools') },
+    { value: '00', label: t('hero.metaAccounts') },
+    { value: '00', label: t('hero.metaServers') },
+    { value: 'MIT', label: t('hero.metaLicence') },
+  ]
+
+  const stills = stillFiles.map((file, index) => ({
+    file,
+    label: stillNames[index],
+    caption: captions[index] ?? '',
+  }))
+
   return (
     <section className="hero" id="top">
       <div className="hero__backdrop" aria-hidden="true" />
@@ -24,38 +32,27 @@ export default function Hero({ onSelect, onOpen }: Props) {
         <div className="hero__copy">
           <p className="eyebrow">
             <span className="eyebrow__dot" aria-hidden="true" />
-            Independent · type 1 diabetes · no backend
+            {t('hero.eyebrow')}
           </p>
 
           <h1 className="hero__title">
-            Small tools for type&nbsp;1.
-            <br />
-            Not one of them
-            <br />
-            phones <em>home</em>.
+            <RichLines lines={list('hero.title')} />
           </h1>
 
-          <p className="hero__lede">
-            {projects.length} small, explainable tools for the decisions type 1 diabetes makes you repeat
-            every day: behind the wheel, on a flight, three hours after dinner, at 3 a.m. on a sick day.
-            No accounts, nothing uploaded — not one of them has a server of its own to upload to.
-          </p>
+          <p className="hero__lede">{t('hero.lede', { count: projects.length })}</p>
 
           <div className="hero__actions">
             <a className="btn btn--primary" href="#projects">
-              See every tool
+              {t('hero.seeAll')}
               <span aria-hidden="true">↓</span>
             </a>
             <a className="btn btn--ghost" href="#finder">
-              Find your tool
+              {t('hero.find')}
             </a>
             <Donate variant="hero" />
           </div>
 
-          <p className="hero__note">
-            A donation keeps the tools free and without a backend. One payment, by card, through
-            Stripe.
-          </p>
+          <p className="hero__note">{t('hero.note')}</p>
 
           <dl className="hero__meta">
             {meta.map((item) => (
@@ -67,7 +64,7 @@ export default function Hero({ onSelect, onOpen }: Props) {
           </dl>
         </div>
 
-        <div className="hero__stage" aria-label="Screens from three of the tools">
+        <div className="hero__stage" aria-label={t('hero.stage')}>
           {stills.map((still, index) => (
             <button
               key={still.label}
@@ -75,7 +72,7 @@ export default function Hero({ onSelect, onOpen }: Props) {
               className={`still still--${index + 1}`}
               onClick={() => onOpen(projects.find((project) => project.name === still.label)?.id ?? 'sokerijet')}
             >
-              <span className="sr-only">Preview </span>
+              <span className="sr-only">{t('hero.preview')}</span>
               <span className="still__frame">
                 <img src={`${import.meta.env.BASE_URL}preview/${still.file}`} alt="" loading="eager" decoding="async" />
               </span>

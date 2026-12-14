@@ -1,8 +1,7 @@
 {
-  "provider": "GoatCounter",
-  "site": "sokerilabs",
-  "dashboard": "https://sokerilabs.goatcounter.com",
-  "script": "https://gc.zgo.at/count.js",
-  "enabled": false,
-  "note": "Set enabled to true only after the sokerilabs site exists at goatcounter.com: until then the count request would answer 400 and the privacy notice would claim a counter that is not there. The site code is public because the script needs it; the API token never is."
+  "provider": "Sokeri Labs counter",
+  "endpoint": "https://sokeri-analytics.erdalbirinci.workers.dev",
+  "enabled": true,
+  "retentionDays": 90,
+  "note": "The site's own counter: the Cloudflare Worker in analytics/ stores page views and clicks in D1. The Worker is deployed and this address is live; a loopback preview and the browser suite are not counted. analytics/README.md holds the deploy steps and the way back if the Worker is lost."
 }

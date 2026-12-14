@@ -7,6 +7,7 @@
  */
 import { readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
+import { LEGAL_LOCALES, PAGE_LOCALES, localeInfo, localePrefix, pageCopy } from './page-copy.mjs'
 import { toolCountWord, toolCountWordCapitalized } from './tool-count.mjs'
 
 const DIST = 'dist'
@@ -122,6 +123,88 @@ for (const project of projects) {
   if (hubCss && !page.includes(hubCss)) failures.push(`${project.id}: the page does not use the built stylesheet`)
 }
 
+// Every language: the same checks against its own data, so a page that lost its
+// title, its categories or its canonical address cannot ship in one language.
+for (const locale of PAGE_LOCALES) {
+  if (locale === 'en') continue
+  const info = localeInfo(locale)
+  const copy = pageCopy(locale)
+  const prefix = localePrefix(locale)
+  const projectsCopy = JSON.parse(await readFile(`src/data/projects.${locale}.json`, 'utf8'))
+  const categoriesCopy = JSON.parse(await readFile(`src/data/categories.${locale}.json`, 'utf8'))
+  const sourceLabel = (id) => categoriesCopy.find((category) => category.id === id)?.label
+
+  const hubFile = join(DIST, prefix, 'index.html')
+  if (!(await exists(hubFile))) {
+    failures.push(`dist/${prefix}index.html is missing, so a ${info.english} reload would fall back to English`)
+  } else {
+    const page = await readFile(hubFile, 'utf8')
+    if (!page.includes(`<html lang="${info.htmlLang}">`)) {
+      failures.push(`dist/${prefix}index.html is not declared as ${info.htmlLang}`)
+    }
+    if (!page.includes(`<link rel="canonical" href="${SITE}/${prefix}" />`)) {
+      failures.push(`dist/${prefix}index.html has no canonical ${info.english} address`)
+    }
+    if (!page.includes('hreflang="en"')) {
+      failures.push(`dist/${prefix}index.html does not link the English hub`)
+    }
+  }
+
+  for (const [index, project] of projects.entries()) {
+    const projectCopy = projectsCopy[index]
+    if (!projectCopy) continue
+    const file = join(DIST, prefix, 'tools', project.id, 'index.html')
+    if (!(await exists(file))) {
+      failures.push(`dist/${prefix}tools/${project.id}/index.html is missing`)
+      continue
+    }
+    const page = await readFile(file, 'utf8')
+    if (!page.includes(`<html lang="${info.htmlLang}">`)) {
+      failures.push(`${project.id} (${locale}): wrong language declaration`)
+    }
+    if (!page.includes(`<link rel="canonical" href="${SITE}/${prefix}tools/${project.id}/" />`)) {
+      failures.push(`${project.id} (${locale}): the canonical URL is wrong`)
+    }
+    if (!page.includes(`hreflang="${locale}"`)) failures.push(`${project.id} (${locale}): no ${locale} hreflang`)
+    if (!page.includes(escapeHtml(projectCopy.tagline))) {
+      failures.push(`${project.id} (${locale}): the tagline is not on the page`)
+    }
+    const needs = project.categories.map(sourceLabel).filter(Boolean).map(escapeHtml).join(', ')
+    if (!page.includes(`<dt>${escapeHtml(copy.helpWith)}</dt><dd>${needs}</dd>`)) {
+      failures.push(`${project.id} (${locale}): the page does not list its categories in ${info.english}`)
+    }
+    for (const feature of projectCopy.features) {
+      if (!page.includes(escapeHtml(feature))) failures.push(`${project.id} (${locale}): a feature line is missing`)
+    }
+    if (hubCss && !page.includes(hubCss)) {
+      failures.push(`${project.id} (${locale}): the page does not use the built stylesheet`)
+    }
+  }
+
+  for (const path of [`${prefix}tools/index.html`, `${prefix}limits.html`, `${prefix}changelog/index.html`]) {
+    if (!(await exists(join(DIST, path)))) failures.push(`dist/${path} is missing`)
+  }
+
+  const localeLimits = join(DIST, prefix, 'limits.html')
+  if (await exists(localeLimits)) {
+    const page = await readFile(localeLimits, 'utf8')
+    for (const project of projects) {
+      if (!page.includes(`tools/${project.id}/`)) {
+        failures.push(`the ${info.english} limits page does not link ${project.id}`)
+      }
+    }
+    if (!page.includes(escapeHtml(copy.notCleared))) {
+      failures.push(`the ${info.english} limits page has no device status`)
+    }
+    if (!page.includes('mailto:erdalbirinci@gmail.com')) {
+      failures.push(`the ${info.english} limits page has no contact address`)
+    }
+    if (hubCss && !page.includes(hubCss)) {
+      failures.push(`the ${info.english} limits page does not use the built stylesheet`)
+    }
+  }
+}
+
 const toolsIndex = join(DIST, 'tools', 'index.html')
 if (!(await exists(toolsIndex))) {
   failures.push('dist/tools/index.html is missing')
@@ -170,6 +253,26 @@ for (const project of projects) {
   if (!sitemap.includes(`tools/${project.id}/`)) failures.push(`sitemap.xml does not list ${project.id}`)
 }
 if (!sitemap.includes(`${SITE}/changelog/`)) failures.push('sitemap.xml does not list the changelog')
+for (const locale of PAGE_LOCALES) {
+  if (locale === 'en') continue
+  const prefix = localePrefix(locale)
+  for (const project of projects) {
+    if (!sitemap.includes(`/${prefix}tools/${project.id}/`)) {
+      failures.push(`sitemap.xml does not list the ${locale} page of ${project.id}`)
+    }
+  }
+  for (const path of [`/${prefix}`, `/${prefix}tools/`, `/${prefix}limits.html`, `/${prefix}changelog/`]) {
+    if (!sitemap.includes(`${SITE}${path}`)) failures.push(`sitemap.xml does not list ${path}`)
+  }
+}
+for (const locale of LEGAL_LOCALES) {
+  const prefix = localePrefix(locale)
+  for (const file of ['privacy.html', 'disclaimer.html', 'accessibility.html']) {
+    if (!sitemap.includes(`${SITE}/${prefix}${file}`)) {
+      failures.push(`sitemap.xml does not list /${prefix}${file}`)
+    }
+  }
+}
 
 const limitsFile = join(DIST, 'limits.html')
 if (!(await exists(limitsFile))) {
@@ -204,6 +307,8 @@ if (!(await exists(traffic))) {
   if (!page.includes('data-snapshot=')) failures.push('the traffic page has no snapshot stamp')
   if (!page.includes("traffic.json?check=")) failures.push('the traffic page never looks for a newer snapshot')
   if (!page.includes('views this hour')) failures.push('the traffic page has no current-hour figure')
+  if (!page.includes('/live')) failures.push('the traffic page never asks the counter for the live figures')
+  if (!page.includes('sokeri-visitor')) failures.push('the traffic page does not say what the visitor id is')
 }
 if (sitemap.includes('/traffic/')) failures.push('sitemap.xml lists the traffic page, which is meant to stay unlisted')
 const robots = await readFile(join(DIST, 'robots.txt'), 'utf8').catch(() => '')

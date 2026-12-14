@@ -477,9 +477,128 @@ button:focus-visible {
   border-color: var(--line-strong);
 }
 
+.lang {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.lang select {
+  max-width: 9rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  padding: 2px 2px 2px 0;
+}
+.lang select:focus-visible {
+  outline: 2px solid var(--accent-ink, var(--ink));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.lang:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.footer__note {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 34ch;
+}
+.nav__mobile-lang {
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+/* Translated section names are longer than "Tools" or "Paths", so a link keeps
+   to one line and the row wraps as a whole rather than in the middle of a word. */
+.nav__links a {
+  white-space: nowrap;
+}
+
+/* The generated pages carry no JavaScript, so their language control is a
+   disclosure: the current language, and the rest behind it. */
+.langmenu {
+  position: relative;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.langmenu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.langmenu summary::-webkit-details-marker {
+  display: none;
+}
+.langmenu summary::after {
+  content: '\25BE';
+  font-size: 9px;
+  line-height: 1;
+}
+.langmenu summary:hover,
+.langmenu[open] summary {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.langmenu ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 40;
+  display: grid;
+  gap: 2px;
+  min-width: 11rem;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+}
+.langmenu a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.langmenu a:hover {
+  background: var(--line);
+}
+.langmenu a[aria-current='page'] {
+  color: var(--muted);
+}
+
 .nav__cta {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   gap: 8px;
   height: 38px;
   padding: 0 18px;

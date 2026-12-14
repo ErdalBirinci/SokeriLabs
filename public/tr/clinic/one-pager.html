@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sokeri Labs klinisyenler için — tek sayfa</title>
+    <meta
+      name="description"
+      content="Klinisyenler ve okul hemşireleri için tek sayfalık bir tanıtım: on altı aracın her biri ne yapar, neyi açıkça yapmaz, veri nerede durur ve neden hiçbiri sertifikalı bir tıbbi cihaz değildir."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/tr/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/clinic/one-pager.html" />
+    <style>
+      :root {
+        --ink: #111318;
+        --muted: #5b6372;
+        --line: #d9d6cf;
+        --accent: #0b7f6b;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0 auto;
+        max-width: 820px;
+        padding: 28px 28px 40px;
+        background: #fff;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 10px;
+        text-align: right;
+      }
+
+      h2 {
+        margin: 18px 0 6px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      p {
+        margin: 0 0 8px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+
+      th,
+      td {
+        padding: 4px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-weight: 600;
+        background: #f6f5f1;
+      }
+
+      td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .no {
+        color: #8a3b2e;
+      }
+
+      .box {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--accent);
+        background: #faf9f6;
+      }
+
+      .box p:last-child {
+        margin-bottom: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      footer {
+        margin-top: 18px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 9.5px;
+      }
+
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          font-size: 9.4px;
+        }
+        table {
+          font-size: 8.2px;
+        }
+        a {
+          color: var(--ink);
+          text-decoration: none;
+        }
+        .box {
+          background: none;
+        }
+      }
+
+      .langmenu {
+        position: relative;
+        font-size: 14px;
+      }
+      .langmenu summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--muted);
+      }
+      .langmenu summary::-webkit-details-marker {
+        display: none;
+      }
+      .langmenu summary::after {
+        content: ' \25BE';
+        font-size: 10px;
+      }
+      .langmenu ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 40;
+        min-width: 10rem;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      }
+      .langmenu a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .langmenu a:hover {
+        background: rgba(12, 14, 20, 0.06);
+      }
+      .langmenu a[aria-current='page'] {
+        color: var(--muted);
+      }
+      @media print {
+        .langmenu {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sokeri Labs — on altı araç, tek sayfa</h1>
+      <details class="langmenu">
+          <summary aria-label="Language: Türkçe">Türkçe</summary>
+          <ul>
+          <li><a href="../../clinic/one-pager.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="./one-pager.html" hreflang="tr" lang="tr" aria-current="page">Türkçe</a></li>
+          <li><a href="../../es/clinic/one-pager.html" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../../de/clinic/one-pager.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../../fr/clinic/one-pager.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../../pt/clinic/one-pager.html" hreflang="pt" lang="pt">Português</a></li>
+          </ul>
+        </details>
+      <div class="meta">
+        Klinisyenler, okul hemşireleri ve bakım verenler için<br />
+        İnceleme: 7 Aralık 2026
+      </div>
+    </header>
+
+    <p style="margin-top: 10px">
+      Tip 1 diyabet için on altı küçük, ücretsiz ve kaynağı açık araç. Her biri tamamen hastanın kendi
+      cihazında çalışır: hesap yok, sunucu yok, telemetri yok. Bir klinik sistemi değildirler ve onun
+      yerini tutmazlar. Bu sayfa, herhangi birini önermeden önce nelere bakılacağını anlatır.
+    </p>
+
+    <h2>Her birinin ne yaptığı ve neyi yapmadığı</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Araç</th>
+          <th scope="col">Yapar</th>
+          <th scope="col">Yapmaz</th>
+          <th scope="col">Veri nerede kalır</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>SokeriPilot</td><td>CGM değerini ve eğilimini Android Auto ekranında gösterir</td><td class="no">Alarm vermez, sensör uyarılarının yerini tutmaz</td><td>Telefon depolaması</td></tr>
+        <tr><td>SokeriExtension</td><td>Libre/Dexcom değerlerini tarayıcı araç çubuğunda gösterir</td><td class="no">İnsülin hesaplamaz</td><td><code>chrome.storage</code></td></tr>
+        <tr><td>SokeriSport</td><td>Egzersiz öncesi plan: karbonhidrat, geçici bazal, 3 saatlik projeksiyon</td><td class="no">Doz reçetelemez — yalnızca tahmin</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriPlate</td><td>2. ve 4. saat sonuçlarıyla öğün günlüğü</td><td class="no">Karbonhidrat saymaz, bolus önermez</td><td>IndexedDB</td></tr>
+        <tr><td>SokeriReport</td><td>İçe aktardığınız bir dosyadan tek sayfalık AGP benzeri özet</td><td class="no">Yorumlamaz — yorumu klinisyen yapar</td><td>Bellek; sekme kapanınca silinir</td></tr>
+        <tr><td>SokeriQuest</td><td>Karar alıştırması için simüle edilmiş bir gün</td><td class="no">Hastanın kendi bedenini modellemez</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriID</td><td>Kilit ekranı, cüzdan kartı ve NFC tıbbi notu</td><td class="no">Acil servisin veya bir tıbbi kimlik hizmetinin yerini tutmaz</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriJet</td><td>Zaman dilimleri arasında saat saat bazal zamanlama tablosu</td><td class="no">Reçetelemez — enjeksiyondan önce doğrulayın</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriShield</td><td>Yayımlanmış bir kural tablosundan, düzeltme dozu içerebilen pediatrik hastalık günü kararı</td><td class="no">Doz reçetelemez veya ailenin hastalık günü planının yerini tutmaz; klinik olarak incelenmedi</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriTune</td><td>CGM geçmişini değiştirilmiş ISF/ICR/bazal ile yeniden oynatır</td><td class="no">Doz veya ayar reçetelemez, uygulamaz — tartışılacak bir hipotez</td><td>Bellek</td></tr>
+        <tr><td>SokeriBLE</td><td>Ölçüm cihazının sakladığı geçmişi Web Bluetooth ile okur</td><td class="no">Sonucu yorumlamaz</td><td>Bellek; hasta dışa aktarır</td></tr>
+        <tr><td>SokeriPeer</td><td>Eşleştirilmiş tek bir bakım veren için canlı görünüm, eşler arası</td><td class="no">Uzaktan izleme veya uyarı hizmeti değildir</td><td>Yalnızca bellek</td></tr>
+        <tr><td>SokeriSynth</td><td>CGM eğilimini sese çevirir</td><td class="no">Alarm olarak çalışmaz</td><td><code>localStorage</code> (ayarlar)</td></tr>
+        <tr><td>SokeriCycle</td><td>İnsülin ihtiyacını döngü günüyle ilişkilendirir</td><td class="no">Bir günü öngörmez, doz ayarlamaz</td><td>Şifreli yerel kasa</td></tr>
+        <tr><td>SokeriMenu</td><td>Bir menü fotoğrafından, PDF'ten veya yemek tablosundan restoran yemeği için karbonhidrat aralığı</td><td class="no">Karbonhidratı tek sayı olarak saymaz, doz hesaplamaz</td><td>IndexedDB</td></tr>
+        <tr><td>Hypo Timer</td><td>Düşükten sonra bekleyişi zamanlar, ne alındığını kaydeder ve tekrar ölçümü hatırlatır</td><td class="no">İnsülin veya tedavi miktarı hesaplamaz; acil bakımın yerini tutmaz</td><td><code>localStorage</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="box">
+      <p>
+        <strong>Düzenleyici durum.</strong> On altısının hiçbiri sertifikalı bir tıbbi cihaz değildir: (AB)
+        2017/745 sayılı Tüzük kapsamında CE işareti, UKCA işareti, FDA onayı, onaylanmış kuruluş
+        sertifikası, klinik değerlendirme ve piyasa sonrası gözetim yoktur. Dördü (Sport, Jet, Shield,
+        Tune) dozla ilgili çıktı verir; AB'de, Birleşik Krallık'ta ve ABD'de doz kararını destekleyen
+        yazılım tıbbi cihaz olarak düzenlenir ve bunlar cihaz olarak sertifikalı değildir. Çıktıları,
+        hastanın diyabet ekibiyle konuşulacak eğitim amaçlı bir tahmindir.
+      </p>
+      <p>
+        <strong>Bunun pratikte anlamı.</strong> Hiçbirine hasta kimliğini belirten veri girmeyin, çıktısını
+        klinik kayıt olarak görmeyin ve ekibin kendi planı olmadan doz ayarlamak veya değiştirmek için
+        kullanmayın. Bir aile birini denemek istiyorsa işe yarayan çerçeve şudur: randevular arasında bir
+        mekanizmayı görünür kılabilir, karar veremez.
+      </p>
+      <p>
+        <strong>Ayrıntı nerede.</strong> Araç araç tam konum
+        <a href="https://erdalbirinci.github.io/SokeriLabs/tr/disclaimer.html">yasal uyarıda</a>; veri
+        işleme <a href="https://erdalbirinci.github.io/SokeriLabs/tr/privacy.html">gizlilik bildiriminde</a>.
+        Her araç sayfası aynı cihaz durumu satırını ve kendi "Sınırlar" kutusunu taşır.
+      </p>
+    </div>
+
+    <h2>Herhangi bir iddiayı kendiniz nasıl kontrol edersiniz</h2>
+    <p>
+      Kaynak kodu herkese açık; Hypo Timer dışındaki tüm depolar MIT lisanslıdır. Her deponun README dosyası derlemesini ve sınırlarını
+      yazar. Site her sayfada <code>npm run check:compliance</code>, <code>npm run check:family</code> ve
+      bir WCAG 2.2 axe geçişi çalıştırır; böylece iddialar kaydığında sessizce yanlış kalmak yerine
+      yüksek sesle başarısız olur.
+    </p>
+
+    <footer>
+      Sokeri Labs · Yayıncı: Erdal Birinci, Espoo, Finlandiya · erdalbirinci@gmail.com · Ücretsiz, kaynağı açık,
+      hesap yok, sunucu yok. Bu sayfayı A4'e yazdırın; tek sayfaya sığacak biçimde tasarlandı.
+    </footer>
+  </body>
+</html>

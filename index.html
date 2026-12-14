@@ -10,8 +10,21 @@
     />
     <meta name="theme-color" content="#F7F6F2" />
     <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/" />
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sokeri Labs" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="pt_PT" />
     <meta property="og:url" content="https://erdalbirinci.github.io/SokeriLabs/" />
     <meta property="og:title" content="Sokeri Labs — __TOOL_COUNT__ small tools for type 1 diabetes, none of them a server" />
     <meta
@@ -29,9 +42,52 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <style>
+      /*
+        The page starts on a spinner, not on an empty box. A language other than
+        English arrives as its own file, so the first paint can come before the
+        dictionary does; this mark is inline so it paints with the HTML, and it
+        uses the page's own colours so the swap is not a flash of white.
+      */
+      .boot {
+        display: grid;
+        place-items: center;
+        min-height: 100svh;
+        background: #f6f2ea;
+      }
+      .boot__mark {
+        width: 44px;
+        height: 44px;
+        border: 3px solid #12805f;
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: boot-turn 0.9s linear infinite;
+      }
+      @keyframes boot-turn {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot__mark {
+          animation: none;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        .boot {
+          background: #131211;
+        }
+        .boot__mark {
+          border-color: #57d3a6;
+          border-top-color: transparent;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" aria-hidden="true"><span class="boot__mark"></span></div>
+    </div>
     <script>
       // A deploy renames the hashed bundle, and the hosting provider lets a
       // browser keep this HTML for ten minutes. A visitor who reloads inside

@@ -83,4 +83,10 @@ export default defineConfig(({ mode }) => ({
     host: '127.0.0.1',
     port: 5173,
   },
+  build: {
+    // Each language is its own chunk, and the manifest tells build-pages.mjs
+    // which file that is, so each hub copy can preload the chunk its visitors
+    // need. Names carry a hash, so the manifest is the only honest source.
+    manifest: true,
+  },
 }))

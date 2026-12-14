@@ -1,3 +1,4 @@
+import { useT } from '../i18n'
 import { contact } from '../data/contact'
 
 type Variant = 'nav' | 'hero' | 'closing'
@@ -9,6 +10,7 @@ type Variant = 'nav' | 'hero' | 'closing'
  * third-party request of its own.
  */
 export default function Donate({ variant }: { variant: Variant }) {
+  const t = useT()
   if (!contact.donate) return null
 
   return (
@@ -24,8 +26,8 @@ export default function Donate({ variant }: { variant: Variant }) {
           <path d="M12 20.4 4.9 13.3a4.9 4.9 0 0 1 7-7l.1.1.1-.1a4.9 4.9 0 0 1 7 7Z" fill="currentColor" />
         </svg>
       </span>
-      <span>Donate</span>
-      <span className="sr-only">— payment page on Stripe, opens in a new tab</span>
+      <span>{t('donate.label')}</span>
+      <span className="sr-only">{t('donate.note')}</span>
     </a>
   )
 }
