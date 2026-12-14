@@ -17,7 +17,7 @@
  *
  * It reads dist/, so run `npm run build` first.
  */
-import { readFile, stat } from 'node:fs/promises'
+import { readFile, readdir, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const DIST = 'dist'
@@ -276,6 +276,49 @@ for (const [file, checks] of Object.entries(DERIVED)) {
   }
 }
 
+/* ------------------------------------------------------------ donate button */
+
+// The hub is a React bundle, so the donate address lives in src/data/contact.ts
+// and in the built JavaScript, never in dist/index.html. A broken address, an
+// empty string or a rebuild that dropped the button would leave three buttons
+// that point nowhere, and nothing else in the build would notice. The privacy
+// notice is checked for the same reason: a payment page that the notice does
+// not mention is a disclosure that has gone missing.
+{
+  const source = await readFile('src/data/contact.ts', 'utf8')
+  const donate = source.match(/donate:\s*'([^']+)'/)?.[1] ?? ''
+
+  if (!donate) {
+    fail('src/data/contact.ts has no donate address, so every donate button hides itself')
+  } else {
+    if (!/^https:\/\/[a-z]+\.stripe\.com\/\S+$/.test(donate)) {
+      fail(`the donate address is not a Stripe payment link: ${donate}`)
+    }
+
+    const assetsDir = join(DIST, 'assets')
+    const scripts = (await readdir(assetsDir).catch(() => [])).filter((name) => name.endsWith('.js'))
+    const bundle = (
+      await Promise.all(scripts.map((name) => readFile(join(assetsDir, name), 'utf8')))
+    ).join('\n')
+
+    if (!scripts.length) fail('dist/assets has no JavaScript, so the donate button was never built')
+    else if (!bundle.includes(donate)) {
+      fail(`the published bundle does not carry the donate address ${donate}, so the button goes nowhere`)
+    }
+  }
+
+  const privacy = await read('privacy.html')
+  if (privacy) {
+    const page = text(privacy)
+    if (!page.includes('Donations. The Donate button is a plain link')) {
+      fail('privacy.html: the paragraph that explains the donate button is gone')
+    }
+    if (!/Donations\.[^.]*?Stripe/s.test(page)) {
+      fail('privacy.html: the donations paragraph no longer says that Stripe takes the payment')
+    }
+  }
+}
+
 /* ----------------------------------------------------------------- security */
 
 for (const path of ['.well-known/security.txt', 'security.txt']) {
@@ -303,5 +346,5 @@ if (failures.length) {
 }
 
 console.log(
-  `${projects.length} tool pages state their device status and limits; the privacy, disclaimer and accessibility pages carry every required disclosure; security.txt is current.`,
+  `${projects.length} tool pages state their device status and limits; the privacy, disclaimer and accessibility pages carry every required disclosure; the donate button still carries its Stripe address and the privacy page still explains it; security.txt is current.`,
 )
