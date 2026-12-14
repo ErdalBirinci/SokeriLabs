@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, TouchEvent } from 'react'
 import type { Project } from '../data/projects'
 import { toolPage } from '../data/projects'
-import { categoryLabels } from '../data/categories'
+import { useCategoryLabels, useI18n } from '../i18n'
 import { useVersions } from '../lib/versions'
 import { useLive } from '../lib/live'
 import { healthLine } from '../lib/health'
@@ -13,6 +13,8 @@ type Props = {
 }
 
 export default function ProjectModal({ project, onClose }: Props) {
+  const { t, locale } = useI18n()
+  const categoryLabels = useCategoryLabels()
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLElement | null>(null)
   const touchX = useRef<number | null>(null)
@@ -117,7 +119,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               {project.discipline}
               <span className="modal__moment">{project.moment.note}</span>
             </span>
-            <button className="modal__close" type="button" onClick={onClose} aria-label="Close preview">
+            <button className="modal__close" type="button" onClick={onClose} aria-label={t('modal.close')}>
               ✕
             </button>
           </header>
@@ -142,7 +144,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                     type="button"
                     className="shot__zoom"
                     onClick={() => setZoomed((value) => !value)}
-                    aria-label={zoomed ? 'Zoom out' : 'Zoom in on this screenshot'}
+                    aria-label={zoomed ? t('modal.zoomOut') : t('modal.zoomIn')}
                   >
                     <img
                       src={current.src}
@@ -161,14 +163,14 @@ export default function ProjectModal({ project, onClose }: Props) {
                       type="button"
                       className="shot__exit"
                       onClick={() => setZoomed(false)}
-                      aria-label="Zoom out"
+                      aria-label={t('modal.zoomOut')}
                     >
                       ✕
                     </button>
                   ) : null}
                 </div>
               ) : (
-                <div className="modal__media-empty">No screenshots yet</div>
+                <div className="modal__media-empty">{t('modal.noShots')}</div>
               )}
 
               {shots.length > 1 ? (
@@ -177,7 +179,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                     className="modal__nav modal__nav--prev"
                     type="button"
                     onClick={() => step(-1)}
-                    aria-label="Previous screenshot"
+                    aria-label={t('modal.previous')}
                   >
                     ←
                   </button>
@@ -185,17 +187,17 @@ export default function ProjectModal({ project, onClose }: Props) {
                     className="modal__nav modal__nav--next"
                     type="button"
                     onClick={() => step(1)}
-                    aria-label="Next screenshot"
+                    aria-label={t('modal.next')}
                   >
                     →
                   </button>
-                  <div className="modal__dots" role="group" aria-label="Screenshots">
+                  <div className="modal__dots" role="group" aria-label={t('modal.screenshots')}>
                     {shots.map((shot, index) => (
                       <button
                         key={shot.src}
                         type="button"
                         className={index === imageIndex ? 'is-current' : undefined}
-                        aria-label={`Screenshot ${index + 1}: ${shot.caption}`}
+                        aria-label={t('modal.shotLabel', { index: index + 1, caption: shot.caption })}
                         aria-current={index === imageIndex ? 'true' : undefined}
                         onClick={() => {
                           setZoomed(false)
@@ -210,12 +212,14 @@ export default function ProjectModal({ project, onClose }: Props) {
               <figcaption>
                 <span>{current?.caption}</span>
                 <span className="modal__counter">
-                  {shots.length > 1 ? `${imageIndex + 1} / ${shots.length}` : '1 screen'}
+                  {shots.length > 1
+                    ? t('modal.counter', { index: imageIndex + 1, total: shots.length })
+                    : t('modal.oneScreen')}
                 </span>
               </figcaption>
               {shots.length > 1 ? (
                 <p className="modal__hint" aria-hidden="true">
-                  ← → to browse · swipe on touch · Esc to close
+                  {t('modal.hint')}
                 </p>
               ) : null}
             </figure>
@@ -226,9 +230,10 @@ export default function ProjectModal({ project, onClose }: Props) {
               </h3>
               <p className="modal__tagline">{project.tagline}</p>
               <p className="modal__platform">{project.platform}</p>
-              <p className="modal__health">{healthLine(project.id, versions, live)}</p>
+              <p className="modal__health">{healthLine(project.id, versions, live, locale, t)}</p>
               <p className="modal__needs">
-                Help with: {categoryLabels(project.categories).join(' · ')}
+                {t('modal.helpWith')}
+                {categoryLabels(project.categories).join(' · ')}
               </p>
               <p className="modal__desc">{project.description}</p>
 
@@ -239,25 +244,25 @@ export default function ProjectModal({ project, onClose }: Props) {
               </ul>
 
               <p className="modal__note">
-                Your data: {project.storage}. Leaves your device: {project.leavesDevice}.
+                {t('modal.data', { storage: project.storage, leaves: project.leavesDevice })}
               </p>
 
               <p className="modal__note modal__note--limits">
-                <strong>Limits.</strong> {project.safety}
+                <strong>{t('modal.limits')}</strong> {project.safety}
               </p>
 
               <div className="modal__links">
                 <a className="btn btn--primary" href={project.tryLink} target="_blank" rel="noreferrer">
-                  Try it <span aria-hidden="true">↗</span>
+                  {t('card.tryIt')} <span aria-hidden="true">↗</span>
                 </a>
                 <a className="btn btn--ghost" href={project.docsLink} target="_blank" rel="noreferrer">
-                  How it works
+                  {t('modal.howItWorks')}
                 </a>
                 <a className="modal__textlink" href={project.repo} target="_blank" rel="noreferrer">
                   GitHub ↗
                 </a>
-                <a className="modal__textlink" href={toolPage(project.id)}>
-                  Full page →
+                <a className="modal__textlink" href={toolPage(project.id, locale)}>
+                  {t('modal.fullPage')}
                 </a>
               </div>
             </div>

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { useT } from '../i18n'
 
 /** A long page needs one quiet way back. It appears after the first screen. */
 export default function BackToTop() {
+  const t = useT()
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
@@ -14,7 +16,7 @@ export default function BackToTop() {
   if (!shown) return null
 
   return (
-    <a className="back-to-top" href="#top" aria-label="Back to top">
+    <a className="back-to-top" href="#top" aria-label={t('notice.backToTop')}>
       <span aria-hidden="true">↑</span>
     </a>
   )

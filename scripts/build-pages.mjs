@@ -4,6 +4,11 @@
  * JavaScript or found by a search engine. After Vite builds the hub, this writes
  * one static page per tool from the same projects.json, plus an index, a
  * sitemap and the ItemList that names every tool.
+ *
+ * Every page is written in every language: English at the site root and the
+ * other five under `/<code>/`. Each language reads `projects.<code>.json`,
+ * `categories.<code>.json` and `limits.<code>.json`, which carry the same ids in
+ * the same order, so a page cannot exist in one language only.
  */
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -11,17 +16,28 @@ import { analytics, analyticsLoader, hasAnalytics } from './analytics.mjs'
 import { changelogPage } from './changelog-page.mjs'
 import { trafficPage } from './traffic-page.mjs'
 import { toolCount, toolCountWord, toolCountWordCapitalized } from './tool-count.mjs'
+import {
+  LEGAL_LOCALES,
+  PAGE_LOCALES,
+  fill,
+  formatDate,
+  legalPrefix,
+  localeInfo,
+  localePrefix,
+  pageCopy,
+} from './page-copy.mjs'
 
 const DIST = 'dist'
 const BASE = '/SokeriLabs/'
 const SITE = 'https://erdalbirinci.github.io'
 const PROJECTS = 'src/data/projects.json'
 
-const projects = JSON.parse(await readFile(PROJECTS, 'utf8'))
-const categories = JSON.parse(await readFile('src/data/categories.json', 'utf8'))
-const categoryLabel = (id) => categories.find((category) => category.id === id)?.label
+const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'))
+
+const projectsEn = await readJson(PROJECTS)
+const categoriesEn = await readJson('src/data/categories.json')
+const limitsEn = await readJson('src/data/limits.json')
 const versions = JSON.parse(await readFile('public/versions.json', 'utf8')).tools
-const limits = JSON.parse(await readFile('src/data/limits.json', 'utf8'))
 // Optional: written by the weekly live check, absent until it has run once.
 const live = await readFile('public/live.json', 'utf8')
   .then((text) => JSON.parse(text))
@@ -32,6 +48,11 @@ const traffic = await readFile('public/traffic.json', 'utf8')
   .then((text) => JSON.parse(text))
   .catch(() => null)
 const hub = await readFile(join(DIST, 'index.html'), 'utf8')
+const dictionaries = Object.fromEntries(
+  await Promise.all(
+    PAGE_LOCALES.map(async (locale) => [locale, await readJson(`src/i18n/${locale}.json`)]),
+  ),
+)
 const themeScript = `<script>(function(){try{var stored=localStorage.getItem('sokeri-theme');var dark=stored?stored==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(dark)document.documentElement.dataset.theme='dark'}catch(error){}})();</script>`
 
 // Vite renames the stylesheet on every build, so the generated pages borrow the
@@ -59,14 +80,114 @@ const truncate = (value, limit) => {
 const clock = (hour) =>
   `${String(Math.floor(hour)).padStart(2, '0')}:${hour % 1 ? '30' : '00'}`
 
-const date = (value) =>
-  value ? new Date(`${value}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null
+/**
+ * A translated record replaces the words a visitor reads and keeps every fact
+ * the builder links to: the id, the screenshots, the addresses and the colours.
+ */
+function localize(project, copy, locale) {
+  const file = `projects.${locale}.json`
+  if (!copy || copy.id !== project.id) {
+    throw new Error(`${file} must carry "${project.id}" in the same position as projects.json`)
+  }
+  if (copy.features.length !== project.features.length) {
+    throw new Error(`${project.id}: ${file} has ${copy.features.length} features, expected ${project.features.length}`)
+  }
+  if (copy.preview.length !== project.preview.length) {
+    throw new Error(`${project.id}: ${file} has ${copy.preview.length} captions, expected ${project.preview.length}`)
+  }
+  return {
+    ...project,
+    discipline: copy.discipline,
+    platform: copy.platform,
+    tagline: copy.tagline,
+    safety: copy.safety,
+    description: copy.description,
+    features: copy.features,
+    tags: copy.tags,
+    storage: copy.storage,
+    leavesDevice: copy.leavesDevice,
+    moment: { ...project.moment, note: copy.moment.note },
+    preview: project.preview.map((shot, index) => ({ ...shot, caption: copy.preview[index] })),
+  }
+}
 
-function page(project) {
-  const url = `${SITE}${BASE}tools/${project.id}/`
+const DATA = { en: { projects: projectsEn, categories: categoriesEn, limits: limitsEn } }
+
+for (const locale of PAGE_LOCALES) {
+  if (locale === 'en') continue
+  const projects = await readJson(`src/data/projects.${locale}.json`)
+  const categories = await readJson(`src/data/categories.${locale}.json`)
+  const limits = await readJson(`src/data/limits.${locale}.json`)
+  if (projects.length !== projectsEn.length) {
+    throw new Error(`projects.${locale}.json has ${projects.length} tools; projects.json has ${projectsEn.length}`)
+  }
+  if (categories.length !== categoriesEn.length) {
+    throw new Error(`categories.${locale}.json has ${categories.length} categories; categories.json has ${categoriesEn.length}`)
+  }
+  for (const [index, category] of categoriesEn.entries()) {
+    if (categories[index]?.id !== category.id) {
+      throw new Error(`categories.${locale}.json must name "${category.id}" at position ${index + 1}`)
+    }
+  }
+  DATA[locale] = {
+    projects: projectsEn.map((project, index) => localize(project, projects[index], locale)),
+    categories,
+    limits,
+  }
+}
+
+/** The address a page exists at in a language. */
+const address = (locale, path) => `${BASE}${localePrefix(locale)}${path}`
+
+const hreflang = (path) =>
+  [
+    ...PAGE_LOCALES.map(
+      (locale) => `<link rel="alternate" hreflang="${locale}" href="${SITE}${address(locale, path)}" />`,
+    ),
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${address('en', path)}" />`,
+  ].join('\n    ')
+
+/**
+ * Six languages do not fit in a row of links, so the generated pages carry a
+ * disclosure: a summary that names the current language and a list of the rest.
+ * It needs no JavaScript, and a keyboard opens it like any other control.
+ */
+const languageSwitch = (locale, path, copy) => `        <details class="langmenu">
+          <summary aria-label="${escapeHtml(`${copy.languageAria}: ${localeInfo(locale).label}`)}">${escapeHtml(localeInfo(locale).label)}</summary>
+          <ul>
+${PAGE_LOCALES.map(
+  (code) =>
+    `            <li><a href="${address(code, path)}" hreflang="${code}" lang="${localeInfo(code).htmlLang}"${code === locale ? ' aria-current="page"' : ''}>${escapeHtml(localeInfo(code).label)}</a></li>`,
+).join('\n')}
+          </ul>
+        </details>`
+
+/** The header every generated page shares: brand, back link, language. */
+const header = (locale, copy, backHref, backLabel, path) => `    <header class="tp">
+      <div class="tp__top">
+        <a class="brand" href="${BASE}${localePrefix(locale)}">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="24" height="24">
+              <path class="brand__ring" d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" />
+              <circle class="brand__dot" cx="32" cy="32" r="6.5" />
+            </svg>
+          </span>
+          <span class="brand__word">Sokeri</span>
+          <span class="brand__badge">Labs</span>
+        </a>
+        <a class="tp__back" href="${backHref}">${escapeHtml(backLabel)}</a>
+${languageSwitch(locale, path, copy)}
+      </div>
+    </header>`
+
+function page(project, locale, all, categories, limits, copy) {
+  const prefix = localePrefix(locale)
+  const path = `tools/${project.id}/`
+  const url = `${SITE}${BASE}${prefix}${path}`
   const entry = versions[project.id]
   const liveEntry = live?.tools?.[project.id]
   const licence = project.licence ?? null
+  const categoryLabel = (id) => categories.find((category) => category.id === id)?.label
   const shots = project.preview
     .map(
       (shot, index) => `        <figure class="tp__shot">
@@ -82,10 +203,10 @@ function page(project) {
     .map((feature) => `          <li>${escapeHtml(feature)}</li>`)
     .join('\n')
 
-  const position = projects.findIndex((item) => item.id === project.id)
-  const previous = projects[(position - 1 + projects.length) % projects.length]
-  const next = projects[(position + 1) % projects.length]
-  const related = projects
+  const position = all.findIndex((item) => item.id === project.id)
+  const previous = all[(position - 1 + all.length) % all.length]
+  const next = all[(position + 1) % all.length]
+  const related = all
     .filter(
       (item) =>
         item.id !== project.id && item.categories.some((category) => project.categories.includes(category)),
@@ -93,30 +214,31 @@ function page(project) {
     .slice(0, 2)
   const relatedLinks = related
     .map(
-      (item) => `            <a href="${BASE}tools/${item.id}/">
+      (item) => `            <a href="${BASE}${prefix}tools/${item.id}/">
               <strong>${escapeHtml(item.name)}</strong>
               <span>${escapeHtml(item.tagline)}</span>
             </a>`,
     )
     .join('\n')
 
+  const liveDate = live?.checked ? formatDate(locale, live.checked) : null
+  const updated = formatDate(locale, entry?.updated)
+
   const data = [
-    ['Help with', project.categories.map(categoryLabel).filter(Boolean).join(', ')],
-    ['The moment', `${clock(project.moment.hour)} — ${project.moment.note}`],
-    ['Runs on', project.platform],
-    ['Stored in', project.storage],
-    ['Leaves your device', project.leavesDevice],
-    ['Device status', 'Not CE-marked, UKCA-marked or FDA-cleared'],
+    [copy.helpWith, project.categories.map(categoryLabel).filter(Boolean).join(', ')],
+    [copy.moment, `${clock(project.moment.hour)} — ${project.moment.note}`],
+    [copy.runsOn, project.platform],
+    [copy.storedIn, project.storage],
+    [copy.leavesDevice, project.leavesDevice],
+    [copy.deviceStatus, copy.deviceStatusValue],
     [
-      'Live check',
-      liveEntry
-        ? liveEntry.reachable
-          ? `Reachable on ${date(live.checked)}`
-          : `No answer on ${date(live.checked)}`
+      copy.liveCheck,
+      liveEntry && liveDate
+        ? fill(liveEntry.reachable ? copy.reachable : copy.noAnswer, { date: liveDate })
         : null,
     ],
-    ['Version', entry?.version ? `v${entry.version}` : 'Not published'],
-    ['Licence', licence ?? 'Not published'],
+    [copy.version, entry?.version ? `v${entry.version}` : copy.notPublished],
+    [copy.licence, licence ?? copy.notPublished],
   ]
     .filter(([, value]) => Boolean(value))
     .map(
@@ -130,6 +252,7 @@ function page(project) {
     '@type': 'SoftwareApplication',
     name: project.name,
     description: project.tagline,
+    inLanguage: copy.htmlLang,
     applicationCategory: 'HealthApplication',
     operatingSystem: project.platform,
     url,
@@ -141,7 +264,7 @@ function page(project) {
   }
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${copy.htmlLang}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -152,10 +275,12 @@ function page(project) {
     <meta name="color-scheme" content="light dark" />
     ${themeScript}
     <link rel="canonical" href="${url}" />
+    ${hreflang(path)}
     <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="${cssHref}" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Sokeri Labs" />
+    <meta property="og:locale" content="${localeInfo(locale).ogLocale}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${escapeHtml(`${project.name} — ${project.tagline}`)}" />
     <meta property="og:description" content="${escapeHtml(truncate(project.description, 190))}" />
@@ -167,22 +292,8 @@ function page(project) {
     <script type="application/ld+json">${json(structured)}</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="tp">
-      <div class="tp__top">
-        <a class="brand" href="${BASE}">
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="24" height="24">
-              <path class="brand__ring" d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" />
-              <circle class="brand__dot" cx="32" cy="32" r="6.5" />
-            </svg>
-          </span>
-          <span class="brand__word">Sokeri</span>
-          <span class="brand__badge">Labs</span>
-        </a>
-        <a class="tp__back" href="${BASE}#projects">← All ${projects.length} tools</a>
-      </div>
-    </header>
+    <a class="skip-link" href="#main">${escapeHtml(copy.skip)}</a>
+${header(locale, copy, `${BASE}${prefix}#projects`, fill(copy.backAllTools, { count: all.length }), path)}
 
     <main class="tp" id="main">
         <p class="tp__eyebrow">
@@ -193,12 +304,12 @@ function page(project) {
         <p class="tp__platform">${escapeHtml(project.platform)}</p>
 
         <div class="tp__actions">
-          <a class="btn btn--primary" href="${project.tryLink}" target="_blank" rel="noreferrer">Try it <span aria-hidden="true">↗</span></a>
-          <a class="btn btn--ghost" href="${project.docsLink}" target="_blank" rel="noreferrer">How it works</a>
+          <a class="btn btn--primary" href="${project.tryLink}" target="_blank" rel="noreferrer">${escapeHtml(copy.tryIt)} <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="${project.docsLink}" target="_blank" rel="noreferrer">${escapeHtml(copy.howItWorks)}</a>
           <a class="btn btn--ghost" href="${project.repo}" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
 
-        <h2 class="tp__h2">Screens</h2>
+        <h2 class="tp__h2">${escapeHtml(copy.screens)}</h2>
         <div class="tp__gallery">
 ${shots}
         </div>
@@ -207,7 +318,7 @@ ${shots}
           <div>
             <p class="tp__desc">${escapeHtml(project.description)}</p>
             <p class="tp__safety">
-              <strong>Limits</strong>
+              <strong>${escapeHtml(copy.limits)}</strong>
               ${escapeHtml(project.safety)}
             </p>
             <ul class="tp__features">
@@ -219,37 +330,40 @@ ${data}
           </dl>
         </div>
 
-        <h2 class="tp__h2">More tools</h2>
-        <nav class="tp__more" aria-label="More tools">
+        <h2 class="tp__h2">${escapeHtml(copy.moreTools)}</h2>
+        <nav class="tp__more" aria-label="${escapeHtml(copy.moreTools)}">
           <div class="tp__more-group">
-            <span class="tp__more-label">Related tools</span>
+            <span class="tp__more-label">${escapeHtml(copy.related)}</span>
 ${relatedLinks}
           </div>
           <div class="tp__more-group tp__more-pager">
-            <a href="${BASE}tools/${previous.id}/"><span aria-hidden="true">←</span> ${escapeHtml(previous.name)}</a>
-            <a href="${BASE}tools/${next.id}/">${escapeHtml(next.name)} <span aria-hidden="true">→</span></a>
+            <a href="${BASE}${prefix}tools/${previous.id}/"><span aria-hidden="true">←</span> ${escapeHtml(previous.name)}</a>
+            <a href="${BASE}${prefix}tools/${next.id}/">${escapeHtml(next.name)} <span aria-hidden="true">→</span></a>
           </div>
         </nav>
 
         <p class="tp__back" style="margin-top: 32px">
-          <a href="${BASE}#projects">← Back to the hub</a> ·
-          <a href="${BASE}privacy.html">Privacy</a> ·
-          <a href="${BASE}accessibility.html">Accessibility</a> ·
-          <a href="${BASE}disclaimer.html">Disclaimer and limits</a>
+          <a href="${BASE}${prefix}#projects">${escapeHtml(copy.backToHub)}</a> ·
+          <a href="${BASE}${legalPrefix(locale)}privacy.html">${escapeHtml(copy.privacy)}</a> ·
+          <a href="${BASE}${legalPrefix(locale)}accessibility.html">${escapeHtml(copy.accessibility)}</a> ·
+          <a href="${BASE}${legalPrefix(locale)}disclaimer.html">${escapeHtml(copy.disclaimer)}</a>
         </p>
     </main>
 
     <div class="tp__dock">
-      <a class="btn btn--primary" href="${project.tryLink}" target="_blank" rel="noreferrer">Try ${escapeHtml(project.name)} <span aria-hidden="true">↗</span></a>
-      <a class="btn btn--ghost" href="${BASE}">All tools</a>
+      <a class="btn btn--primary" href="${project.tryLink}" target="_blank" rel="noreferrer">${escapeHtml(fill(copy.tryName, { name: project.name }))} <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost" href="${BASE}${prefix}">${escapeHtml(copy.allTools)}</a>
     </div>
 
     <footer class="tp__foot">
         <p>
-          ${escapeHtml(project.name)} is a personal, independent project${licence === 'MIT' ? ', free and MIT-licensed' : ''}. It is not a
-          certified medical device: no CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance, and no clinical
-          evaluation has been published for it. Nothing here is medical advice, and nothing on this page replaces your diabetes
-          team, your sensor's alarms or emergency services.${date(entry?.updated) ? ` Last repository update ${date(entry.updated)}.` : ''}
+          ${escapeHtml(
+            fill(copy.footer, {
+              name: project.name,
+              mit: licence === 'MIT' ? copy.mitSuffix : '',
+              update: updated ? fill(copy.updateSuffix, { date: updated }) : '',
+            }),
+          )}
         </p>
     </footer>
   </body>
@@ -257,13 +371,16 @@ ${relatedLinks}
 `
 }
 
-function limitsPage() {
-  const rows = projects
+function limitsPage(locale, all, limits, copy) {
+  const prefix = localePrefix(locale)
+  const path = 'limits.html'
+  const url = `${SITE}${BASE}${prefix}${path}`
+  const rows = all
     .map(
       (project) => `            <tr>
-              <th scope="row"><a href="${BASE}tools/${project.id}/">${escapeHtml(project.name)}</a></th>
+              <th scope="row"><a href="${BASE}${prefix}tools/${project.id}/">${escapeHtml(project.name)}</a></th>
               <td>${escapeHtml(limits[project.id] ?? '')}</td>
-              <td>Not CE/UKCA/FDA cleared</td>
+              <td>${escapeHtml(copy.notCleared)}</td>
               <td>${escapeHtml(project.storage)}</td>
               <td>${escapeHtml(project.leavesDevice)}</td>
             </tr>`,
@@ -271,67 +388,49 @@ function limitsPage() {
     .join('\n')
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${copy.htmlLang}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>What these tools cannot do — Sokeri Labs</title>
-    <meta name="description" content="One honest limit for each of the ${toolCountWord} Sokeri tools: what it does not do, where its data stays and its device status." />
+    <title>${escapeHtml(copy.limitsTitle)} — Sokeri Labs</title>
+    <meta name="description" content="${escapeHtml(fill(copy.limitsTagline, { count: toolCountWord }))}" />
     <meta name="color-scheme" content="light dark" />
     ${themeScript}
-    <link rel="canonical" href="${SITE}${BASE}limits.html" />
+    <link rel="canonical" href="${url}" />
+    ${hreflang(path)}
     <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="${cssHref}" />
+    <meta property="og:locale" content="${localeInfo(locale).ogLocale}" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="tp">
-      <div class="tp__top">
-        <a class="brand" href="${BASE}">
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="24" height="24">
-              <path class="brand__ring" d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" />
-              <circle class="brand__dot" cx="32" cy="32" r="6.5" />
-            </svg>
-          </span>
-          <span class="brand__word">Sokeri</span>
-          <span class="brand__badge">Labs</span>
-        </a>
-        <a class="tp__back" href="${BASE}">← Home</a>
-      </div>
-    </header>
+    <a class="skip-link" href="#main">${escapeHtml(copy.skip)}</a>
+${header(locale, copy, `${BASE}${prefix}`, copy.backHome, path)}
 
     <main class="tp" id="main">
-        <p class="tp__eyebrow">The limits</p>
-        <h1 class="tp__title">What these tools cannot do</h1>
-        <p class="tp__tagline">${toolCountWordCapitalized} small tools, and one honest list of the lines they do not cross.</p>
+        <p class="tp__eyebrow">${escapeHtml(copy.limitsEyebrow)}</p>
+        <h1 class="tp__title">${escapeHtml(copy.limitsTitle)}</h1>
+        <p class="tp__tagline">${escapeHtml(fill(copy.limitsTagline, { count: toolCountWordCapitalized }))}</p>
 
         <div class="tp__body">
           <div>
-            <p class="tp__desc">
-              Each tool states its own limits in its own screens. This page puts them side by side, so you can
-              see what a tool will not do before you rely on it. The list follows the same order as the hub.
-            </p>
+            <p class="tp__desc">${escapeHtml(copy.limitsIntro)}</p>
             <p class="tp__safety">
-              <strong>Not a medical device</strong>
-              None of these projects is a certified medical device: no CE mark under Regulation (EU) 2017/745, no
-              UKCA mark and no FDA clearance. Nothing here is medical advice. Four tools return dosing-related
-              estimates, and each says plainly that the estimate is educational and must be checked with your
-              diabetes team.
+              <strong>${escapeHtml(copy.limitsNotADevice)}</strong>
+              ${escapeHtml(copy.limitsNotADeviceBody)}
             </p>
           </div>
         </div>
 
         <div class="limits-table__wrap">
           <table class="limits-table">
-            <caption>One row per tool. Data stays on your device unless the last column says otherwise.</caption>
+            <caption>${escapeHtml(copy.limitsCaption)}</caption>
             <thead>
               <tr>
-                <th scope="col">Tool</th>
-                <th scope="col">What it does not do</th>
-                <th scope="col">Device status</th>
-                <th scope="col">Data stays</th>
-                <th scope="col">Leaves your device</th>
+                <th scope="col">${escapeHtml(copy.colTool)}</th>
+                <th scope="col">${escapeHtml(copy.colCannot)}</th>
+                <th scope="col">${escapeHtml(copy.colStatus)}</th>
+                <th scope="col">${escapeHtml(copy.colStays)}</th>
+                <th scope="col">${escapeHtml(copy.colLeaves)}</th>
               </tr>
             </thead>
             <tbody>
@@ -341,20 +440,62 @@ ${rows}
         </div>
 
         <p class="tp__back" style="margin-top: 32px">
-          <a href="${BASE}disclaimer.html">Disclaimer and limits</a> ·
-          <a href="${BASE}privacy.html">Privacy</a> ·
-          <a href="${BASE}accessibility.html">Accessibility</a> ·
-          <a href="${BASE}clinic/one-pager.html">Clinic one-pager</a>
+          <a href="${BASE}${legalPrefix(locale)}disclaimer.html">${escapeHtml(copy.disclaimer)}</a> ·
+          <a href="${BASE}${legalPrefix(locale)}privacy.html">${escapeHtml(copy.privacy)}</a> ·
+          <a href="${BASE}${legalPrefix(locale)}accessibility.html">${escapeHtml(copy.accessibility)}</a> ·
+          <a href="${BASE}${legalPrefix(locale)}clinic/one-pager.html">${escapeHtml(copy.clinic)}</a>
         </p>
-        <p class="tp__back">Corrections and safety reports: <a href="mailto:erdalbirinci@gmail.com">erdalbirinci@gmail.com</a>.</p>
+        <p class="tp__back">${escapeHtml(copy.contact)} <a href="mailto:erdalbirinci@gmail.com">erdalbirinci@gmail.com</a>.</p>
     </main>
 
     <footer class="tp__foot">
-      <p>
-        The tools are personal, independent and educational. They do not replace your diabetes team, your
-        sensor's alarms or emergency services.
-      </p>
+      <p>${escapeHtml(copy.limitsFooter)}</p>
     </footer>
+  </body>
+</html>
+`
+}
+
+function toolsIndex(locale, all, categories, copy) {
+  const prefix = localePrefix(locale)
+  const path = 'tools/'
+  const url = `${SITE}${BASE}${prefix}${path}`
+  const label = (id) => categories.find((category) => category.id === id)?.label
+  const list = all
+    .map(
+      (project) => `        <a href="${BASE}${prefix}tools/${project.id}/">
+          <strong>${escapeHtml(project.name)}</strong>
+          <span>${clock(project.moment.hour)} · ${escapeHtml(project.discipline)} — ${escapeHtml(project.tagline)}</span>
+          <span>${escapeHtml(project.categories.map(label).filter(Boolean).join(' · '))}</span>
+        </a>`,
+    )
+    .join('\n')
+
+  return `<!doctype html>
+<html lang="${copy.htmlLang}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escapeHtml(copy.indexTitle)} — Sokeri Labs</title>
+    <meta name="description" content="${escapeHtml(fill(copy.indexTagline, { count: all.length }))}" />
+    <link rel="canonical" href="${url}" />
+    ${hreflang(path)}
+    <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="${cssHref}" />
+    <meta property="og:locale" content="${localeInfo(locale).ogLocale}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">${escapeHtml(copy.skip)}</a>
+${header(locale, copy, `${BASE}${prefix}`, copy.backHome, path)}
+      <main>
+        <p class="tp__eyebrow">${escapeHtml(copy.indexEyebrow)}</p>
+        <h1 class="tp__title">${escapeHtml(copy.indexTitle)}</h1>
+        <p class="tp__tagline">${escapeHtml(fill(copy.indexTagline, { count: all.length }))}</p>
+        <p><a class="tp__back" href="${BASE}${prefix}changelog/" style="display: inline-block; margin-top: 8px">${escapeHtml(copy.changelogLink)}</a></p>
+        <div class="tp__list">
+${list}
+        </div>
+    </main>
   </body>
 </html>
 `
@@ -365,83 +506,62 @@ async function write(path, contents) {
   await writeFile(path, contents)
 }
 
-for (const project of projects) {
-  await write(join(DIST, 'tools', project.id, 'index.html'), page(project))
+for (const locale of PAGE_LOCALES) {
+  const copy = pageCopy(locale)
+  const prefix = localePrefix(locale)
+  const { projects, categories, limits } = DATA[locale]
+
+  for (const project of projects) {
+    await write(join(DIST, prefix, 'tools', project.id, 'index.html'), page(project, locale, projects, categories, limits, copy))
+  }
+
+  await write(join(DIST, prefix, 'limits.html'), limitsPage(locale, projects, limits, copy))
+  await write(join(DIST, prefix, 'tools', 'index.html'), toolsIndex(locale, projects, categories, copy))
+
+  await write(
+    join(DIST, prefix, 'changelog', 'index.html'),
+    changelogPage({
+      locale,
+      copy,
+      projects,
+      versions,
+      live,
+      base: BASE,
+      site: SITE,
+      cssHref,
+      prefix,
+      legal: legalPrefix(locale),
+      hreflang: hreflang('changelog/'),
+      languageSwitch: languageSwitch(locale, 'changelog/', copy),
+    }),
+  )
 }
 
-await write(join(DIST, 'limits.html'), limitsPage())
-
-const list = projects
-  .map(
-    (project) => `        <a href="${BASE}tools/${project.id}/">
-          <strong>${escapeHtml(project.name)}</strong>
-          <span>${clock(project.moment.hour)} · ${escapeHtml(project.discipline)} — ${escapeHtml(project.tagline)}</span>
-          <span>${project.categories.map(categoryLabel).filter(Boolean).map(escapeHtml).join(' · ')}</span>
-        </a>`,
-  )
-  .join('\n')
-
-await write(
-  join(DIST, 'tools', 'index.html'),
-  `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Every tool — Sokeri Labs</title>
-    <meta name="description" content="All ${projects.length} Sokeri tools, each with its own page: what it does, where it runs and what it stores." />
-    <link rel="canonical" href="${SITE}${BASE}tools/" />
-    <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="${cssHref}" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="tp">
-      <div class="tp__top">
-        <a class="brand" href="${BASE}">
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="24" height="24">
-              <path class="brand__ring" d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" />
-              <circle class="brand__dot" cx="32" cy="32" r="6.5" />
-            </svg>
-          </span>
-          <span class="brand__word">Sokeri</span>
-          <span class="brand__badge">Labs</span>
-        </a>
-        <a class="tp__back" href="${BASE}">← Home</a>
-      </div>
-      <main>
-        <p class="tp__eyebrow">The index</p>
-        <h1 class="tp__title">Every tool</h1>
-        <p class="tp__tagline">${projects.length} small tools, one moment each.</p>
-        <p><a class="tp__back" href="${BASE}changelog/" style="display: inline-block; margin-top: 8px">Changelog →</a></p>
-        <div class="tp__list">
-${list}
-        </div>
-    </main>
-  </body>
-</html>
-`,
-)
-
-await write(
-  join(DIST, 'changelog', 'index.html'),
-  changelogPage({ projects, versions, live, base: BASE, site: SITE, cssHref }),
-)
-
 const today = new Date().toISOString().slice(0, 10)
-const urls = [
-  `${SITE}${BASE}`,
-  `${SITE}${BASE}tools/`,
-  `${SITE}${BASE}changelog/`,
-  ...projects.map((project) => `${SITE}${BASE}tools/${project.id}/`),
-  `${SITE}${BASE}privacy.html`,
-  `${SITE}${BASE}disclaimer.html`,
-  `${SITE}${BASE}accessibility.html`,
-  `${SITE}${BASE}disclaimer-tr.html`,
-  `${SITE}${BASE}clinic/one-pager.html`,
-  `${SITE}${BASE}limits.html`,
-]
+const urls = []
+
+for (const locale of PAGE_LOCALES) {
+  const prefix = localePrefix(locale)
+  urls.push(
+    `${SITE}${BASE}${prefix}`,
+    `${SITE}${BASE}${prefix}tools/`,
+    `${SITE}${BASE}${prefix}changelog/`,
+    ...projectsEn.map((project) => `${SITE}${BASE}${prefix}tools/${project.id}/`),
+    `${SITE}${BASE}${prefix}limits.html`,
+  )
+}
+
+// The legal documents exist in English and Turkish. The other four languages
+// link to the English copies, so only those two sets belong here.
+for (const legal of LEGAL_LOCALES) {
+  const prefix = legalPrefix(legal)
+  urls.push(
+    `${SITE}${BASE}${prefix}privacy.html`,
+    `${SITE}${BASE}${prefix}disclaimer.html`,
+    `${SITE}${BASE}${prefix}accessibility.html`,
+    `${SITE}${BASE}${prefix}clinic/one-pager.html`,
+  )
+}
 
 await write(
   join(DIST, 'sitemap.xml'),
@@ -457,8 +577,8 @@ const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Sokeri Labs tools',
-  numberOfItems: projects.length,
-  itemListElement: projects.map((project, index) => ({
+  numberOfItems: projectsEn.length,
+  itemListElement: projectsEn.map((project, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: project.name,
@@ -471,6 +591,65 @@ if (!hub.includes('application/ld+json')) {
     join(DIST, 'index.html'),
     hub.replace('</head>', `    <script type="application/ld+json">${json(itemList)}</script>\n  </head>`),
   )
+}
+
+// Every language gets the same bundle at its own address, so a reload, a
+// bookmark and a shared link all keep the language without a query string. The
+// markup carries that language's title and description for a crawler that runs
+// no JavaScript.
+const hubSource = await readFile(join(DIST, 'index.html'), 'utf8')
+
+for (const locale of PAGE_LOCALES) {
+  if (locale === 'en') continue
+  const info = localeInfo(locale)
+  const dictionary = dictionaries[locale]
+  const title = escapeHtml(fill(dictionary.meta.title, { count: projectsEn.length }))
+  const description = escapeHtml(fill(dictionary.meta.description, { count: projectsEn.length }))
+  const english = `${SITE}${BASE}`
+  const url = `${SITE}${BASE}${localePrefix(locale)}`
+  const alternates = PAGE_LOCALES.filter((code) => code !== locale)
+    .map((code) => `<meta property="og:locale:alternate" content="${localeInfo(code).ogLocale}" />`)
+    .join('\n    ')
+
+  let localized = hubSource
+  localized = localized.replace('<html lang="en">', `<html lang="${info.htmlLang}">`)
+  localized = localized.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+  localized = localized.replace(
+    `<link rel="canonical" href="${english}" />`,
+    `<link rel="canonical" href="${url}" />`,
+  )
+  localized = localized.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+    `<meta name="description" content="${description}" />`,
+  )
+  localized = localized.replace(
+    `<meta property="og:url" content="${english}" />`,
+    `<meta property="og:url" content="${url}" />`,
+  )
+  localized = localized.replace(
+    /\n\s*<meta property="og:locale:alternate" content="[^"]*" \/>/g,
+    '',
+  )
+  localized = localized.replace(
+    '<meta property="og:locale" content="en_GB" />',
+    `<meta property="og:locale" content="${info.ogLocale}" />\n    ${alternates}`,
+  )
+  localized = localized.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:title" content="${title}" />`,
+  )
+  localized = localized.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:description" content="${description}" />`,
+  )
+
+  if (!localized.includes(`<html lang="${info.htmlLang}">`)) {
+    throw new Error(
+      `The ${info.english} hub could not be built from dist/index.html, so a reload at /${locale}/ would fall back to English.`,
+    )
+  }
+
+  await write(join(DIST, localePrefix(locale), 'index.html'), localized)
 }
 
 // The dashboard lives at /traffic/ with no link from the site, no sitemap entry
@@ -502,5 +681,5 @@ async function addAnalytics(dir) {
 await addAnalytics(DIST)
 
 console.log(
-  `Wrote ${projects.length} tool pages, the limits page, the tools index, the changelog, the traffic page, sitemap.xml and the ItemList, and gave every page the counter.`,
+  `Wrote ${projectsEn.length} tool pages in ${PAGE_LOCALES.length} languages, the limits pages, the tools indexes, the changelogs, the traffic page, sitemap.xml and the ItemList, and gave every page the counter.`,
 )

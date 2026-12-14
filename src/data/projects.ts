@@ -26,6 +26,8 @@ export type Project = {
   docsLink: string
   storage: string
   leavesDevice: string
+  /** True when the record says "No": the label is translated, this is not. */
+  staysOnDevice: boolean
   /** The licence the repository publishes; null when it states none. */
   licence: 'MIT' | null
   /** Where the tool sits in an ordinary day: used by the day map and the card. */
@@ -45,6 +47,9 @@ const previewShot = (file: string) => `${import.meta.env.BASE_URL}preview/${file
 
 export const projects: Project[] = (records as unknown as ProjectRecord[]).map((project) => ({
   ...project,
+  // A translated record changes the words, never the facts, so the flag that
+  // drives the "stays put" badge is read once from the English source.
+  staysOnDevice: project.leavesDevice.trim().toLowerCase() === 'no',
   preview: project.preview.map((shot) => ({ src: previewShot(shot.file), caption: shot.caption })),
 }))
 
@@ -52,4 +57,9 @@ export const projectById = (id: string | null | undefined) =>
   projects.find((project) => project.id === id)
 
 /** The static page the build writes for a tool, for sharing outside the hub. */
-export const toolPage = (id: string) => `${import.meta.env.BASE_URL}tools/${id}/`
+export const toolPage = (id: string, locale: string = 'en') =>
+  `${import.meta.env.BASE_URL}${locale === 'en' ? '' : `${locale}/`}tools/${id}/`
+
+/** A page that is copied from `public/` rather than generated per tool. */
+export const sitePage = (file: string, locale: string = 'en') =>
+  `${import.meta.env.BASE_URL}${locale === 'en' ? '' : `${locale}/`}${file}`

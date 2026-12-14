@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Déclaration d’accessibilité — Sokeri Labs</title>
+    <meta
+      name="description"
+      content="Une déclaration de conformité en accessibilité datée pour le site Sokeri Labs : norme visée WCAG 2.2 AA, ce qui est vérifié en intégration continue, les échecs connus et comment signaler un obstacle."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/fr/accessibility.html" />
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/accessibility.html" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/accessibility.html" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/accessibility.html" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/accessibility.html" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/accessibility.html" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/accessibility.html" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/accessibility.html" />    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sokeri Labs" />
+    <meta property="og:url" content="https://erdalbirinci.github.io/SokeriLabs/fr/accessibility.html" />
+    <meta property="og:title" content="Déclaration d’accessibilité — Sokeri Labs" />
+    <meta
+      property="og:description"
+      content="Norme visée WCAG 2.2 AA, ce qui est vérifié à chaque build, les échecs connus et comment signaler un obstacle."
+    />
+    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriLabs/og.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%230E9C82' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%230E9C82'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #f7f6f2;
+        --surface: #ffffff;
+        --ink: #0c0e14;
+        --muted: #5b6372;
+        --line: rgba(12, 14, 20, 0.12);
+        --teal: #0b7f6b;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0 20px 96px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 26px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .brand svg {
+        display: block;
+      }
+
+      .back {
+        color: var(--teal);
+        font-size: 15px;
+        text-decoration: none;
+      }
+
+      h1 {
+        margin: 40px 0 12px;
+        font-size: clamp(30px, 6vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      .lede {
+        margin: 0 0 8px;
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .updated {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      h2 {
+        margin: 44px 0 12px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-size: 21px;
+        font-weight: 600;
+      }
+
+      h3 {
+        margin: 24px 0 6px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      p,
+      li {
+        max-width: 66ch;
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      a {
+        color: var(--teal);
+        text-underline-offset: 2px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      .summary {
+        margin: 28px 0 0;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .summary p {
+        margin: 0;
+      }
+
+      .summary p + p {
+        margin-top: 8px;
+      }
+
+      table {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-weight: 600;
+      }
+
+      code {
+        font-size: 14px;
+      }
+
+      .note {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      footer.doc {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .langmenu {
+        position: relative;
+        font-size: 14px;
+      }
+      .langmenu summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--muted);
+      }
+      .langmenu summary::-webkit-details-marker {
+        display: none;
+      }
+      .langmenu summary::after {
+        content: ' \25BE';
+        font-size: 10px;
+      }
+      .langmenu ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 40;
+        min-width: 10rem;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      }
+      .langmenu a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .langmenu a:hover {
+        background: rgba(12, 14, 20, 0.06);
+      }
+      .langmenu a[aria-current='page'] {
+        color: var(--muted);
+      }
+      @media print {
+        .langmenu {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+            <path d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="32" cy="32" r="6.5" fill="#0b7f6b" />
+          </svg>
+          Sokeri Labs
+        </a>
+        <a class="back" href="./">← Retour au site</a>
+        <details class="langmenu">
+          <summary aria-label="Language: Français">Français</summary>
+          <ul>
+          <li><a href="../accessibility.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="../tr/accessibility.html" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../es/accessibility.html" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../de/accessibility.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="./accessibility.html" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+          <li><a href="../pt/accessibility.html" hreflang="pt" lang="pt">Português</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <main id="main">
+        <h1>Déclaration d’accessibilité</h1>
+        <p class="lede">
+          Une déclaration datée de ce que ce site vise, de ce qui est vérifié à chaque build, de ce qui échoue encore et de la manière de signaler un obstacle.
+        </p>
+        <p class="updated">Date de la déclaration : 9 décembre 2026 · Prochaine revue : juin 2027</p>
+
+        <div class="summary">
+          <p>
+            <strong>État de conformité : conformité partielle au niveau AA de WCAG 2.2.</strong> Le hub, les quinze pages d’outil et les pages légales sont construits pour cette cible et testés contre les règles WCAG 2.1 A/AA en intégration continue, mais les échecs connus de la section 4 font qu’une déclaration de conformité totale serait fausse.
+          </p>
+          <p>Aucun test automatisé et aucune auto-évaluation ne remplacent des tests avec les personnes qui utilisent le site. Rien ici n’a encore été testé avec un lecteur d’écran réel.</p>
+        </div>
+
+        <h2>1. Périmètre</h2>
+        <p>
+          Cette déclaration couvre les pages servies depuis <a href="https://erdalbirinci.github.io/SokeriLabs/">erdalbirinci.github.io/SokeriLabs/</a> : le hub, l’index des outils, le changelog, le résumé pour la consultation, les quinze pages d’outil générées, la <a href="./privacy.html">politique de confidentialité</a>, l’<a href="./disclaimer.html">avertissement</a>, l’<a href="../tr/disclaimer.html" hreflang="tr" lang="tr">avertissement en turc</a> et cette page.
+        </p>
+        <p>
+          Elle ne couvre pas les quinze applications elles-mêmes, qui sont des projets séparés sur leurs propres adresses et dans leurs propres dépôts. Chacune est responsable de sa propre accessibilité.
+        </p>
+
+        <h2>2. La norme, et pourquoi celle-là</h2>
+        <p>
+          La cible est le <strong>niveau AA de WCAG 2.2</strong>. C’est la référence utilisée par <strong>EN 301 549</strong> (la norme européenne harmonisée pour le contenu web) et par la <strong>Section 508</strong> aux États-Unis, et c’est le niveau auquel renvoient l’ADA, l’Accessibility for Ontarians with Disabilities Act, l’Accessible Canada Act et le Disability Discrimination Act en Australie.
+        </p>
+        <p class="note">
+          La loi européenne sur l’accessibilité, directive (UE) 2019/882, s’applique aux produits et services grand public énumérés dans ses annexes ; un site d’information gratuit, statique et non commercial n’en fait pas partie. Ce travail est fait ici comme bonne pratique, non pour remplir une obligation légale.
+        </p>
+
+        <h2>3. Ce qui est en place et vérifié</h2>
+        <ul>
+          <li>Des repères sémantiques — <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code> — un seul <code>h1</code>, des titres hiérarchisés et un lien d’évitement sur chaque page.</li>
+          <li>Axe s’exécute en intégration continue sur chaque page publiée par le site — le hub, l’index des outils, le changelog, le résumé pour la consultation, les pages légales et chacune des quinze pages d’outil — avec les jeux de règles WCAG 2.2 A/AA ; une violation sérieuse ou critique fait échouer le build.</li>
+          <li>Un focus clavier visible partout ; la fenêtre d’aperçu est un <code>dialog</code> natif étiqueté par le titre de l’outil, se ferme avec Échap, rend le focus à la carte qui l’a ouvert et se pilote avec les flèches.</li>
+          <li>Le sélecteur d’outil et la rangée de filtres fonctionnent au clavier, peuvent être ignorés et gardent leur état dans l’URL, pour qu’un résultat partagé n’ait pas à être saisi de nouveau.</li>
+          <li>Contraste mesuré à 17,9:1 pour le texte courant, 5,1:1 pour le texte secondaire et 7,8:1 pour les liens sur le fond de page dans le thème clair.</li>
+          <li><code>prefers-reduced-motion</code> désactive les animations d’apparition et toutes les transitions.</li>
+          <li>Les captures d’écran portent un texte alternatif ou sont masquées dans l’arbre d’accessibilité quand le titre voisin les décrit déjà.</li>
+          <li>Sans formulaire : il n’y a ni champ, ni téléversement, ni limite de temps nulle part sur le site.</li>
+        </ul>
+
+        <h2>4. Échecs connus</h2>
+        <p>Ils sont réels, ils expliquent la « conformité partielle » et ce sont les prochains correctifs.</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Où</th>
+              <th scope="col">Ce qui échoue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Le hub (<code>/</code>)</td>
+              <td>
+                C’est une application React rendue côté client : avec JavaScript désactivé, il n’y a pas de contenu (WCAG 4.1.1 et 1.3.1 en pratique). Les pages légales et toutes les pages générées sont du HTML simple et s’affichent.
+              </td>
+            </tr>
+            <tr>
+              <td>Tests avec lecteur d’écran</td>
+              <td>Aucune page n’a encore été testée avec VoiceOver, NVDA ou TalkBack. Les règles automatisées trouvent peut-être un tiers des obstacles réels.</td>
+            </tr>
+            <tr>
+              <td>Numéros de filigrane décoratifs</td>
+              <td>Certains numéros de section sont lus comme du texte par les lecteurs d’écran au lieu d’être ignorés.</td>
+            </tr>
+            <tr>
+              <td>Les trois visuels du hero</td>
+              <td>Images décoratives au texte alternatif vide ; elles répètent une information déjà présente dans le texte, mais un utilisateur de lecteur d’écran n’a pas d’équivalent pour la superposition visuelle.</td>
+            </tr>
+            <tr>
+              <td>Visites hors ligne</td>
+              <td>
+                Une page conservée par le service worker peut être plus ancienne que le site en ligne. Un bandeau le signale et la visite suivante en ligne la remplace, mais la copie en cache n’est pas rafraîchie hors ligne.
+              </td>
+            </tr>
+            <tr>
+              <td>Les applications elles-mêmes</td>
+              <td>Hors périmètre ici, et non auditées selon WCAG ; plusieurs dépendent fortement de canvas ou de WebGL.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>5. Comment signaler un obstacle</h2>
+        <p>
+          Écrivez à <a href="mailto:erdalbirinci@gmail.com?subject=Accessibility">erdalbirinci@gmail.com</a> ou ouvrez un ticket sur <a href="https://github.com/ErdalBirinci/SokeriLabs/issues">github.com/ErdalBirinci/SokeriLabs</a>. Indiquez quelle page, ce que vous avez tenté de faire et la technologie d’assistance utilisée le cas échéant. Les signalements reçoivent une réponse sous 14 jours, et un obstacle confirmé est corrigé au déploiement suivant plutôt que mis en file derrière de nouvelles fonctionnalités.
+        </p>
+
+        <h2>6. Application</h2>
+        <p>
+          Parce qu’aucune obligation légale d’accessibilité ne s’applique à ce site (voir la section 2), il n’existe pas d’organisme de contrôle désigné vers lequel escalader. Si la réponse obtenue ici ne vous satisfait pas, vous pouvez le dire publiquement dans le dépôt et, pour tout ce qui touche à vos données, la voie de réclamation de la <a href="./privacy.html">politique de confidentialité</a> s’applique.
+        </p>
+
+        <footer class="doc">
+          <p>
+            Sokeri Labs · Éditeur : Erdal Birinci, Espoo, Finlande · Cette déclaration est revue tous les six mois et après toute refonte.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

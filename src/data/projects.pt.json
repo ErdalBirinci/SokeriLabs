@@ -1,0 +1,680 @@
+[
+  {
+    "id": "sokeripilot",
+    "index": "01",
+    "name": "SokeriPilot",
+    "discipline": "Conduzir",
+    "platform": "Android 8.0+ · Android Auto",
+    "tagline": "A glicemia à vista, os olhos na estrada.",
+    "safety": "Mostra uma leitura e uma tendência que a aplicação CGM já produziu. Não é um sistema de segurança, um alarme nem uma ferramenta de doses, e nunca deve substituir os alertas do seu sensor.",
+    "description": "Um painel Android Auto que lê a aplicação CGM que já usa — através da notificação, de um broadcast do xDrip+ ou do seu próprio servidor Nightscout — e coloca um valor grande e legível ao lado da navegação. Sem conselhos de dose, sem conta e nada carregado, a menos que o configure.",
+    "features": [
+      "Valor, seta de tendência, faixa e idade da leitura, com o tamanho certo para quem conduz",
+      "“Baixa em breve” e “Alta em breve” a partir de uma inclinação de 15 minutos, no máximo uma vez por meia hora",
+      "Arranca quando o ecrã do carro abre, para quando desliga; as baixas urgentes repetem-se até serem reconhecidas"
+    ],
+    "tags": [
+      "Kotlin",
+      "CGM",
+      "Car App Library"
+    ],
+    "accent": "#0B7F6B",
+    "accentSoft": "rgba(11, 127, 107, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriPilot/",
+    "repo": "https://github.com/ErdalBirinci/SokeriPilot",
+    "tryLink": "https://erdalbirinci.github.io/SokeriPilot/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriPilot#readme",
+    "storage": "Armazenamento Android no seu telefone",
+    "leavesDevice": "Só se acrescentar o Nightscout",
+    "licence": "MIT",
+    "moment": {
+      "hour": 7.5,
+      "note": "A viagem de entrada"
+    },
+    "groups": [
+      "android"
+    ],
+    "preview": [
+      "O painel, ao lado do mapa",
+      "Escolher a fonte CGM",
+      "Definições da faixa-alvo"
+    ],
+    "categories": [
+      "glucose",
+      "safety"
+    ]
+  },
+  {
+    "id": "sokeriextension",
+    "index": "02",
+    "name": "SokeriExtension",
+    "discipline": "Consultar",
+    "platform": "Chrome MV3 · Libre e Dexcom",
+    "tagline": "A leitura do sensor, na barra de ferramentas do navegador.",
+    "safety": "Mostra leituras que o fornecedor do seu sensor já produziu. Não calcula insulina, e os seus alertas são uma comodidade, não um alarme médico.",
+    "description": "Duas extensões Manifest V3 que trazem as leituras FreeStyle Libre ou Dexcom para a barra de ferramentas: valor em direto, seta de tendência, gráficos de 3/6/12/24 horas, tempo no alvo e limites que pode silenciar. A sua sessão fica no seu navegador e fala apenas com os servidores do fornecedor do sensor.",
+    "features": [
+      "Distintivo na barra, cinco setas de tendência e gráficos de três horas a sete dias",
+      "Alertas silenciáveis com repetição, reforço noturno e vigilância de perda de sinal",
+      "Um relatório PDF de uma página e um modo de consulta em separador inteiro, gerados localmente"
+    ],
+    "tags": [
+      "Manifest V3",
+      "LibreView",
+      "Dexcom Share"
+    ],
+    "accent": "#1F5BB8",
+    "accentSoft": "rgba(31, 91, 184, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriExtension/",
+    "repo": "https://github.com/ErdalBirinci/SokeriExtension",
+    "tryLink": "https://erdalbirinci.github.io/SokeriExtension/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriExtension#readme",
+    "storage": "chrome.storage no seu navegador",
+    "leavesDevice": "Só para o fornecedor do sensor",
+    "licence": "MIT",
+    "moment": {
+      "hour": 9,
+      "note": "Na secretária"
+    },
+    "groups": [
+      "browser"
+    ],
+    "preview": [
+      "Leitura e gráfico na barra de ferramentas"
+    ],
+    "categories": [
+      "glucose"
+    ]
+  },
+  {
+    "id": "sokerisport",
+    "index": "03",
+    "name": "SokeriSport",
+    "discipline": "Treinar",
+    "platform": "PWA instalável · funciona offline",
+    "tagline": "Planeie o lado da glicemia antes de calçar os ténis.",
+    "safety": "Devolve uma sugestão de hidratos de carbono e de basal temporária a partir de um motor de regras fixo. É um resultado ligado a doses, por isso é uma estimativa educativa: confirme-a com a sua equipa de diabetes e nunca defina uma dose só com base nela.",
+    "description": "Um simulador de prontidão antes do exercício. Glicemia, seta de tendência, insulina ativa, modalidade e intensidade passam por um motor de regras determinístico e voltam como um plano: hidratos antes do treino, energia durante a sessão, uma basal temporária e uma projeção a três horas.",
+    "features": [
+      "O mesmo dado, o mesmo plano — sem aleatoriedade e sem coeficientes escondidos",
+      "Insulina ativa convertida numa descida prevista com o multiplicador de sensibilidade da modalidade",
+      "Registo plano-versus-resultado e uma repetição “o que mudaria isto?”"
+    ],
+    "tags": [
+      "Vanilla JS",
+      "Sem dependências",
+      "Perfis de modalidade"
+    ],
+    "accent": "#9A610F",
+    "accentSoft": "rgba(154, 97, 15, 0.13)",
+    "live": "https://erdalbirinci.github.io/SokeriSport/",
+    "repo": "https://github.com/ErdalBirinci/SokeriSport",
+    "tryLink": "https://erdalbirinci.github.io/SokeriSport/app.html",
+    "docsLink": "https://erdalbirinci.github.io/SokeriSport/science.html",
+    "storage": "localStorage no seu dispositivo",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 17.5,
+      "note": "Antes do treino"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "O simulador, com a projeção a 3 horas",
+      "O plano"
+    ],
+    "categories": [
+      "exercise"
+    ]
+  },
+  {
+    "id": "sokeriplate",
+    "index": "04",
+    "name": "SokeriPlate",
+    "discipline": "Comer",
+    "platform": "React · IndexedDB · PWA",
+    "tagline": "Lembre-se da quarta hora da sua refeição.",
+    "safety": "Um diário de refeições que já comeu. Não é um contador de hidratos nem uma calculadora de bólus, e não sugere uma dose.",
+    "description": "Um diário local-first construído à volta da subida tardia. Registe uma refeição, o seu bólus e depois o resultado às 2 e às 4 horas, e os pares repetidos tornam-se um padrão pessoal — porque um jantar com muita gordura pode parecer perfeito às duas horas e subir às três.",
+    "features": [
+      "Tendência de subida tardia a partir dos seus próprios pares, com a dimensão da amostra ao lado",
+      "Verificações de seguimento derivadas dos registos, mais um ficheiro .ics para separadores fechados",
+      "Um resumo clínico imprimível e importação de etiquetas CGM com um passo de revisão"
+    ],
+    "tags": [
+      "IndexedDB",
+      "Memória de refeições",
+      "Resumo clínico"
+    ],
+    "accent": "#A83650",
+    "accentSoft": "rgba(168, 54, 80, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriPlate/",
+    "repo": "https://github.com/ErdalBirinci/SokeriPlate",
+    "tryLink": "https://erdalbirinci.github.io/SokeriPlate/app/",
+    "docsLink": "https://erdalbirinci.github.io/SokeriPlate/",
+    "storage": "IndexedDB no seu dispositivo",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 20.5,
+      "note": "A quarta hora"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "O diário e a revisão semanal",
+      "Histórico"
+    ],
+    "categories": [
+      "food"
+    ]
+  },
+  {
+    "id": "sokerireport",
+    "index": "05",
+    "name": "SokeriReport",
+    "discipline": "Resumir",
+    "platform": "PWA instalável · funciona offline",
+    "tagline": "Um resumo glicémico antes da sua consulta.",
+    "safety": "Organiza dados que o utilizador importou. A interpretação clínica fica consigo e com o seu clínico; a página não diagnostica nem recomenda tratamento.",
+    "description": "Coloque um ficheiro exportado do LibreView, do Dexcom Clarity ou do Nightscout — CSV, JSON ou um PDF com uma tabela de leituras — e receba um relatório A4 de uma página em cerca de dez segundos: tempo no alvo, variabilidade, GMI, o fenómeno do amanhecer e as suas horas de hipoglicemia mais frequentes.",
+    "features": [
+      "Lê os ficheiros tal como saem do LibreView, do Clarity e do Nightscout",
+      "Resumos de 14 dias, 1 mês e 3 meses numa única página imprimível",
+      "Zero bytes carregados, com um arquivo cifrado que guarda o próprio utilizador"
+    ],
+    "tags": [
+      "AGP",
+      "TIR e GMI",
+      "Sem nuvem"
+    ],
+    "accent": "#5646BE",
+    "accentSoft": "rgba(86, 70, 190, 0.13)",
+    "live": "https://erdalbirinci.github.io/SokeriReport/",
+    "repo": "https://github.com/ErdalBirinci/SokeriReport",
+    "tryLink": "https://erdalbirinci.github.io/SokeriReport/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriReport#readme",
+    "storage": "IndexedDB, com preferências de visualização em localStorage",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 11,
+      "note": "Quinze minutos com a consulta"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "O relatório de uma página"
+    ],
+    "categories": [
+      "glucose",
+      "daily"
+    ]
+  },
+  {
+    "id": "sokeriquest",
+    "index": "06",
+    "name": "SokeriQuest",
+    "discipline": "Aprender",
+    "platform": "HTML/CSS/JS simples · offline",
+    "tagline": "Ensaiar o dia antes de ele acontecer.",
+    "safety": "Um jogo sobre um corpo simulado, não um modelo do seu. Decisões que funcionam num cenário não são aconselhamento de dose para um dia real.",
+    "description": "Uma simulação no navegador de um dia completo com diabetes tipo 1. Dezoito cenários — um jantar tardio, febre, um turno noturno, uma falha da bomba — cada um com a sua armadilha, avaliados com métricas clínicas e uma análise final que nomeia a decisão por trás de cada baixa.",
+    "features": [
+      "Curvas de ação da insulina, esvaziamento gástrico tardio e contrarregulação num só modelo",
+      "Dias determinísticos: repita qualquer decisão e veja a linha contrafactual",
+      "Modo de sala de aula, um exercício de contagem de hidratos e uma página sobre os limites do modelo"
+    ],
+    "tags": [
+      "Simulação",
+      "Educação",
+      "Sem dependências"
+    ],
+    "accent": "#237A45",
+    "accentSoft": "rgba(35, 122, 69, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriQuest/",
+    "repo": "https://github.com/ErdalBirinci/SokeriQuest",
+    "tryLink": "https://erdalbirinci.github.io/SokeriQuest/game.html",
+    "docsLink": "https://erdalbirinci.github.io/SokeriQuest/accuracy.html",
+    "storage": "localStorage no seu dispositivo",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 21,
+      "note": "Ensaiar um dia"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "Escolher um dia",
+      "Um dia simulado"
+    ],
+    "categories": [
+      "learning",
+      "food"
+    ]
+  },
+  {
+    "id": "sokeriid",
+    "index": "07",
+    "name": "SokeriID",
+    "discipline": "Resgate",
+    "platform": "React · Canvas · Web NFC",
+    "tagline": "O seu ecrã de bloqueio devia falar por si.",
+    "safety": "Transporta texto que escreveu. O seu valor depende de o manter exato e atualizado, e não substitui uma chamada aos serviços de emergência nem um serviço de identificação médica reconhecido.",
+    "description": "Um estúdio que transforma o fundo de ecrã que já tem num aviso médico que um estranho consegue ler: a insulina que toma, a insulina que ninguém deve dar-lhe enquanto estiver inconsciente e as pessoas que podem responder por si. O mesmo registo é gravado numa etiqueta NFC comum, que não precisa de bateria, aplicação nem rede.",
+    "features": [
+      "Ecrã de bloqueio nos píxeis exatos do seu telefone, um cartão de carteira e uma folha A4 com oito",
+      "Conteúdo NFC ajustado ao NTAG213, 215 ou 216 por prioridade, nunca cortado a meio de uma frase",
+      "Contraste medido nos píxeis realmente pintados, com uma alternativa por QR para iPhones"
+    ],
+    "tags": [
+      "Canvas",
+      "Etiqueta NFC",
+      "Offline"
+    ],
+    "accent": "#B3261E",
+    "accentSoft": "rgba(179, 38, 30, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriID/",
+    "repo": "https://github.com/ErdalBirinci/SokeriID",
+    "tryLink": "https://erdalbirinci.github.io/SokeriID/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriID#readme",
+    "storage": "localStorage no seu dispositivo",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 3,
+      "note": "Quando não pode falar por si"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "O estúdio, ao lado do ecrã de bloqueio que exporta",
+      "O ecrã de bloqueio gerado",
+      "As exportações e o gravador de etiquetas NFC"
+    ],
+    "categories": [
+      "safety"
+    ]
+  },
+  {
+    "id": "sokerijet",
+    "index": "08",
+    "name": "SokeriJet",
+    "discipline": "Viajar",
+    "platform": "Navegador · instalável, offline",
+    "tagline": "A sua basal não sabe que voou.",
+    "safety": "Constrói um escalonamento de horários para uma dose de basal diária entre fusos horários. É um resultado ligado a doses: trate-o como um cálculo educativo e confirme qualquer alteração com a sua equipa de diabetes antes de injetar.",
+    "description": "Um planeador determinístico para insulina basal diária entre fusos horários. Duas cidades, um voo e a sua hora habitual de injeção tornam-se uma escada hora a hora — os dias antes da partida, cada hora no ar, as manhãs depois da aterragem — mais os sensores, as agulhas e o material para hipoglicemia de que a viagem precisa de facto.",
+    "features": [
+      "Desfasamentos IANA reais no momento do voo, incluindo hora de verão e fusos de 45 minutos",
+      "Faixas de sobreposição e de lacuna mostram a hora que leva duas doses ou a cobertura mais fina",
+      "Imprimir, exportar .ics ou uma ligação partilhável, calculado inteiramente na página"
+    ],
+    "tags": [
+      "Aritmética de relógio",
+      "Fusos horários",
+      "Offline"
+    ],
+    "accent": "#0C4F48",
+    "accentSoft": "rgba(12, 79, 72, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriJet/",
+    "repo": "https://github.com/ErdalBirinci/SokeriJet",
+    "tryLink": "https://erdalbirinci.github.io/SokeriJet/planner.html",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriJet#how-the-ladder-is-calculated",
+    "storage": "localStorage no seu navegador",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 6,
+      "note": "O voo da manhã"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "O planeador: rota, voo e definições de basal",
+      "A escada de doses, relógio de casa e relógio de destino",
+      "A página de entrada, numa rota de exemplo"
+    ],
+    "categories": [
+      "daily"
+    ]
+  },
+  {
+    "id": "sokerishield",
+    "index": "09",
+    "name": "SokeriShield",
+    "discipline": "Dias de doença",
+    "platform": "Aplicação web · offline · sem revisão clínica",
+    "tagline": "Uma segunda verificação estruturada para um dia de doença.",
+    "safety": "Devolve uma disposição de dia de doença que pode incluir uma dose de correção, a partir de uma tabela de regras que não foi revista clinicamente. Não é um dispositivo médico certificado e não substitui o seu protocolo de dia de doença, o seu clínico ou os cuidados de emergência.",
+    "description": "Um companheiro de dia de doença para quem cuida de crianças com diabetes tipo 1. Glicemia, cetonas no sangue ou na urina, esquema e peso passam por uma tabela de regras publicada e voltam como uma única disposição — dar, esperar ou nenhuma — com líquidos, hora de nova verificação e conselhos de escalonamento. Todos os números que mostra são rastreáveis, e a aplicação diz claramente que ainda não foi revista clinicamente.",
+    "features": [
+      "Três passos curtos — plano, leituras, sintomas — com leitura de retorno antes de qualquer cálculo",
+      "Uma única disposição partilhada pelo cartão, pelo resumo copiado, pela vista de impressão e pelo histórico",
+      "Uma folha de passagem para a escola, uma vista reduzida para as 3 da manhã e um registo local de dado/não dado"
+    ],
+    "tags": [
+      "Motor de regras",
+      "Cuidados em dia de doença",
+      "Offline"
+    ],
+    "accent": "#0B6B58",
+    "accentSoft": "rgba(11, 107, 88, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriShield/",
+    "repo": "https://github.com/ErdalBirinci/SokeriShield",
+    "tryLink": "https://erdalbirinci.github.io/SokeriShield/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriShield#what-it-does",
+    "storage": "localStorage no seu dispositivo",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 4,
+      "note": "Um dia de doença, durante a noite"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "Uma verificação de dia de doença, em três passos",
+      "O cartão de resultado: dose, líquidos e hora de nova verificação",
+      "Passo 2: glicemia, cetonas e os valores por trás da dose"
+    ],
+    "categories": [
+      "safety",
+      "daily"
+    ]
+  },
+  {
+    "id": "sokeritune",
+    "index": "10",
+    "name": "SokeriTune",
+    "discipline": "Afinar",
+    "platform": "React · modelo farmacocinético",
+    "tagline": "Teste as definições de amanhã nos dias do mês passado.",
+    "safety": "Propõe alterações ao ISF, ao ICR ou à basal a partir de um modelo farmacocinético. Trate uma proposta como uma hipótese a rever com a sua equipa de diabetes, nunca como um ajuste a aplicar sozinho.",
+    "description": "Repete 14 a 30 dias de histórico CGM através de um modelo de insulina, para que mover o cursor do ISF, do ICR ou da basal mostre como esses mesmos dias teriam sido. O traço registado e o traço do cenário ficam num só gráfico, com tempo no alvo, episódios de hipoglicemia e todas as métricas principais medidas contra o que aconteceu de facto.",
+    "features": [
+      "Nightscout JSON e CSV, Clarity, LibreView e importações genéricas, lidos localmente",
+      "Uma afinação automática limitada: os rácios movem-se no máximo ±20%, a basal ±15%, avaliados contra hipoglicemias",
+      "O resíduo inexplicado é reposto, para que só a decisão de insulina mude"
+    ],
+    "tags": [
+      "Contrafactual",
+      "Repetição de CGM",
+      "Afinação automática"
+    ],
+    "accent": "#0E6B57",
+    "accentSoft": "rgba(14, 107, 87, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriTune/",
+    "repo": "https://github.com/ErdalBirinci/SokeriTune",
+    "tryLink": "https://erdalbirinci.github.io/SokeriTune/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriTune#how-the-simulation-works",
+    "storage": "Memória, apagada com o separador",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 22,
+      "note": "Mover uma definição"
+    },
+    "groups": [
+      "browser"
+    ],
+    "preview": [
+      "O simulador: dia registado, traço do cenário, cinco métricas",
+      "Uma proposta de afinação aplicada ao mesmo dia",
+      "A página de entrada, com um gráfico de demonstração"
+    ],
+    "categories": [
+      "glucose"
+    ]
+  },
+  {
+    "id": "sokerible",
+    "index": "11",
+    "name": "SokeriBLE",
+    "discipline": "Recolher",
+    "platform": "Web Bluetooth · GATT 0x1808",
+    "tagline": "O medidor já fala um padrão aberto.",
+    "safety": "Lê e descodifica os registos guardados de um medidor. Não interpreta o resultado, não assinala tendências nem recomenda tratamento.",
+    "description": "Um leitor no navegador para o Bluetooth Glucose Profile. Percorre o serviço de glicose, retira o histórico guardado de um medidor de picada no dedo comum, descodifica todos os campos de contexto e todos os bits de estado do sensor, e exporta a sessão em CSV ou JSON. Sem aplicação do fabricante, sem conta, e as leituras desaparecem quando o separador fecha.",
+    "features": [
+      "Sincronização de registos guardados por RACP e depois notificações em direto à medida que chegam novas picadas",
+      "Descodificação completa do GLS 1.0.1, incluindo casos-limite SFLOAT e 12 bits de estado",
+      "Um quadro GATT em bruto por baixo de cada linha, mais uma demonstração que corre os leitores reais"
+    ],
+    "tags": [
+      "Web Bluetooth",
+      "GLS 1.0.1",
+      "CSV e JSON"
+    ],
+    "accent": "#0F5F4E",
+    "accentSoft": "rgba(15, 95, 78, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriBLE/",
+    "repo": "https://github.com/ErdalBirinci/SokeriBLE",
+    "tryLink": "https://erdalbirinci.github.io/SokeriBLE/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriBLE#the-glucose-service-byte-by-byte",
+    "storage": "Memória, exportada em CSV ou JSON",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 8,
+      "note": "A sincronização do medidor"
+    },
+    "groups": [
+      "browser"
+    ],
+    "preview": [
+      "Depois de uma sincronização: identidade do medidor, bateria e quatro resumos",
+      "A tabela de histórico, cada linha com o seu quadro em bruto",
+      "A página de entrada: um leitor para GLP 0x1808"
+    ],
+    "categories": [
+      "glucose"
+    ]
+  },
+  {
+    "id": "sokeripeer",
+    "index": "12",
+    "name": "SokeriPeer",
+    "discipline": "Partilhar",
+    "platform": "WebRTC · sem servidor",
+    "tagline": "Seguir a glicemia sem a nuvem.",
+    "safety": "Uma vista de comodidade para uma pessoa com quem escolheu emparelhar. Não é monitorização remota, não é um serviço de alerta e acrescenta atraso — o dispositivo de quem lê continua a ser o autoritativo.",
+    "description": "Dois navegadores, um código de emparelhamento de uso único e um canal ponto a ponto cifrado: o telefone com as leituras transmite-as diretamente a um pai, mãe ou parceiro. Sem conta, sem serviço de encontro, sem histórico guardado — e os dois ecrãs derivam o mesmo emoji e o mesmo código de seis dígitos, para que o canal possa ser verificado a olho antes de se confiar nele.",
+    "features": [
+      "AES-256-GCM sobre DTLS, com chave de uma troca efémera ECDH P-256",
+      "Os códigos de convite e de resposta levam a oferta consigo; não existe servidor de sinalização",
+      "Valor em direto, tendência, gráfico, tempo no alvo e contadores de entrega, com um PIN opcional"
+    ],
+    "tags": [
+      "WebRTC",
+      "Cifra ponta a ponta",
+      "Zero armazenamento"
+    ],
+    "accent": "#D9502B",
+    "accentSoft": "rgba(217, 80, 43, 0.13)",
+    "live": "https://erdalbirinci.github.io/SokeriPeer/",
+    "repo": "https://github.com/ErdalBirinci/SokeriPeer",
+    "tryLink": "https://erdalbirinci.github.io/SokeriPeer/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriPeer#architecture",
+    "storage": "Apenas memória; preferências em localStorage",
+    "leavesDevice": "Só para o navegador emparelhado",
+    "licence": "MIT",
+    "moment": {
+      "hour": 2,
+      "note": "Alguém a observar"
+    },
+    "groups": [
+      "browser",
+      "installable"
+    ],
+    "preview": [
+      "O painel do seguidor e os seus contadores de entrega",
+      "O emparelhamento: um código, uma resposta, um canal verificado",
+      "A página de entrada: seguir a glicemia sem a nuvem"
+    ],
+    "categories": [
+      "daily"
+    ]
+  },
+  {
+    "id": "sokerisynth",
+    "index": "13",
+    "name": "SokeriSynth",
+    "discipline": "Ouvir",
+    "platform": "Web Audio · PWA instalável",
+    "tagline": "Ouça a tendência, evite o alarme.",
+    "safety": "Um som ambiente, não um alarme. Não confie nele para a avisar de uma baixa ou de uma alta; mantenha os alertas do seu CGM ligados.",
+    "description": "Transforma a curva do CGM numa linha musical discreta: estável e no alvo é silêncio, uma descida desce uma escada pentatónica, uma subida sobe-a, e a urgência aperta o pulso. Três vozes de sintetizador, Nightscout ou qualquer fonte JSON, um resumo da janela — um sentido contínuo de direção em vez de mais um alerta.",
+    "features": [
+      "Altura a partir da taxa de variação, urgência a partir da posição, e o silêncio como sinal positivo",
+      "Nightscout, qualquer fonte JSON, leituras manuais e seis cenários guionados para aprender o som",
+      "Bloqueio de suspensão do ecrã, suporte de movimento reduzido e uma base offline e instalável"
+    ],
+    "tags": [
+      "Web Audio",
+      "Sonificação",
+      "Nightscout"
+    ],
+    "accent": "#0F6B58",
+    "accentSoft": "rgba(15, 107, 88, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriSynth/",
+    "repo": "https://github.com/ErdalBirinci/SokeriSynth",
+    "tryLink": "https://erdalbirinci.github.io/SokeriSynth/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriSynth#how-the-trend-is-computed",
+    "storage": "localStorage para definições; leituras em memória",
+    "leavesDevice": "Só para o seu Nightscout, se acrescentar um",
+    "licence": "MIT",
+    "moment": {
+      "hour": 12,
+      "note": "Uma linha que se pode ouvir"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "O resumo da sessão: média, CV, TIR e GMI",
+      "A escada de alturas: direção, taxa e urgência",
+      "A página de entrada: ouça a tendência, evite o alarme"
+    ],
+    "categories": [
+      "glucose"
+    ]
+  },
+  {
+    "id": "sokericycle",
+    "index": "14",
+    "name": "SokeriCycle",
+    "discipline": "Mapear",
+    "platform": "React · cofre local cifrado",
+    "tagline": "Encontre os dias em que precisa de mais insulina.",
+    "safety": "Relata uma associação estatística dentro do seu próprio histórico. Não prevê um dia em particular e não é base para alterar uma dose sem o seu clínico.",
+    "description": "Emparelha o histórico CGM e as doses de insulina com os dias do ciclo, aprende a janela lútea pessoal por trás das necessidades mais altas e projeta-a para o ciclo seguinte. Tudo vive num cofre AES-256-GCM no navegador, com uma auditoria da qualidade dos dados antes de o mapa aparecer e um pacote FHIR R4 para a equipa de cuidados.",
+    "features": [
+      "Um índice de insulina por dia do ciclo com estimativa de efeito emparelhada, intervalo de confiança e valor p",
+      "Contextos de ciclo natural, contraceção, perimenopausa e ciclo irregular, cada um com limites honestos",
+      "Transferência cifrada .sokericycle, desbloqueio rápido por passkey e um relatório clínico pronto a imprimir"
+    ],
+    "tags": [
+      "Mapa do ciclo",
+      "Cofre cifrado",
+      "FHIR R4"
+    ],
+    "accent": "#7A2E4A",
+    "accentSoft": "rgba(122, 46, 74, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriCycle/",
+    "repo": "https://github.com/ErdalBirinci/SokeriCycle",
+    "tryLink": "https://erdalbirinci.github.io/SokeriCycle/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriCycle#how-the-engine-works",
+    "storage": "Um cofre cifrado no seu navegador",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 10,
+      "note": "Um dia do ciclo"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "A janela aprendida, a subida média e o índice de insulina",
+      "Onde a necessidade sobe, por dia do ciclo",
+      "A página de entrada: um mapa do ciclo para as necessidades de insulina"
+    ],
+    "categories": [
+      "daily"
+    ]
+  },
+  {
+    "id": "sokerimenu",
+    "index": "15",
+    "name": "SokeriMenu",
+    "discipline": "Escolher",
+    "platform": "PWA instalável · OCR local",
+    "tagline": "Conheça o prato, não só o número.",
+    "safety": "Uma ferramenta alimentar educativa, não um dispositivo médico. Devolve um intervalo de hidratos a partir de dados incompletos do menu, por isso confirme-o com os seus registos e a sua equipa de diabetes, e nunca defina uma dose com base nele.",
+    "description": "Lê um menu de restaurante — a câmara, várias fotografias ou um PDF — com reconhecimento de texto que corre no dispositivo, e depois interpreta as secções, os pratos, os preços e as descrições. Cada estimativa é um intervalo de hidratos com um nível de confiança e a informação que o menu omite, e até quatro pratos podem ser comparados por dose ou por 100 g.",
+    "features": [
+      "Câmara, várias fotografias ou um PDF lidos por OCR local, depois interpretados em secções, pratos e preços",
+      "Um intervalo, um nível de confiança e a informação em falta — nunca um único número confiante",
+      "Ajuste de porção, comparação de quatro pratos, totais da refeição e um resumo imprimível, tudo no dispositivo"
+    ],
+    "tags": [
+      "OCR local",
+      "Intervalos de hidratos",
+      "IndexedDB"
+    ],
+    "accent": "#2E6B45",
+    "accentSoft": "rgba(46, 107, 69, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriMenu/",
+    "repo": "https://github.com/ErdalBirinci/SokeriMenu",
+    "tryLink": "https://erdalbirinci.github.io/SokeriMenu/",
+    "docsLink": "https://erdalbirinci.github.io/SokeriMenu/landing.html",
+    "storage": "IndexedDB no seu dispositivo",
+    "leavesDevice": "Só uma fotografia que confirmar para a IA opcional",
+    "licence": "MIT",
+    "moment": {
+      "hour": 13,
+      "note": "Antes de pedir"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "O leitor: um menu transformado em secções e pratos",
+      "A comparação: quatro pratos, por dose e por 100 g",
+      "A página de entrada: conheça o prato, não só o número"
+    ],
+    "categories": [
+      "food"
+    ]
+  }
+]

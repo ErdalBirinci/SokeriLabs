@@ -1,0 +1,56 @@
+[
+  {
+    "code": "en",
+    "label": "English",
+    "english": "English",
+    "htmlLang": "en",
+    "ogLocale": "en_GB",
+    "dateLocale": "en-GB",
+    "legal": true
+  },
+  {
+    "code": "tr",
+    "label": "Türkçe",
+    "english": "Turkish",
+    "htmlLang": "tr",
+    "ogLocale": "tr_TR",
+    "dateLocale": "tr-TR",
+    "legal": true
+  },
+  {
+    "code": "es",
+    "label": "Español",
+    "english": "Spanish",
+    "htmlLang": "es",
+    "ogLocale": "es_ES",
+    "dateLocale": "es-ES",
+    "legal": true
+  },
+  {
+    "code": "de",
+    "label": "Deutsch",
+    "english": "German",
+    "htmlLang": "de",
+    "ogLocale": "de_DE",
+    "dateLocale": "de-DE",
+    "legal": true
+  },
+  {
+    "code": "fr",
+    "label": "Français",
+    "english": "French",
+    "htmlLang": "fr",
+    "ogLocale": "fr_FR",
+    "dateLocale": "fr-FR",
+    "legal": true
+  },
+  {
+    "code": "pt",
+    "label": "Português",
+    "english": "Portuguese",
+    "htmlLang": "pt",
+    "ogLocale": "pt_PT",
+    "dateLocale": "pt-PT",
+    "legal": true
+  }
+]

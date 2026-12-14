@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useT } from '../i18n'
 
 /**
  * The Stripe payment link sends a donor back to ?thanks=1 once the payment is
@@ -7,6 +8,7 @@ import { useEffect, useState } from 'react'
  * and a link a donor copies should not carry it.
  */
 export default function Thanks() {
+  const t = useT()
   const [shown, setShown] = useState(
     () => new URLSearchParams(window.location.search).get('thanks') === '1',
   )
@@ -28,14 +30,13 @@ export default function Thanks() {
         </svg>
       </span>
       <p>
-        <strong>Thank you — your donation went through.</strong> Stripe sends the receipt to the
-        e-mail you gave, and the tools stay free and without a backend.
+        <strong>{t('notice.thanksTitle')}</strong> {t('notice.thanksBody')}
       </p>
       <button
         type="button"
         className="thanks__close"
         onClick={() => setShown(false)}
-        aria-label="Close the thank-you message"
+        aria-label={t('notice.thanksClose')}
       >
         <span aria-hidden="true">×</span>
       </button>

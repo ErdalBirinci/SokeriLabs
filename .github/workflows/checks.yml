@@ -58,6 +58,11 @@ jobs:
       - name: Install
         run: npm ci
 
+      # The build runs this first too, but a named step says which check failed
+      # without reading the log of the whole pipeline.
+      - name: Both languages agree
+        run: npm run check:i18n
+
       - name: Build
         run: npm run build
 

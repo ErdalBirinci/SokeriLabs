@@ -11,7 +11,13 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F7F6F2" />
     <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/accessibility.html" />
-    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/accessibility.html" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/accessibility.html" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/accessibility.html" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/accessibility.html" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/accessibility.html" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/accessibility.html" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/accessibility.html" />    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Sokeri Labs" />
     <meta property="og:url" content="https://erdalbirinci.github.io/SokeriLabs/accessibility.html" />
     <meta property="og:title" content="Accessibility statement — Sokeri Labs" />
@@ -196,6 +202,55 @@
         color: var(--muted);
         font-size: 14px;
       }
+
+      .langmenu {
+        position: relative;
+        font-size: 14px;
+      }
+      .langmenu summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--muted);
+      }
+      .langmenu summary::-webkit-details-marker {
+        display: none;
+      }
+      .langmenu summary::after {
+        content: ' \25BE';
+        font-size: 10px;
+      }
+      .langmenu ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 40;
+        min-width: 10rem;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      }
+      .langmenu a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .langmenu a:hover {
+        background: rgba(12, 14, 20, 0.06);
+      }
+      .langmenu a[aria-current='page'] {
+        color: var(--muted);
+      }
+      @media print {
+        .langmenu {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -209,6 +264,17 @@
           Sokeri Labs
         </a>
         <a class="back" href="./">← Back to the site</a>
+        <details class="langmenu">
+          <summary aria-label="Language: English">English</summary>
+          <ul>
+          <li><a href="./accessibility.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+          <li><a href="./tr/accessibility.html" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="./es/accessibility.html" hreflang="es" lang="es">Español</a></li>
+          <li><a href="./de/accessibility.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="./fr/accessibility.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="./pt/accessibility.html" hreflang="pt" lang="pt">Português</a></li>
+          </ul>
+        </details>
       </div>
 
       <main id="main">
@@ -235,7 +301,7 @@
           <a href="https://erdalbirinci.github.io/SokeriLabs/">erdalbirinci.github.io/SokeriLabs/</a>: the hub,
           the index of tools, the changelog, the clinic one-pager, the fifteen generated tool pages, the
           <a href="./privacy.html">privacy notice</a>, <a href="./disclaimer.html">disclaimer</a>, the
-          <a href="./disclaimer-tr.html">Turkish disclaimer</a> and this page.
+          <a href="./tr/disclaimer.html" hreflang="tr" lang="tr">Turkish disclaimer</a> and this page.
         </p>
         <p>
           It does not cover the fifteen applications themselves, which are separate projects on their own

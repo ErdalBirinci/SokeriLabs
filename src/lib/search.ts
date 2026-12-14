@@ -10,6 +10,8 @@ const PHRASES: Array<[RegExp, string]> = [
   [/\bblood\s+sugar\b/g, 'glucose'],
   [/\bblood\s+glucose\b/g, 'glucose'],
   [/\btime\s+zones?\b/g, 'timezone'],
+  [/\bkan\s+sekeri\b/g, 'glucose'],
+  [/\bseker\b/g, 'glucose'],
 ]
 
 const SYNONYMS: Record<string, string> = {
@@ -35,11 +37,70 @@ const SYNONYMS: Record<string, string> = {
   emergency: 'rescue',
   unconscious: 'rescue',
   overnight: 'night',
+  // The same searches, typed in Turkish. Folding runs first, so these are the
+  // letters a visitor sees on the keyboard, not the ones with a tail.
+  seker: 'glucose',
+  antrenman: 'exercise',
+  // Spanish, folded (no accents), mapped to the words the Spanish pages use.
+  azucar: 'glucosa',
+  glucemia: 'glucosa',
+  entreno: 'ejercicio',
+  entrenamiento: 'ejercicio',
+  deporte: 'ejercicio',
+  dieta: 'nutricion',
+  desmayo: 'emergencia',
+  // German.
+  zucker: 'glukose',
+  mahlzeit: 'ernahrung',
+  notfall: 'sicherheit',
+  // French.
+  sucre: 'glycemie',
+  capteur: 'glycemie',
+  entrainement: 'exercice',
+  repas: 'alimentation',
+  urgence: 'securite',
+  // Portuguese.
+  acucar: 'glicemia',
+  treino: 'exercicio',
+  desporto: 'exercicio',
+  refeicao: 'comida',
+  emergencia: 'seguranca',
+  egzersiz: 'exercise',
+  idman: 'exercise',
+  yemek: 'food',
+  ogun: 'food',
+  beslenme: 'food',
+  seyahat: 'travel',
+  ucus: 'travel',
+  ucak: 'travel',
+  saat: 'timezone',
+  acil: 'rescue',
+  baygin: 'rescue',
+  gece: 'night',
+  insulin: 'insulin',
+  doz: 'insulin',
 }
 
+// Turkish letters do not decompose under NFD, so each one is mapped by hand.
+// Without this, "şeker" would normalise to "eker" and match nothing.
+const FOLD: Record<string, string> = {
+  ş: 's',
+  ı: 'i',
+  i̇: 'i',
+  İ: 'i',
+  ğ: 'g',
+  ç: 'c',
+  ö: 'o',
+  ü: 'u',
+  â: 'a',
+  î: 'i',
+  û: 'u',
+}
+
+const fold = (value: string) => value.replace(/[şıİğçöüâîû]/g, (letter) => FOLD[letter] ?? letter)
+
 const normalise = (value: string) =>
-  value
-    .normalize('NFD')
+  fold(value.normalize('NFD'))
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')

@@ -13,18 +13,45 @@ const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', im
  * the two severities that mean a person is blocked, not merely inconvenienced.
  */
 // Relative to the /SokeriLabs/ base path the preview server publishes under.
-const pages = [
+const paths = [
   './',
+  './tr/',
   './disclaimer.html',
   './privacy.html',
   './accessibility.html',
-  './disclaimer-tr.html',
   './clinic/one-pager.html',
+  './tr/disclaimer.html',
+  './tr/privacy.html',
+  './tr/accessibility.html',
+  './tr/clinic/one-pager.html',
   './tools/',
+  './tr/tools/',
   './changelog/',
+  './tr/changelog/',
   './limits.html',
+  './tr/limits.html',
   ...projects.map((project) => `./tools/${project.id}/`),
+  // Every other language gets its hub, its index, its limits table, its
+  // changelog and two tool pages: enough to prove the translated markup keeps
+  // the same structure, without running the whole set six times.
+  ...['tr', 'es', 'de', 'fr', 'pt'].flatMap((locale) => [
+    `./${locale}/`,
+    `./${locale}/tools/`,
+    `./${locale}/limits.html`,
+    `./${locale}/changelog/`,
+    `./${locale}/tools/sokerijet/`,
+    `./${locale}/tools/sokerimenu/`,
+    `./${locale}/privacy.html`,
+    `./${locale}/disclaimer.html`,
+    `./${locale}/accessibility.html`,
+    `./${locale}/clinic/one-pager.html`,
+  ]),
+  ...projects.map((project) => `./tr/tools/${project.id}/`),
 ];
+
+// A translated tool page repeats a path another language already listed, and a
+// Playwright test title must be unique.
+const pages = [...new Set(paths)]
 
 for (const path of pages) {
   test(`no serious accessibility violations on ${path}`, async ({ page }) => {

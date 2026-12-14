@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Project } from '../data/projects'
-import { categoryLabels } from '../data/categories'
 import { toolPage } from '../data/projects'
+import { useCategoryLabels, useI18n } from '../i18n'
 
 type Props = {
   project: Project
@@ -14,6 +14,8 @@ const clock = (hour: number) =>
   `${String(Math.floor(hour)).padStart(2, '0')}:${hour % 1 ? '30' : '00'}`
 
 export default function ProjectCard({ project, focused, version, onOpen }: Props) {
+  const { t, locale } = useI18n()
+  const categoryLabels = useCategoryLabels()
   const [expanded, setExpanded] = useState(false)
   const moreId = `card-more-${project.id}`
 
@@ -39,10 +41,12 @@ export default function ProjectCard({ project, focused, version, onOpen }: Props
         </span>
         <span className="card__media-shade" aria-hidden="true" />
         <span className="card__media-chip" aria-hidden="true">
-          {project.preview.length} {project.preview.length === 1 ? 'screen' : 'screens'}
+          {project.preview.length === 1
+            ? t('card.screen', { count: project.preview.length })
+            : t('card.screens', { count: project.preview.length })}
         </span>
         <span className="card__media-cta" aria-hidden="true">
-          View interface
+          {t('card.viewInterface')}
         </span>
       </div>
 
@@ -53,7 +57,7 @@ export default function ProjectCard({ project, focused, version, onOpen }: Props
             {project.discipline}
             <span className="card__hour">{clock(project.moment.hour)}</span>
             {version ? (
-              <span className="card__version" title={`Version ${version}`}>
+              <span className="card__version" title={t('card.version', { version })}>
                 v{version}
               </span>
             ) : null}
@@ -63,7 +67,7 @@ export default function ProjectCard({ project, focused, version, onOpen }: Props
         <h3 className="card__title">
           <button type="button" className="card__open" onClick={() => onOpen(project.id)}>
             {project.name}
-            <span className="sr-only"> — open the interface preview</span>
+            <span className="sr-only">{t('card.openPreview')}</span>
           </button>
         </h3>
         <p className="card__tagline">{project.tagline}</p>
@@ -72,10 +76,10 @@ export default function ProjectCard({ project, focused, version, onOpen }: Props
             first screen useful, and Details opens the rest. */}
         <div className="card__quick">
           <button type="button" className="btn btn--primary card__quick-btn" onClick={() => onOpen(project.id)}>
-            Preview
+            {t('card.preview')}
           </button>
           <a className="btn btn--ghost card__quick-btn" href={project.tryLink} target="_blank" rel="noreferrer">
-            Try it <span aria-hidden="true">↗</span>
+            {t('card.tryIt')} <span aria-hidden="true">↗</span>
           </a>
         </div>
         <button
@@ -85,21 +89,26 @@ export default function ProjectCard({ project, focused, version, onOpen }: Props
           aria-controls={moreId}
           onClick={() => setExpanded((value) => !value)}
         >
-          {expanded ? 'Hide details' : 'Details'}
+          {expanded ? t('card.hideDetails') : t('card.details')}
           <span aria-hidden="true">{expanded ? '↑' : '↓'}</span>
         </button>
 
         <div className={`card__more${expanded ? ' is-open' : ''}`} id={moreId}>
           <p className="card__platform">{project.platform}</p>
           <p className="card__needs">
-            <span className="sr-only">Help with: </span>
+            <span className="sr-only">{t('card.helpWith')}</span>
             {categoryLabels(project.categories).join(' · ')}
           </p>
           {/* Only the printed index sees this line: it carries the facts a page of
               cards cannot show once the screenshots and links are dropped. */}
           <p className="card__printonly">
-            {project.moment.note} · {project.platform} · stored in {project.storage} · leaves your device:{' '}
-            {project.leavesDevice} · {project.live}
+            {t('card.printMeta', {
+              moment: project.moment.note,
+              platform: project.platform,
+              storage: project.storage,
+              leaves: project.leavesDevice,
+              live: project.live,
+            })}
           </p>
           <p className="card__desc">{project.description}</p>
 
@@ -120,13 +129,13 @@ export default function ProjectCard({ project, focused, version, onOpen }: Props
             </ul>
             <div className="card__links">
               <a className="card__link" href={project.tryLink} target="_blank" rel="noreferrer">
-                Try it <span aria-hidden="true">↗</span>
+                {t('card.tryIt')} <span aria-hidden="true">↗</span>
               </a>
               <a className="card__link card__link--muted" href={project.repo} target="_blank" rel="noreferrer">
                 GitHub <span aria-hidden="true">↗</span>
               </a>
-              <a className="card__link card__link--muted" href={toolPage(project.id)}>
-                Page <span aria-hidden="true">→</span>
+              <a className="card__link card__link--muted" href={toolPage(project.id, locale)}>
+                {t('card.page')} <span aria-hidden="true">→</span>
               </a>
             </div>
           </footer>

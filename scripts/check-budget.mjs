@@ -29,7 +29,15 @@ const BUDGET = {
   // visitor, but they are still published bytes, so they count.
   // Raised from 2300 KiB when SokeriMenu joined with three preview screenshots
   // and a share card: the ceiling follows the tool count, not a new dependency.
-  total: 2400 * KIB,
+  // Raised from 2400 KiB when every page gained a Turkish twin: the extra
+  // weight is one HTML file per page (a few kilobytes each, gzipped to under
+  // two), no new image and no new dependency. The scripts budget is unchanged.
+  // Raised from 2800 KiB when the site reached six languages: ninety more HTML
+  // pages (fifteen tool pages, an index, a limits table, a changelog and a hub
+  // copy per language) and five dictionaries in the bundle. A visitor downloads
+  // one language, not six: the per-asset budgets and the preview budget did not
+  // move, and the HTML a visitor reads is still a few kilobytes gzipped.
+  total: 4200 * KIB,
   scripts: 780 * KIB,
   asset: 512 * KIB,
   preview: 60 * KIB,

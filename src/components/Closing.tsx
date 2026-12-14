@@ -1,8 +1,11 @@
-import { projects } from '../data/projects'
+import { useI18n, useProjects } from '../i18n'
+import { RichLines } from '../i18n/Rich'
 import { contact } from '../data/contact'
 import Donate from './Donate'
 
 export default function Closing() {
+  const { t, list } = useI18n()
+  const projects = useProjects()
   const mit = projects.filter((project) => project.licence === 'MIT').length
 
   return (
@@ -12,26 +15,20 @@ export default function Closing() {
           <div className="closing__glow" aria-hidden="true" />
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow__dot" aria-hidden="true" />
-            07 — Contact
+            {t('closing.eyebrow')}
           </p>
 
           <h2 className="closing__title">
-            Everything is free.
-            <br />
-            Everything is <em>open</em>.
+            <RichLines lines={list('closing.title')} />
           </h2>
 
-          <p className="closing__lede">
-            {projects.length} small tools built in Espoo, Finland, for people who live with type 1
-            diabetes and the people who look after them. If something here is useful, or you would like
-            to translate one of them, get in touch.
-          </p>
+          <p className="closing__lede">{t('closing.lede', { count: projects.length })}</p>
 
           <div className="closing__actions">
             <Donate variant="closing" />
             {contact.email ? (
               <a className="btn btn--light" href={`mailto:${contact.email}`}>
-                Email
+                {t('closing.email')}
                 <span aria-hidden="true">↗</span>
               </a>
             ) : null}
@@ -47,19 +44,16 @@ export default function Closing() {
 
           <div className="closing__notes">
             <div>
-              <span className="closing__note-label">Built for</span>
-              <p>People with type 1 diabetes, their families, and the clinicians who see them for fifteen minutes.</p>
+              <span className="closing__note-label">{t('closing.builtForLabel')}</span>
+              <p>{t('closing.builtFor')}</p>
             </div>
             <div>
-              <span className="closing__note-label">Licence</span>
-              <p>
-                {mit} of the {projects.length} repositories are MIT-licensed; each tool page names its own.
-                Free to use, and translation is welcome.
-              </p>
+              <span className="closing__note-label">{t('closing.licenceLabel')}</span>
+              <p>{t('closing.licence', { mit, count: projects.length })}</p>
             </div>
             <div>
-              <span className="closing__note-label">Not</span>
-              <p>A certified medical device, a prescription, or a replacement for your care team.</p>
+              <span className="closing__note-label">{t('closing.notLabel')}</span>
+              <p>{t('closing.not')}</p>
             </div>
           </div>
         </div>

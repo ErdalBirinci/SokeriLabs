@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "title": "Sokeri Labs — {count} petits outils pour le diabète de type 1, aucun n’est un serveur",
+    "description": "{count} outils indépendants pour le diabète de type 1 : un cockpit Android Auto, une extension de navigateur, un planificateur d’exercice, une mémoire des repas, un rapport clinique, une journée que vous pouvez rejouer, un écran de verrouillage d’urgence, un planificateur de basale sur plusieurs fuseaux horaires, un bilan de jour de maladie, un laboratoire de réglage contrefactuel, un lecteur de glycémie Web Bluetooth, un suivi pair à pair, une CGM sonifiée, une carte du cycle et un lecteur de menu de restaurant. Pas de comptes, pas de serveurs, rien n’est téléversé.",
+    "htmlLang": "fr"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "nav": {
+    "sections": "Sections",
+    "idea": "L’idée",
+    "finder": "Trouvez le vôtre",
+    "paths": "Parcours",
+    "tools": "Outils",
+    "privacy": "Confidentialité",
+    "principles": "Principes",
+    "contact": "Contact",
+    "themeDark": "Passer au thème sombre",
+    "themeLight": "Passer au thème clair",
+    "toolsCount": "{count} outils",
+    "openMenu": "Ouvrir les sections",
+    "closeMenu": "Fermer les sections",
+    "allTools": "Les {count} outils",
+    "home": "accueil"
+  },
+  "hero": {
+    "eyebrow": "Indépendant · diabète de type 1 · sans serveur",
+    "title": [
+      "De petits outils",
+      "pour le type 1.",
+      "Aucun ne joint *un serveur*."
+    ],
+    "lede": "{count} petits outils explicables pour les décisions que le diabète de type 1 vous fait répéter chaque jour : au volant, en vol, trois heures après le dîner, à 3 h du matin un jour de maladie. Pas de comptes, rien n’est téléversé — aucun n’a même de serveur où téléverser.",
+    "seeAll": "Voir tous les outils",
+    "find": "Trouver votre outil",
+    "note": "Un don garde les outils gratuits et sans serveur. Un paiement, par carte, via Stripe.",
+    "metaTools": "Outils",
+    "metaAccounts": "Comptes",
+    "metaServers": "Serveurs propres",
+    "metaLicence": "Licence",
+    "stage": "Écrans de trois des outils",
+    "preview": "Aperçu ",
+    "stills": [
+      "Une échelle de basale sur neuf fuseaux horaires",
+      "La tendance, en une ligne musicale discrète",
+      "Les jours où vos besoins en insuline augmentent"
+    ]
+  },
+  "mission": {
+    "eyebrow": "01 — L’idée",
+    "title": [
+      "Pour les moments de la journée",
+      "que personne ne *voit*."
+    ],
+    "body": [
+      "Le diabète de type 1, c’est quelques centaines de décisions par jour : à 80 km/h, au-dessus de l’Atlantique, avant l’entraînement, trois heures après un dîner tardif, dans une consultation de quinze minutes.",
+      "Chacun de ces outils prend une de ces décisions et la rend lisible. La plupart tournent dans un navigateur, quelques-uns s’installent comme une application, un vit sur un écran de voiture — et aucun ne demande de compte."
+    ],
+    "pillars": [
+      {
+        "title": "Pas de compte, par conception",
+        "body": "Chaque outil fonctionne dès la première ouverture. Rien à vérifier, rien à synchroniser, aucun mot de passe à oublier."
+      },
+      {
+        "title": "Des chiffres que vous pouvez discuter",
+        "body": "Des moteurs déterministes, des formules visibles, et une confiance affichée comme une taille d’échantillon plutôt que comme une humeur."
+      },
+      {
+        "title": "Gratuit, avec son code ouvert",
+        "body": "Les {count} dépôts sont publics. {mit} portent la licence MIT — chaque page d’outil nomme la sienne —, donc le code peut être lu, et ce que la licence permet peut être dupliqué et traduit."
+      }
+    ]
+  },
+  "finder": {
+    "eyebrow": "02 — Trouvez votre outil",
+    "title": [
+      "Trois questions.",
+      "Un seul *outil* pour commencer."
+    ],
+    "lede": "Aucun ne remplace une équipe soignante. Mais l’un d’eux correspond probablement mieux à votre journée — répondez à trois questions et voyez lequel.",
+    "result": "Résultat",
+    "step": "Étape {step} sur {total}",
+    "back": "← Retour",
+    "skip": "Pas sûr — passer cette question",
+    "bestFit": "Le plus adapté",
+    "preview": "L’aperçu",
+    "tryNow": "L’essayer",
+    "startOver": "Recommencer",
+    "copy": "Copier ce résultat",
+    "copied": "Lien copié",
+    "copyNote": "Les trois réponses voyagent dans le lien.",
+    "alsoConsider": "À considérer aussi",
+    "previewName": "Aperçu de {name}",
+    "noFit": "Pas de correspondance claire",
+    "nothing": "Rien ne s’est détaché.",
+    "noFitBody": "En général, cela veut dire que vos réponses tiraient dans des directions différentes — réessayez en choisissant le moment, pas la fonction.",
+    "questions": [
+      {
+        "id": "moment",
+        "prompt": "Où le type 1 vous demande-t-il le plus ?",
+        "hint": "Choisissez le moment que vous corrigeriez en premier.",
+        "options": [
+          "Au volant",
+          "Devant un navigateur",
+          "Autour d’une séance d’entraînement",
+          "Trois heures après un repas",
+          "Sur un long vol",
+          "Un jour de maladie, à 3 h du matin",
+          "Dans une urgence, quand je ne peux pas parler pour moi"
+        ]
+      },
+      {
+        "id": "goal",
+        "prompt": "Qu’aimeriez-vous qu’il fasse ?",
+        "hint": "Pas ce qu’il devrait mesurer — ce qu’il devrait changer.",
+        "options": [
+          "Me montrer un chiffre, d’un coup d’œil",
+          "Me donner un plan que je peux discuter",
+          "Me rappeler ce qui s’est vraiment passé",
+          "Donner une page à ma consultation",
+          "Me laisser tester un changement avant de le faire",
+          "Extraire les données de mon propre lecteur",
+          "Laisser quelqu’un d’autre suivre",
+          "M’aider à comprendre pourquoi"
+        ]
+      },
+      {
+        "id": "device",
+        "prompt": "Comment voulez-vous l’utiliser ?",
+        "hint": "Chacun d’eux fonctionne sans compte.",
+        "options": [
+          "Sur un écran de voiture",
+          "Dans un onglet du navigateur",
+          "L’installer comme une application",
+          "N’importe quoi qui marche hors ligne",
+          "Par le son, pas par un écran"
+        ]
+      }
+    ]
+  },
+  "paths": {
+    "eyebrow": "03 — Parcours de départ",
+    "title": [
+      "Quatre entrées.",
+      "Trois étapes *chacune*."
+    ],
+    "lede": "Choisissez la situation, pas la fonction. Chaque étape ouvre le vrai outil, dans l’ordre où il aide en général — et vous pouvez quitter le parcours à tout moment.",
+    "note": "Ce sont des suggestions, pas un conseil médical. Chacune est un outil distinct, et aucun ne remplace votre équipe soignante.",
+    "newTab": " — s’ouvre dans un nouvel onglet",
+    "items": [
+      {
+        "id": "newly-diagnosed",
+        "label": "Nouveau diagnostic",
+        "intro": "Les trois qui expliquent le plus, dans l’ordre où le premier mois les demande.",
+        "reasons": [
+          "Rejouez une journée avant de la vivre, pour que la première semaine soit un entraînement et non une surprise.",
+          "Gardez les repas que vous avez vraiment pris, et laissez la quatrième heure apparaître d’elle-même.",
+          "Transformez quinze jours de mesures en une page pour le premier suivi."
+        ]
+      },
+      {
+        "id": "parent-or-partner",
+        "label": "Parent ou partenaire",
+        "intro": "Pour la personne qui surveille, conduit et s’inquiète — sans compte au milieu.",
+        "reasons": [
+          "Un bilan structuré du jour de maladie à 3 h du matin, avec les chiffres qui ont mené à la réponse.",
+          "Suivez la mesure depuis la pièce voisine, par un lien direct et chiffré.",
+          "Placez l’insuline et le contact d’urgence là où un inconnu regardera d’abord."
+        ]
+      },
+      {
+        "id": "frequent-traveller",
+        "label": "Grand voyageur",
+        "intro": "Pour les semaines avec un changement d’heure, une séance d’entraînement et un ordinateur portable à l’aéroport.",
+        "reasons": [
+          "Décalez une dose de basale quotidienne d’un fuseau horaire à l’autre, heure par heure.",
+          "Planifiez les glucides et la basale temporaire avant la première séance loin de chez vous.",
+          "Gardez la mesure dans la barre d’outils du navigateur où vous vous connectez."
+        ]
+      },
+      {
+        "id": "appointment",
+        "label": "Rendez-vous à venir",
+        "intro": "Entrez avec les trois derniers mois déjà rangés, et une question qui vaut la peine.",
+        "reasons": [
+          "Imprimez la page unique que la consultation demande, sans téléverser de fichier.",
+          "Apportez un scénario testé plutôt qu’une intuition sur un ratio.",
+          "Montrez quels repas continuent de monter à la quatrième heure."
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "04 — Les outils",
+    "title": [
+      "{count} petits outils, chacun lié à",
+      "*un* moment."
+    ],
+    "intro": "Utiles chacun de leur côté, volontairement petits — d’un cockpit et d’une barre d’outils à une échelle de fuseaux horaires, un bilan de jour de maladie, une carte du cycle et un écran de verrouillage qui parle pour vous. Ouvrez une carte pour regarder à l’intérieur.",
+    "countTail": "outils · de {first} aux secours",
+    "filterGroup": "Filtrer les outils",
+    "all": "Tous ({count})",
+    "browser": "Dans un navigateur",
+    "android": "Sur Android",
+    "installable": "Installable",
+    "offline": "Fonctionne hors ligne",
+    "local": "Ne quitte jamais l’appareil",
+    "searchLabel": "Rechercher parmi les outils",
+    "searchPlaceholder": "Un outil, un problème, une étiquette",
+    "clearSearch": "Effacer la recherche",
+    "found": "{shown} sur {total}",
+    "compact": "Compact",
+    "comfortable": "Confortable",
+    "print": "Imprimer l’index",
+    "emptyPrefix": "Aucun outil ne correspond à",
+    "emptyThisFilter": "ce filtre",
+    "emptyInGroup": " dans ce groupe",
+    "showAll": "Tout afficher ({count})"
+  },
+  "card": {
+    "viewInterface": "Voir l’interface",
+    "screen": "{count} écran",
+    "screens": "{count} écrans",
+    "version": "Version {version}",
+    "openPreview": " — ouvrir l’aperçu de l’interface",
+    "preview": "Aperçu",
+    "tryIt": "L’essayer",
+    "details": "Détails",
+    "hideDetails": "Masquer les détails",
+    "helpWith": "Aide pour : ",
+    "printMeta": "{moment} · {platform} · stocké dans {storage} · quitte votre appareil : {leaves} · {live}",
+    "page": "Page"
+  },
+  "modal": {
+    "close": "Fermer l’aperçu",
+    "zoomIn": "Agrandir cette capture",
+    "zoomOut": "Réduire",
+    "previous": "Capture précédente",
+    "next": "Capture suivante",
+    "screenshots": "Captures d’écran",
+    "shotLabel": "Capture {index} : {caption}",
+    "oneScreen": "1 écran",
+    "counter": "{index} / {total}",
+    "hint": "← → pour parcourir · glisser sur mobile · Échap pour fermer",
+    "noShots": "Pas encore de captures",
+    "helpWith": "Aide pour : ",
+    "data": "Vos données : {storage}. Quitte votre appareil : {leaves}.",
+    "limits": "Limites.",
+    "howItWorks": "Comment ça marche",
+    "fullPage": "Page complète →"
+  },
+  "system": {
+    "eyebrow": "05 — Le socle commun",
+    "title": [
+      "{count} outils.",
+      "Une seule règle *tenace*."
+    ],
+    "lede": "Rien n’est partagé entre les projets, sauf la philosophie — chacun peut être installé, utilisé et supprimé sans laisser quoi que ce soit de vous.",
+    "points": [
+      {
+        "title": "Pas de compte, nulle part",
+        "body": "Aucun ne demande d’adresse e-mail, de mot de passe ou de profil. Vos mesures vivent dans localStorage, IndexedDB, un coffre chiffré, votre propre serveur Nightscout, ou un fichier que vous gardez."
+      },
+      {
+        "title": "Aucun serveur à moi",
+        "body": "Pas de publicité et aucun serveur à moi à compromettre. Le site compte les pages vues sans cookies ni identifiants ; les outils ne parlent à rien. Quand un outil va sur le réseau, c’est vers votre fournisseur de capteur, votre propre Nightscout — ou, dans SokeriPeer, l’autre navigateur avec lequel vous vous êtes appairé."
+      },
+      {
+        "title": "Il dit ce qu’il n’est pas",
+        "body": "Chaque projet nomme ses limites : pas de marquage CE, pas de marquage UKCA, pas d’autorisation de la FDA — et les quatre qui produisent une sortie liée à la dose l’étiquettent comme une estimation éducative. SokeriQuest publie les équations que son modèle simplifie ; SokeriShield dit que ses règles ne sont pas encore relues cliniquement."
+      }
+    ],
+    "limitsPrefix": "Chaque limite est écrite.",
+    "limitsLink": "Ce que ces outils ne peuvent pas faire, outil par outil →",
+    "demoEyebrow": "Essayez le calcul",
+    "demoTitle": "Déplacez la plage. Regardez le temps dans la cible changer.",
+    "demoLede": "La même règle se trouve sous SokeriReport et SokeriExtension : une plage cible, et un pourcentage qui ne veut dire quelque chose que si vous savez où est la plage."
+  },
+  "approach": {
+    "eyebrow": "06 — Les principes",
+    "title": [
+      "Cinq habitudes derrière",
+      "chacun *d’eux*."
+    ],
+    "principles": [
+      {
+        "title": "La confidentialité comme architecture, pas comme promesse",
+        "body": "Il n’y a pas de serveur à compromettre et pas de statistiques à vendre. SokeriReport ne téléverse aucun octet ; SokeriQuest tourne en HTML simple, sans aucune dépendance."
+      },
+      {
+        "title": "Déterministe plutôt qu’astucieux",
+        "body": "La même entrée donne le même plan dans SokeriSport et SokeriJet, et une journée SokeriQuest se rejoue exactement. Si un chiffre vous semble faux, vous pouvez remonter l’étape qui l’a produit."
+      },
+      {
+        "title": "La confiance, c’est une taille d’échantillon",
+        "body": "SokeriPlate écrit « 4/5 retardés · n=5 », pas « risque élevé ». SokeriCycle montre l’effet apparié à côté de son intervalle de confiance. Sous les données, ils le disent au lieu d’inventer une tendance."
+      },
+      {
+        "title": "Une alerte doit mériter son interruption",
+        "body": "SokeriPilot autorise une notification par plage toutes les dix minutes. SokeriSynth transforme la tendance en une ligne musicale discrète, et le silence quand vous êtes dans la cible est justement le but."
+      },
+      {
+        "title": "Dire les limites à voix haute",
+        "body": "Pas de marquage CE, pas de marquage UKCA, pas d’autorisation de la FDA, et les quatre outils qui produisent une sortie liée à la dose disent clairement que c’est une estimation à vérifier avec votre équipe. Chacun énonce ses limites sur sa propre page — y compris ceux qui attendent encore une relecture clinique."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "07 — Contact",
+    "title": [
+      "Tout est gratuit.",
+      "Tout est *ouvert*."
+    ],
+    "lede": "{count} petits outils construits à Espoo, en Finlande, pour les personnes qui vivent avec un diabète de type 1 et celles qui les entourent. Si quelque chose ici vous est utile, ou si vous voulez en traduire un, écrivez-moi.",
+    "email": "E-mail",
+    "builtForLabel": "Conçu pour",
+    "builtFor": "Les personnes atteintes de diabète de type 1, leurs familles, et les soignants qui les voient quinze minutes.",
+    "licenceLabel": "Licence",
+    "licence": "{mit} des {count} dépôts sont sous licence MIT ; chaque page d’outil nomme la sienne. Libre d’usage, et les traductions sont bienvenues.",
+    "notLabel": "Pas",
+    "not": "Un dispositif médical certifié, une ordonnance, ni un remplacement de votre équipe soignante."
+  },
+  "footer": {
+    "tagline": "De petits outils pour le diabète de type 1, conçus pour garder vos données là où elles doivent être.",
+    "tools": "Les outils",
+    "builtIn": "Construit à Espoo, en Finlande",
+    "licence": "Sous licence MIT",
+    "disclaimer": "Avertissement",
+    "privacy": "Confidentialité",
+    "accessibility": "Accessibilité",
+    "limits": "Ce que ces outils ne peuvent pas faire",
+    "allTools": "Tous les outils",
+    "changelog": "Journal des versions",
+    "legal": "Les projets sont personnels, indépendants et éducatifs. Aucun n’est un dispositif médical certifié : pas de marquage CE au titre du règlement (UE) 2017/745, pas de marquage UKCA, pas d’autorisation de la FDA. Quatre d’entre eux produisent des estimations liées à la dose : elles sont éducatives et doivent être vérifiées avec votre équipe diabétologique ; rien sur ce site n’est un conseil médical. Ce site ne pose aucun cookie et compte les visites sans identifiant, avec un compteur sans cookies ; la notice de confidentialité explique ce que ce compteur enregistre, ce que l’hébergeur journalise, vos droits au titre du RGPD, et comment joindre l’éditeur.",
+    "legalInEnglish": "Les documents juridiques sont publiés en anglais. Le texte anglais fait foi."
+  },
+  "notice": {
+    "thanksTitle": "Merci — votre don a bien été pris en compte.",
+    "thanksBody": "Stripe envoie le reçu à l’adresse e-mail que vous avez indiquée, et les outils restent gratuits et sans serveur.",
+    "thanksClose": "Fermer le message de remerciement",
+    "offline": "Vous êtes hors ligne. Les pages déjà ouvertes se chargent encore depuis cet appareil ; les versions et les images peuvent être plus anciennes que le site en ligne.",
+    "backToTop": "Retour en haut",
+    "skip": "Aller au contenu"
+  },
+  "needs": {
+    "title": "De quoi avez-vous besoin aujourd’hui ?",
+    "lede": "Six problèmes, {count} outils. La plupart en traitent plus d’un, et aucun ne demande de compte avant d’aider.",
+    "tool": "{count} outil",
+    "tools": "{count} outils",
+    "note": "Filtrez par problème, pas par nom de produit.",
+    "clear": "Afficher tous les besoins"
+  },
+  "days": {
+    "title": "Une journée, dans l’ordre où elle se déroule",
+    "lede": "Six moments, une journée ordinaire. Chaque outil est placé à l’heure pour laquelle il est fait — ouvrez-en un pour voir l’interface.",
+    "bands": [
+      "Nuit",
+      "Aube",
+      "Matin",
+      "Midi",
+      "Soir",
+      "Tard"
+    ]
+  },
+  "latest": {
+    "label": "Mis à jour récemment",
+    "note": "D’après le dernier envoi de chaque dépôt"
+  },
+  "device": {
+    "title": "Qu’est-ce qui fonctionnera sur cet appareil ?",
+    "lede": "Certains outils ont besoin d’une fonction du navigateur. Ce test s’exécute ici, ne stocke rien et n’envoie rien ; il lit seulement ce que votre navigateur déclare déjà.",
+    "check": "Vérifier cet appareil",
+    "again": "Vérifier à nouveau",
+    "results": "Résultats du test",
+    "idle": "Six vérifications : calculs, Bluetooth, NFC, installation, Android Auto et l’extension de navigateur.",
+    "works": "Fonctionne ici",
+    "limited": "Limité",
+    "no": "Pas dans ce navigateur",
+    "items": {
+      "wasm": "Calculs sur l’appareil",
+      "bluetooth": "Lecteur de glycémie SokeriBLE",
+      "nfc": "Graveur d’étiquette SokeriID",
+      "install": "Outils installables",
+      "android-auto": "SokeriPilot",
+      "extension": "SokeriExtension"
+    },
+    "reasons": {
+      "wasmOk": "La page peut faire ses propres calculs, de l’OCR du menu au rapport clinique.",
+      "wasmNo": "Ce navigateur ne peut pas exécuter WebAssembly, donc les outils qui calculent dans la page ne démarreront pas.",
+      "bluetoothOk": "Web Bluetooth est disponible ici ; le lecteur doit encore être mis en mode appairage.",
+      "bluetoothNo": "Ce navigateur masque Web Bluetooth. Chrome ou Edge sur ordinateur et sur Android sont les endroits où cela marche en général.",
+      "nfcOk": "Web NFC est disponible ; écrire une étiquette demande Chrome sur Android et un contact physique.",
+      "nfcNo": "Web NFC n’est pas dans ce navigateur. Les iPhone et la plupart des ordinateurs ne l’exposent jamais ; le repli par QR code marche partout.",
+      "installInstalled": "Cette page tourne déjà comme application installée.",
+      "installOffered": "Le navigateur a proposé une installation ; utilisez son action Installer.",
+      "installHint": "Utilisez « Ajouter à l’écran d’accueil » ou « Installer » dans le menu du navigateur. Les navigateurs d’ordinateur varient.",
+      "androidAuto": "Une page web ne voit pas votre écran de voiture. Installez SokeriPilot sur le téléphone qui parle à Android Auto.",
+      "extension": "Les extensions s’installent dans Chrome, elles ne s’ouvrent pas depuis cette page. Ajoutez-la depuis son propre site, puis épinglez-la dans la barre d’outils."
+    }
+  },
+  "matrix": {
+    "title": "Où vivent les données",
+    "lede": "Aucun outil de cette page ne demande de compte. Voici ce que chacun stocke, et ce qui sort.",
+    "stays": "Reste sur place"
+  },
+  "chart": {
+    "aria": "Démo du temps dans la cible : faites glisser les seuils bas et haut",
+    "high": "Seuil haut",
+    "low": "Seuil bas",
+    "unit": "{value} milligrammes par décilitre",
+    "inRange": "Dans la cible",
+    "below": "En dessous",
+    "above": "Au-dessus",
+    "mean": "Moyenne",
+    "note": "Une journée inventée de 288 mesures — faites glisser les deux poignées pour voir comment les seuils changent les chiffres. Données d’illustration, pas votre glycémie, et pas un conseil médical."
+  },
+  "thanks": {
+    "close": "Fermer le message de remerciement"
+  },
+  "donate": {
+    "label": "Faire un don",
+    "note": "— page de paiement sur Stripe, s’ouvre dans un nouvel onglet"
+  },
+  "health": {
+    "versionMissing": "Version non publiée",
+    "reachable": "joignable, vérifié le {date}",
+    "noAnswer": "pas de réponse le {date}"
+  },
+  "legal": {
+    "backHome": "Retour au site",
+    "privacy": "Confidentialité",
+    "disclaimer": "Avertissement et limites",
+    "accessibility": "Accessibilité"
+  }
+}

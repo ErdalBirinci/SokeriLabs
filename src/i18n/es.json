@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "title": "Sokeri Labs — {count} herramientas pequeñas para la diabetes tipo 1, ninguna es un servidor",
+    "description": "{count} herramientas independientes para la diabetes tipo 1: un puesto de mando para Android Auto, una extensión de navegador, un planificador de ejercicio, una memoria de comidas, un informe clínico, un día que puedes repetir, una pantalla de bloqueo de emergencia, un planificador de basal por husos horarios, una comprobación de día de enfermedad, un laboratorio de ajuste contrafactual, un lector de medidores por Web Bluetooth, un seguidor entre iguales, un MCG sonificado, un mapa del ciclo y un lector de cartas de restaurante. Sin cuentas, sin servidores y sin subir nada.",
+    "htmlLang": "es"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "nav": {
+    "sections": "Secciones",
+    "idea": "La idea",
+    "finder": "Encuentra la tuya",
+    "paths": "Rutas",
+    "tools": "Herramientas",
+    "privacy": "Privacidad",
+    "principles": "Principios",
+    "contact": "Contacto",
+    "themeDark": "Cambiar al tema oscuro",
+    "themeLight": "Cambiar al tema claro",
+    "toolsCount": "{count} herramientas",
+    "openMenu": "Abrir secciones",
+    "closeMenu": "Cerrar secciones",
+    "allTools": "Las {count} herramientas",
+    "home": "inicio"
+  },
+  "hero": {
+    "eyebrow": "Independiente · diabetes tipo 1 · sin servidor",
+    "title": [
+      "Herramientas pequeñas",
+      "para el tipo 1.",
+      "Ninguna llama a *casa*."
+    ],
+    "lede": "{count} herramientas pequeñas y explicables para las decisiones que la diabetes tipo 1 te obliga a repetir cada día: al volante, en un vuelo, tres horas después de cenar, a las 3 de la madrugada de un día de enfermedad. Sin cuentas, sin subir nada: ninguna tiene un servidor propio al que subirlo.",
+    "seeAll": "Ver todas las herramientas",
+    "find": "Encontrar tu herramienta",
+    "note": "Una donación mantiene las herramientas gratis y sin servidor. Un solo pago, con tarjeta, a través de Stripe.",
+    "metaTools": "Herramientas",
+    "metaAccounts": "Cuentas",
+    "metaServers": "Servidores propios",
+    "metaLicence": "Licencia",
+    "stage": "Pantallas de tres de las herramientas",
+    "preview": "Vista previa ",
+    "stills": [
+      "Una tabla de basal por nueve husos horarios",
+      "La tendencia, como una línea musical tranquila",
+      "Los días en que sube tu necesidad de insulina"
+    ]
+  },
+  "mission": {
+    "eyebrow": "01 — La idea",
+    "title": [
+      "Hechas para las partes del día",
+      "que nadie *ve*."
+    ],
+    "body": [
+      "La diabetes tipo 1 son unos cientos de decisiones al día: a 80 km/h, sobre el Atlántico, antes de entrenar, tres horas después de una cena tardía, en una consulta que dura quince minutos.",
+      "Cada una de estas herramientas toma una de esas decisiones y la vuelve legible. La mayoría funcionan en un navegador, unas pocas se instalan como una app, una vive en la pantalla del coche, y ninguna pide una cuenta."
+    ],
+    "pillars": [
+      {
+        "title": "Sin cuenta, por diseño",
+        "body": "Cada herramienta funciona la primera vez que la abres. Nada que verificar, nada que sincronizar, nada cuya contraseña olvidar."
+      },
+      {
+        "title": "Números con los que discutir",
+        "body": "Motores deterministas, fórmulas visibles y la confianza mostrada como tamaño de muestra en lugar de como estado de ánimo."
+      },
+      {
+        "title": "Gratis, con el código abierto",
+        "body": "Los {count} repositorios son públicos. {mit} llevan licencia MIT —cada página de herramienta dice la suya—, así que el código se puede leer, y lo que lo permite se puede bifurcar y traducir."
+      }
+    ]
+  },
+  "finder": {
+    "eyebrow": "02 — Encuentra tu herramienta",
+    "title": [
+      "Tres preguntas.",
+      "Una *herramienta* para empezar."
+    ],
+    "lede": "Ninguna sustituye a tu equipo de salud. Pero una de ellas probablemente encaja mejor con tu día que el resto: responde tres preguntas y lo verás.",
+    "result": "Resultado",
+    "step": "Paso {step} de {total}",
+    "back": "← Atrás",
+    "skip": "No estoy seguro — saltar esta",
+    "bestFit": "Mejor opción",
+    "preview": "Verla",
+    "tryNow": "Probar ahora",
+    "startOver": "Empezar de nuevo",
+    "copy": "Copiar este resultado",
+    "copied": "Enlace copiado",
+    "copyNote": "Las tres respuestas viajan en el enlace.",
+    "alsoConsider": "También podrías probar",
+    "previewName": "Ver {name}",
+    "noFit": "Sin coincidencia clara",
+    "nothing": "Nada destacó.",
+    "noFitBody": "Normalmente eso significa que las respuestas apuntaban en direcciones distintas: inténtalo otra vez y elige el momento, no la función.",
+    "questions": [
+      {
+        "id": "moment",
+        "prompt": "¿Dónde te pide más la diabetes tipo 1?",
+        "hint": "Elige el momento que arreglarías primero.",
+        "options": [
+          "Al volante",
+          "Delante de un navegador",
+          "Alrededor de un entrenamiento",
+          "Tres horas después de una comida",
+          "En un vuelo largo",
+          "Un día de enfermedad, a las 3 de la madrugada",
+          "En una emergencia, cuando no puedo hablar por mí"
+        ]
+      },
+      {
+        "id": "goal",
+        "prompt": "¿Qué querrías que hiciera?",
+        "hint": "No lo que debería medir, sino lo que debería cambiar.",
+        "options": [
+          "Mostrarme un número, de un vistazo",
+          "Darme un plan con el que discutir",
+          "Recordar lo que pasó de verdad",
+          "Entregar una página a mi consulta",
+          "Dejarme probar un cambio antes de hacerlo",
+          "Sacar los datos de mi propio medidor",
+          "Dejar que otra persona me siga",
+          "Ayudarme a entender por qué"
+        ]
+      },
+      {
+        "id": "device",
+        "prompt": "¿Cómo quieres usarla?",
+        "hint": "Todas funcionan sin cuenta.",
+        "options": [
+          "En la pantalla del coche",
+          "En una pestaña del navegador",
+          "Instalarla como una app",
+          "Cualquier cosa que funcione sin conexión",
+          "Con sonido, no con pantalla"
+        ]
+      }
+    ]
+  },
+  "paths": {
+    "eyebrow": "03 — Rutas de inicio",
+    "title": [
+      "Cuatro entradas.",
+      "Tres pasos *cada una*."
+    ],
+    "lede": "Elige la situación, no la función. Cada paso abre la herramienta real, en el orden en que suele ayudar, y puedes dejar la ruta en cualquier punto.",
+    "note": "Son sugerencias, no consejo médico. Cada una es una herramienta aparte, y ninguna sustituye a tu equipo de salud.",
+    "newTab": " — se abre en una pestaña nueva",
+    "items": [
+      {
+        "id": "newly-diagnosed",
+        "label": "Recién diagnosticado",
+        "intro": "Las tres que más explican, en el orden en que lo pide el primer mes.",
+        "reasons": [
+          "Repite un día antes de vivirlo, para que la primera semana sea práctica y no sorpresa.",
+          "Guarda las comidas que has hecho de verdad y deja que la cuarta hora aparezca sola.",
+          "Convierte quince días de lecturas en una página para la primera revisión."
+        ]
+      },
+      {
+        "id": "parent-or-partner",
+        "label": "Padre, madre o pareja",
+        "intro": "Para quien mira, conduce y se preocupa, sin una cuenta en medio.",
+        "reasons": [
+          "Una comprobación estructurada de día de enfermedad a las 3 de la madrugada, con los números que llevaron a la decisión.",
+          "Sigue la lectura desde la habitación de al lado por un enlace directo y cifrado.",
+          "Pon la insulina y el contacto de emergencia donde un desconocido mirará primero."
+        ]
+      },
+      {
+        "id": "frequent-traveller",
+        "label": "Viajero frecuente",
+        "intro": "Para las semanas con cambio de hora, un entrenamiento y un portátil en el aeropuerto.",
+        "reasons": [
+          "Mueve una dosis basal diaria a través de husos horarios, hora a hora.",
+          "Planifica el combustible y la basal temporal antes de la primera sesión fuera.",
+          "Mantén la lectura en la barra del navegador con el que inicias sesión."
+        ]
+      },
+      {
+        "id": "appointment",
+        "label": "Cita próxima",
+        "intro": "Entra con los últimos tres meses ya ordenados y una pregunta que merezca la pena.",
+        "reasons": [
+          "Imprime la única página que pide la consulta, sin subir ningún archivo.",
+          "Lleva un supuesto ya probado en lugar de una corazonada sobre un ratio.",
+          "Muestra qué comidas siguen subiendo a la cuarta hora."
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "04 — Las herramientas",
+    "title": [
+      "{count} herramientas pequeñas, cada una dueña de",
+      "*un* momento."
+    ],
+    "intro": "Útiles por separado, pequeñas a propósito: de un puesto de mando y una barra de navegador a una tabla de husos horarios, una comprobación de día de enfermedad, un mapa del ciclo y una pantalla de bloqueo que habla por ti. Abre cualquier tarjeta para mirar dentro.",
+    "countTail": "herramientas · de {first} a rescate",
+    "filterGroup": "Filtrar las herramientas",
+    "all": "Todas ({count})",
+    "browser": "En un navegador",
+    "android": "En Android",
+    "installable": "Instalable",
+    "offline": "Funciona sin conexión",
+    "local": "Nunca sale del dispositivo",
+    "searchLabel": "Buscar herramientas",
+    "searchPlaceholder": "Busca una herramienta, un problema, una etiqueta",
+    "clearSearch": "Borrar la búsqueda",
+    "found": "{shown} de {total}",
+    "compact": "Compacta",
+    "comfortable": "Cómoda",
+    "print": "Imprimir índice",
+    "emptyPrefix": "Ninguna herramienta coincide con",
+    "emptyThisFilter": "este filtro",
+    "emptyInGroup": " en este grupo",
+    "showAll": "Mostrar las {count}"
+  },
+  "card": {
+    "viewInterface": "Ver la interfaz",
+    "screen": "{count} pantalla",
+    "screens": "{count} pantallas",
+    "version": "Versión {version}",
+    "openPreview": " — abrir la vista previa de la interfaz",
+    "preview": "Vista previa",
+    "tryIt": "Probar",
+    "details": "Detalles",
+    "hideDetails": "Ocultar detalles",
+    "helpWith": "Ayuda con: ",
+    "printMeta": "{moment} · {platform} · guardado en {storage} · sale de tu dispositivo: {leaves} · {live}",
+    "page": "Página"
+  },
+  "modal": {
+    "close": "Cerrar la vista previa",
+    "zoomIn": "Ampliar esta captura",
+    "zoomOut": "Reducir",
+    "previous": "Captura anterior",
+    "next": "Captura siguiente",
+    "screenshots": "Capturas",
+    "shotLabel": "Captura {index}: {caption}",
+    "oneScreen": "1 pantalla",
+    "counter": "{index} / {total}",
+    "hint": "← → para navegar · desliza en táctil · Esc para cerrar",
+    "noShots": "Aún no hay capturas",
+    "helpWith": "Ayuda con: ",
+    "data": "Tus datos: {storage}. Salen de tu dispositivo: {leaves}.",
+    "limits": "Límites.",
+    "howItWorks": "Cómo funciona",
+    "fullPage": "Página completa →"
+  },
+  "system": {
+    "eyebrow": "05 — La columna compartida",
+    "title": [
+      "{count} herramientas.",
+      "Una regla *terca*."
+    ],
+    "lede": "Entre los proyectos no se comparte nada salvo la filosofía: cada uno se puede instalar, usar y borrar sin dejar nada tuyo detrás.",
+    "points": [
+      {
+        "title": "Sin cuentas, en ningún sitio",
+        "body": "Ninguna pide un correo, una contraseña ni un perfil. Tus lecturas viven en localStorage, en IndexedDB, en una bóveda cifrada, en tu propio servidor Nightscout o en un archivo que guardas tú."
+      },
+      {
+        "title": "Ningún servidor mío",
+        "body": "Sin anuncios y sin servidor propio que pueda ser vulnerable. El sitio cuenta páginas vistas sin cookies ni identificadores; las herramientas no hablan con nada. Cuando una herramienta sale a la red es hacia tu proveedor del sensor, tu propio Nightscout o, en SokeriPeer, el otro navegador con el que te emparejaste."
+      },
+      {
+        "title": "Dice lo que no es",
+        "body": "Cada proyecto nombra sus límites: sin marcado CE, sin marcado UKCA, sin autorización de la FDA, y las cuatro que devuelven resultados relacionados con la dosificación los etiquetan como estimación educativa. SokeriQuest publica las ecuaciones que su modelo simplifica; SokeriShield dice que sus reglas aún no tienen revisión clínica."
+      }
+    ],
+    "limitsPrefix": "Cada límite está escrito.",
+    "limitsLink": "Lo que estas herramientas no pueden hacer, una por una →",
+    "demoEyebrow": "Prueba las cuentas",
+    "demoTitle": "Mueve la franja. Mira cómo cambia el tiempo en rango.",
+    "demoLede": "La misma regla está debajo de SokeriReport y SokeriExtension: una franja objetivo y un porcentaje que solo significa algo cuando sabes dónde está la franja."
+  },
+  "approach": {
+    "eyebrow": "06 — Los principios",
+    "title": [
+      "Cinco costumbres detrás",
+      "de *todas ellas*."
+    ],
+    "principles": [
+      {
+        "title": "La privacidad como arquitectura, no como promesa",
+        "body": "No hay servidor que filtrar ni analítica que vender. SokeriReport sube cero bytes; SokeriQuest funciona en HTML plano sin ninguna dependencia."
+      },
+      {
+        "title": "Determinista antes que ingenioso",
+        "body": "La misma entrada da el mismo plan en SokeriSport y SokeriJet, y un día de SokeriQuest se repite exactamente. Si no estás de acuerdo con un número, puedes seguir el paso que lo produjo."
+      },
+      {
+        "title": "La confianza es un tamaño de muestra",
+        "body": "SokeriPlate dice «4/5 subida tardía · n=5», no «riesgo alto». SokeriCycle muestra el efecto emparejado junto a su intervalo de confianza. Por debajo de los datos, lo dicen en lugar de inventar un patrón."
+      },
+      {
+        "title": "Un aviso debe ganarse la interrupción",
+        "body": "SokeriPilot permite una notificación por franja cada diez minutos. SokeriSynth convierte la tendencia en una línea musical tranquila, y el silencio mientras estás en rango es justamente el objetivo."
+      },
+      {
+        "title": "Decir los límites en voz alta",
+        "body": "Sin marcado CE, sin marcado UKCA, sin autorización de la FDA, y las cuatro herramientas que devuelven resultados relacionados con la dosificación dicen con claridad que es una estimación que confirmar con tu equipo. Todas ellas declaran sus límites en su propia página, incluidas las que esperan revisión clínica."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "07 — Contacto",
+    "title": [
+      "Todo es gratis.",
+      "Todo es *abierto*."
+    ],
+    "lede": "{count} herramientas pequeñas hechas en Espoo, Finlandia, para quienes viven con diabetes tipo 1 y para quienes les cuidan. Si algo de aquí te sirve, o quieres traducir alguna herramienta, escríbeme.",
+    "email": "Correo",
+    "builtForLabel": "Hecho para",
+    "builtFor": "Personas con diabetes tipo 1, sus familias y los clínicos que les ven durante quince minutos.",
+    "licenceLabel": "Licencia",
+    "licence": "{mit} de los {count} repositorios tienen licencia MIT; cada página de herramienta dice la suya. Uso libre, y la traducción es bienvenida.",
+    "notLabel": "No es",
+    "not": "Un producto sanitario certificado, una receta ni un sustituto de tu equipo de salud."
+  },
+  "footer": {
+    "tagline": "Herramientas pequeñas para la diabetes tipo 1, hechas para que tus datos se queden donde deben.",
+    "tools": "Las herramientas",
+    "builtIn": "Hecho en Espoo, Finlandia",
+    "licence": "Licencia MIT",
+    "disclaimer": "Aviso legal",
+    "privacy": "Privacidad",
+    "accessibility": "Accesibilidad",
+    "limits": "Lo que estas herramientas no pueden hacer",
+    "allTools": "Todas las herramientas",
+    "changelog": "Registro de cambios",
+    "legal": "Los proyectos son personales, independientes y educativos. Ninguno es un producto sanitario certificado: sin marcado CE según el Reglamento (UE) 2017/745, sin marcado UKCA y sin autorización de la FDA. Cuatro de ellos devuelven estimaciones relacionadas con la dosificación, que son educativas y deben confirmarse con tu equipo de diabetes; nada en este sitio es consejo médico. Este sitio no usa cookies y cuenta las visitas sin identificadores, mediante un contador sin cookies; el aviso de privacidad explica qué registra ese contador, qué registra el proveedor de alojamiento, tus derechos según el RGPD y cómo contactar con el editor.",
+    "legalInEnglish": "Los documentos legales se publican en inglés. El texto en inglés es el vinculante."
+  },
+  "notice": {
+    "thanksTitle": "Gracias — tu donación se ha completado.",
+    "thanksBody": "Stripe envía el recibo al correo que diste, y las herramientas siguen gratis y sin servidor.",
+    "thanksClose": "Cerrar el mensaje de agradecimiento",
+    "offline": "Estás sin conexión. Las páginas que abriste antes siguen cargando desde este dispositivo; las versiones y las imágenes pueden ser más antiguas que el sitio en vivo.",
+    "backToTop": "Volver arriba",
+    "skip": "Saltar al contenido"
+  },
+  "needs": {
+    "title": "¿Con qué necesitas ayuda hoy?",
+    "lede": "Seis problemas, {count} herramientas. La mayoría responde a más de uno, y ninguna pide una cuenta antes de ayudar.",
+    "tool": "{count} herramienta",
+    "tools": "{count} herramientas",
+    "note": "Filtra por problema, no por nombre de producto.",
+    "clear": "Mostrar todas las necesidades"
+  },
+  "days": {
+    "title": "Un día, en el orden en que ocurre",
+    "lede": "Seis franjas, un día corriente. Cada herramienta está colocada en la hora para la que se hizo: abre una para ver la interfaz.",
+    "bands": [
+      "Madrugada",
+      "Amanecer",
+      "Mañana",
+      "Mediodía",
+      "Tarde",
+      "Noche"
+    ]
+  },
+  "latest": {
+    "label": "Actualizadas hace poco",
+    "note": "Según el último push de cada repositorio"
+  },
+  "device": {
+    "title": "¿Qué funcionará en este dispositivo?",
+    "lede": "Algunas herramientas necesitan una función del navegador. Esta comprobación se ejecuta aquí, no guarda nada y no envía nada; solo lee lo que tu navegador ya informa.",
+    "check": "Comprobar este dispositivo",
+    "again": "Comprobar otra vez",
+    "results": "Resultados de la comprobación",
+    "idle": "Seis comprobaciones: cálculos, Bluetooth, NFC, instalación, Android Auto y la extensión de navegador.",
+    "works": "Funciona aquí",
+    "limited": "Limitado",
+    "no": "No en este navegador",
+    "items": {
+      "wasm": "Cálculos en el dispositivo",
+      "bluetooth": "Lector de medidores SokeriBLE",
+      "nfc": "Escritor de etiquetas SokeriID",
+      "install": "Herramientas instalables",
+      "android-auto": "SokeriPilot",
+      "extension": "SokeriExtension"
+    },
+    "reasons": {
+      "wasmOk": "La página puede hacer sus propios cálculos, desde el OCR de la carta hasta el informe clínico.",
+      "wasmNo": "Este navegador no puede ejecutar WebAssembly, así que las herramientas que calculan en la página no arrancarán.",
+      "bluetoothOk": "Web Bluetooth está disponible aquí; el medidor aún tiene que ponerse en modo de emparejamiento.",
+      "bluetoothNo": "Este navegador oculta Web Bluetooth. Chrome o Edge en escritorio y Android son los sitios habituales donde funciona.",
+      "nfcOk": "Web NFC está disponible; escribir una etiqueta necesita Chrome en Android y un toque físico.",
+      "nfcNo": "Web NFC no está en este navegador. Los iPhone y casi todos los ordenadores nunca lo exponen; el respaldo por QR funciona en todas partes.",
+      "installInstalled": "Esta página ya se ejecuta como una app instalada.",
+      "installOffered": "El navegador ofreció un aviso de instalación; usa su acción Instalar.",
+      "installHint": "Usa Añadir a la pantalla de inicio o Instalar en el menú del navegador. Los navegadores de escritorio varían.",
+      "androidAuto": "Una página web no puede ver la pantalla de tu coche. Instala SokeriPilot en el teléfono que habla con Android Auto.",
+      "extension": "Las extensiones se instalan en Chrome, no se abren desde esta página. Añádela desde su propio sitio y fíjala a la barra."
+    }
+  },
+  "matrix": {
+    "title": "Dónde viven los datos",
+    "lede": "Ninguna herramienta de esta página pide una cuenta. Esto es lo que guarda cada una y lo que sale.",
+    "stays": "Se queda"
+  },
+  "chart": {
+    "aria": "Demostración de tiempo en rango: arrastra los umbrales alto y bajo",
+    "high": "Umbral alto",
+    "low": "Umbral bajo",
+    "unit": "{value} miligramos por decilitro",
+    "inRange": "En rango",
+    "below": "Por debajo",
+    "above": "Por encima",
+    "mean": "Media",
+    "note": "Un día inventado de 288 lecturas: arrastra los dos tiradores para ver cómo cambian los números con los umbrales. Datos ilustrativos, no tu glucosa y no consejo médico."
+  },
+  "thanks": {
+    "close": "Cerrar el mensaje de agradecimiento"
+  },
+  "donate": {
+    "label": "Donar",
+    "note": "— página de pago en Stripe, se abre en una pestaña nueva"
+  },
+  "health": {
+    "versionMissing": "Versión no publicada",
+    "reachable": "accesible, comprobado el {date}",
+    "noAnswer": "sin respuesta el {date}"
+  },
+  "legal": {
+    "backHome": "Volver al inicio",
+    "privacy": "Privacidad",
+    "disclaimer": "Aviso legal y límites",
+    "accessibility": "Accesibilidad"
+  }
+}

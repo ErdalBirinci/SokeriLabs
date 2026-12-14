@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sokeri Labs pour les cliniciens — une page</title>
+    <meta
+      name="description"
+      content="Une introduction d’une page pour les cliniciens et les infirmières scolaires : ce que fait chacun des quinze outils Sokeri, ce qu’il ne fait explicitement pas, où vivent les données et pourquoi aucun n’est un dispositif médical certifié."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/fr/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/clinic/one-pager.html" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/clinic/one-pager.html" />    <style>
+      :root {
+        --ink: #111318;
+        --muted: #5b6372;
+        --line: #d9d6cf;
+        --accent: #0b7f6b;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0 auto;
+        max-width: 820px;
+        padding: 28px 28px 40px;
+        background: #fff;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 10px;
+        text-align: right;
+      }
+
+      h2 {
+        margin: 18px 0 6px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      p {
+        margin: 0 0 8px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+
+      th,
+      td {
+        padding: 4px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-weight: 600;
+        background: #f6f5f1;
+      }
+
+      td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .no {
+        color: #8a3b2e;
+      }
+
+      .box {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--accent);
+        background: #faf9f6;
+      }
+
+      .box p:last-child {
+        margin-bottom: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      footer {
+        margin-top: 18px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 9.5px;
+      }
+
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          font-size: 9.4px;
+        }
+        table {
+          font-size: 8.2px;
+        }
+        a {
+          color: var(--ink);
+          text-decoration: none;
+        }
+        .box {
+          background: none;
+        }
+      }
+
+      .langmenu {
+        position: relative;
+        font-size: 14px;
+      }
+      .langmenu summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--muted);
+      }
+      .langmenu summary::-webkit-details-marker {
+        display: none;
+      }
+      .langmenu summary::after {
+        content: ' \25BE';
+        font-size: 10px;
+      }
+      .langmenu ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 40;
+        min-width: 10rem;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      }
+      .langmenu a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .langmenu a:hover {
+        background: rgba(12, 14, 20, 0.06);
+      }
+      .langmenu a[aria-current='page'] {
+        color: var(--muted);
+      }
+      @media print {
+        .langmenu {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sokeri Labs — quinze outils, une page</h1>
+      <div class="meta">
+        Pour les cliniciens, les infirmières scolaires et les aidants<br />
+        Revue le 7 décembre 2026<br />
+        <details class="langmenu">
+          <summary aria-label="Language: Français">Français</summary>
+          <ul>
+          <li><a href="../../clinic/one-pager.html" hreflang="en" lang="en">English</a></li>
+          <li><a href="../../tr/clinic/one-pager.html" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="../../es/clinic/one-pager.html" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../../de/clinic/one-pager.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="./one-pager.html" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+          <li><a href="../../pt/clinic/one-pager.html" hreflang="pt" lang="pt">Português</a></li>
+          </ul>
+        </details>
+      </div>
+    </header>
+
+    <p style="margin-top: 10px">
+      Quinze petits outils gratuits et publiés en source pour le diabète de type 1. Chacun s’exécute entièrement sur l’appareil du patient : ni compte, ni serveur, ni télémétrie. Ce ne sont pas un système clinique et ils ne le remplacent pas. Cette page indique ce qu’il faut vérifier avant d’en recommander un.
+    </p>
+
+    <h2>Ce que fait chacun, et ce qu’il ne fait pas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Outil</th>
+          <th scope="col">Fait</th>
+          <th scope="col">Ne fait pas</th>
+          <th scope="col">Les données restent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>SokeriPilot</td><td>Affiche la valeur et la tendance CGM sur un écran Android Auto</td><td class="no">Alarmer, ou remplacer les alertes du capteur</td><td>Stockage du téléphone</td></tr>
+        <tr><td>SokeriExtension</td><td>Mesures Libre/Dexcom dans la barre du navigateur</td><td class="no">Calculer de l’insuline</td><td><code>chrome.storage</code></td></tr>
+        <tr><td>SokeriSport</td><td>Plan avant effort : glucides, basal temporaire, projection à 3 heures</td><td class="no">Prescrire une dose — estimation seulement</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriPlate</td><td>Journal des repas avec résultats appariés à 2 et 4 heures</td><td class="no">Compter les glucides ou suggérer un bolus</td><td>IndexedDB</td></tr>
+        <tr><td>SokeriReport</td><td>Résumé AGP d’une page à partir d’un export importé</td><td class="no">Interpréter — c’est le clinicien qui le fait</td><td>Mémoire, effacée avec l’onglet</td></tr>
+        <tr><td>SokeriQuest</td><td>Journée simulée pour s’exercer à décider</td><td class="no">Modéliser le corps du patient</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriID</td><td>Écran de verrouillage, carte wallet et notice médicale NFC</td><td class="no">Remplacer les services d’urgence ou un service de carte médicale</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriJet</td><td>Échelle horaire de basal à travers les fuseaux horaires</td><td class="no">Prescrire — à confirmer avant l’injection</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriShield</td><td>Conduite à tenir en jour de maladie chez l’enfant, qui peut inclure une dose de correction, issue d’une table de règles publiée</td><td class="no">Prescrire une dose ou remplacer le plan de jour de maladie de la famille ; non revue cliniquement</td><td><code>localStorage</code></td></tr>
+        <tr><td>SokeriTune</td><td>Rejoue l’historique CGM avec ISF/ICR/basal modifiés</td><td class="no">Prescrire ou appliquer un réglage de dose — une hypothèse à discuter</td><td>Mémoire</td></tr>
+        <tr><td>SokeriBLE</td><td>Lit l’historique stocké d’un lecteur via Web Bluetooth</td><td class="no">Interpréter le résultat</td><td>Mémoire, exportée par le patient</td></tr>
+        <tr><td>SokeriPeer</td><td>Vue en direct pour un aidant appairé, en pair à pair</td><td class="no">Surveillance à distance ou alertes</td><td>Mémoire uniquement</td></tr>
+        <tr><td>SokeriSynth</td><td>Sonifie la tendance CGM</td><td class="no">Servir d’alarme</td><td><code>localStorage</code> (réglages)</td></tr>
+        <tr><td>SokeriCycle</td><td>Associe le besoin d’insuline au jour du cycle</td><td class="no">Prédire une journée ou fixer une dose</td><td>Coffre local chiffré</td></tr>
+        <tr><td>SokeriMenu</td><td>Fourchette de glucides pour un plat de restaurant, à partir d’une photo de menu, d’un PDF ou de la table alimentaire</td><td class="no">Compter les glucides comme un seul chiffre, ou calculer une dose</td><td>IndexedDB</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box">
+      <p>
+        <strong>Situation réglementaire.</strong> Aucun des quinze n’est un dispositif médical certifié : pas de marquage CE au titre du règlement (UE) 2017/745, pas de marquage UKCA, pas d’autorisation de la FDA, pas de certificat d’organisme notifié, pas d’évaluation clinique et pas de surveillance après commercialisation. Quatre d’entre eux (Sport, Jet, Shield, Tune) produisent des résultats liés à la dose ; dans l’UE, au Royaume-Uni et aux États-Unis, un logiciel qui aide à décider d’une dose est réglementé comme un dispositif médical, et ceux-ci ne sont pas certifiés comme tels. Leur résultat est une estimation éducative qui a sa place dans une conversation avec l’équipe diabétologique du patient.
+      </p>
+      <p>
+        <strong>Ce que cela veut dire en pratique.</strong> Ne saisissez pas de données identifiantes d’un patient dans l’un d’eux, ne traitez pas leurs résultats comme un dossier clinique et ne les utilisez pas pour fixer ou modifier une dose sans le plan propre à l’équipe. Pour une famille qui veut en essayer un, la formulation utile est : il peut rendre un mécanisme visible entre deux rendez-vous, il ne peut pas prendre une décision.
+      </p>
+      <p>
+        <strong>Où se trouvent les détails.</strong> La position complète, outil par outil, est dans <a href="https://erdalbirinci.github.io/SokeriLabs/disclaimer.html">l’avertissement</a> ; le traitement des données est dans <a href="https://erdalbirinci.github.io/SokeriLabs/privacy.html">la politique de confidentialité</a>. Chaque page d’outil porte la même ligne de statut du dispositif et son propre encadré « Limites ».
+      </p>
+    </div>
+
+    <h2>Comment vérifier vous-même une affirmation</h2>
+    <p>
+      Le code est public et sous licence MIT. Le README de chaque dépôt indique sa construction et ses limites. Le hub exécute <code>npm run check:compliance</code>, <code>npm run check:family</code> et une passe axe WCAG 2.2 sur chaque page, pour que les affirmations échouent bruyamment quand elles dérivent au lieu de rester fausses en silence.
+    </p>
+
+    <footer>
+      Sokeri Labs · Éditeur : Erdal Birinci, Espoo, Finlande · erdalbirinci@gmail.com · Gratuit, MIT, sans compte, sans serveur. Imprimez cette page en A4 ; elle est conçue pour tenir sur une feuille.
+    </footer>
+  </body>
+</html>

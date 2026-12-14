@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent } from 'react'
+import { useT } from '../i18n'
 
 const MIN = 40
 const MAX = 320
@@ -22,6 +23,7 @@ const SERIES = (() => {
 })()
 
 export default function TIRChart() {
+  const t = useT()
   const [low, setLow] = useState(70)
   const [high, setHigh] = useState(180)
   const svg = useRef<SVGSVGElement>(null)
@@ -113,7 +115,7 @@ export default function TIRChart() {
         viewBox={`0 0 ${W} ${H}`}
         className="tir__chart"
         role="group"
-        aria-label="Time in range demo: drag the low and high thresholds"
+        aria-label={t('chart.aria')}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
@@ -127,11 +129,11 @@ export default function TIRChart() {
           className="tir__handle"
           tabIndex={0}
           role="slider"
-          aria-label="High threshold"
+          aria-label={t('chart.high')}
           aria-valuemin={low + 10}
           aria-valuemax={MAX}
           aria-valuenow={high}
-          aria-valuetext={`${high} milligrams per decilitre`}
+          aria-valuetext={t('chart.unit', { value: high })}
           onPointerDown={onPointerDown('high')}
           onKeyDown={onKeyDown('high')}
         >
@@ -145,11 +147,11 @@ export default function TIRChart() {
           className="tir__handle"
           tabIndex={0}
           role="slider"
-          aria-label="Low threshold"
+          aria-label={t('chart.low')}
           aria-valuemin={MIN}
           aria-valuemax={high - 10}
           aria-valuenow={low}
-          aria-valuetext={`${low} milligrams per decilitre`}
+          aria-valuetext={t('chart.unit', { value: low })}
           onPointerDown={onPointerDown('low')}
           onKeyDown={onKeyDown('low')}
         >
@@ -162,27 +164,24 @@ export default function TIRChart() {
 
       <dl className="tir__stats">
         <div>
-          <dt>In range</dt>
+          <dt>{t('chart.inRange')}</dt>
           <dd>{stats.inRange}%</dd>
         </div>
         <div>
-          <dt>Below</dt>
+          <dt>{t('chart.below')}</dt>
           <dd>{stats.below}%</dd>
         </div>
         <div>
-          <dt>Above</dt>
+          <dt>{t('chart.above')}</dt>
           <dd>{stats.above}%</dd>
         </div>
         <div>
-          <dt>Mean</dt>
+          <dt>{t('chart.mean')}</dt>
           <dd>{stats.mean}</dd>
         </div>
       </dl>
 
-      <p className="tir__note">
-        A made-up day of 288 readings — drag the two handles to see how the thresholds change the numbers.
-        Illustrative data, not your glucose and not medical advice.
-      </p>
+      <p className="tir__note">{t('chart.note')}</p>
     </div>
   )
 }

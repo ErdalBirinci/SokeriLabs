@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { projects } from '../data/projects'
+import { useI18n, useProjects } from '../i18n'
 import { contact } from '../data/contact'
 import { useTheme } from '../lib/useTheme'
 import Donate from './Donate'
+import LanguageSwitch from './LanguageSwitch'
 
 // In the order the page reads: the idea, the finder, the tools.
 const links = [
-  { href: '#mission', label: 'The idea' },
-  { href: '#finder', label: 'Find yours' },
-  { href: '#paths', label: 'Paths' },
-  { href: '#projects', label: 'Tools' },
-  { href: '#system', label: 'Privacy' },
-  { href: '#approach', label: 'Principles' }, 
-  { href: '#contact', label: 'Contact' },
+  { href: '#mission', key: 'nav.idea' },
+  { href: '#finder', key: 'nav.finder' },
+  { href: '#paths', key: 'nav.paths' },
+  { href: '#projects', key: 'nav.tools' },
+  { href: '#system', key: 'nav.privacy' },
+  { href: '#approach', key: 'nav.principles' },
+  { href: '#contact', key: 'nav.contact' },
 ]
 
 export default function Nav() {
@@ -23,12 +24,14 @@ export default function Nav() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const mobilePanel = useRef<HTMLElement>(null)
   const { theme, toggle } = useTheme()
+  const { t } = useI18n()
+  const projects = useProjects()
 
   useEffect(() => {
     if (!menuOpen) return
     const panel = mobilePanel.current
     if (!panel) return
-    const items = Array.from(panel.querySelectorAll<HTMLElement>('a'))
+    const items = Array.from(panel.querySelectorAll<HTMLElement>('a, button'))
     items[0]?.focus()
 
     const closeWithFocus = () => {
@@ -103,24 +106,26 @@ export default function Nav() {
           </span>
           <span className="brand__word">Sokeri</span>
           <span className="brand__badge">Labs</span>
-          <span className="sr-only"> home</span>
+          <span className="sr-only"> {t('nav.home')}</span>
         </a>
 
-        <nav className="nav__links" aria-label="Sections">
+        <nav className="nav__links" aria-label={t('nav.sections')}>
           {links.map((link) => (
             <a key={link.href} href={link.href} className={active === link.href ? 'is-active' : undefined}>
-              {link.label}
+              {t(link.key)}
             </a>
           ))}
         </nav>
 
         <div className="nav__actions">
+          <LanguageSwitch />
+
           <button
             className="theme-toggle"
             type="button"
             onClick={toggle}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            aria-label={theme === 'light' ? t('nav.themeDark') : t('nav.themeLight')}
+            title={theme === 'light' ? t('nav.themeDark') : t('nav.themeLight')}
           >
             {theme === 'light' ? (
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -148,7 +153,7 @@ export default function Nav() {
           <Donate variant="nav" />
 
           <a className="nav__cta" href="#projects">
-            {projects.length} tools
+            {t('nav.toolsCount', { count: projects.length })}
             <span aria-hidden="true">→</span>
           </a>
 
@@ -156,7 +161,7 @@ export default function Nav() {
             ref={menuButton}
             className="nav__menu"
             type="button"
-            aria-label={menuOpen ? 'Close sections' : 'Open sections'}
+            aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
             aria-expanded={menuOpen}
             aria-controls="nav-mobile"
             onClick={() => setMenuOpen((open) => !open)}
@@ -177,7 +182,7 @@ export default function Nav() {
           type="button"
           className="nav__scrim"
           tabIndex={-1}
-          aria-label="Close sections"
+          aria-label={t('nav.closeMenu')}
           onClick={() => {
             setMenuOpen(false)
             menuButton.current?.focus()
@@ -189,19 +194,20 @@ export default function Nav() {
         ref={mobilePanel}
         id="nav-mobile"
         className="nav__mobile"
-        aria-label="Sections"
+        aria-label={t('nav.sections')}
         hidden={!menuOpen}
       >
         {links.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
-            {link.label}
+            {t(link.key)}
             <span aria-hidden="true">↓</span>
           </a>
         ))}
         <a className="nav__mobile-cta" href="#projects" onClick={() => setMenuOpen(false)}>
-          All {projects.length} tools
+          {t('nav.allTools', { count: projects.length })}
           <span aria-hidden="true">→</span>
         </a>
+        <LanguageSwitch className="nav__mobile-lang" />
         {contact.donate ? (
           <a
             className="nav__mobile-donate"
@@ -210,13 +216,13 @@ export default function Nav() {
             rel="noreferrer"
             onClick={() => setMenuOpen(false)}
           >
-            Donate
+            {t('donate.label')}
             <span aria-hidden="true">
               <svg viewBox="0 0 24 24" width="15" height="15">
                 <path d="M12 20.4 4.9 13.3a4.9 4.9 0 0 1 7-7l.1.1.1-.1a4.9 4.9 0 0 1 7 7Z" fill="currentColor" />
               </svg>
             </span>
-            <span className="sr-only">— payment page on Stripe, opens in a new tab</span>
+            <span className="sr-only">{t('donate.note')}</span>
           </a>
         ) : null}
       </nav>

@@ -1,13 +1,22 @@
-import { projects, toolPage } from '../data/projects'
+import { toolPage } from '../data/projects'
+import { useI18n, useProjects } from '../i18n'
+import { localeInfo } from '../i18n/locales'
 import type { Versions } from '../lib/versions'
 
 type Props = { versions: Versions }
 
-const date = (value: string) =>
-  new Date(`${value}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const date = (value: string, locale: string) =>
+  new Date(`${value}T12:00:00Z`).toLocaleDateString(localeInfo(locale).dateLocale, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
 
 /** The three tools whose repositories moved most recently, from the snapshot. */
 export default function Latest({ versions }: Props) {
+  const { t, locale } = useI18n()
+  const projects = useProjects()
+
   const rows = projects
     .map((project) => ({ project, entry: versions[project.id] }))
     .filter((row) => typeof row.entry?.updated === 'string')
@@ -19,18 +28,18 @@ export default function Latest({ versions }: Props) {
   return (
     <div className="latest reveal">
       <div className="latest__head">
-        <span className="latest__label">Recently updated</span>
-        <span className="latest__note">From each repository's last push</span>
+        <span className="latest__label">{t('latest.label')}</span>
+        <span className="latest__note">{t('latest.note')}</span>
       </div>
       <ol className="latest__list">
         {rows.map(({ project, entry }) => (
           <li key={project.id}>
-            <a href={toolPage(project.id)}>
+            <a href={toolPage(project.id, locale)}>
               <span className="latest__name">{project.name}</span>
               <span className="latest__meta">
                 {entry.version ? `v${entry.version}` : project.discipline}
                 <span aria-hidden="true"> · </span>
-                {date(entry.updated!)}
+                {date(entry.updated!, locale)}
               </span>
             </a>
           </li>

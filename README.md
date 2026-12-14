@@ -31,6 +31,7 @@ analytics and no backend.
 - [Getting started](#getting-started)
 - [Deployment](#deployment)
 - [Editing the content](#editing-the-content)
+- [Languages](#languages)
 - [Design system](#design-system)
 - [Privacy and compliance](#privacy-and-compliance)
 - [Accessibility](#accessibility)
@@ -268,12 +269,13 @@ npm run dev        # http://127.0.0.1:5173
 | Script | Does |
 | --- | --- |
 | `npm run dev` | Vite dev server on `127.0.0.1:5173`, base `/` |
-| `npm run build` | `tsc --noEmit`, `vite build` into `dist/` (base `/SokeriLabs/`), then the per-tool pages, sitemap and ItemList |
+| `npm run build` | `node scripts/check-i18n.mjs`, `tsc --noEmit`, `vite build` into `dist/` (base `/SokeriLabs/`), then the per-tool pages in all six languages, sitemap and ItemList |
 | `npm run versions` | Takes a full snapshot: reads every tool's `status.json` or `package.json` and rewrites `public/versions.json` (the one file the cards read) |
 | `npm run versions:refresh` | Updates only the version and last-push date, keeps the old value when a repository cannot be read; the scheduled workflow runs it and opens a pull request |
 | `npm run build:share` | Renders one 1200×630 link preview per tool into `public/share/` from `docs/brand/share-card.html` |
 | `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
 | `npm run build:icons` | Renders the PNG icons (32, 180, 192, 512, maskable 512) from the mark |
+| `npm run check:i18n` | Proves every language's dictionary and tool data carry the same keys, lists and placeholders as English, and that no component asks for a key that is missing |
 | `npm run check:icons` | Proves every declared favicon, Apple touch icon and manifest icon exists at its size |
 | `npm run check:status` | Compares the version snapshot with what each tool publishes, so a chip cannot go stale silently |
 | `npm run check:data` | Validates `projects.json`, `categories.json` and `versions.json` against the fields, types and URLs the builders expect |
@@ -288,7 +290,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run screenshots:accept` | Records the current images and build hash after a re-capture |
 | `npm run check:links` | Checks every internal path and external URL the built site publishes |
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
-| `npm run e2e` | Playwright: service worker cache rules, axe accessibility, the day map, filters, the `?tool=` link, the offline notice, generated-page layout at 1440 and 390 px, the printed tool sheet and the whole-card preview target, against the production build |
+| `npm run e2e` | Playwright: service worker cache rules, axe accessibility, the day map, filters, the `?tool=` link, the offline notice, the language switch, generated-page layout at 1440 and 390 px, the printed tool sheet and the whole-card preview target, against the production build |
 
 Because the production base is a sub-path, a local check of the real build is:
 
@@ -417,6 +419,45 @@ Almost all copy lives in data files rather than components:
 
 Section headings, eyebrows and the principles list are inline in their components
 (`Mission.tsx`, `Approach.tsx`, `Closing.tsx`), because they are prose rather than structured data.
+
+## Languages
+
+The site is published in six languages: English (`/`), Turkish (`/tr/`), Spanish (`/es/`), German
+(`/de/`), French (`/fr/`) and Portuguese (`/pt/`), and every one of them has the full set of pages,
+including the four legal documents. English is the source: a string, tagline, description
+or limits line is written there first, and every translation carries the same id in the same position.
+
+- **`src/i18n/locales.json`** — the one list of languages: code, the name in its own language, the
+  `html lang`, the `og:locale`, the date format, and whether that language publishes its own legal
+  documents. The app, the page builder and every check read this file, so nothing counts to two.
+- **`src/i18n/<code>.json`** — every interface string for that language: navigation, headlines,
+  buttons, form labels, empty states, the preview dialog, the finder questions, the four paths and the
+  footer. A value may hold a `{count}` placeholder, and a headline may be a list of lines.
+  `src/i18n/i18n.ts` reads the dictionaries, `src/i18n/index.tsx` provides `useT`, `useProjects` and the
+  other hooks, and `src/i18n/Rich.tsx` renders the `*italic*` emphasis.
+- **`src/data/projects.<code>.json`**, **`categories.<code>.json`** and **`limits.<code>.json`** — the
+  copy for the fifteen tools, the six problem categories and the limits box, with the same ids and the
+  same order as the English files. Facts never move: ids, links, colours, licences and preview files
+  stay English.
+- **`public/<code>/`** — the privacy notice, disclaimer, accessibility statement and clinic one-pager
+  in Turkish, Spanish, German, French and Portuguese, each carrying the same regulation, the same device
+  position and the same dates as its English twin. Every one of the six languages publishes them, and
+  the English text stays the binding one, which each translated page states.
+- **`scripts/copy/<code>.mjs`** holds the text of the generated pages, one file per language;
+  **`scripts/build-pages.mjs`** writes `/<code>/tools/<id>/`, `/<code>/tools/`,
+  `/<code>/limits.html`, `/<code>/changelog/` and the hub copy at `dist/<code>/index.html`.
+
+The language is part of the address on the hub and on every generated page, so a translated page can be
+shared, bookmarked and indexed, and a reload keeps the language. In development, where the dev server
+has no `/es/` directory, `?lang=es` does the same. The switch in the navigation is a list of languages
+written in their own names; the generated pages use a `<details>` list, which needs no JavaScript.
+Search folds the letters each language adds (`ş` finds `s`, `é` finds `e`) and reads a short list of
+synonyms per language, so "azúcar" finds the glucose tools and "Zucker" finds the German ones.
+
+`npm run check:i18n` fails when a key is missing in any language, when a list of lines has a different
+length, when a placeholder exists on one side only, when a translated string is empty, or when a
+component asks for a key the dictionary does not have. `npm run build` runs it first, so no page can
+ship with a gap in one language.
 
 ## Design system
 

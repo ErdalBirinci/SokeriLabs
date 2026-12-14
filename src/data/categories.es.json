@@ -1,0 +1,32 @@
+[
+  {
+    "id": "glucose",
+    "label": "Glucosa y monitorización",
+    "blurb": "Ver una lectura, llevar un registro y entender el patrón que hay detrás."
+  },
+  {
+    "id": "food",
+    "label": "Comida y nutrición",
+    "blurb": "Las comidas, la subida tardía y contar lo que hay en el plato."
+  },
+  {
+    "id": "exercise",
+    "label": "Ejercicio y actividad",
+    "blurb": "Planifica la glucosa antes de entrenar, no después."
+  },
+  {
+    "id": "daily",
+    "label": "Vida diaria y organización",
+    "blurb": "Viajes, citas, ciclos y dejar que alguien te acompañe."
+  },
+  {
+    "id": "safety",
+    "label": "Seguridad y emergencias",
+    "blurb": "Para los avisos y los momentos en los que no puedes hablar por ti."
+  },
+  {
+    "id": "learning",
+    "label": "Aprendizaje y educación",
+    "blurb": "Practica el día, o la decisión, antes de que ocurra."
+  }
+]

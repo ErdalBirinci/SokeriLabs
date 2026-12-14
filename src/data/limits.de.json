@@ -1,0 +1,17 @@
+{
+  "sokeripilot": "Es zeigt einen Wert, den Trend und das Alter der Messung aus der CGM-App, die Sie bereits nutzen. Es sagt Glukose nicht voraus, berechnet kein Insulin und ersetzt nicht die eigenen Alarme Ihres Sensors.",
+  "sokeriextension": "Es spiegelt Libre- oder Dexcom-Daten in die Browser-Toolbar. Es berechnet kein Insulin, und seine Hinweise sind eine Erleichterung, kein medizinischer Alarm.",
+  "sokerisport": "Es liefert einen Vorschlag für Kohlenhydrate und temporäre Basalrate aus einer festen Regel-Engine. Das ist eine pädagogische Schätzung, kein Rezept, und es misst Ihren Körper nicht.",
+  "sokeriplate": "Es hält Mahlzeiten fest, die Sie bereits gegessen haben, und das Ergebnis nach zwei und vier Stunden. Es ist kein Kohlenhydratzähler und kein Bolusrechner und kann nicht sagen, wie eine neue Mahlzeit auf Sie wirkt.",
+  "sokerireport": "Es stellt einen CGM-Export dar, den Sie bereitstellen. Es stellt keine Diagnose, empfiehlt keine Behandlung und füllt keine Lücken in unvollständigen Daten.",
+  "sokeriquest": "Es simuliert einen fiktiven Körper. Es ist kein Modell von Ihrem, und eine Entscheidung, die in einem Szenario gut abschneidet, ist keine Dosierungsempfehlung für einen echten Tag.",
+  "sokeriid": "Es trägt Text, den Sie geschrieben haben, auf einem Sperrbildschirm, einer Kartenkarte oder einem NFC-Tag. Es ruft keine Notdienste und ist kein anerkannter medizinischer Notfallausweis.",
+  "sokerijet": "Es baut eine Zeitstaffel für eine einmal tägliche Basaldosis über Zeitzonen. Es ist eine pädagogische Berechnung, kein Rezept, und es kann Krankheit oder eine Planänderung nicht sehen.",
+  "sokerishield": "Seine Entscheidung für den Krankheitstag kommt aus einer Regeltabelle, die nicht klinisch geprüft wurde. Es ersetzt nicht Ihren Krankheitstag-Plan, Ihre Ärztin oder Ihren Arzt oder die Notfallversorgung, und eine Korrekturdosis kann es nur als Schätzung enthalten.",
+  "sokeritune": "Es spielt vergangene Tage durch ein pharmakokinetisches Modell nach. Eine vorgeschlagene Einstellung ist eine Hypothese, die Sie mit Ihrem Diabetesteam prüfen — niemals eine Änderung, die Sie allein anwenden.",
+  "sokerible": "Es liest und entschlüsselt Datensätze, die ein Messgerät bereits speichert. Es interpretiert das Ergebnis nicht, markiert keinen Trend und empfiehlt keine Behandlung.",
+  "sokeripeer": "Es teilt eine Ansicht zur Erleichterung mit einem Browser, mit dem Sie gekoppelt sind. Es ist keine Fernüberwachung und kein Benachrichtigungsdienst, und es fügt Verzögerung hinzu.",
+  "sokerisynth": "Es macht aus dem Trend Klang. Es ist Umgebungsaudio, kein Alarm, und darf niemals die eigenen Warnungen Ihres CGM ersetzen.",
+  "sokericycle": "Es berichtet einen statistischen Zusammenhang innerhalb Ihres eigenen Verlaufs. Es kann keinen bestimmten Tag vorhersagen und ist keine Grundlage, um eine Dosis ohne Ihre Ärztin oder Ihren Arzt zu ändern.",
+  "sokerimenu": "Es schätzt eine Kohlenhydratspanne aus unvollständigem Menütext. Es kann das Rezept, das Portionsgewicht oder versteckten Zucker nicht kennen und setzt niemals eine Dosis."
+}

@@ -11,7 +11,13 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#F7F6F2" />
     <link rel="canonical" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
-    <meta property="og:type" content="article" />
+    <link rel="alternate" hreflang="en" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
+    <link rel="alternate" hreflang="tr" href="https://erdalbirinci.github.io/SokeriLabs/tr/privacy.html" />
+    <link rel="alternate" hreflang="es" href="https://erdalbirinci.github.io/SokeriLabs/es/privacy.html" />
+    <link rel="alternate" hreflang="de" href="https://erdalbirinci.github.io/SokeriLabs/de/privacy.html" />
+    <link rel="alternate" hreflang="fr" href="https://erdalbirinci.github.io/SokeriLabs/fr/privacy.html" />
+    <link rel="alternate" hreflang="pt" href="https://erdalbirinci.github.io/SokeriLabs/pt/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Sokeri Labs" />
     <meta property="og:url" content="https://erdalbirinci.github.io/SokeriLabs/privacy.html" />
     <meta property="og:title" content="Privacy, legal and accessibility — Sokeri Labs" />
@@ -193,6 +199,55 @@
         color: var(--muted);
         font-size: 14px;
       }
+
+      .langmenu {
+        position: relative;
+        font-size: 14px;
+      }
+      .langmenu summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--muted);
+      }
+      .langmenu summary::-webkit-details-marker {
+        display: none;
+      }
+      .langmenu summary::after {
+        content: ' \25BE';
+        font-size: 10px;
+      }
+      .langmenu ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 40;
+        min-width: 10rem;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      }
+      .langmenu a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .langmenu a:hover {
+        background: rgba(12, 14, 20, 0.06);
+      }
+      .langmenu a[aria-current='page'] {
+        color: var(--muted);
+      }
+      @media print {
+        .langmenu {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -206,6 +261,17 @@
           Sokeri Labs
         </a>
         <a class="back" href="./">← Back to the site</a>
+        <details class="langmenu">
+          <summary aria-label="Language: English">English</summary>
+          <ul>
+          <li><a href="./privacy.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+          <li><a href="./tr/privacy.html" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="./es/privacy.html" hreflang="es" lang="es">Español</a></li>
+          <li><a href="./de/privacy.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="./fr/privacy.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="./pt/privacy.html" hreflang="pt" lang="pt">Português</a></li>
+          </ul>
+        </details>
       </div>
 
       <main id="main">
@@ -340,7 +406,8 @@
         <h2>5. The tools</h2>
         <p>
           SokeriPilot, SokeriExtension, SokeriSport, SokeriPlate, SokeriReport, SokeriQuest, SokeriID,
-          SokeriJet, SokeriShield, SokeriTune, SokeriBLE, SokeriPeer, SokeriSynth and SokeriCycle are
+          SokeriJet, SokeriShield, SokeriTune, SokeriBLE, SokeriPeer, SokeriSynth, SokeriCycle and
+          SokeriMenu are
           separate applications on their own addresses. They run on your device: readings, meals, plans and
           reports are kept in your browser storage, your phone or a server you configure yourself. This
           website never receives them, and there is no account, no telemetry and no sync.

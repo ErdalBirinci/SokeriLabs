@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "title": "Sokeri Labs — tip 1 diyabet için {count} küçük araç, hiçbiri sunucu değil",
+    "description": "Tip 1 diyabet için {count} bağımsız araç: bir Android Auto kokpiti, bir tarayıcı eklentisi, bir egzersiz planlayıcısı, bir öğün hafızası, bir klinik raporu, tekrar oynatabileceğiniz bir gün, bir acil durum kilit ekranı, zaman dilimleri arası bazal planlayıcı, bir hastalık günü kontrolü, bir karşı olgusal ayar laboratuvarı, bir Web Bluetooth ölçüm okuyucusu, eşler arası bir takip, seslendirilmiş bir CGM, bir döngü haritası ve bir restoran menüsü okuyucusu. Hesap yok, sunucu yok, hiçbir şey yüklenmiyor.",
+    "htmlLang": "tr"
+  },
+  "language": {
+    "label": "Dil"
+  },
+  "nav": {
+    "sections": "Bölümler",
+    "idea": "Fikir",
+    "finder": "Sizinkini bulun",
+    "paths": "Yollar",
+    "tools": "Araçlar",
+    "privacy": "Gizlilik",
+    "principles": "İlkeler",
+    "contact": "İletişim",
+    "themeDark": "Koyu temaya geç",
+    "themeLight": "Açık temaya geç",
+    "toolsCount": "{count} araç",
+    "openMenu": "Bölümleri aç",
+    "closeMenu": "Bölümleri kapat",
+    "allTools": "Tüm {count} araç",
+    "home": "ana sayfa"
+  },
+  "hero": {
+    "eyebrow": "Bağımsız · tip 1 diyabet · sunucu yok",
+    "title": [
+      "Küçük araçlar",
+      "tip 1 için.",
+      "Hiçbiri *sunucuya* bağlanmaz."
+    ],
+    "lede": "Tip 1 diyabetin her gün tekrarlattığı kararlar için {count} küçük, açıklanabilir araç: direksiyon başında, uçuşta, akşam yemeğinden üç saat sonra, hastalık gününde gecenin üçünde. Hesap yok, hiçbir şey yüklenmiyor — hiçbirinin yüklenecek kendi sunucusu bile yok.",
+    "seeAll": "Tüm araçları görün",
+    "find": "Aracınızı bulun",
+    "note": "Bağış, araçları ücretsiz ve sunucusuz tutar. Tek ödeme, kartla, Stripe üzerinden.",
+    "metaTools": "Araç",
+    "metaAccounts": "Hesap",
+    "metaServers": "Kendi sunucumuz",
+    "metaLicence": "Lisans",
+    "stage": "Üç araçtan ekranlar",
+    "preview": "Önizleme ",
+    "stills": [
+      "Dokuz zaman diliminde bazal tablosu",
+      "Eğilim, sakin bir müzik çizgisi olarak",
+      "İnsülin ihtiyacınızın yükseldiği günler"
+    ]
+  },
+  "mission": {
+    "eyebrow": "01 — Fikir",
+    "title": [
+      "Günün kimsenin",
+      "*görmediği* kısımları için."
+    ],
+    "body": [
+      "Tip 1 diyabet günde birkaç yüz karar demektir: saatte 80 km hızla, Atlas Okyanusu üzerinde, antrenmandan önce, geç bir akşam yemeğinden üç saat sonra, on beş dakika süren bir randevuda.",
+      "Bu araçların her biri o kararlardan birini alır ve okunur kılar. Çoğu tarayıcıda çalışır, birkaçı uygulama gibi kurulur, biri araba ekranında yaşar — ve hiçbiri hesap istemez."
+    ],
+    "pillars": [
+      {
+        "title": "Tasarım gereği hesap yok",
+        "body": "Her araç ilk açtığınızda çalışır. Doğrulanacak bir şey yok, eşitlenecek bir şey yok, şifresi unutulacak bir şey yok."
+      },
+      {
+        "title": "Tartışabileceğiniz sayılar",
+        "body": "Deterministik motorlar, görünür formüller ve ruh hali yerine örneklem büyüklüğüyle gösterilen güven."
+      },
+      {
+        "title": "Ücretsiz ve kaynağı açık",
+        "body": "{count} deponun hepsi herkese açık. {mit} tanesi MIT lisanslı — her araç sayfası kendi lisansını yazar — böylece kod okunabilir, izin verdiği şey çatallanabilir ve çevrilebilir."
+      }
+    ]
+  },
+  "finder": {
+    "eyebrow": "02 — Aracınızı bulun",
+    "title": [
+      "Üç soru.",
+      "Başlamak için *tek* araç."
+    ],
+    "lede": "Hiçbiri bakım ekibinizin yerini tutmaz. Ama biri gününüze diğerlerinden daha iyi uyar — üç soruyu yanıtlayın ve hangisi olduğunu görün.",
+    "result": "Sonuç",
+    "step": "Adım {step} / {total}",
+    "back": "← Geri",
+    "skip": "Emin değilim — bunu atla",
+    "bestFit": "En uygun",
+    "preview": "Önizle",
+    "tryNow": "Hemen dene",
+    "startOver": "Baştan başla",
+    "copy": "Bu sonucu kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "copyNote": "Üç yanıt bağlantıda taşınır.",
+    "alsoConsider": "Ayrıca bakılabilir",
+    "previewName": "{name} önizle",
+    "noFit": "Net bir eşleşme yok",
+    "nothing": "Öne çıkan olmadı.",
+    "noFitBody": "Bu genellikle yanıtların farklı yönlere çektiği anlamına gelir — yeniden deneyin ve özelliği değil, anı seçin.",
+    "questions": [
+      {
+        "id": "moment",
+        "prompt": "Tip 1 sizden en çok nerede istiyor?",
+        "hint": "İlk düzeltmek istediğiniz anı seçin.",
+        "options": [
+          "Direksiyon başında",
+          "Tarayıcı karşısında",
+          "Antrenman seansı çevresinde",
+          "Öğünden üç saat sonra",
+          "Uzun bir uçuşta",
+          "Gece 03.00'te bir hastalık günü",
+          "Acil bir durumda, kendi adıma konuşamadığımda"
+        ]
+      },
+      {
+        "id": "goal",
+        "prompt": "Ne yapmasını istersiniz?",
+        "hint": "Neyi ölçmesi değil — neyi değiştirmesi.",
+        "options": [
+          "Bir bakışta tek bir sayı göster",
+          "Tartışabileceğim bir plan ver",
+          "Gerçekte ne olduğunu hatırla",
+          "Kliniğe tek sayfa ver",
+          "Bir değişikliği yapmadan önce deneyeyim",
+          "Kendi ölçüm cihazımın verisini alayım",
+          "Başka biri takip edebilsin",
+          "Nedenini anlamama yardım et"
+        ]
+      },
+      {
+        "id": "device",
+        "prompt": "Nasıl çalışmasını istersiniz?",
+        "hint": "Hepsi hesap olmadan çalışır.",
+        "options": [
+          "Araba ekranında",
+          "Tarayıcı sekmesinde",
+          "Uygulama gibi kurulsun",
+          "Çevrimdışı çalışan her şey",
+          "Ekranla değil, sesle"
+        ]
+      }
+    ]
+  },
+  "paths": {
+    "eyebrow": "03 — Başlangıç yolları",
+    "title": [
+      "Dört giriş yolu.",
+      "*Her biri* üç adım."
+    ],
+    "lede": "Özelliği değil, durumu seçin. Her adım gerçek aracı açar; genellikle yardımcı olduğu sırayla — ve yolu istediğiniz an bırakabilirsiniz.",
+    "note": "Bunlar öneridir, tıbbi öneri değil. Her biri ayrı bir araçtır ve hiçbiri bakım ekibinizin yerini tutmaz.",
+    "newTab": " — yeni sekmede açılır",
+    "items": [
+      {
+        "id": "newly-diagnosed",
+        "label": "Yeni tanı",
+        "intro": "En çok şey anlatan üç araç, ilk ayın istediği sırayla.",
+        "reasons": [
+          "Bir günü yaşamadan önce tekrar oynatın, böylece ilk hafta sürpriz değil alıştırma olsun.",
+          "Gerçekte yediğiniz öğünleri kaydedin ve dördüncü saat kendiliğinden görünsün.",
+          "İki haftalık okumaları ilk kontrolde götüreceğiniz tek sayfaya çevirin."
+        ]
+      },
+      {
+        "id": "parent-or-partner",
+        "label": "Ebeveyn veya eş",
+        "intro": "İzleyen, araba süren ve endişelenen kişi için — arada bir hesap olmadan.",
+        "reasons": [
+          "Gece 03.00'te yapılandırılmış bir hastalık günü kontrolü, yanıta götüren sayılarla birlikte.",
+          "Okumayı yan odadan doğrudan, şifreli bir bağlantıyla takip edin.",
+          "İnsülini ve acil durum kişisini, bir yabancının ilk bakacağı yere koyun."
+        ]
+      },
+      {
+        "id": "frequent-traveller",
+        "label": "Sık seyahat eden",
+        "intro": "Saat değişimi, antrenman ve havalimanı bilgisayarı olan haftalar için.",
+        "reasons": [
+          "Günde bir kez yapılan bazal dozu zaman dilimleri arasında saat saat taşıyın.",
+          "İlk seans öncesi yakıtı ve geçici bazali planlayın.",
+          "Okumayı, giriş yaptığınız tarayıcının araç çubuğunda tutun."
+        ]
+      },
+      {
+        "id": "appointment",
+        "label": "Randevu yaklaşırken",
+        "intro": "Son üç ayı düzenlemiş ve sorulmaya değer tek bir soruyla gidin.",
+        "reasons": [
+          "Kliniğin istediği tek sayfayı, dosya yüklemeden yazdırın.",
+          "Bir oran hakkındaki tahmin yerine denenmiş bir “şöyle olsaydı” götürün.",
+          "Dördüncü saatte yükselmeye devam eden öğünleri gösterin."
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "04 — Araçlar",
+    "title": [
+      "{count} küçük araç, her biri",
+      "*tek* bir anın sahibi."
+    ],
+    "intro": "Bağımsız olarak yararlı, bilerek küçük — bir kokpitten ve bir araç çubuğundan zaman dilimi tablosuna, hastalık günü kontrolüne, döngü haritasına ve sizin adınıza konuşan bir kilit ekranına. İçine bakmak için bir karta dokunun.",
+    "countTail": "araç · {first} ile acil durum arasında",
+    "filterGroup": "Araçları filtrele",
+    "all": "Tümü {count}",
+    "browser": "Tarayıcıda",
+    "android": "Android'de",
+    "installable": "Kurulabilir",
+    "offline": "Çevrimdışı çalışır",
+    "local": "Cihazdan hiç çıkmaz",
+    "searchLabel": "Araçlarda ara",
+    "searchPlaceholder": "Bir araç, bir sorun veya bir etiket arayın",
+    "clearSearch": "Aramayı temizle",
+    "found": "{shown} / {total}",
+    "compact": "Sık",
+    "comfortable": "Rahat",
+    "print": "Dizini yazdır",
+    "emptyPrefix": "Hiçbir araç şununla eşleşmiyor:",
+    "emptyThisFilter": "bu filtre",
+    "emptyInGroup": " bu grupta",
+    "showAll": "Tümünü göster ({count})"
+  },
+  "card": {
+    "viewInterface": "Arayüzü gör",
+    "screen": "{count} ekran",
+    "screens": "{count} ekran",
+    "version": "Sürüm {version}",
+    "openPreview": " — arayüz önizlemesini açar",
+    "preview": "Önizle",
+    "tryIt": "Dene",
+    "details": "Ayrıntılar",
+    "hideDetails": "Ayrıntıları gizle",
+    "helpWith": "Yardımcı olduğu konular: ",
+    "printMeta": "{moment} · {platform} · saklandığı yer: {storage} · cihazdan çıkıyor: {leaves} · {live}",
+    "page": "Sayfa"
+  },
+  "modal": {
+    "close": "Önizlemeyi kapat",
+    "zoomIn": "Bu ekran görüntüsüne yakınlaş",
+    "zoomOut": "Uzaklaş",
+    "previous": "Önceki ekran görüntüsü",
+    "next": "Sonraki ekran görüntüsü",
+    "screenshots": "Ekran görüntüleri",
+    "shotLabel": "Ekran görüntüsü {index}: {caption}",
+    "oneScreen": "1 ekran",
+    "counter": "{index} / {total}",
+    "hint": "← → ile gezinin · dokunmatikte kaydırın · kapatmak için Esc",
+    "noShots": "Henüz ekran görüntüsü yok",
+    "helpWith": "Yardımcı olduğu konular: ",
+    "data": "Verileriniz: {storage}. Cihazdan çıkıyor: {leaves}.",
+    "limits": "Sınırlar.",
+    "howItWorks": "Nasıl çalışır",
+    "fullPage": "Tam sayfa →"
+  },
+  "system": {
+    "eyebrow": "05 — Ortak omurga",
+    "title": [
+      "{count} araç.",
+      "Tek *inatçı* kural."
+    ],
+    "lede": "Projeler arasında felsefeden başka hiçbir şey paylaşılmaz — her biri kurulabilir, kullanılabilir ve sizden geride hiçbir şey bırakmadan silinebilir.",
+    "points": [
+      {
+        "title": "Hiçbir yerde hesap yok",
+        "body": "Hiçbiri e-posta, şifre veya profil istemez. Okumalarınız localStorage, IndexedDB, şifreli bir kasa, kendi Nightscout sunucunuz veya kendi tuttuğunuz bir dosyada yaşar."
+      },
+      {
+        "title": "Bana ait sunucu yok",
+        "body": "Reklam yok ve sızabilecek kendi sunucum yok. Site, sayfa görüntülemelerini çerez ve tanımlayıcı olmadan sayar; araçlar hiçbir yere konuşmaz. Bir araç ağa çıktığında bu, sensör sağlayıcınıza, kendi Nightscout sunucunuza — ya da SokeriPeer'de eşleştiğiniz diğer tarayıcıyadır."
+      },
+      {
+        "title": "Ne olmadığını söyler",
+        "body": "Her proje sınırlarını adlandırır: CE işareti yok, UKCA işareti yok, FDA onayı yok — ve dozla ilgili çıktı veren dört araç bunu eğitim amaçlı bir tahmin olarak etiketler. SokeriQuest, modelinin sadeleştirdiği denklemleri yayımlar; SokeriShield kurallarının henüz klinik olarak incelenmediğini söyler."
+      }
+    ],
+    "limitsPrefix": "Her sınır yazılıdır.",
+    "limitsLink": "Bu araçların yapamadıkları, araç araç →",
+    "demoEyebrow": "Hesabı deneyin",
+    "demoTitle": "Bandı kaydırın. Aralıkta geçen sürenin değişmesini izleyin.",
+    "demoLede": "Aynı kural SokeriReport ve SokeriExtension'ın altında durur: bir hedef aralık ve ancak aralığın nerede olduğunu bildiğinizde anlam kazanan bir yüzde."
+  },
+  "approach": {
+    "eyebrow": "06 — İlkeler",
+    "title": [
+      "Hepsini ayakta tutan",
+      "*beş* alışkanlık."
+    ],
+    "principles": [
+      {
+        "title": "Gizlilik bir söz değil, mimari",
+        "body": "Sızacak bir sunucu ve satılacak bir analitik yok. SokeriReport sıfır bayt yükler; SokeriQuest hiç bağımlılığı olmayan sade HTML üzerinde çalışır."
+      },
+      {
+        "title": "Akıllıca yerine deterministik",
+        "body": "SokeriSport ve SokeriJet'te aynı girdi aynı planı verir ve bir SokeriQuest günü birebir tekrar oynar. Bir sayıya katılmıyorsanız onu üreten adımı izleyebilirsiniz."
+      },
+      {
+        "title": "Güven, bir örneklem büyüklüğüdür",
+        "body": "SokeriPlate “5'te 4 gecikmeli · n=5” der, “yüksek risk” demez. SokeriCycle eşleştirilmiş etkiyi güven aralığının yanında gösterir. Veri yetmediğinde bir örüntü uydurmak yerine bunu söyler."
+      },
+      {
+        "title": "Bir uyarı kesintisini hak etmeli",
+        "body": "SokeriPilot her bant için on dakikada bir bildirime izin verir. SokeriSynth eğilimi sakin bir müzik çizgisine çevirir ve aralıkta olduğunuz sürece sessizlik asıl amaçtır."
+      },
+      {
+        "title": "Sınırları yüksek sesle söyle",
+        "body": "CE işareti yok, UKCA işareti yok, FDA onayı yok; dozla ilgili çıktı veren dört araç bunun ekibinizle kontrol edilecek bir tahmin olduğunu açıkça söyler. Hepsi sınırlarını kendi sayfasında yazar — klinik inceleme bekleyenler dahil."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "07 — İletişim",
+    "title": [
+      "Her şey ücretsiz.",
+      "Her şey *açık*."
+    ],
+    "lede": "Espoo, Finlandiya'da, tip 1 diyabetle yaşayan insanlar ve onlara bakan kişiler için yapılmış {count} küçük araç. Burada bir şey işinize yarıyorsa ya da birini çevirmek isterseniz bana yazın.",
+    "email": "E-posta",
+    "builtForLabel": "Kimin için",
+    "builtFor": "Tip 1 diyabetle yaşayan insanlar, aileleri ve onları on beş dakika gören klinisyenler.",
+    "licenceLabel": "Lisans",
+    "licence": "{count} deponun {mit} tanesi MIT lisanslı; her araç sayfası kendi lisansını yazar. Kullanmak ücretsiz, çeviriye açık.",
+    "notLabel": "Değil",
+    "not": "Sertifikalı bir tıbbi cihaz, bir reçete veya bakım ekibinizin yerine geçen bir şey."
+  },
+  "footer": {
+    "tagline": "Tip 1 diyabet için küçük araçlar; veriniz olması gereken yerde kalsın diye yapıldı.",
+    "tools": "Araçlar",
+    "builtIn": "Espoo, Finlandiya'da yapıldı",
+    "licence": "MIT lisanslı",
+    "disclaimer": "Yasal uyarı",
+    "privacy": "Gizlilik",
+    "accessibility": "Erişilebilirlik",
+    "limits": "Bu araçların yapamadıkları",
+    "allTools": "Tüm araçlar",
+    "changelog": "Sürüm notları",
+    "legal": "Projeler kişisel, bağımsız ve eğitim amaçlıdır. Hiçbiri sertifikalı bir tıbbi cihaz değildir: (AB) 2017/745 sayılı Tüzük kapsamında CE işareti, UKCA işareti ve FDA onayı yoktur. Dördü dozla ilgili tahminler verir; bu tahminler eğitim amaçlıdır ve diyabet ekibinizle kontrol edilmelidir; bu sitedeki hiçbir şey tıbbi öneri değildir. Bu site çerez kullanmaz ve ziyaretleri tanımlayıcı olmadan, çerezsiz bir sayaçla sayar; gizlilik bildirimi sayacın ne kaydettiğini, barındırma sağlayıcısının neleri günlüklediğini, GDPR kapsamındaki haklarınızı ve yayıncıya nasıl ulaşacağınızı açıklar.",
+    "legalInEnglish": "Yasal belgeler İngilizce yayımlanır. Bağlayıcı metin İngilizce olandır."
+  },
+  "notice": {
+    "thanksTitle": "Teşekkürler — bağışınız tamamlandı.",
+    "thanksBody": "Stripe makbuzu verdiğiniz e-posta adresine gönderir; araçlar ücretsiz ve sunucusuz kalır.",
+    "thanksClose": "Teşekkür mesajını kapat",
+    "offline": "Çevrimdışısınız. Daha önce açtığınız sayfalar bu cihazdan yüklenir; sürüm etiketleri ve görseller canlı siteden eski olabilir.",
+    "backToTop": "Başa dön",
+    "skip": "İçeriğe geç"
+  },
+  "needs": {
+    "title": "Bugün neye yardım arıyorsunuz?",
+    "lede": "Altı sorun, {count} araç. Çoğu birden fazlasına yanıt verir ve hiçbiri yardım etmeden önce hesap istemez.",
+    "tool": "{count} araç",
+    "tools": "{count} araç",
+    "note": "Ürüne göre değil, soruna göre filtreleyin.",
+    "clear": "Tüm ihtiyaçları göster"
+  },
+  "days": {
+    "title": "Bir gün, olay sırasına göre",
+    "lede": "Altı dilim, sıradan bir gün. Her araç kendisi için yapıldığı saate yerleşir — arayüzü görmek için birini açın.",
+    "bands": [
+      "Gece",
+      "Şafak",
+      "Sabah",
+      "Öğle",
+      "Akşam",
+      "Geç"
+    ]
+  },
+  "latest": {
+    "label": "Son güncellenenler",
+    "note": "Her deponun son gönderimine göre"
+  },
+  "device": {
+    "title": "Bu cihazda ne çalışır?",
+    "lede": "Bazı araçlar tek bir tarayıcı özelliği ister. Bu kontrol burada çalışır, hiçbir şey saklamaz ve hiçbir yere göndermez; yalnızca tarayıcınızın zaten bildirdiğini okur.",
+    "check": "Cihazı kontrol et",
+    "again": "Yeniden kontrol et",
+    "results": "Cihaz kontrolü sonuçları",
+    "idle": "Altı kontrol: hesaplamalar, Bluetooth, NFC, kurulum, Android Auto ve tarayıcı eklentisi.",
+    "works": "Burada çalışır",
+    "limited": "Sınırlı",
+    "no": "Bu tarayıcıda yok",
+    "items": {
+      "wasm": "Cihaz içi hesaplamalar",
+      "bluetooth": "SokeriBLE ölçüm okuyucusu",
+      "nfc": "SokeriID etiket yazıcısı",
+      "install": "Kurulabilir araçlar",
+      "android-auto": "SokeriPilot",
+      "extension": "SokeriExtension"
+    },
+    "reasons": {
+      "wasmOk": "Sayfa kendi hesaplamalarını yapabilir; menü OCR'ından klinik raporuna kadar.",
+      "wasmNo": "Bu tarayıcı WebAssembly çalıştıramaz, bu yüzden sayfa içinde hesap yapan araçlar başlamaz.",
+      "bluetoothOk": "Web Bluetooth burada var; ölçüm cihazını yine de eşleştirme moduna almanız gerekir.",
+      "bluetoothNo": "Bu tarayıcı Web Bluetooth'u gizliyor. Masaüstünde Chrome veya Edge, Android'de Chrome genellikle çalıştığı yerlerdir.",
+      "nfcOk": "Web NFC var; etiket yazmak için Android Chrome ve fiziksel bir dokunuş gerekir.",
+      "nfcNo": "Web NFC bu tarayıcıda yok. iPhone'lar ve çoğu masaüstü bunu hiç açmaz; QR yedeği her yerde çalışır.",
+      "installInstalled": "Bu sayfa zaten kurulu bir uygulama olarak çalışıyor.",
+      "installOffered": "Tarayıcı bir kurulum istemi sundu; kendi Kur işlemini kullanın.",
+      "installHint": "Tarayıcı menüsünden Ana ekrana ekle veya Kur seçeneğini kullanın. Masaüstü tarayıcıları değişir.",
+      "androidAuto": "Bir web sayfası araba ekranınızı göremez. SokeriPilot'u Android Auto ile konuşan telefona kurun.",
+      "extension": "Eklentiler Chrome'a kurulur, bu sayfadan açılmaz. Kendi sitesinden ekleyin, sonra araç çubuğuna sabitleyin."
+    }
+  },
+  "matrix": {
+    "title": "Verinin yaşadığı yer",
+    "lede": "Bu sayfadaki hiçbir araç hesap istemez. Her birinin ne sakladığı ve neyin dışarı çıktığı aşağıda.",
+    "stays": "Yerinde kalır"
+  },
+  "chart": {
+    "aria": "Hedef aralık demosu: alt ve üst eşiği sürükleyin",
+    "high": "Üst eşik",
+    "low": "Alt eşik",
+    "unit": "{value} miligram bölü desilitre",
+    "inRange": "Aralıkta",
+    "below": "Altında",
+    "above": "Üstünde",
+    "mean": "Ortalama",
+    "note": "288 okumadan oluşan uydurma bir gün — iki tutamacı sürükleyin ve eşiklerin sayıları nasıl değiştirdiğini görün. Örnek veri; sizin glikozunuz değil ve tıbbi öneri değil."
+  },
+  "thanks": {
+    "close": "Teşekkür mesajını kapat"
+  },
+  "donate": {
+    "label": "Bağış yap",
+    "note": "— Stripe ödeme sayfası, yeni sekmede açılır"
+  },
+  "health": {
+    "versionMissing": "Sürüm yayımlanmadı",
+    "reachable": "{date} tarihli kontrol: erişilebilir",
+    "noAnswer": "{date} tarihli kontrol: yanıt yok"
+  },
+  "legal": {
+    "backHome": "Siteye dön",
+    "privacy": "Gizlilik",
+    "disclaimer": "Yasal uyarı ve sınırlar",
+    "accessibility": "Erişilebilirlik"
+  }
+}

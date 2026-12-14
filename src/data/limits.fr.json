@@ -1,0 +1,17 @@
+{
+  "sokeripilot": "Montre une seule valeur, une tendance et l’âge de la mesure, tirés de l’application CGM que vous utilisez déjà. Il ne prédit pas la glycémie, ne calcule pas d’insuline et ne remplace pas les alarmes de votre capteur.",
+  "sokeriextension": "Reflète les données Libre ou Dexcom dans la barre d’outils du navigateur. Il ne calcule pas d’insuline, et ses notifications sont un confort, pas une alarme médicale.",
+  "sokerisport": "Propose des glucides et une basale temporaire à partir d’un moteur de règles fixe. C’est une estimation éducative, pas une ordonnance, et elle ne mesure pas votre corps.",
+  "sokeriplate": "Enregistre les repas que vous avez déjà pris et le résultat à la deuxième et à la quatrième heure. Ce n’est pas un compteur de glucides ni un calculateur de bolus, et il ne peut pas dire comment un nouveau repas vous affectera.",
+  "sokerireport": "Met en forme un export CGM que vous fournissez. Il ne pose pas de diagnostic, ne recommande pas de traitement et ne comble pas les lacunes d’un jeu de données incomplet.",
+  "sokeriquest": "Simule un corps fictif. Ce n’est pas votre modèle, et une décision qui réussit dans un scénario n’est pas une recommandation de dose pour une vraie journée.",
+  "sokeriid": "Porte le texte que vous écrivez sur un écran de verrouillage, une carte de portefeuille ou une étiquette NFC. Il n’appelle pas les secours et n’est pas un service de fiche médicale reconnu.",
+  "sokerijet": "Construit une échelle de timing pour une dose de basale quotidienne à travers les fuseaux horaires. C’est un calcul éducatif, pas une ordonnance ; il ne voit ni la maladie ni un changement de plan.",
+  "sokerishield": "La conduite pour un jour de maladie vient d’une table de règles qui n’a pas été relue cliniquement. Elle ne remplace pas votre protocole, votre médecin ou les soins d’urgence, et elle ne peut inclure une dose de correction qu’à titre d’estimation.",
+  "sokeritune": "Fait passer des journées passées dans un modèle pharmacocinétique. Le réglage proposé est une hypothèse à revoir avec votre équipe diabétologique, pas un changement à appliquer seul.",
+  "sokerible": "Lit et décode les mesures que le lecteur stocke déjà. Il n’interprète pas le résultat, ne signale pas de tendance et ne recommande pas de traitement.",
+  "sokeripeer": "Partage une vue de confort avec un seul navigateur appairé. Ce n’est pas un service de surveillance à distance ni d’alerte, et cela ajoute du délai.",
+  "sokerisynth": "Traduit la tendance en son. C’est un son d’ambiance, pas une alarme, et il ne doit jamais remplacer les alertes de votre CGM.",
+  "sokericycle": "Signale une association statistique dans votre propre historique. Il ne peut pas prédire une journée particulière et n’est pas une base pour changer une dose sans votre médecin.",
+  "sokerimenu": "Estime une fourchette de glucides à partir d’un texte de menu incomplet. Il ne connaît ni la recette, ni le poids de la portion, ni les sucres cachés, et il n’ajuste jamais une dose."
+}

@@ -223,6 +223,45 @@ test('the tool modal shows its version and live check', async ({ page }) => {
 // sw.js only stops the registration, not a worker that has already claimed the
 // page, so whether these mocks win was a matter of timing. Blocking the worker
 // for this test removes the race.
+test('the language switch moves the address and keeps the site in that language', async ({ page }) => {
+  await page.goto('./');
+  const picker = page.locator('.nav__actions .lang select');
+  await expect(picker).toHaveValue('en');
+  const options = await picker.locator('option').allInnerTexts();
+  expect(options).toEqual(['English', 'Türkçe', 'Español', 'Deutsch', 'Français', 'Português']);
+
+  await picker.selectOption('tr');
+  await expect(page).toHaveURL(/\/SokeriLabs\/tr\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Küçük araçlar');
+  await expect(page.getByRole('link', { name: 'Araçlar', exact: true })).toBeVisible();
+  // The Turkish page shows the same fifteen tools, with their Turkish copy.
+  await expect(page.locator('.projects__grid .card')).toHaveCount(15);
+  await expect(page.locator('.projects__grid .card').first()).toContainText('SokeriPilot');
+
+  // The language is part of the address, so a reload keeps it.
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Küçük araçlar');
+
+  // Each of the other languages has its own address and its own words.
+  for (const [code, headline] of [
+    ['es', 'Herramientas pequeñas'],
+    ['de', 'Kleine Werkzeuge'],
+    ['fr', 'De petits outils'],
+    ['pt', 'Pequenas ferramentas'],
+  ]) {
+    await page.locator('.nav__actions .lang select').selectOption(code);
+    await expect(page).toHaveURL(new RegExp(`/SokeriLabs/${code}/$`));
+    await expect(page.locator('.projects__grid .card')).toHaveCount(15);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(headline);
+  }
+
+  // And the switch goes back to English rather than a translated address.
+  await page.locator('.nav__actions .lang select').selectOption('en');
+  await expect(page).toHaveURL(/\/SokeriLabs\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Small tools');
+});
+
 test.describe('with the service worker blocked', () => {
   test.use({ serviceWorkers: 'block' });
 

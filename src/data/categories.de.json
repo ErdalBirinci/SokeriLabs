@@ -1,0 +1,32 @@
+[
+  {
+    "id": "glucose",
+    "label": "Glukose & Überwachung",
+    "blurb": "Einen Wert sehen, ein Protokoll führen, das Muster dahinter verstehen."
+  },
+  {
+    "id": "food",
+    "label": "Essen & Ernährung",
+    "blurb": "Mahlzeiten, der verzögerte Anstieg und das Zählen dessen, was auf dem Teller liegt."
+  },
+  {
+    "id": "exercise",
+    "label": "Bewegung & Aktivität",
+    "blurb": "Planen Sie die Glukoseseite vor dem Training, nicht danach."
+  },
+  {
+    "id": "daily",
+    "label": "Alltag & Organisation",
+    "blurb": "Reisen, Termine, Zyklen und jemanden mitlesen lassen."
+  },
+  {
+    "id": "safety",
+    "label": "Sicherheit & Notfall",
+    "blurb": "Für die Warnungen und die Momente, in denen Sie nicht für sich sprechen können."
+  },
+  {
+    "id": "learning",
+    "label": "Lernen & Bildung",
+    "blurb": "Üben Sie den Tag oder die Entscheidung, bevor sie passiert."
+  }
+]
