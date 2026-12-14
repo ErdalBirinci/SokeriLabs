@@ -198,6 +198,16 @@ try {
   check('the scheduled run deletes a row past 90 days', old?.n === 0, `left ${old?.n}`)
   check('the scheduled run keeps the rows inside the window', kept?.n === 3, `left ${kept?.n}`)
 
+  // The shape a browser sends: a beacon carries credentials, so a JSON content
+  // type would need a preflight it cannot pass. The tracker sends plain text.
+  const beacon = await mf.dispatchFetch(`${COUNTER}/collect`, {
+    method: 'POST',
+    headers: { origin: SITE, 'content-type': 'text/plain;charset=UTF-8', 'user-agent': UA_CHROME },
+    body: JSON.stringify({ kind: 'view', path: '/beacon/', lang: 'en', width: 390, visitor: 'visitor-three', returning: 0 }),
+  })
+  const beaconRow = await database.prepare("SELECT path FROM events WHERE path = '/beacon/'").first()
+  check('a plain-text beacon is stored, as a browser sends it', beacon.status === 202 && beaconRow?.path === '/beacon/', `${beacon.status}`)
+
   const unknown = await mf.dispatchFetch(`${COUNTER}/nope`)
   check('an unknown address is a 404', unknown.status === 404, `got ${unknown.status}`)
 } catch (error) {
