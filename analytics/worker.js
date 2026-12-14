@@ -140,8 +140,8 @@ async function collect(request, env) {
   const visitor = text(event.visitor, 40)
 
   await env.DB.prepare(
-    `INSERT INTO events (ts, day, kind, path, lang, referrer, country, browser, os, width, visitor, is_returning, event, target)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO events (ts, day, kind, path, lang, referrer, country, browser, os, width, visitor, event, target)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
     .bind(
       now,
@@ -155,7 +155,6 @@ async function collect(request, env) {
       systemOf(ua),
       Number.isFinite(event.width) ? Math.round(event.width) : null,
       visitor,
-      event.returning ? 1 : 0,
       text(event.event, 40),
       text(event.target, 200),
     )
@@ -190,7 +189,17 @@ async function stats(request, env) {
     await Promise.all([
       one(`SELECT COUNT(*) AS n FROM events WHERE ${views} AND ts >= ?`, since),
       one(`SELECT COUNT(DISTINCT visitor) AS n FROM events WHERE ${views} AND day = ?`, today),
-      one(`SELECT COUNT(DISTINCT visitor) AS n FROM events WHERE ${views} AND day = ? AND is_returning = 1`, today),
+      // "Returning" is answered from the rows, not from the browser: a visitor
+      // is returning when the counter saw that id before today. The cookie's own
+      // answer is per page, so a first visitor who reads three pages would count
+      // as returning on pages two and three.
+      one(
+        `SELECT COUNT(DISTINCT e.visitor) AS n FROM events e
+         WHERE e.kind = 'view' AND e.day = ? AND e.visitor IS NOT NULL
+           AND EXISTS (SELECT 1 FROM events p WHERE p.visitor = e.visitor AND p.ts < ?)`,
+        today,
+        new Date(`${today}T00:00:00Z`).getTime(),
+      ),
       env.DB.prepare(
         `SELECT day AS name, COUNT(*) AS views, COUNT(DISTINCT visitor) AS visitors
          FROM events WHERE ${views} AND day >= ? GROUP BY day ORDER BY day`,

@@ -25,6 +25,7 @@
     "check:pages": "node scripts/check-pages.mjs",
     "check:publish": "node scripts/check-publish.mjs",
     "traffic": "node scripts/fetch-stats.mjs",
+    "report:monthly": "node scripts/monthly-report.mjs",
     "check:worker": "node analytics/check-worker.mjs",
     "check:data": "node scripts/check-data.mjs",
     "check:live": "node scripts/check-live.mjs",

@@ -406,13 +406,13 @@ ${hourBars}
       <h2>Visitors</h2>
       <div class="kpis">
         <div class="kpi"><b>${visitorsToday}</b><span>visitors today</span></div>
-        <div class="kpi"><b>${returningToday}</b><span>returning today</span></div>
+        <div class="kpi"><b>${returningToday}</b><span>seen before today</span></div>
         <div class="kpi"><b>${newToday}</b><span>first visit today</span></div>
         <div class="kpi"><b>${traffic?.total ?? 0}</b><span>views in the range</span></div>
       </div>
       <p class="meta">
-        A visitor is one random id from the first-party cookie. "Returning" means the cookie was already
-        there when the page was read, so it counts a device, not a person.
+        A visitor is one random id from the first-party cookie. "Seen before today" means the counter had
+        already recorded that browser on an earlier day, so it counts a device, not a person.
       </p>
 
       <h2>Totals</h2>

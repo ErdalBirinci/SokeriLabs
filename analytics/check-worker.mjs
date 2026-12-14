@@ -91,7 +91,6 @@ try {
     referrer: 'https://www.google.com/search?q=sokeri',
     width: 1280,
     visitor: 'visitor-one',
-    returning: 0,
   })
   check('/collect answers a page view with 202', view.status === 202, `got ${view.status}`)
 
@@ -101,7 +100,6 @@ try {
     lang: 'en',
     width: 1280,
     visitor: 'visitor-one',
-    returning: 0,
     event: 'tool',
     target: '/SokeriLabs/tools/sokerijet/',
   })
@@ -113,7 +111,6 @@ try {
     lang: 'tr',
     width: 390,
     visitor: 'visitor-two',
-    returning: 1,
   })
   check('/collect answers a returning visitor with 202', returningView.status === 202, `got ${returningView.status}`)
 
@@ -126,6 +123,14 @@ try {
 
   const clickRow = await database.prepare("SELECT * FROM events WHERE kind = 'click'").first()
   check('the click row keeps the kind of link and its target', clickRow?.event === 'tool' && clickRow?.target === '/SokeriLabs/tools/sokerijet/', JSON.stringify(clickRow))
+
+  // A visit from forty days ago, for the same visitor: that is what makes
+  // "returning" answerable from the rows instead of from the cookie.
+  const history = Date.now() - 40 * 86_400_000
+  await database
+    .prepare("INSERT INTO events (ts, day, kind, path, visitor) VALUES (?, ?, 'view', '/SokeriLabs/old/', 'visitor-one')")
+    .bind(history, day(history))
+    .run()
 
   const foreign = await send({ kind: 'view', path: '/x' }, { headers: { origin: 'https://example.com' } })
   check('a foreign origin is refused', foreign.status === 403, `got ${foreign.status}`)
@@ -146,7 +151,11 @@ try {
   check('/stats counts the two page views and keeps clicks out of the total', stats.total === 2, `total ${stats.total}`)
   check('/stats reports today and this hour', stats.today === 2 && stats.thisHour === 2, `${stats.today} / ${stats.thisHour}`)
   check('/stats reports the last five minutes', stats.live?.views === 2 && stats.live?.visitors === 2, JSON.stringify(stats.live))
-  check('/stats counts visitors and returning visitors for today', stats.visitors?.today === 2 && stats.visitors?.returning === 1, JSON.stringify(stats.visitors))
+  check(
+    '/stats counts visitors today and those seen before today',
+    stats.visitors?.today === 2 && stats.visitors?.returning === 1,
+    JSON.stringify(stats.visitors),
+  )
   check('/stats keeps the asked-for range and its start', stats.range?.days === 7 && typeof stats.range?.start === 'string', JSON.stringify(stats.range))
   check(
     '/stats groups the paths',
@@ -196,7 +205,7 @@ try {
   const old = await database.prepare("SELECT COUNT(*) AS n FROM events WHERE path = '/old/'").first()
   const kept = await database.prepare('SELECT COUNT(*) AS n FROM events').first()
   check('the scheduled run deletes a row past 90 days', old?.n === 0, `left ${old?.n}`)
-  check('the scheduled run keeps the rows inside the window', kept?.n === 3, `left ${kept?.n}`)
+  check('the scheduled run keeps the rows inside the window', kept?.n === 4, `left ${kept?.n}`)
 
   // The shape a browser sends: a beacon carries credentials, so a JSON content
   // type would need a preflight it cannot pass. The tracker sends plain text.

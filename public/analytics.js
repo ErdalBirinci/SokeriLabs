@@ -100,7 +100,6 @@
   }
 
   var visitor = readCookie(VISITOR)
-  var returning = visitor ? 1 : 0
   if (!visitor) {
     visitor = random()
     writeCookie(VISITOR, visitor, YEAR)
@@ -114,7 +113,6 @@
       referrer: document.referrer || '',
       width: window.innerWidth,
       visitor: visitor,
-      returning: returning,
     }
     for (var key in extra) if (Object.prototype.hasOwnProperty.call(extra, key)) body[key] = extra[key]
 
