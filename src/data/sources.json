@@ -16,9 +16,9 @@
           "url": "https://doi.org/10.1007/s00125-020-05263-9"
         },
         {
-          "name": "ADA Standards of Care in Diabetes—2026: Glycemic Goals and Hypoglycemia. Diabetes Care 49 (Suppl 1)",
+          "name": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes—2026. Diabetes Care 49 (Suppl 1)",
           "year": 2026,
-          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+          "url": "https://doi.org/10.2337/dc26-S006"
         },
         {
           "name": "Walsh J, Roberts R. Pumping Insulin, 5th edition — insulin action curves and insulin on board",
@@ -37,9 +37,9 @@
           "url": "https://github.com/ErdalBirinci/SokeriJet#how-the-ladder-is-calculated"
         },
         {
-          "name": "ADA Standards of Care in Diabetes—2026: Pharmacologic Approaches to Glycemic Treatment — once-daily basal insulin. Diabetes Care 49 (Suppl 1)",
+          "name": "9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes—2026 — once-daily basal insulin. Diabetes Care 49 (Suppl 1)",
           "year": 2026,
-          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+          "url": "https://doi.org/10.2337/dc26-S009"
         }
       ]
     },
@@ -53,9 +53,9 @@
           "url": "https://doi.org/10.1111/pedi.13415"
         },
         {
-          "name": "NHS / ACDC sick-day rules for children and young people with type 1 diabetes, including ketone-based supplemental insulin tables",
-          "year": 2020,
-          "url": "https://www.ruh.nhs.uk/patients/patient_information/DIA006_Sick_Day_Management.pdf"
+          "name": "Association of Children’s Diabetes Clinicians: Management of Type 1 Diabetes Mellitus during illness in children and young people under 18 years (Sick Day Rules), version 6 — ketone-based supplemental insulin tables",
+          "year": 2026,
+          "url": "https://www.a-c-d-c.org/wp-content/uploads/2026/07/Management-of-Type-1-Diabetes-Mellitus-During-Illness-in-Children-and-Young-People-under-18-years-Sick-Day-Rules_2026-1.pdf"
         },
         {
           "name": "NICE NG18: Diabetes (type 1 and type 2) in children and young people — diagnosis and management",
@@ -79,9 +79,9 @@
           "url": "https://www.diabetesnet.com/pumping-insulin-5th-edition"
         },
         {
-          "name": "ADA Standards of Care in Diabetes—2026: Glycemic Goals and Hypoglycemia — the 70–180 mg/dL target band. Diabetes Care 49 (Suppl 1)",
+          "name": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes—2026 — the 70–180 mg/dL target band. Diabetes Care 49 (Suppl 1)",
           "year": 2026,
-          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+          "url": "https://doi.org/10.2337/dc26-S006"
         }
       ]
     },
@@ -95,9 +95,9 @@
           "url": "https://doi.org/10.1111/pedi.13443"
         },
         {
-          "name": "ADA Standards of Care in Diabetes—2026: Glycemic Goals and Hypoglycemia. Diabetes Care 49 (Suppl 1)",
+          "name": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes—2026. Diabetes Care 49 (Suppl 1)",
           "year": 2026,
-          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+          "url": "https://doi.org/10.2337/dc26-S006"
         }
       ]
     }
