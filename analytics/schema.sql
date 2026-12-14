@@ -18,9 +18,6 @@ CREATE TABLE IF NOT EXISTS events (
   os TEXT,
   width INTEGER,
   visitor TEXT,
-  -- `is_returning`, not `returning`: RETURNING is a keyword in SQLite 3.35 and
-  -- later, and D1 refused the column as `returning`.
-  is_returning INTEGER NOT NULL DEFAULT 0,
   event TEXT,
   target TEXT
 );
