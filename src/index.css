@@ -4095,3 +4095,74 @@ nav.nav__mobile a[aria-current='page'] {
     opacity: 0;
   }
 }
+
+/* ============================================================
+   The donor comes back from Stripe with ?thanks=1 and sees one
+   quiet note above the offline pill. It is dismissible and it
+   does not move the page under them.
+   ============================================================ */
+
+.thanks {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  z-index: 79;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(520px, calc(100vw - 32px));
+  padding: 14px 16px;
+  transform: translateX(-50%);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-lg);
+}
+
+.thanks__heart {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.thanks strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.thanks__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px 0 2px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.thanks__close:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 680px) {
+  .thanks {
+    bottom: 72px;
+    padding: 12px 14px;
+  }
+}
+
+@media print {
+  .thanks {
+    display: none !important;
+  }
+}
