@@ -28,6 +28,7 @@
     "report:monthly": "node scripts/monthly-report.mjs",
     "check:worker": "node analytics/check-worker.mjs",
     "check:data": "node scripts/check-data.mjs",
+    "check:sources": "node scripts/check-sources.mjs",
     "check:live": "node scripts/check-live.mjs",
     "check:compliance": "node scripts/check-compliance.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
