@@ -1,5 +1,6 @@
 import { projects } from '../data/projects'
 import { contact } from '../data/contact'
+import Donate from './Donate'
 
 export default function Closing() {
   const mit = projects.filter((project) => project.licence === 'MIT').length
@@ -27,6 +28,7 @@ export default function Closing() {
           </p>
 
           <div className="closing__actions">
+            <Donate variant="closing" />
             {contact.email ? (
               <a className="btn btn--light" href={`mailto:${contact.email}`}>
                 Email
