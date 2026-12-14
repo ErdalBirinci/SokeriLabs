@@ -61,6 +61,7 @@
         },
         {
           "name": "Association of Children’s Diabetes Clinicians: Management of Type 1 Diabetes Mellitus during illness in children and young people under 18 years (Sick Day Rules), version 6 — ketone-based supplemental insulin tables",
+          "expect": "Sick-Day-Rules",
           "year": 2026,
           "url": "https://www.a-c-d-c.org/wp-content/uploads/2026/07/Management-of-Type-1-Diabetes-Mellitus-During-Illness-in-Children-and-Young-People-under-18-years-Sick-Day-Rules_2026-1.pdf"
         },

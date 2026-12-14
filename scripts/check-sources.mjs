@@ -11,28 +11,36 @@
  *     not cite (the cheap form of "wrong document");
  *   - an address that answers 404, 410 or a 5xx, or that is not the PDF or page
  *     title the entry names;
- *   - a GitHub section link whose heading no longer exists in the README.
+ *   - a GitHub section link whose heading no longer exists in the README;
+ *   - a page a browser reads with another title, or a file it downloads under
+ *     another name.
  *
- * What does not: 401, 403 and 429. Those are bot protection. A browser reaches
- * the page and a runner does not, so the run records the address and goes on.
- * A 200 from a bot-protection wall would be worse than a 403, so a page that
- * answers but does not carry the expected title is still a failure.
+ * What does not fail, but still gets checked: 401, 403 and 429. Those are bot
+ * protection, and a runner looks like a bot. When one answers, the address is
+ * opened in a real Chromium instead, and the browser's answer decides: a title,
+ * or — for a PDF, which arrives as a download with no title — the file name and
+ * the `%PDF-` header. A challenge page that never clears is reported as
+ * unverified, so the week is not silently counted as a pass.
  *
- * Run: npm run check:sources
+ * Run: npm run check:sources [path-to-sources.json]
  */
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 
 // A path can be passed to check a file before it is merged; the default is the
 // one the tool pages are built from.
 const FILE = process.argv[2] ?? 'src/data/sources.json'
 const TIMEOUT = 25_000
+const BROWSER_TIMEOUT = 60_000
 const BOT_STATUSES = new Set([401, 403, 429])
 const UA =
   'SokeriLabs source check (+https://erdalbirinci.github.io/SokeriLabs/; the repository names no other contact)'
+// Cloudflare, Akamai and friends answer one of these while they decide.
+const CHALLENGE_TITLE = /just a moment|attention required|checking your browser|verifying you are human|one more step/i
 
 const problems = []
 const warnings = []
 const verified = []
+let browserChecks = 0
 
 const data = JSON.parse(await readFile(FILE, 'utf8'))
 const entries = Object.entries(data.tools ?? {})
@@ -60,6 +68,100 @@ async function fetchWith(url, accept) {
   })
 }
 
+/* ------------------------------------------------------------------ browser */
+
+let browserPromise = null
+
+/** Chromium, started once for the whole run and closed at the end. */
+async function getBrowser() {
+  if (!browserPromise) {
+    browserPromise = (async () => {
+      const { chromium } = await import('playwright')
+      return chromium.launch({ args: ['--disable-blink-features=AutomationControlled'] })
+    })()
+  }
+  return browserPromise
+}
+
+async function closeBrowser() {
+  if (!browserPromise) return
+  const browser = await browserPromise.catch(() => null)
+  await browser?.close()
+  browserPromise = null
+}
+
+/**
+ * The same address, seen by a browser: the title a person reads, or the file a
+ * person downloads. This is what a 403 from a runner cannot show.
+ */
+async function browserCheck(tool, source) {
+  const label = `${tool} · ${source.year}`
+  const browser = await getBrowser().catch(() => null)
+  if (!browser) {
+    warnings.push(`${label}: ${source.url} answers ${'40x'} and no Chromium is installed here, so it is unverified`)
+    return
+  }
+
+  browserChecks += 1
+  const context = await browser.newContext({
+    userAgent:
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    acceptDownloads: true,
+  })
+  const page = await context.newPage()
+  let download = null
+  page.on('download', (event) => {
+    download = event
+  })
+
+  try {
+    await page.goto(source.url, { waitUntil: 'domcontentloaded', timeout: BROWSER_TIMEOUT }).catch(() => {})
+
+    let pageTitle = ''
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      if (download) break
+      pageTitle = await page.title().catch(() => '')
+      if (pageTitle && !CHALLENGE_TITLE.test(pageTitle)) break
+      await page.waitForTimeout(3000)
+    }
+
+    if (download) {
+      const name = download.suggestedFilename()
+      const path = await download.path().catch(() => null)
+      const bytes = path ? await readFile(path) : null
+      const head = bytes ? bytes.subarray(0, 5).toString('latin1') : ''
+
+      if (head !== '%PDF-') {
+        problems.push(`${label}: the browser downloads "${name}", which is not a PDF`)
+        return
+      }
+      if (source.expect && !flat(name).includes(flat(source.expect))) {
+        problems.push(`${label}: the browser downloads "${name}", not the cited document`)
+        return
+      }
+      const size = path ? (await stat(path)).size : 0
+      verified.push(`${label}: a browser downloads "${name}" — a PDF, ${Math.round(size / 1024)} KB`)
+      return
+    }
+
+    if (!pageTitle || CHALLENGE_TITLE.test(pageTitle)) {
+      warnings.push(`${label}: a browser still sees a bot check at ${source.url}, so this week it is unverified`)
+      return
+    }
+
+    if (source.expect && !flat(pageTitle).includes(flat(source.expect))) {
+      problems.push(`${label}: a browser reads "${pageTitle}" at ${source.url}, not the cited document`)
+      return
+    }
+
+    verified.push(`${label}: a browser reads "${pageTitle}"`)
+  } finally {
+    await context.close().catch(() => {})
+  }
+}
+
+/* --------------------------------------------------------------- addresses */
+
 /** A DOI is asked for its own metadata, not for the publisher's page. */
 async function checkDoi(tool, source) {
   const label = `${tool} · ${source.year}`
@@ -80,9 +182,6 @@ async function checkDoi(tool, source) {
 
   const shown = resolved.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 
-  // The edition year and the DOI date can differ by one: an annual guideline
-  // published in December for the following year still cites as that year. Two
-  // years apart is not an edition, it is another document.
   // The title is the document's identity; the year is a second look. Ask for the
   // title first, so a wrong DOI is named as a wrong document and not as a date
   // that has drifted.
@@ -91,6 +190,9 @@ async function checkDoi(tool, source) {
     return
   }
 
+  // The edition year and the DOI date can differ by one: an annual guideline
+  // published in December for the following year still cites as that year. Two
+  // years apart is not an edition, it is another document.
   const year = meta?.issued?.['date-parts']?.[0]?.[0]
   if (year && Math.abs(Number(year) - source.year) > 1) {
     problems.push(`${label}: the DOI is dated ${year}, the page says ${source.year} — ${shown}`)
@@ -119,9 +221,7 @@ async function checkGithubAnchor(source, response) {
   const headings = (await raw.text())
     .split('\n')
     .filter((line) => /^#{1,6}\s/.test(line))
-    .map((line) =>
-      flat(line.replace(/^#{1,6}\s+/, '')).replace(/ /g, '-'),
-    )
+    .map((line) => flat(line.replace(/^#{1,6}\s+/, '')).replace(/ /g, '-'))
 
   if (!headings.includes(anchor)) {
     problems.push(`${repo}: no heading in the README matches #${anchor}, so the link lands at the top of the file`)
@@ -135,9 +235,7 @@ async function checkAddress(tool, source) {
   const response = await fetchWith(source.url, 'text/html,application/pdf;q=0.9,*/*;q=0.8')
 
   if (BOT_STATUSES.has(response.status)) {
-    warnings.push(
-      `${label}: ${source.url} answers ${response.status} to a runner (bot protection). Open it in a browser to check the document itself.`,
-    )
+    await browserCheck(tool, source)
     return
   }
 
@@ -149,12 +247,16 @@ async function checkAddress(tool, source) {
   const type = response.headers.get('content-type') ?? ''
 
   if (type.includes('pdf')) {
-    const head = new TextDecoder('latin1').decode((await response.arrayBuffer()).slice(0, 5))
-    if (head !== '%PDF-') {
+    const body = Buffer.from(await response.arrayBuffer())
+    if (body.subarray(0, 5).toString('latin1') !== '%PDF-') {
       problems.push(`${label}: ${source.url} says it is a PDF but does not start like one`)
       return
     }
-    verified.push(`${label}: ${source.url} — a PDF`)
+    if (source.expect && !flat(source.url).includes(flat(source.expect))) {
+      problems.push(`${label}: ${source.url} is not the file the entry names`)
+      return
+    }
+    verified.push(`${label}: ${source.url} — a PDF, ${Math.round(body.length / 1024)} KB`)
   } else {
     const html = (await response.text()).slice(0, 200_000)
     const pageTitle = title(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1])
@@ -173,6 +275,8 @@ async function checkAddress(tool, source) {
     await checkGithubAnchor(source, response)
   }
 }
+
+/* -------------------------------------------------------------------- run */
 
 for (const [tool, entry] of entries) {
   if (!Array.isArray(entry.sources) || entry.sources.length === 0) {
@@ -197,16 +301,22 @@ for (const [tool, entry] of entries) {
   }
 }
 
+await closeBrowser()
+
 for (const line of verified) console.log(`  ok   ${line}`)
 for (const line of warnings) console.log(`  note ${line}`)
 
 if (problems.length) {
   console.error('\nA source on a tool page no longer points at the document that page names:')
   for (const line of problems) console.error(`  - ${line}`)
-  console.error(`\n${verified.length} of ${verified.length + problems.length} sources verified. Fix the link or the citation, then run this again.`)
+  console.error(
+    `\n${verified.length} of ${verified.length + problems.length} sources verified. Fix the link or the citation, then run this again.`,
+  )
   process.exit(1)
 }
 
 console.log(
-  `\nEvery source resolves to the document its page names: ${verified.length} checked, ${warnings.length} behind bot protection.`,
+  `\nEvery source resolves to the document its page names: ${verified.length} checked${
+    browserChecks ? `, ${browserChecks} of them in a real browser` : ''
+  }, ${warnings.length} note${warnings.length === 1 ? '' : 's'}.`,
 )
