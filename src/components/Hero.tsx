@@ -1,3 +1,4 @@
+import Donate from './Donate'
 import { projects } from '../data/projects'
 
 const meta = [
@@ -48,7 +49,13 @@ export default function Hero({ onSelect, onOpen }: Props) {
             <a className="btn btn--ghost" href="#finder">
               Find your tool
             </a>
+            <Donate variant="hero" />
           </div>
+
+          <p className="hero__note">
+            A donation keeps the tools free and without a backend. One payment, by card, through
+            Stripe.
+          </p>
 
           <dl className="hero__meta">
             {meta.map((item) => (

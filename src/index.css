@@ -3927,3 +3927,171 @@ nav.nav__mobile a[aria-current='page'] {
     display: flex;
   }
 }
+
+/* ============================================================
+   The donate button. One loud control in the site's own deep
+   green: a heart, a halo that breathes, and a plain link to
+   Stripe. Nothing is requested from Stripe until it is clicked.
+   ============================================================ */
+
+.donate {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #f6f2ea;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  box-shadow: 0 14px 32px -18px rgba(11, 90, 73, 0.85);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.donate:hover {
+  background: var(--accent-ink);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 18px 38px -18px rgba(8, 70, 58, 0.9);
+}
+/* In the dark theme the primary button is already mint, so the donation takes
+   the site's warm gold instead: it must not look like a second "see the tools". */
+[data-theme='dark'] .donate {
+  background: var(--gold);
+  color: #1a1208;
+  box-shadow: 0 14px 32px -18px rgba(215, 168, 106, 0.8);
+}
+[data-theme='dark'] .donate:hover {
+  background: #e6bd88;
+  color: #1a1208;
+}
+[data-theme='dark'] .donate--hero::after {
+  border-color: var(--gold);
+}
+
+.donate__heart {
+  display: inline-flex;
+}
+.donate__heart svg {
+  transform-origin: 50% 55%;
+  animation: donate-beat 3s var(--ease) infinite;
+}
+
+/* A second ring that grows out of the hero button and fades, so the eye finds
+   the one control that is not a step through the page. */
+.donate--hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--accent);
+  animation: donate-ring 3s var(--ease) infinite;
+  pointer-events: none;
+}
+
+.donate--nav {
+  min-height: 38px;
+  padding: 0 14px;
+  gap: 7px;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+/* On the near-black contact panel the button turns mint, the colour the panel
+   already uses for its italic. */
+.donate--closing {
+  background: #8fe0c7;
+  color: #10100e;
+  box-shadow: 0 16px 36px -20px rgba(143, 224, 199, 0.85);
+}
+.donate--closing:hover {
+  background: #a9ecd7;
+  color: #10100e;
+}
+[data-theme='dark'] .donate--closing {
+  background: #8fe0c7;
+  color: #10100e;
+}
+[data-theme='dark'] .donate--closing:hover {
+  background: #a9ecd7;
+  color: #10100e;
+}
+
+.hero__note {
+  margin-top: 14px;
+  max-width: 46ch;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* The phone menu has no room for the header button, so it carries its own. */
+.nav__mobile .nav__mobile-donate {
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #f6f2ea;
+  font-weight: 500;
+}
+.nav__mobile .nav__mobile-donate span {
+  display: inline-flex;
+  color: currentColor;
+}
+[data-theme='dark'] .nav__mobile .nav__mobile-donate {
+  color: #0d1512;
+}
+
+@keyframes donate-beat {
+  0%,
+  62%,
+  100% {
+    transform: scale(1);
+  }
+  70% {
+    transform: scale(1.22);
+  }
+  78% {
+    transform: scale(0.96);
+  }
+  86% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes donate-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+@media (max-width: 680px) {
+  .donate--nav {
+    display: none;
+  }
+  .donate {
+    min-height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donate__heart svg,
+  .donate--hero::after {
+    animation: none;
+  }
+  .donate--hero::after {
+    opacity: 0;
+  }
+}

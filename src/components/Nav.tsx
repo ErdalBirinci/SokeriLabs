@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { projects } from '../data/projects'
+import { contact } from '../data/contact'
 import { useTheme } from '../lib/useTheme'
+import Donate from './Donate'
 
 // In the order the page reads: the idea, the finder, the tools.
 const links = [
@@ -143,6 +145,8 @@ export default function Nav() {
             )}
           </button>
 
+          <Donate variant="nav" />
+
           <a className="nav__cta" href="#projects">
             {projects.length} tools
             <span aria-hidden="true">→</span>
@@ -198,6 +202,23 @@ export default function Nav() {
           All {projects.length} tools
           <span aria-hidden="true">→</span>
         </a>
+        {contact.donate ? (
+          <a
+            className="nav__mobile-donate"
+            href={contact.donate}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setMenuOpen(false)}
+          >
+            Donate
+            <span aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15">
+                <path d="M12 20.4 4.9 13.3a4.9 4.9 0 0 1 7-7l.1.1.1-.1a4.9 4.9 0 0 1 7 7Z" fill="currentColor" />
+              </svg>
+            </span>
+            <span className="sr-only">— payment page on Stripe, opens in a new tab</span>
+          </a>
+        ) : null}
       </nav>
 
       <span className="nav__progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />

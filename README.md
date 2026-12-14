@@ -14,7 +14,7 @@ analytics and no backend.
 - **Status:** deployed by GitHub Actions on every push to `main`
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Small tools for type 1. Not one of them phones home, next to three layered interface stills from SokeriJet, SokeriSynth and SokeriCycle, and the counters 15 tools, 00 accounts, 00 own servers and MIT licence." width="880">
+  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Small tools for type 1. Not one of them phones home, next to three layered interface stills from SokeriJet, SokeriSynth and SokeriCycle. Under the headline sit See every tool, Find your tool and a green Donate button, then the counters 15 tools, 00 accounts, 00 own servers and MIT licence." width="880">
 </p>
 
 ---
@@ -179,7 +179,7 @@ The preview dialog — screenshot gallery, features, storage note, and links out
 Mobile, 390 px wide (the navigation collapses to the brand and the theme switch):
 
 <p align="center">
-  <img src="docs/screenshots/mobile-hero.png" alt="The same hero on a phone: the brand and the theme switch, then the headline, description and a full-width See every tool button." width="320">
+  <img src="docs/screenshots/mobile-hero.png" alt="The same hero on a phone: the brand and the theme switch, then the headline, the description and three full-width buttons: See every tool, Find your tool and a green Donate." width="320">
 </p>
 
 The images were captured from the production build with headless Chrome at 1440 px wide (the phone at
