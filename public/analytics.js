@@ -120,7 +120,13 @@
 
     // One beacon per event, and no retry: a counter that misses a view loses a
     // number, and a page that keeps fetching would cost the reader more.
-    navigator.sendBeacon(endpoint + '/collect', new Blob([JSON.stringify(body)], { type: 'application/json' }))
+    //
+    // The type is plain text on purpose. A beacon carries credentials, so an
+    // `application/json` body needs a preflight, and a preflight that asks for
+    // credentials is refused unless the Worker answers with
+    // `access-control-allow-credentials`. A simple type sends the same JSON with
+    // no preflight at all; the Worker parses the body, not the header.
+    navigator.sendBeacon(endpoint + '/collect', new Blob([JSON.stringify(body)], { type: 'text/plain;charset=UTF-8' }))
   }
 
   send('view', {})
