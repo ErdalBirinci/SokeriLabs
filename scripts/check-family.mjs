@@ -56,7 +56,14 @@ const ATTEMPTS = 3
 const TRANSIENT = new Set([408, 425, 429, 500, 502, 503, 504])
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-async function get(url) {
+/**
+ * `text: false` asks only whether the file exists. A service worker is proof
+ * enough by its 200: GitHub Pages keeps a 0-byte copy of some files beside the
+ * complete one (the gzip copy of `/SokeriQuest/sw.js` is 0 bytes today), and a
+ * copying accident is not a missing service worker. Pages that are read for
+ * their words still need a body.
+ */
+async function get(url, { text = true } = {}) {
   let last = { ok: false, status: 0 }
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
     try {
@@ -66,7 +73,7 @@ async function get(url) {
         if (!TRANSIENT.has(response.status)) return last
       } else {
         const body = await response.text()
-        if (body.trim().length > 0) return { ok: true, status: response.status, body }
+        if (body.trim().length > 0 || !text) return { ok: true, status: response.status, body }
         last = { ok: false, status: response.status, error: 'empty response body' }
       }
     } catch (error) {
@@ -185,21 +192,30 @@ for (const project of projects) {
     }
   }
 
-  const sw = await get(new URL('sw.js', project.live).href)
+  const swUrl = new URL('sw.js', project.live).href
+  const sw = await get(swUrl, { text: false })
   const offline = project.groups.includes('offline')
   const installable = project.groups.includes('installable')
 
-  if (offline && !sw.ok) {
-    failures.push(`${project.name}: claims "Works offline" but ${new URL('sw.js', project.live).href} answers ${sw.status || 'nothing'}`)
+  // One message for the service worker, whatever the claim: two messages for one
+  // missing file used to read as a contradiction ("publishes no service worker"
+  // and "answers 200" in the same run).
+  if (!sw.ok) {
+    const claims = [installable ? 'Installable' : '', offline ? 'Works offline' : ''].filter(Boolean)
+    const reason = sw.status ? `answers ${sw.status}${sw.error ? ` (${sw.error})` : ''}` : `answers nothing (${sw.error ?? 'no response'})`
+    if (claims.length) failures.push(`${project.name}: claims "${claims.join('" and "')}" but ${swUrl} ${reason}`)
   }
   if (installable) {
     if (!manifest.ok) {
-      failures.push(`${project.name}: claims "Installable" but publishes no manifest`)
+      // "Answers 200 with 0 bytes" is a Pages copying fault, so it is named as
+      // one instead of a missing manifest: the file is in the repository.
+      const manifestUrl = manifestHref ? new URL(manifestHref, project.live).href : `${project.live} (no manifest link)`
+      const reason = manifest.status
+        ? `answers ${manifest.status}${manifest.error ? ` (${manifest.error})` : ''}`
+        : `answers nothing (${manifest.error ?? 'no response'})`
+      failures.push(`${project.name}: claims "Installable" but ${manifestUrl} ${reason}`)
     } else if (!DISPLAY.has(display)) {
       failures.push(`${project.name}: claims "Installable" but its manifest display is "${display}"`)
-    }
-    if (!sw.ok) {
-      failures.push(`${project.name}: claims "Installable" but publishes no service worker`)
     }
   }
 
