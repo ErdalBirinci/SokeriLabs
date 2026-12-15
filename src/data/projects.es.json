@@ -723,5 +723,51 @@
       "safety",
       "glucose"
     ]
+  },
+  {
+    "id": "sitemap",
+    "index": "17",
+    "name": "Site Map",
+    "discipline": "Rotar",
+    "platform": "PWA instalable · funciona sin conexión",
+    "tagline": "Da a cada inyección, set y sensor su turno de descanso.",
+    "safety": "Un registro de zonas, no un producto sanitario. No diagnostica cambios en la piel ni sugiere dosis; la sugerencia de siguiente zona solo significa «la que más ha descansado en tu propio registro».",
+    "description": "Un diario privado sobre mapa corporal para inyecciones, sets de infusión y sensores CGM. Toca una zona en el mapa frontal o dorsal, confirma la hora y guarda; los dispositivos puestos muestran contadores de días en vivo y el motivo de fin, y el mapa de calor y las medias salen directamente de tus propios registros. Todo se queda en tu navegador.",
+    "features": [
+      "Mapa corporal frontal y dorsal con 20 zonas, objetivos táctiles de 44 píxeles y una lista para teclado y lectores de pantalla",
+      "Contadores de uso, avisos de demora y mapa de calor de 30, 90, 365 días o de todo el tiempo",
+      "Tiempo de uso por zona, tasas de fin temprano y comparaciones por adhesivo, marca, estación y mes"
+    ],
+    "tags": [
+      "Mapa corporal",
+      "IndexedDB",
+      "PWA instalable"
+    ],
+    "accent": "#2C6F83",
+    "accentSoft": "rgba(44, 111, 131, 0.12)",
+    "live": "https://erdalbirinci.github.io/SiteMap/",
+    "repo": "https://github.com/ErdalBirinci/SiteMap",
+    "tryLink": "https://erdalbirinci.github.io/SiteMap/app.html",
+    "docsLink": "https://github.com/ErdalBirinci/SiteMap#readme",
+    "storage": "IndexedDB en tu dispositivo, con copia de seguridad en localStorage",
+    "leavesDevice": "No",
+    "licence": "MIT",
+    "moment": {
+      "hour": 19,
+      "note": "El cambio de set"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "El mapa corporal: zonas frontales, estado de descanso y los próximos sitios libres",
+      "Puestos ahora: contadores de días para un set de infusión y un sensor CGM",
+      "La página de inicio: un registro privado de zonas"
+    ],
+    "categories": [
+      "daily"
+    ]
   }
 ]

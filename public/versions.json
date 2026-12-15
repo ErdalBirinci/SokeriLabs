@@ -79,6 +79,11 @@
       "version": null,
       "source": null,
       "updated": "2026-12-14"
+    },
+    "sitemap": {
+      "version": "1.1.1",
+      "source": "package.json",
+      "updated": "2026-12-15"
     }
   }
 }

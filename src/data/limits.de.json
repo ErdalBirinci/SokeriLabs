@@ -14,5 +14,6 @@
   "sokerisynth": "Es macht aus dem Trend Klang. Es ist Umgebungsaudio, kein Alarm, und darf niemals die eigenen Warnungen Ihres CGM ersetzen.",
   "sokericycle": "Es berichtet einen statistischen Zusammenhang innerhalb Ihres eigenen Verlaufs. Es kann keinen bestimmten Tag vorhersagen und ist keine Grundlage, um eine Dosis ohne Ihre Ärztin oder Ihren Arzt zu ändern.",
   "sokerimenu": "Es schätzt eine Kohlenhydratspanne aus unvollständigem Menütext. Es kann das Rezept, das Portionsgewicht oder versteckten Zucker nicht kennen und setzt niemals eine Dosis.",
-  "hypotimer": "Es misst die Wartezeit und hält die Episode als Protokoll fest. Es berechnet kein Insulin und keine Behandlungsmenge, und es ist kein medizinischer Alarm: Wenn Sie nicht schlucken können, verwirrt oder bewusstlos sind, rufen Sie den Notdienst."
+  "hypotimer": "Es misst die Wartezeit und hält die Episode als Protokoll fest. Es berechnet kein Insulin und keine Behandlungsmenge, und es ist kein medizinischer Alarm: Wenn Sie nicht schlucken können, verwirrt oder bewusstlos sind, rufen Sie den Notdienst.",
+  "sitemap": "Es hält fest, wohin Injektionen, Sets und Sensoren kamen, und ordnet Stellen nach der Ruhezeit aus Ihrem eigenen Protokoll. Es diagnostiziert keine Hautveränderungen, schlägt keine Dosis vor und gibt keinen Behandlungsrat."
 }

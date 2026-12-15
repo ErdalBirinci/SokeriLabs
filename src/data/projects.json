@@ -846,5 +846,60 @@
       "safety",
       "glucose"
     ]
+  },
+  {
+    "id": "sitemap",
+    "index": "17",
+    "name": "Site Map",
+    "discipline": "Rotate",
+    "platform": "Installable PWA · works offline",
+    "tagline": "Give every injection, set and sensor its turn to rest.",
+    "safety": "A site log, not a medical device. It does not diagnose skin changes or suggest a dose; the next-site suggestion only means “rested longest in your own log”.",
+    "description": "A private body-map log for injections, infusion sets and CGM sensors. Tap a zone on the front or back map, confirm the time and save; worn devices show live day counters and end reasons, and the heatmap and averages come straight from your own records. Everything stays in your browser.",
+    "features": [
+      "Front and back body map with 20 zones, 44-pixel tap targets and a list for keyboard and screen-reader users",
+      "Worn counters, overdue banners and a heatmap over 30, 90, 365 days or all time",
+      "Wear time by zone, early-end rates and comparisons by adhesive, brand, season and month"
+    ],
+    "tags": [
+      "Body map",
+      "IndexedDB",
+      "Installable PWA"
+    ],
+    "accent": "#2C6F83",
+    "accentSoft": "rgba(44, 111, 131, 0.12)",
+    "live": "https://erdalbirinci.github.io/SiteMap/",
+    "repo": "https://github.com/ErdalBirinci/SiteMap",
+    "tryLink": "https://erdalbirinci.github.io/SiteMap/app.html",
+    "docsLink": "https://github.com/ErdalBirinci/SiteMap#readme",
+    "storage": "IndexedDB on your device, with a localStorage backup",
+    "leavesDevice": "No",
+    "licence": "MIT",
+    "moment": {
+      "hour": 19,
+      "note": "The set change"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      {
+        "file": "sitemap-1.webp",
+        "caption": "The body map: front zones, rest state and the next free sites"
+      },
+      {
+        "file": "sitemap-2.webp",
+        "caption": "Currently worn: day counters for an infusion set and a CGM sensor"
+      },
+      {
+        "file": "sitemap-live.webp",
+        "caption": "The landing page: a private site log"
+      }
+    ],
+    "categories": [
+      "daily"
+    ]
   }
 ]
