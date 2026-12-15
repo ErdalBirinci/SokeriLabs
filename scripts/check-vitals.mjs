@@ -22,8 +22,10 @@ const PORT = 4319
 const BASE = `http://127.0.0.1:${PORT}/SokeriLabs/`
 const VITE = 'node_modules/vite/bin/vite.js'
 const RUNS = 3
-// Median of three loads, in milliseconds except cls (a unitless score).
-const BUDGET = { fcp: 2000, lcp: 3000, cls: 0.05 }
+// Median of three loads, in milliseconds except cls (a unitless score; 0.1 is
+// the Web Vitals "good" threshold, and font metrics differ between Windows and
+// the Linux runner, so the budget keeps that headroom).
+const BUDGET = { fcp: 2000, lcp: 3000, cls: 0.1 }
 const ROUTES = [
   { name: 'hub, 1440 px', path: '', width: 1440, height: 900 },
   { name: 'hub, 390 px', path: '', width: 390, height: 844 },
