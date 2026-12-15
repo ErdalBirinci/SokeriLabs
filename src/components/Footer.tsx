@@ -52,6 +52,7 @@ export default function Footer() {
           <a href={`./${legal}accessibility.html`}>{t('footer.accessibility')}</a>
           <a href={`./${prefix}limits.html`}>{t('footer.limits')}</a>
           <a href={`${import.meta.env.BASE_URL}${prefix}tools/`}>{t('footer.allTools')}</a>
+          <a href={`${import.meta.env.BASE_URL}${prefix}compare/`}>{t('footer.compare')}</a>
           <a href={`${import.meta.env.BASE_URL}${prefix}changelog/`}>{t('footer.changelog')}</a>
           {legalInEnglish ? <span className="footer__note">{t('footer.legalInEnglish')}</span> : null}
         </div>

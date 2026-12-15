@@ -230,7 +230,8 @@
     "hideDetails": "Details ausblenden",
     "helpWith": "Hilft bei: ",
     "printMeta": "{moment} · {platform} · gespeichert in {storage} · verlässt Ihr Gerät: {leaves} · {live}",
-    "page": "Seite"
+    "page": "Seite",
+    "checked": "Website am {date} geprüft"
   },
   "modal": {
     "close": "Vorschau schließen",
@@ -333,7 +334,8 @@
     "allTools": "Alle Werkzeuge",
     "changelog": "Änderungen",
     "legal": "Die Projekte sind persönlich, unabhängig und didaktisch. Keines ist ein zertifiziertes Medizinprodukt: keine CE-Kennzeichnung nach Verordnung (EU) 2017/745, keine UKCA-Kennzeichnung, keine FDA-Zulassung. Vier liefern dosierungsbezogene Schätzungen; diese sind didaktisch und müssen mit Ihrem Diabetesteam geprüft werden; nichts auf dieser Seite ist medizinische Beratung. Diese Seite zählt Besuche und Klicks mit ihrem eigenen Zähler, der eine zufällige Besucherkennung in einem Cookie von dieser Seite speichert; die Datenschutzhinweise erklären, was dieser Zähler aufzeichnet, was der Hosting-Anbieter protokolliert, Ihre Rechte nach der DSGVO und wie Sie die Herausgeberin oder den Herausgeber erreichen.",
-    "legalInEnglish": "Die rechtlichen Dokumente werden auf Englisch veröffentlicht. Verbindlich ist der englische Text."
+    "legalInEnglish": "Die rechtlichen Dokumente werden auf Englisch veröffentlicht. Verbindlich ist der englische Text.",
+    "compare": "Werkzeuge vergleichen"
   },
   "notice": {
     "thanksTitle": "Danke — Ihre Spende ist eingegangen.",

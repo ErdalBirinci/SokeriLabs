@@ -3,6 +3,7 @@ import { isCategoryId, type CategoryId } from '../data/categories'
 import type { Group } from '../data/projects'
 import { matchesQuery } from '../lib/search'
 import type { Versions } from '../lib/versions'
+import type { Live } from '../lib/live'
 import { useCategoryLabels, useCategories, useI18n, useProjects } from '../i18n'
 import { RichLines } from '../i18n/Rich'
 import CategoryExplorer from './CategoryExplorer'
@@ -52,11 +53,18 @@ function initialDensity() {
 type Props = {
   focusId: string | null
   versions: Versions
+  live: Live | null
   onOpen: (id: string) => void
 }
 
-export default function Projects({ focusId, versions, onOpen }: Props) {
-  const { t, list } = useI18n()
+export default function Projects({ focusId, versions, live, onOpen }: Props) {
+  const { t, list, locale } = useI18n()
+  // Every card says the day the weekly live check last reached its site.
+  const checkedDate = live?.checked
+    ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(
+        new Date(`${live.checked}T12:00:00Z`),
+      )
+    : null
   const projects = useProjects()
   const categories = useCategories()
   const categoryLabels = useCategoryLabels()
@@ -209,6 +217,7 @@ export default function Projects({ focusId, versions, onOpen }: Props) {
                 key={project.id}
                 focused={focusId === project.id}
                 version={versions[project.id]?.version ?? null}
+                checked={checkedDate}
                 onOpen={onOpen}
               />
             ))}

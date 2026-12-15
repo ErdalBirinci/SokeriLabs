@@ -7,13 +7,14 @@ type Props = {
   project: Project
   focused: boolean
   version: string | null
+  checked: string | null
   onOpen: (id: string) => void
 }
 
 const clock = (hour: number) =>
   `${String(Math.floor(hour)).padStart(2, '0')}:${hour % 1 ? '30' : '00'}`
 
-export default function ProjectCard({ project, focused, version, onOpen }: Props) {
+export default function ProjectCard({ project, focused, version, checked, onOpen }: Props) {
   const { t, locale } = useI18n()
   const categoryLabels = useCategoryLabels()
   const [expanded, setExpanded] = useState(false)
@@ -71,6 +72,7 @@ export default function ProjectCard({ project, focused, version, onOpen }: Props
           </button>
         </h3>
         <p className="card__tagline">{project.tagline}</p>
+        {checked ? <p className="card__checked">{t('card.checked', { date: checked })}</p> : null}
 
         {/* The phone card stops at the tagline. These two actions keep the
             first screen useful, and Details opens the rest. */}

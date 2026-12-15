@@ -230,7 +230,8 @@
     "hideDetails": "Ocultar detalhes",
     "helpWith": "Ajuda com: ",
     "printMeta": "{moment} · {platform} · guardado em {storage} · sai do dispositivo: {leaves} · {live}",
-    "page": "Página"
+    "page": "Página",
+    "checked": "Site verificado a {date}"
   },
   "modal": {
     "close": "Fechar pré-visualização",
@@ -333,7 +334,8 @@
     "allTools": "Todas as ferramentas",
     "changelog": "Registo de alterações",
     "legal": "Os projetos são pessoais, independentes e educativos. Nenhum é um dispositivo médico certificado: sem marcação CE ao abrigo do Regulamento (UE) 2017/745, sem marca UKCA, sem aprovação da FDA. Quatro devolvem estimativas ligadas a doses, que são educativas e têm de ser confirmadas com a sua equipa de diabetes; nada neste site é aconselhamento médico. Este site conta visitas e cliques com o seu próprio contador, que guarda um identificador de visitante aleatório num cookie próprio do site; o aviso de privacidade explica o que esse contador registra, o que o fornecedor de alojamento registra, os seus direitos ao abrigo do RGPD e como contactar o responsável.",
-    "legalInEnglish": "Os documentos legais são publicados em inglês. O texto inglês é o vinculativo."
+    "legalInEnglish": "Os documentos legais são publicados em inglês. O texto inglês é o vinculativo.",
+    "compare": "Comparar as ferramentas"
   },
   "notice": {
     "thanksTitle": "Obrigado — o seu donativo foi concluído.",

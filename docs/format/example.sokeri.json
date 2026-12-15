@@ -1,10 +1,10 @@
 {
   "format": "sokeri",
-  "version": "1.0",
-  "generator": { "tool": "sokerireport", "version": "1.4.0" },
-  "exportedAt": "2026-12-07T09:30:00Z",
+  "version": "1.1",
+  "generator": { "tool": "sitemap", "version": "1.1.2" },
+  "exportedAt": "2026-12-15T09:30:00Z",
   "units": { "glucose": "mmol/L", "insulin": "U", "carbohydrate": "g", "ketones": "mmol/L" },
-  "subject": { "type": "self", "timeZone": "Europe/Helsinki" },
+  "subject": { "type": "self", "timeZone": "UTC" },
   "readings": [
     { "at": "2026-12-07T07:12:00Z", "mmol": 6.4, "source": "cgm", "trend": "flat" },
     { "at": "2026-12-07T07:27:00Z", "mmol": 6.1, "source": "cgm", "trend": "falling" }
@@ -18,5 +18,36 @@
   "cycles": [
     { "date": "2026-12-06", "phase": "luteal", "day": 21 }
   ],
-  "notes": []
+  "notes": [],
+  "sites": [
+    {
+      "id": "site-001",
+      "device": "sensor",
+      "zone": "abd-l-upper",
+      "at": "2026-12-04T08:10:00Z",
+      "end": "2026-12-14T08:10:00Z",
+      "endedBecause": "completed",
+      "brand": "Dexcom G7",
+      "adhesive": "Skin Tac",
+      "notes": ""
+    },
+    {
+      "id": "site-002",
+      "device": "injection",
+      "zone": "abd-r-upper",
+      "at": "2026-12-13T07:45:00Z",
+      "needleMm": 4,
+      "brand": "NovoPen",
+      "notes": ""
+    },
+    {
+      "id": "site-003",
+      "device": "sensor",
+      "zone": "arm-r",
+      "at": "2026-12-14T08:20:00Z",
+      "brand": "FreeStyle Libre 3",
+      "concerns": ["itching"],
+      "sample": false
+    }
+  ]
 }

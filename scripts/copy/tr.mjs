@@ -67,5 +67,13 @@ export default {
   "changelogFooter": "Her satır, aracın deposunun status.json veya package.json içinde yayımladığı sürüm ve GitHub’ın son gönderim için bildirdiği tarihtir. Görüntüden daha yeni bir gönderim olabilir; bu yüzden her deponun sürümleri ve geçmişi yetkili kayıt olarak kalır — bir satırı veya sahibin depolarını açın. Planlanan işler o deponun sorunlarında yaşar; bu sayfa yalnızca yayımlananı listeler ve üzerindeki hiçbir tarih söz değildir.",
   "changelogFooterLinks": "← Siteye dön",
   "ownerRepositories": "sahibin depoları",
-  "limitsLink": "Bu araçların yapamadıkları, araç araç →"
+  "limitsLink": "Bu araçların yapamadıkları, araç araç →",
+  "compare": "Araçları karşılaştır",
+  "compareTitle": "Araçları karşılaştır",
+  "compareEyebrow": "Yan yana",
+  "compareTagline": "{count} araç, her biri tek satır: ne yapar, neyi yapmaz ve veri nerede kalır.",
+  "compareIntro": "Klinik ya da mutfak masası için tek bir tablo. Her satır aracın kendi sözleridir: sloganı, belirttiği sınırı ve veriyi sakladığı yer. Tam sayfası için aracın adını açın.",
+  "compareCaption": "Her araç için bir satır, sitenin sırasıyla. Buradaki hiçbir şey sertifikalı bir tıbbi cihaz değildir ve hiçbiri tıbbi öneri değildir.",
+  "colDoes": "Ne yapar",
+  "compareFooter": "Bu araçlar kişisel, bağımsız ve eğitim amaçlıdır. Hiçbiri sertifikalı bir tıbbi cihaz değildir ve buradaki hiçbir şey tıbbi öneri değildir. Dört araç dozla ilgili tahmin verir; her biri bunu kendi sayfasında söyler."
 }

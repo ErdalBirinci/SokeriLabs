@@ -35,6 +35,9 @@ jobs:
       - name: Browser regression test
         run: npm run e2e
 
+      - name: Speed budget
+        run: npm run check:vitals
+
       - name: Upload the Playwright report
         if: failure()
         uses: actions/upload-artifact@v7

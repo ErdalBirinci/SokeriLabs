@@ -230,7 +230,8 @@
     "hideDetails": "Ayrıntıları gizle",
     "helpWith": "Yardımcı olduğu konular: ",
     "printMeta": "{moment} · {platform} · saklandığı yer: {storage} · cihazdan çıkıyor: {leaves} · {live}",
-    "page": "Sayfa"
+    "page": "Sayfa",
+    "checked": "Site {date} tarihinde kontrol edildi"
   },
   "modal": {
     "close": "Önizlemeyi kapat",
@@ -333,7 +334,8 @@
     "allTools": "Tüm araçlar",
     "changelog": "Sürüm notları",
     "legal": "Projeler kişisel, bağımsız ve eğitim amaçlıdır. Hiçbiri sertifikalı bir tıbbi cihaz değildir: (AB) 2017/745 sayılı Tüzük kapsamında CE işareti, UKCA işareti ve FDA onayı yoktur. Dördü dozla ilgili tahminler verir; bu tahminler eğitim amaçlıdır ve diyabet ekibinizle kontrol edilmelidir; bu sitedeki hiçbir şey tıbbi öneri değildir. Bu site ziyaretleri ve tıklamaları kendi sayacıyla sayar; sayaç birinci taraf bir çerezde rastgele bir ziyaretçi kimliği tutar; gizlilik bildirimi sayacın ne kaydettiğini, barındırma sağlayıcısının neleri günlüklediğini, GDPR kapsamındaki haklarınızı ve yayıncıya nasıl ulaşacağınızı açıklar.",
-    "legalInEnglish": "Yasal belgeler İngilizce yayımlanır. Bağlayıcı metin İngilizce olandır."
+    "legalInEnglish": "Yasal belgeler İngilizce yayımlanır. Bağlayıcı metin İngilizce olandır.",
+    "compare": "Araçları karşılaştır"
   },
   "notice": {
     "thanksTitle": "Teşekkürler — bağışınız tamamlandı.",

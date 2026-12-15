@@ -67,5 +67,13 @@ export default {
   "changelogFooter": "Every row is the version the tool’s repository publishes in its status.json or package.json, and the date GitHub reports for its last push. A commit newer than the snapshot may exist, so each repository’s releases and history remain the authoritative record — open a row, or the owner’s repositories. Planned work lives in that repository’s issues; this page lists only what is published, and no date on it is a promise.",
   "changelogFooterLinks": "← Back to the hub",
   "ownerRepositories": "owner’s repositories",
-  "limitsLink": "What these tools cannot do, tool by tool →"
+  "limitsLink": "What these tools cannot do, tool by tool →",
+  "compare": "Compare the tools",
+  "compareTitle": "Compare the tools",
+  "compareEyebrow": "Side by side",
+  "compareTagline": "{count} tools, one row each: what it does, what it does not do, and where the data stays.",
+  "compareIntro": "A single table for the clinic or the kitchen table. Every line is the tool’s own words: its tagline, its stated limit and the place it keeps data. Open a tool’s name for its full page.",
+  "compareCaption": "One row per tool, in the same order as the hub. Nothing here is a certified medical device, and none of it is medical advice.",
+  "colDoes": "What it does",
+  "compareFooter": "These tools are personal, independent and educational. None is a certified medical device, and nothing here is medical advice. Four tools return dosing-related estimates; each says so on its own page."
 }

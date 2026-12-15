@@ -5,8 +5,9 @@
  * as a blank space on one page, so the shape is checked here before a build can
  * publish it. This is a schema check, not a style check: it does not judge copy.
  */
-import { readFile, stat } from 'node:fs/promises'
+import { readdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
+import { numberWord } from './tool-count.mjs'
 
 const projects = JSON.parse(await readFile('src/data/projects.json', 'utf8'))
 const categories = JSON.parse(await readFile('src/data/categories.json', 'utf8'))
@@ -132,6 +133,34 @@ for (const [id, entry] of Object.entries(sources)) {
       fail(id, 'every source needs a year as a number')
     }
     if (!/^https:\/\//.test(source.url ?? '')) fail(id, 'every source needs an https address')
+  }
+}
+
+// Numbers the README states in words have drifted before (a preview count and a
+// licence count went stale). They are read from the data here instead of being
+// remembered, so adding a tool fails until the README matches it.
+{
+  const readme = await readFile('README.md', 'utf8')
+  const count = numberWord(projects.length)
+  const mit = projects.filter((project) => project.licence === 'MIT').length
+  const mitPhrase = mit === projects.length ? 'all of them MIT-licensed' : `${numberWord(mit)} of them MIT-licensed`
+  if (!readme.includes(`${count} independent, free tools (${mitPhrase})`)) {
+    failures.push(`README.md: the head line must say "${count} independent, free tools (${mitPhrase})"`)
+  }
+  const tableRows = readme.split(/\r?\n/).filter((line) => /^\| \d{2} \| \*\*/.test(line)).length
+  if (tableRows !== projects.length) {
+    failures.push(`README.md: the tool table has ${tableRows} rows; projects.json has ${projects.length}`)
+  }
+  const previews = (await readdir('public/preview')).filter((name) => /\.(?:webp|png|jpe?g)$/.test(name)).length
+  if (!readme.includes(`${previews} WebP files`)) {
+    failures.push(`README.md: the preview list must say "${previews} WebP files"`)
+  }
+  if (!readme.includes(`the ${count} link previews add`)) {
+    failures.push(`README.md: the link preview line must say "the ${count} link previews add"`)
+  }
+  const cards = (await readdir('public/share')).filter((name) => name.endsWith('.jpg')).length
+  if (cards !== projects.length) {
+    failures.push(`public/share has ${cards} cards; projects.json has ${projects.length}`)
   }
 }
 

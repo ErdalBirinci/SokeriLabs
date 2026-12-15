@@ -230,7 +230,8 @@
     "hideDetails": "Masquer les détails",
     "helpWith": "Aide pour : ",
     "printMeta": "{moment} · {platform} · stocké dans {storage} · quitte votre appareil : {leaves} · {live}",
-    "page": "Page"
+    "page": "Page",
+    "checked": "Site vérifié le {date}"
   },
   "modal": {
     "close": "Fermer l’aperçu",
@@ -333,7 +334,8 @@
     "allTools": "Tous les outils",
     "changelog": "Journal des versions",
     "legal": "Les projets sont personnels, indépendants et éducatifs. Aucun n’est un dispositif médical certifié : pas de marquage CE au titre du règlement (UE) 2017/745, pas de marquage UKCA, pas d’autorisation de la FDA. Quatre d’entre eux produisent des estimations liées à la dose : elles sont éducatives et doivent être vérifiées avec votre équipe diabétologique ; rien sur ce site n’est un conseil médical. Ce site compte les visites et les clics avec son propre compteur, qui garde un identifiant de visiteur aléatoire dans un cookie propre au site ; la notice de confidentialité explique ce que ce compteur enregistre, ce que l’hébergeur journalise, vos droits au titre du RGPD, et comment joindre l’éditeur.",
-    "legalInEnglish": "Les documents juridiques sont publiés en anglais. Le texte anglais fait foi."
+    "legalInEnglish": "Les documents juridiques sont publiés en anglais. Le texte anglais fait foi.",
+    "compare": "Comparer les outils"
   },
   "notice": {
     "thanksTitle": "Merci — votre don a bien été pris en compte.",
