@@ -15,130 +15,117 @@
  *     who never clicks are all in it. The last section says so.
  *
  * Run: npm run report:monthly
+ * The same pure builder is run against a large fake answer by
+ * `npm run check:report`, so the advice lines stay tested while real traffic is
+ * still small.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { pathToFileURL } from 'node:url'
 import { analytics, analyticsEnabled } from './analytics.mjs'
 
-const DAYS = 30
-const SMALL_SAMPLE = 50
-const now = new Date()
-const month = now.toISOString().slice(0, 7)
-const output = `docs/monthly/${month}.md`
+export const DAYS = 30
+export const SMALL_SAMPLE = 50
 
-if (!analyticsEnabled) {
-  console.log('The counter is switched off in src/data/analytics.json, so there is nothing to report.')
-  process.exit(0)
-}
-
-const response = await fetch(`${analytics.endpoint.replace(/\/+$/, '')}/stats?days=${DAYS}`, {
-  headers: { accept: 'application/json' },
-  signal: AbortSignal.timeout(20_000),
-}).catch((error) => {
-  console.error(`The counter did not answer: ${error.message}`)
-  process.exit(1)
-})
-
-if (!response.ok) {
-  console.error(`The counter answered ${response.status}.`)
-  process.exit(1)
-}
-
-const stats = await response.json()
 const share = (part, whole) => (whole ? `${Math.round((part / whole) * 100)}%` : '—')
 const number = (value) => Number(value ?? 0).toLocaleString('en-GB')
-const rate = (part) => share(part, stats.total)
 
-/** A table from the rows the Worker already sorted, with a share column. */
-function table(caption, rows, limit = 8) {
-  if (!rows?.length) return `${caption}\n\nNothing recorded.\n`
-  const body = rows
-    .slice(0, limit)
-    .map((row) => `| \`${row.name}\` | ${number(row.views)} | ${rate(row.views)} |`)
-    .join('\n')
-  return `${caption}\n\n| Name | Views | Share of views |\n| --- | ---: | ---: |\n${body}\n`
-}
+/**
+ * Build the markdown page from a /stats answer and the project list.
+ * Pure: no file reads, no network, no clock.
+ */
+export function buildReport(stats, projects, { month, retentionDays = 90 } = {}) {
+  const rate = (part) => share(part, stats.total)
 
-const projects = JSON.parse(await readFile('src/data/projects.json', 'utf8'))
-const hub = (stats.paths ?? []).filter((row) => !/\/tools\//.test(row.name))
-const tools = (stats.paths ?? []).filter((row) => /\/tools\//.test(row.name))
-const hubViews = hub.reduce((sum, row) => sum + row.views, 0)
-const toolViews = tools.reduce((sum, row) => sum + row.views, 0)
-const topPage = stats.paths?.[0] ?? null
-const topClick = stats.clicks?.[0] ?? null
-const toolClicks = (stats.clicks ?? []).filter((row) => row.name.startsWith('tool · '))
-const donateClicks = (stats.clicks ?? []).find((row) => row.name.startsWith('donate · '))
+  /** A table from the rows the Worker already sorted, with a share column. */
+  function table(caption, rows, limit = 8) {
+    if (!rows?.length) return `${caption}\n\nNothing recorded.\n`
+    const body = rows
+      .slice(0, limit)
+      .map((row) => `| \`${row.name}\` | ${number(row.views)} | ${rate(row.views)} |`)
+      .join('\n')
+    return `${caption}\n\n| Name | Views | Share of views |\n| --- | ---: | ---: |\n${body}\n`
+  }
 
-// Which tool got the reads, and which got the click on its page link, in any
-// language. A link to a tool page is recorded as `tool · <target>`, so the id
-// sits in the same `tools/<id>/` segment as in the page path.
-const toolIdOf = (value) => /(?:^|\/)tools\/([a-z][a-z0-9-]*)\//.exec(value ?? '')?.[1] ?? null
-const viewsByTool = new Map()
-for (const row of stats.paths ?? []) {
-  const id = toolIdOf(row.name)
-  if (id) viewsByTool.set(id, (viewsByTool.get(id) ?? 0) + row.views)
-}
-const clicksByTool = new Map()
-for (const row of toolClicks) {
-  const id = toolIdOf(row.name.slice(row.name.indexOf('·') + 1))
-  if (id) clicksByTool.set(id, (clicksByTool.get(id) ?? 0) + row.views)
-}
-const funnel = projects
-  .map((project) => ({
-    id: project.id,
-    name: project.name,
-    views: viewsByTool.get(project.id) ?? 0,
-    clicks: clicksByTool.get(project.id) ?? 0,
-  }))
-  .filter((row) => row.views || row.clicks)
-  .sort((a, b) => b.clicks - a.clicks || b.views - a.views || a.name.localeCompare(b.name))
-const funnelTable = funnel.length
-  ? `| Tool | Page views | Clicks on its link |\n| --- | ---: | ---: |\n${funnel
-      .map((row) => `| ${row.name} | ${number(row.views)} | ${number(row.clicks)} |`)
-      .join('\n')}\n`
-  : 'No tool page was read and no tool link was clicked.\n'
-const silentTools = funnel.filter((row) => row.views >= 3 && row.clicks === 0)
-const clickedTools = funnel.filter((row) => row.clicks > 0)
-const newVisitors = Math.max((stats.visitors?.today ?? 0) - (stats.visitors?.returning ?? 0), 0)
+  const hub = (stats.paths ?? []).filter((row) => !/\/tools\//.test(row.name))
+  const tools = (stats.paths ?? []).filter((row) => /\/tools\//.test(row.name))
+  const hubViews = hub.reduce((sum, row) => sum + row.views, 0)
+  const toolViews = tools.reduce((sum, row) => sum + row.views, 0)
+  const topPage = stats.paths?.[0] ?? null
+  const topClick = stats.clicks?.[0] ?? null
+  const toolClicks = (stats.clicks ?? []).filter((row) => row.name.startsWith('tool · '))
+  const donateClicks = (stats.clicks ?? []).find((row) => row.name.startsWith('donate · '))
 
-// What to do next, only where the numbers carry it.
-const advice = []
-if (stats.total === 0) {
-  advice.push('Nothing recorded yet. Deploy the site with the counter on, then run this again in a month.')
-} else if (stats.total < SMALL_SAMPLE) {
-  advice.push(
-    `Only ${number(stats.total)} views in ${DAYS} days, so this is a map, not a verdict. Read the pages and clicks below, change nothing on their strength alone.`,
-  )
-} else {
-  if (topPage && hubViews > toolViews * 2) {
+  // Which tool got the reads, and which got the click on its page link, in any
+  // language. A link to a tool page is recorded as `tool · <target>`, so the id
+  // sits in the same `tools/<id>/` segment as in the page path.
+  const toolIdOf = (value) => /(?:^|\/)tools\/([a-z][a-z0-9-]*)\//.exec(value ?? '')?.[1] ?? null
+  const viewsByTool = new Map()
+  for (const row of stats.paths ?? []) {
+    const id = toolIdOf(row.name)
+    if (id) viewsByTool.set(id, (viewsByTool.get(id) ?? 0) + row.views)
+  }
+  const clicksByTool = new Map()
+  for (const row of toolClicks) {
+    const id = toolIdOf(row.name.slice(row.name.indexOf('·') + 1))
+    if (id) clicksByTool.set(id, (clicksByTool.get(id) ?? 0) + row.views)
+  }
+  const funnel = projects
+    .map((project) => ({
+      id: project.id,
+      name: project.name,
+      views: viewsByTool.get(project.id) ?? 0,
+      clicks: clicksByTool.get(project.id) ?? 0,
+    }))
+    .filter((row) => row.views || row.clicks)
+    .sort((a, b) => b.clicks - a.clicks || b.views - a.views || a.name.localeCompare(b.name))
+  const funnelTable = funnel.length
+    ? `| Tool | Page views | Clicks on its link |\n| --- | ---: | ---: |\n${funnel
+        .map((row) => `| ${row.name} | ${number(row.views)} | ${number(row.clicks)} |`)
+        .join('\n')}\n`
+    : 'No tool page was read and no tool link was clicked.\n'
+  const silentTools = funnel.filter((row) => row.views >= 3 && row.clicks === 0)
+  const clickedTools = funnel.filter((row) => row.clicks > 0)
+  const newVisitors = Math.max((stats.visitors?.today ?? 0) - (stats.visitors?.returning ?? 0), 0)
+
+  // What to do next, only where the numbers carry it.
+  const advice = []
+  if (stats.total === 0) {
+    advice.push('Nothing recorded yet. Deploy the site with the counter on, then run this again in a month.')
+  } else if (stats.total < SMALL_SAMPLE) {
     advice.push(
-      `The hub takes ${share(hubViews, stats.total)} of reads and the tool pages ${share(toolViews, stats.total)}. A reader stops at the shelf: put the two most clicked tools where the page opens, not below the fold.`,
+      `Only ${number(stats.total)} views in ${DAYS} days, so this is a map, not a verdict. Read the pages and clicks below, change nothing on their strength alone.`,
     )
+  } else {
+    if (topPage && hubViews > toolViews * 2) {
+      advice.push(
+        `The hub takes ${share(hubViews, stats.total)} of reads and the tool pages ${share(toolViews, stats.total)}. A reader stops at the shelf: put the two most clicked tools where the page opens, not below the fold.`,
+      )
+    }
+    if (topPage && topPage.views / stats.total > 0.4) {
+      advice.push(
+        `\`${topPage.name}\` alone is ${rate(topPage.views)} of all reads. If it is not the tool you want people to use, its wording is doing the work and its neighbours are not.`,
+      )
+    }
+    if (clickedTools.length) {
+      const top = clickedTools[0]
+      advice.push(
+        `The tool link readers follow most is ${top.name}: ${number(top.clicks)} clicks${top.views ? ` beside ${number(top.views)} views of its page` : ''}. That page earns the next hour of work, and the tools below it earn a second look at their cards.`,
+      )
+    }
+    for (const row of silentTools.slice(0, 3)) {
+      advice.push(
+        `${row.name} got ${number(row.views)} reads of its page and no click on its link. Check whether its card and page say who it is for, or whether readers are only passing through.`,
+      )
+    }
+    if (donateClicks) {
+      advice.push(`The Donate button was followed ${number(donateClicks.views)} times. Keep its wording.`)
+    }
+    if ((stats.referrers ?? []).every((row) => row.name === 'direct')) {
+      advice.push('Every visit came in directly: no search engine and no shared link yet, so the pages are found by people who already know the address.')
+    }
   }
-  if (topPage && topPage.views / stats.total > 0.4) {
-    advice.push(
-      `\`${topPage.name}\` alone is ${rate(topPage.views)} of all reads. If it is not the tool you want people to use, its wording is doing the work and its neighbours are not.`,
-    )
-  }
-  if (clickedTools.length) {
-    const top = clickedTools[0]
-    advice.push(
-      `The tool link readers follow most is ${top.name}: ${number(top.clicks)} clicks${top.views ? ` beside ${number(top.views)} views of its page` : ''}. That page earns the next hour of work, and the tools below it earn a second look at their cards.`,
-    )
-  }
-  for (const row of silentTools.slice(0, 3)) {
-    advice.push(
-      `${row.name} got ${number(row.views)} reads of its page and no click on its link. Check whether its card and page say who it is for, or whether readers are only passing through.`,
-    )
-  }
-  if (donateClicks) {
-    advice.push(`The Donate button was followed ${number(donateClicks.views)} times. Keep its wording.`)
-  }
-  if ((stats.referrers ?? []).every((row) => row.name === 'direct')) {
-    advice.push('Every visit came in directly: no search engine and no shared link yet, so the pages are found by people who already know the address.')
-  }
-}
 
-const page = `# The month in numbers — ${month}
+  const page = `# The month in numbers — ${month}
 
 What this site's own counter recorded in the last ${DAYS} days. One page, no
 charts: the numbers that decide where the next hour goes.
@@ -148,7 +135,7 @@ charts: the numbers that decide where the next hour goes.
 - **Page views:** ${number(stats.total)}
 - **Visitors:** ${number(stats.visitors?.today ?? 0)} today (${number(stats.visitors?.returning ?? 0)} seen before today, ${number(newVisitors)} first visit today)
 - **Days with a view:** ${number(stats.daily?.length ?? 0)}
-- **Rows older than ${analytics.retentionDays ?? 90} days are deleted**, so a month here means thirty days, not all time.
+- **Rows older than ${retentionDays} days are deleted**, so a month here means thirty days, not all time.
 
 ## Pages
 
@@ -190,10 +177,45 @@ table means nobody clicked, not that nobody read. The visitor id is a random
 number in a cookie, so a visitor is a browser, not a person.
 `
 
-await mkdir('docs/monthly', { recursive: true })
-const earlier = await readFile(output, 'utf8').catch(() => null)
-await writeFile(output, page)
-console.log(`Wrote ${output}: ${stats.total} views over ${DAYS} days.`)
-// A rerun in the same month replaces the page. The old one is in git, and a
-// report that is filled in twice by accident should say so once.
-if (earlier && earlier !== page) console.log('The earlier file for this month was replaced, not merged.')
+  return { page, advice, funnel }
+}
+
+async function main() {
+  const now = new Date()
+  const month = now.toISOString().slice(0, 7)
+  const output = `docs/monthly/${month}.md`
+
+  if (!analyticsEnabled) {
+    console.log('The counter is switched off in src/data/analytics.json, so there is nothing to report.')
+    process.exit(0)
+  }
+
+  const response = await fetch(`${analytics.endpoint.replace(/\/+$/, '')}/stats?days=${DAYS}`, {
+    headers: { accept: 'application/json' },
+    signal: AbortSignal.timeout(20_000),
+  }).catch((error) => {
+    console.error(`The counter did not answer: ${error.message}`)
+    process.exit(1)
+  })
+
+  if (!response.ok) {
+    console.error(`The counter answered ${response.status}.`)
+    process.exit(1)
+  }
+
+  const stats = await response.json()
+  const projects = JSON.parse(await readFile('src/data/projects.json', 'utf8'))
+  const { page } = buildReport(stats, projects, { month, retentionDays: analytics.retentionDays ?? 90 })
+
+  await mkdir('docs/monthly', { recursive: true })
+  const earlier = await readFile(output, 'utf8').catch(() => null)
+  await writeFile(output, page)
+  console.log(`Wrote ${output}: ${stats.total} views over ${DAYS} days.`)
+  // A rerun in the same month replaces the page. The old one is in git, and a
+  // report that is filled in twice by accident should say so once.
+  if (earlier && earlier !== page) console.log('The earlier file for this month was replaced, not merged.')
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await main()
+}

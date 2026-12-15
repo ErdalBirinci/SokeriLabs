@@ -34,6 +34,7 @@
     "check:compliance": "node scripts/check-compliance.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:format": "node scripts/check-format.mjs",
+    "check:report": "node scripts/check-report.mjs",
     "check:links": "node .github/actions/doc-links/check-links.mjs --dir dist --base /SokeriLabs/"
   },
   "dependencies": {
