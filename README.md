@@ -288,6 +288,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run traffic` | Asks our own counter for the last 28 days and rewrites `public/traffic.json`, which `/traffic` is rendered from: live visitors, returning visitors, pages, clicks, countries and the daily tables. While the counter is switched off, or when it does not answer, it leaves the last snapshot in place |
 | `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
 | `npm run check:format` | Validates the example `.sokeri.json` envelope and proves the validator rejects a broken file; the format is specified in `docs/format/sokeri-format.md`, and Site Map 1.1.2 is its first exporter and importer |
+| `npm run check:report` | Runs the monthly report builder against a large fake counter answer, so its per-tool table and every advice line are checked while live traffic is still below the small-sample limit |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
 | `npm run check:vitals` | Loads the hub, the compare page and one tool page in Chromium and fails when first paint, largest paint or layout shift pass the budget in `scripts/check-vitals.mjs` (median of three loads) |
 | `npm run check:screenshots` | Fails when the README images no longer match the build they came from |

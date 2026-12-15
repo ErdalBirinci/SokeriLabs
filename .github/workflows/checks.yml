@@ -108,6 +108,11 @@ jobs:
       - name: Regulatory surface is intact
         run: npm run check:compliance
 
+      # Live traffic is still below the small-sample limit, so the report's
+      # advice lines are exercised against a large fake answer here.
+      - name: Monthly report advice lines
+        run: npm run check:report
+
       - name: Weight budget
         run: npm run check:budget
 
