@@ -330,6 +330,29 @@ for (const [file, checks] of Object.entries(DERIVED)) {
   }
 }
 
+/* ------------------------------------------------------- translated privacy */
+
+// The counter is described in all six privacy notices, not only the English
+// one. A translation that drops the cookie name, the refusal cookie or the
+// button that sets it would still look like a privacy notice while telling the
+// reader less than the binding text does.
+const COUNTER_TERMS = [
+  ['the visit counter cookie', /sokeri-visitor/],
+  ['the counter opt-out cookie', /sokeri-optout/],
+  ['the opt-out control', /data-counter-toggle/],
+  ['the retention window in days', /90/],
+  ['a contact address', /mailto:/],
+  ['a security route', /security\.txt/],
+]
+for (const locale of PAGE_LOCALES) {
+  const path = `${localePrefix(locale)}privacy.html`
+  const html = await read(path)
+  if (!html) continue
+  for (const [label, pattern] of COUNTER_TERMS) {
+    if (!pattern.test(html)) fail(`${path}: ${label} is no longer stated`)
+  }
+}
+
 /* ---------------------------------------------------------- clinic one-pager */
 
 // The one-pager is a hand-out a person prints; it cannot import projects.json, so

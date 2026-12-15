@@ -19,7 +19,7 @@ implementations. This is the smallest shared format that fixes both without addi
 ```json
 {
   "format": "sokeri",
-  "version": "1.0",
+  "version": "1.1",
   "generator": { "tool": "sokerireport", "version": "1.4.0" },
   "exportedAt": "2026-12-07T09:30:00Z",
   "units": { "glucose": "mmol/L", "insulin": "U", "carbohydrate": "g", "ketones": "mmol/L" },
@@ -28,7 +28,8 @@ implementations. This is the smallest shared format that fixes both without addi
   "meals": [ { "at": "2026-12-06T17:40:00Z", "carbsG": 62, "bolusU": 5.5, "note": "pizza" } ],
   "doses": [ { "at": "2026-12-06T22:00:00Z", "units": 12, "kind": "basal" } ],
   "cycles": [ { "date": "2026-12-06", "phase": "luteal", "day": 21 } ],
-  "notes": []
+  "notes": [],
+  "sites": []
 }
 ```
 
@@ -42,12 +43,54 @@ implementations. This is the smallest shared format that fixes both without addi
 - Arrays may be empty but must be present; unknown top-level keys are preserved on re-export.
 - A record without `at` is invalid. A reading without a value is invalid.
 
+## Site records (version 1.1)
+
+Version 1.1 adds one optional top-level array, `sites`: the places a device or an injection sat on the
+body, with the dates it was there. A 1.0 reader does not know the key; because unknown top-level keys
+are preserved on re-export, it must carry `sites` through unchanged rather than drop it. A file that
+contains `sites` must say version `1.1` or later.
+
+```json
+"sites": [
+  {
+    "id": "site-001",
+    "device": "sensor",
+    "zone": "abd-l-upper",
+    "at": "2026-12-04T08:10:00Z",
+    "end": "2026-12-14T08:10:00Z",
+    "endedBecause": "completed",
+    "brand": "Dexcom G7",
+    "adhesive": "Skin Tac",
+    "sample": false
+  }
+]
+```
+
+- `device` is `injection`, `infusion` or `sensor`. `at` is the time the site went on; `zone` is a
+  non-empty string of at most 60 characters, the zone id Site Map uses or the label another tool gives
+  the place.
+- `end` and `endedBecause` go together. A record without `end` is still in place (an injection without
+  `end` is a single point at `at`). One of `end` or `endedBecause` without the other is invalid, and
+  `endedBecause` must be `completed`, `fell_off`, `failed`, `skin_reaction` or `other`.
+- `id` is optional: it keeps an export and its re-import matched. When it is missing, a reader makes
+  its own stable id from `at` and the record position. An id is 1 to 120 letters, digits, dots,
+  underscores, colons or hyphens and is unique within the file.
+- Optional fields: `brand`, `adhesive`, `skinPrep` (strings up to 160 characters), `needleMm` (a number
+  above 0 and at most 20), `concerns` (any of `lump`, `redness`, `bruise`, `pain`, `itching`,
+  `bleeding`, `leakage`), `notes` (a string up to 1000 characters) and `sample` (true when the record
+  is fictional demo data).
+- `subject.timeZone` may be `UTC` when every timestamp a tool writes is already UTC, as Site Map does.
+
 ## Adoption
 
-The format ships with a validator (`npm run check:format`) and an example
-(`docs/format/example.sokeri.json`). A tool adopts it in three steps: read it, write it, keep the fields
-it does not use. SokeriReport is the natural first exporter because it already imports every source;
-SokeriCycle already emits a FHIR R4 bundle and can map to this envelope beside it.
+The format ships with a validator (`npm run check:format`), an example
+(`docs/format/example.sokeri.json`) and one working implementation. Site Map writes the envelope from
+its settings: **Export for other Sokeri tools** downloads `sitemap-<date>.sokeri.json`, and the
+existing **Choose a JSON file** button reads a `.sokeri.json` file back through the same preview,
+merge and replace dialog as its own backup. A tool adopts the format in three steps: read it, write
+it, keep the fields it does not use. SokeriReport is the natural next exporter because it already
+imports every source; SokeriCycle already emits a FHIR R4 bundle and can map to this envelope beside
+it.
 
 ## What this is not
 

@@ -230,7 +230,8 @@
     "hideDetails": "Hide details",
     "helpWith": "Help with: ",
     "printMeta": "{moment} · {platform} · stored in {storage} · leaves your device: {leaves} · {live}",
-    "page": "Page"
+    "page": "Page",
+    "checked": "Site checked {date}"
   },
   "modal": {
     "close": "Close preview",
@@ -333,7 +334,8 @@
     "allTools": "All tools",
     "changelog": "Changelog",
     "legal": "The projects are personal, independent and educational. None of them is a certified medical device: no CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance. Four of them return dosing-related estimates, which are educational and must be checked with your diabetes team; nothing on this site is medical advice. This site counts visits and clicks with its own counter, which keeps a random visitor id in a first-party cookie; the privacy notice explains what that counter records, what the hosting provider logs, your rights under the GDPR, and how to reach the publisher.",
-    "legalInEnglish": "The legal documents are published in English. The English text is the binding one."
+    "legalInEnglish": "The legal documents are published in English. The English text is the binding one.",
+    "compare": "Compare the tools"
   },
   "notice": {
     "thanksTitle": "Thank you — your donation went through.",

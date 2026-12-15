@@ -67,5 +67,13 @@ export default {
   "changelogFooter": "Chaque ligne est la version que le dépôt de l’outil publie dans son status.json ou son package.json, et la date que GitHub indique pour son dernier envoi. Un commit plus récent que l’instantané peut exister, donc les versions et l’historique de chaque dépôt restent la référence — ouvrez une ligne, ou les dépôts du propriétaire. Le travail prévu vit dans les tickets de ce dépôt ; cette page ne liste que ce qui est publié, et aucune date qu’elle affiche n’est une promesse.",
   "changelogFooterLinks": "← Retour au site",
   "ownerRepositories": "dépôts du propriétaire",
-  "limitsLink": "Ce que ces outils ne peuvent pas faire, outil par outil →"
+  "limitsLink": "Ce que ces outils ne peuvent pas faire, outil par outil →",
+  "compare": "Comparer les outils",
+  "compareTitle": "Comparer les outils",
+  "compareEyebrow": "Côte à côte",
+  "compareTagline": "{count} outils, une ligne chacun : ce qu’il fait, ce qu’il ne fait pas et où restent les données.",
+  "compareIntro": "Un seul tableau pour le cabinet ou la table de cuisine. Chaque ligne reprend les mots de l’outil : son accroche, sa limite déclarée et l’endroit où il garde les données. Ouvrez le nom pour voir sa page complète.",
+  "compareCaption": "Une ligne par outil, dans le même ordre que le hub. Rien ici n’est un dispositif médical certifié, et rien n’est un conseil médical.",
+  "colDoes": "Ce qu’il fait",
+  "compareFooter": "Ces outils sont personnels, indépendants et éducatifs. Aucun n’est un dispositif médical certifié, et rien ici n’est un conseil médical. Quatre outils renvoient des estimations liées à la dose ; chacun le dit sur sa propre page."
 }

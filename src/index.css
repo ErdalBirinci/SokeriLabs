@@ -1370,6 +1370,26 @@ button:focus-visible {
   color: var(--muted);
 }
 
+.card__checked {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted-dim);
+}
+
+.compare-table td {
+  vertical-align: top;
+}
+
+.compare-table__platform {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+}
+
 .card__platform {
   margin-top: 12px;
   font-size: 11px;

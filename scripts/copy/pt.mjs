@@ -67,5 +67,13 @@ export default {
   "changelogFooter": "Cada linha é a versão que o repositório da ferramenta publica no seu status.json ou package.json, e a data que o GitHub indica para o último envio. Pode existir um commit mais recente do que o instantâneo, por isso as versões e o histórico de cada repositório continuam a ser o registo autoritativo — abra uma linha, ou os repositórios do proprietário. O trabalho planeado vive nas issues desse repositório; esta página lista apenas o que está publicado, e nenhuma data nela é uma promessa.",
   "changelogFooterLinks": "← Voltar ao início",
   "ownerRepositories": "repositórios do proprietário",
-  "limitsLink": "O que estas ferramentas não podem fazer, ferramenta a ferramenta →"
+  "limitsLink": "O que estas ferramentas não podem fazer, ferramenta a ferramenta →",
+  "compare": "Comparar as ferramentas",
+  "compareTitle": "Comparar as ferramentas",
+  "compareEyebrow": "Lado a lado",
+  "compareTagline": "{count} ferramentas, uma linha cada: o que faz, o que não faz e onde ficam os dados.",
+  "compareIntro": "Uma só tabela para a consulta ou para a mesa da cozinha. Cada linha usa as palavras da própria ferramenta: o seu lema, o limite que declara e o local onde guarda os dados. Abra o nome para ver a página completa.",
+  "compareCaption": "Uma linha por ferramenta, pela mesma ordem do hub. Nada aqui é um dispositivo médico certificado e nada é conselho médico.",
+  "colDoes": "O que faz",
+  "compareFooter": "Estas ferramentas são pessoais, independentes e educativas. Nenhuma é um dispositivo médico certificado e nada aqui é conselho médico. Quatro ferramentas devolvem estimativas relacionadas com a dose; cada uma di-lo na sua própria página."
 }

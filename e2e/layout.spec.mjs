@@ -1,4 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs'
+const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', import.meta.url), 'utf8'))
+const TOOL_COUNT = projects.length
+const OFFLINE_COUNT = projects.filter((project) => project.groups.includes('offline')).length
 
 /**
  * These pages are generated after Vite finishes, so a change in the builder or
@@ -21,7 +25,7 @@ test('the changelog lists every row and collapses to one column on a phone', asy
   await page.goto('./changelog/');
 
   const rows = page.locator('.tp__list > a');
-  await expect(rows).toHaveCount(17);
+  await expect(rows).toHaveCount(TOOL_COUNT);
   const columns = await page.locator('.tp__list').evaluate((list) => getComputedStyle(list).gridTemplateColumns);
   expect(columns.split(' ')).toHaveLength(3);
   await noSideScroll(page);

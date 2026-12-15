@@ -58,6 +58,7 @@ function table(caption, rows, limit = 8) {
   return `${caption}\n\n| Name | Views | Share of views |\n| --- | ---: | ---: |\n${body}\n`
 }
 
+const projects = JSON.parse(await readFile('src/data/projects.json', 'utf8'))
 const hub = (stats.paths ?? []).filter((row) => !/\/tools\//.test(row.name))
 const tools = (stats.paths ?? []).filter((row) => /\/tools\//.test(row.name))
 const hubViews = hub.reduce((sum, row) => sum + row.views, 0)
@@ -66,6 +67,37 @@ const topPage = stats.paths?.[0] ?? null
 const topClick = stats.clicks?.[0] ?? null
 const toolClicks = (stats.clicks ?? []).filter((row) => row.name.startsWith('tool · '))
 const donateClicks = (stats.clicks ?? []).find((row) => row.name.startsWith('donate · '))
+
+// Which tool got the reads, and which got the click on its page link, in any
+// language. A link to a tool page is recorded as `tool · <target>`, so the id
+// sits in the same `tools/<id>/` segment as in the page path.
+const toolIdOf = (value) => /(?:^|\/)tools\/([a-z][a-z0-9-]*)\//.exec(value ?? '')?.[1] ?? null
+const viewsByTool = new Map()
+for (const row of stats.paths ?? []) {
+  const id = toolIdOf(row.name)
+  if (id) viewsByTool.set(id, (viewsByTool.get(id) ?? 0) + row.views)
+}
+const clicksByTool = new Map()
+for (const row of toolClicks) {
+  const id = toolIdOf(row.name.slice(row.name.indexOf('·') + 1))
+  if (id) clicksByTool.set(id, (clicksByTool.get(id) ?? 0) + row.views)
+}
+const funnel = projects
+  .map((project) => ({
+    id: project.id,
+    name: project.name,
+    views: viewsByTool.get(project.id) ?? 0,
+    clicks: clicksByTool.get(project.id) ?? 0,
+  }))
+  .filter((row) => row.views || row.clicks)
+  .sort((a, b) => b.clicks - a.clicks || b.views - a.views || a.name.localeCompare(b.name))
+const funnelTable = funnel.length
+  ? `| Tool | Page views | Clicks on its link |\n| --- | ---: | ---: |\n${funnel
+      .map((row) => `| ${row.name} | ${number(row.views)} | ${number(row.clicks)} |`)
+      .join('\n')}\n`
+  : 'No tool page was read and no tool link was clicked.\n'
+const silentTools = funnel.filter((row) => row.views >= 3 && row.clicks === 0)
+const clickedTools = funnel.filter((row) => row.clicks > 0)
 const newVisitors = Math.max((stats.visitors?.today ?? 0) - (stats.visitors?.returning ?? 0), 0)
 
 // What to do next, only where the numbers carry it.
@@ -87,9 +119,15 @@ if (stats.total === 0) {
       `\`${topPage.name}\` alone is ${rate(topPage.views)} of all reads. If it is not the tool you want people to use, its wording is doing the work and its neighbours are not.`,
     )
   }
-  if (toolClicks.length) {
+  if (clickedTools.length) {
+    const top = clickedTools[0]
     advice.push(
-      `Readers click through to \`${toolClicks[0].name.replace('tool · ', '')}\` most. That page earns the next hour of work, and the six above it earn a second look at their cards.`,
+      `The tool link readers follow most is ${top.name}: ${number(top.clicks)} clicks${top.views ? ` beside ${number(top.views)} views of its page` : ''}. That page earns the next hour of work, and the tools below it earn a second look at their cards.`,
+    )
+  }
+  for (const row of silentTools.slice(0, 3)) {
+    advice.push(
+      `${row.name} got ${number(row.views)} reads of its page and no click on its link. Check whether its card and page say who it is for, or whether readers are only passing through.`,
     )
   }
   if (donateClicks) {
@@ -123,6 +161,13 @@ Hub and tool pages: ${number(hubViews)} views on the front pages, ${number(toolV
 ${table('What was clicked, and where it went.', stats.clicks)}
 
 ${topClick ? `The most followed link is \`${topClick.name}\` with ${number(topClick.views)} clicks (${rate(topClick.views)} of views).` : 'No click was recorded.'}
+
+## Tools: page views and the click on the link
+
+${funnelTable}
+A click here is any link on this site that points at a tool's page, in any of
+the six languages; an outbound click to the tool's own address is listed under
+Clicks above as \`outbound\`.
 
 ## Who came
 

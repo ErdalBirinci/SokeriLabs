@@ -181,8 +181,31 @@ for (const locale of PAGE_LOCALES) {
     }
   }
 
-  for (const path of [`${prefix}tools/index.html`, `${prefix}limits.html`, `${prefix}changelog/index.html`]) {
+  for (const path of [`${prefix}tools/index.html`, `${prefix}limits.html`, `${prefix}compare/index.html`, `${prefix}changelog/index.html`]) {
     if (!(await exists(join(DIST, path)))) failures.push(`dist/${path} is missing`)
+  }
+
+  const localeCompare = join(DIST, prefix, 'compare', 'index.html')
+  if (await exists(localeCompare)) {
+    const page = await readFile(localeCompare, 'utf8')
+    const limitsCopy = JSON.parse(await readFile(`src/data/limits.${locale}.json`, 'utf8'))
+    if (!page.includes(`<html lang="${info.htmlLang}">`)) {
+      failures.push(`${prefix}compare/index.html is not declared as ${info.htmlLang}`)
+    }
+    if (!page.includes(`<link rel="canonical" href="${SITE}/${prefix}compare/" />`)) {
+      failures.push(`the ${info.english} compare page has no canonical ${info.english} address`)
+    }
+    for (const [index, project] of projects.entries()) {
+      const projectCopy = projectsCopy[index]
+      if (!page.includes(`tools/${project.id}/`)) failures.push(`the ${info.english} compare page does not link ${project.id}`)
+      if (!projectCopy) continue
+      if (!page.includes(escapeHtml(projectCopy.tagline))) {
+        failures.push(`${project.id}: the ${info.english} compare page has no tagline`)
+      }
+      if (!page.includes(escapeHtml(limitsCopy[project.id] ?? ''))) {
+        failures.push(`${project.id}: the ${info.english} compare page has no limit sentence`)
+      }
+    }
   }
 
   const localeLimits = join(DIST, prefix, 'limits.html')
@@ -261,7 +284,7 @@ for (const locale of PAGE_LOCALES) {
       failures.push(`sitemap.xml does not list the ${locale} page of ${project.id}`)
     }
   }
-  for (const path of [`/${prefix}`, `/${prefix}tools/`, `/${prefix}limits.html`, `/${prefix}changelog/`]) {
+  for (const path of [`/${prefix}`, `/${prefix}tools/`, `/${prefix}limits.html`, `/${prefix}compare/`, `/${prefix}changelog/`]) {
     if (!sitemap.includes(`${SITE}${path}`)) failures.push(`sitemap.xml does not list ${path}`)
   }
 }
@@ -290,6 +313,7 @@ if (!(await exists(limitsFile))) {
   if (hubCss && !page.includes(hubCss)) failures.push('the limits page does not use the built stylesheet')
 }
 if (!sitemap.includes(`${SITE}/limits.html`)) failures.push('sitemap.xml does not list the limits page')
+if (!sitemap.includes(`${SITE}/compare/`)) failures.push('sitemap.xml does not list the compare page')
 
 // The traffic page is for the publisher alone. A sitemap entry, an indexable
 // page or a dropped robots line would publish the numbers by accident, so each

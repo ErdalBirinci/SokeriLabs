@@ -67,5 +67,13 @@ export default {
   "changelogFooter": "Jede Zeile ist die Version, die das Repository des Werkzeugs in seiner status.json oder package.json veröffentlicht, und das Datum, das GitHub für den letzten Push meldet. Ein Commit neuer als dieser Stand kann existieren, daher bleiben die Releases und der Verlauf jedes Repositorys die maßgebliche Quelle — öffnen Sie eine Zeile oder die Repositorys des Eigentümers. Geplante Arbeit lebt in den Issues des Repositorys; diese Seite listet nur Veröffentlichtes, und kein Datum darauf ist ein Versprechen.",
   "changelogFooterLinks": "← Zurück zur Übersicht",
   "ownerRepositories": "Repositorys des Eigentümers",
-  "limitsLink": "Was diese Werkzeuge nicht können, Werkzeug für Werkzeug →"
+  "limitsLink": "Was diese Werkzeuge nicht können, Werkzeug für Werkzeug →",
+  "compare": "Werkzeuge vergleichen",
+  "compareTitle": "Werkzeuge vergleichen",
+  "compareEyebrow": "Seite an Seite",
+  "compareTagline": "{count} Werkzeuge, je eine Zeile: was es tut, was es nicht tut und wo die Daten bleiben.",
+  "compareIntro": "Eine Tabelle für die Praxis oder den Küchentisch. Jede Zeile gibt das Werkzeug in eigenen Worten: sein Leitsatz, seine genannte Grenze und der Ort, an dem es Daten hält. Öffnen Sie den Namen für die ganze Seite.",
+  "compareCaption": "Eine Zeile pro Werkzeug, in derselben Reihenfolge wie im Hub. Nichts hier ist ein zertifiziertes Medizinprodukt, und nichts davon ist medizinischer Rat.",
+  "colDoes": "Was es tut",
+  "compareFooter": "Diese Werkzeuge sind persönlich, unabhängig und zu Bildungszwecken. Keines ist ein zertifiziertes Medizinprodukt, und nichts hier ist medizinischer Rat. Vier Werkzeuge geben dosierungsbezogene Schätzungen aus; jedes sagt das auf seiner eigenen Seite."
 }

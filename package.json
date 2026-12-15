@@ -17,6 +17,7 @@
     "preview": "vite preview",
     "e2e": "playwright test",
     "check:budget": "node scripts/check-budget.mjs",
+    "check:vitals": "node scripts/check-vitals.mjs",
     "check:icons": "node scripts/check-icons.mjs",
     "check:status": "node scripts/check-status.mjs",
     "check:family": "node scripts/check-family.mjs",

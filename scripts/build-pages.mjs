@@ -524,6 +524,84 @@ ${list}
 `
 }
 
+function comparePage(locale, all, limits, copy) {
+  const prefix = localePrefix(locale)
+  const path = 'compare/'
+  const url = `${SITE}${BASE}${prefix}${path}`
+  const rows = all
+    .map(
+      (project) => `            <tr>
+              <th scope="row"><a href="${BASE}${prefix}tools/${project.id}/">${escapeHtml(project.name)}</a></th>
+              <td>${escapeHtml(project.tagline)}<br /><span class="compare-table__platform">${escapeHtml(project.platform)}</span></td>
+              <td>${escapeHtml(limits[project.id] ?? '')}</td>
+              <td>${escapeHtml(project.storage)}</td>
+            </tr>`,
+    )
+    .join('\n')
+
+  return `<!doctype html>
+<html lang="${copy.htmlLang}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escapeHtml(copy.compareTitle)} — Sokeri Labs</title>
+    <meta name="description" content="${escapeHtml(fill(copy.compareTagline, { count: all.length }))}" />
+    <meta name="color-scheme" content="light dark" />
+    ${themeScript}
+    <link rel="canonical" href="${url}" />
+    ${hreflang(path)}
+    <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="${cssHref}" />
+    <meta property="og:locale" content="${localeInfo(locale).ogLocale}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">${escapeHtml(copy.skip)}</a>
+${header(locale, copy, `${BASE}${prefix}`, copy.backHome, path)}
+
+    <main class="tp" id="main">
+        <p class="tp__eyebrow">${escapeHtml(copy.compareEyebrow)}</p>
+        <h1 class="tp__title">${escapeHtml(copy.compareTitle)}</h1>
+        <p class="tp__tagline">${escapeHtml(fill(copy.compareTagline, { count: all.length }))}</p>
+
+        <div class="tp__body">
+          <div>
+            <p class="tp__desc">${escapeHtml(copy.compareIntro)}</p>
+          </div>
+        </div>
+
+        <div class="limits-table__wrap">
+          <table class="limits-table compare-table">
+            <caption>${escapeHtml(copy.compareCaption)}</caption>
+            <thead>
+              <tr>
+                <th scope="col">${escapeHtml(copy.colTool)}</th>
+                <th scope="col">${escapeHtml(copy.colDoes)}</th>
+                <th scope="col">${escapeHtml(copy.colCannot)}</th>
+                <th scope="col">${escapeHtml(copy.colStays)}</th>
+              </tr>
+            </thead>
+            <tbody>
+${rows}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="tp__back" style="margin-top: 32px">
+          <a href="${BASE}${legalPrefix(locale)}disclaimer.html">${escapeHtml(copy.disclaimer)}</a> ·
+          <a href="${BASE}${legalPrefix(locale)}privacy.html">${escapeHtml(copy.privacy)}</a> ·
+          <a href="${BASE}${legalPrefix(locale)}accessibility.html">${escapeHtml(copy.accessibility)}</a> ·
+          <a href="${BASE}${legalPrefix(locale)}clinic/one-pager.html">${escapeHtml(copy.clinic)}</a>
+        </p>
+    </main>
+
+    <footer class="tp__foot">
+      <p>${escapeHtml(copy.compareFooter)}</p>
+    </footer>
+  </body>
+</html>
+`
+}
+
 async function write(path, contents) {
   await mkdir(dirname(path), { recursive: true })
   await writeFile(path, contents)
@@ -539,6 +617,7 @@ for (const locale of PAGE_LOCALES) {
   }
 
   await write(join(DIST, prefix, 'limits.html'), limitsPage(locale, projects, limits, copy))
+  await write(join(DIST, prefix, 'compare', 'index.html'), comparePage(locale, projects, limits, copy))
   await write(join(DIST, prefix, 'tools', 'index.html'), toolsIndex(locale, projects, categories, copy))
 
   await write(
@@ -571,6 +650,7 @@ for (const locale of PAGE_LOCALES) {
     `${SITE}${BASE}${prefix}changelog/`,
     ...projectsEn.map((project) => `${SITE}${BASE}${prefix}tools/${project.id}/`),
     `${SITE}${BASE}${prefix}limits.html`,
+    `${SITE}${BASE}${prefix}compare/`,
   )
 }
 
@@ -726,5 +806,5 @@ async function addAnalytics(dir) {
 await addAnalytics(DIST)
 
 console.log(
-  `Wrote ${projectsEn.length} tool pages in ${PAGE_LOCALES.length} languages, the limits pages, the tools indexes, the changelogs, the traffic page, sitemap.xml and the ItemList, and gave every page the counter.`,
+  `Wrote ${projectsEn.length} tool pages in ${PAGE_LOCALES.length} languages, the limits and compare pages, the tools indexes, the changelogs, the traffic page, sitemap.xml and the ItemList, and gave every page the counter.`,
 )

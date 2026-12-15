@@ -15,6 +15,7 @@ import BackToTop from './components/BackToTop'
 import Thanks from './components/Thanks'
 import { useI18n, useProject, useProjects } from './i18n'
 import { useVersions } from './lib/versions'
+import { useLive } from './lib/live'
 
 /** ?tool=<id> opens a preview, so one tool can be linked from a chat. */
 function syncToolParam(id: string | null) {
@@ -35,6 +36,7 @@ export default function App() {
   const activeProject = useProject(activeId)
   const highlightTimer = useRef<number | undefined>(undefined)
   const versions = useVersions()
+  const live = useLive()
 
   const select = useCallback((id: string) => {
     const element = document.getElementById(id)
@@ -107,7 +109,7 @@ export default function App() {
         <Mission />
         <ToolFinder onOpen={openTool} />
         <Paths />
-        <Projects focusId={focusId} versions={versions} onOpen={openTool} />
+        <Projects focusId={focusId} versions={versions} live={live} onOpen={openTool} />
         <System />
         <Approach />
         <Closing />

@@ -230,7 +230,8 @@
     "hideDetails": "Ocultar detalles",
     "helpWith": "Ayuda con: ",
     "printMeta": "{moment} · {platform} · guardado en {storage} · sale de tu dispositivo: {leaves} · {live}",
-    "page": "Página"
+    "page": "Página",
+    "checked": "Sitio comprobado el {date}"
   },
   "modal": {
     "close": "Cerrar la vista previa",
@@ -333,7 +334,8 @@
     "allTools": "Todas las herramientas",
     "changelog": "Registro de cambios",
     "legal": "Los proyectos son personales, independientes y educativos. Ninguno es un producto sanitario certificado: sin marcado CE según el Reglamento (UE) 2017/745, sin marcado UKCA y sin autorización de la FDA. Cuatro de ellos devuelven estimaciones relacionadas con la dosificación, que son educativas y deben confirmarse con tu equipo de diabetes; nada en este sitio es consejo médico. Este sitio cuenta las visitas y los clics con su propio contador, que guarda un identificador de visitante aleatorio en una cookie propia; el aviso de privacidad explica qué registra ese contador, qué registra el proveedor de alojamiento, tus derechos según el RGPD y cómo contactar con el editor.",
-    "legalInEnglish": "Los documentos legales se publican en inglés. El texto en inglés es el vinculante."
+    "legalInEnglish": "Los documentos legales se publican en inglés. El texto en inglés es el vinculante.",
+    "compare": "Comparar las herramientas"
   },
   "notice": {
     "thanksTitle": "Gracias — tu donación se ha completado.",

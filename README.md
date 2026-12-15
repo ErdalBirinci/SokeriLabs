@@ -2,7 +2,7 @@
 
 **Small tools for type 1 diabetes, none of them a server.**
 
-The marketing site for seventeen independent, free tools (sixteen of them MIT-licensed): an Android Auto cockpit, a browser
+The marketing site for seventeen independent, free tools (all of them MIT-licensed): an Android Auto cockpit, a browser
 extension, an exercise planner, a meal memory, a clinic report, a day you can replay, an emergency lock
 screen with an offline NFC medical ID, a time-zone basal planner, a paediatric sick-day check, a
 counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM, a cycle map,
@@ -146,12 +146,12 @@ their categories, match the live-check record and appear in the sitemap.
 
 ## Screenshots
 
-A short tour of the home page, from the hero to the cards
+A short tour of the home page, from the hero to the cards, recorded before Hypo Timer and Site Map joined
 ([`docs/media/tour.mp4`](docs/media/tour.mp4)):
 
 <p align="center">
   <a href="docs/media/tour.mp4">
-    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Small tools for type 1. Not one of them phones home, with three layered app stills on the right and the counters 17 tools, 00 accounts, 00 servers, MIT licence along the bottom." width="880">
+    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Small tools for type 1. Not one of them phones home, with three layered app stills on the right and the counters 15 tools, 00 accounts, 00 servers, MIT licence along the bottom. The clip predates the two newest tools." width="880">
   </a>
 </p>
 
@@ -170,7 +170,7 @@ The same shelf indexed by problem — six categories, with counts derived from t
 The cards, each with a screen of the real interface:
 
 <p align="center">
-  <img src="docs/screenshots/projects.png" alt="The tool cards: SokeriPilot, SokeriExtension and SokeriSport, each with a screenshot of the real interface, its platform, a version chip, the problems it answers, a short description and feature list, and links to Try it, GitHub and its own page." width="880">
+  <img src="docs/screenshots/projects.png" alt="The tool cards: SokeriPilot, SokeriExtension and SokeriSport, each with a screenshot of the real interface, a version chip, its tagline, the day its live site was last checked, its platform, the problems it answers and a short description." width="880">
 </p>
 
 The preview dialog — screenshot gallery, features, storage note, and links out:
@@ -283,11 +283,13 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run check:data` | Validates `projects.json`, `categories.json` and `versions.json` against the fields, types and URLs the builders expect |
 | `npm run check:live` | Asks each published tool address for an answer and writes `public/live.json` when an answer differs; the weekly workflow commits it |
 | `npm run check:family` | Verifies every installable, offline, licence, storage and platform claim in `projects.json` against the manifest, service worker, licence file and README each tool publishes |
-| `npm run check:pages` | Proves the seventeen generated pages, the tools index, the changelog, the sitemap, the ItemList, the share cards and the live-check rows exist and match the data |
+| `npm run check:pages` | Proves the seventeen generated pages, the tools index, the limits pages, the compare pages, the changelog, the sitemap, the ItemList, the share cards and the live-check rows exist and match the data |
 | `npm run check:publish` | Reads every published file back from the live site and fails when one is missing, empty or a different size from the build; `deploy.yml` runs it after publishing and publishes again when it fails |
 | `npm run traffic` | Asks our own counter for the last 28 days and rewrites `public/traffic.json`, which `/traffic` is rendered from: live visitors, returning visitors, pages, clicks, countries and the daily tables. While the counter is switched off, or when it does not answer, it leaves the last snapshot in place |
 | `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
+| `npm run check:format` | Validates the example `.sokeri.json` envelope and proves the validator rejects a broken file; the format is specified in `docs/format/sokeri-format.md`, and Site Map 1.1.2 is its first exporter and importer |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
+| `npm run check:vitals` | Loads the hub, the compare page and one tool page in Chromium and fails when first paint, largest paint or layout shift pass the budget in `scripts/check-vitals.mjs` (median of three loads) |
 | `npm run check:screenshots` | Fails when the README images no longer match the build they came from |
 | `npm run screenshots:accept` | Records the current images and build hash after a re-capture |
 | `npm run check:links` | Checks every internal path and external URL the built site publishes |
@@ -337,7 +339,9 @@ manual dispatch:
    cache rules (`sw.js`) are checked in a real browser rather than by reading the file. The same run
    checks the hub, the legal pages, the tools index and every generated tool page with axe for the
    WCAG 2.2 A/AA failures that block someone (missing names, contrast, labels), and exercises the day map, the filter
-   row and the whole-card preview target.
+   row and the whole-card preview target. `npm run check:vitals` uses the same Chromium to load
+   the hub at 1440 and 390 px, the compare page and one tool page, and fails when first paint, largest
+   paint or layout shift pass the budget in `scripts/check-vitals.mjs` (median of three loads).
 2. **`npm run check:budget`** — the published weight is a budget in `scripts/check-budget.mjs`: total
    size, scripts and styles, the largest single asset and the preview images. A new dependency or an
    unoptimised screenshot fails the build instead of shipping.
@@ -447,7 +451,7 @@ or limits line is written there first, and every translation carries the same id
   the English text stays the binding one, which each translated page states.
 - **`scripts/copy/<code>.mjs`** holds the text of the generated pages, one file per language;
   **`scripts/build-pages.mjs`** writes `/<code>/tools/<id>/`, `/<code>/tools/`,
-  `/<code>/limits.html`, `/<code>/changelog/` and the hub copy at `dist/<code>/index.html`.
+  `/<code>/limits.html`, `/<code>/compare/`, `/<code>/changelog/` and the hub copy at `dist/<code>/index.html`.
 
 A visitor downloads one language, not six. English rides in the entry bundle, because it is the source
 and the fallback; the five other languages are separate chunks built from
@@ -582,6 +586,6 @@ Current evergreen browsers (Chrome, Edge, Firefox, Safari, and their mobile vers
 
 The hub is released under the [MIT licence](LICENSE): use it, fork it, translate it, change the copy
 for your own projects, with the copyright notice kept in copies. Each tool page states the licence its
-repository publishes: sixteen of the seventeen are MIT, and Hypo Timer has not chosen one yet. Translations
+repository publishes: all seventeen are MIT. Translations
 of the site or of any tool are explicitly welcome — see [`src/data/contact.ts`](src/data/contact.ts)
 for the contact links.
