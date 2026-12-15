@@ -371,5 +371,29 @@
       "L’écran de traitement : un compte à rebours et les glucides déjà pris",
       "La page d’accueil : un guide calme pour les premières minutes"
     ]
+  },
+  {
+    "id": "sitemap",
+    "discipline": "Rotation",
+    "platform": "PWA installable · fonctionne hors ligne",
+    "tagline": "Donnez à chaque injection, set de perfusion et capteur son tour de repos.",
+    "safety": "Un journal de sites, pas un dispositif médical. Il ne diagnostique pas les changements cutanés et ne suggère pas de dose ; la suggestion de site suivant signifie seulement « reposé le plus longtemps dans votre propre journal ».",
+    "description": "Un journal privé sur carte corporelle pour les injections, les sets de perfusion et les capteurs CGM. Touchez une zone sur la carte de face ou de dos, confirmez l’heure et enregistrez ; les dispositifs portés affichent des compteurs de jours en direct et le motif de fin, et la carte de chaleur et les moyennes viennent directement de vos propres données. Tout reste dans votre navigateur.",
+    "features": [
+      "Carte du corps face et dos avec 20 zones, des cibles tactiles de 44 pixels et une liste pour le clavier et les lecteurs d’écran",
+      "Compteurs de port, bandeaux de retard et carte de chaleur sur 30, 90, 365 jours ou depuis toujours",
+      "Durée de port par zone, taux d’arrêt précoce et comparaisons par adhésif, marque, saison et mois"
+    ],
+    "tags": ["Carte du corps", "IndexedDB", "PWA installable"],
+    "storage": "IndexedDB sur votre appareil, avec une sauvegarde localStorage",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Le changement de set"
+    },
+    "preview": [
+      "La carte du corps : zones de face, état de repos et prochains sites libres",
+      "Actuellement portés : compteurs de jours pour un set de perfusion et un capteur CGM",
+      "La page d’accueil : un journal de sites privé"
+    ]
   }
 ]

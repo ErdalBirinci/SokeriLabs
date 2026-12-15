@@ -723,5 +723,51 @@
       "safety",
       "glucose"
     ]
+  },
+  {
+    "id": "sitemap",
+    "index": "17",
+    "name": "Site Map",
+    "discipline": "Alternar",
+    "platform": "PWA instalável · funciona offline",
+    "tagline": "Dê a cada injeção, set de perfusão e sensor a sua vez de descansar.",
+    "safety": "Um registo de locais, não um dispositivo médico. Não diagnostica alterações da pele nem sugere uma dose; a sugestão do próximo local significa apenas «o que descansou mais tempo no seu próprio registo».",
+    "description": "Um diário privado em mapa corporal para injeções, sets de perfusão e sensores CGM. Toque numa zona no mapa da frente ou das costas, confirme a hora e guarde; os dispositivos em uso mostram contadores de dias em direto e o motivo de fim, e o mapa de calor e as médias vêm diretamente dos seus próprios registos. Tudo fica no seu navegador.",
+    "features": [
+      "Mapa corporal da frente e das costas com 20 zonas, alvos táteis de 44 píxeis e uma lista para teclado e leitores de ecrã",
+      "Contadores de uso, avisos de atraso e mapa de calor de 30, 90, 365 dias ou de todo o tempo",
+      "Tempo de uso por zona, taxas de fim precoce e comparações por adesivo, marca, estação e mês"
+    ],
+    "tags": [
+      "Mapa corporal",
+      "IndexedDB",
+      "PWA instalável"
+    ],
+    "accent": "#2C6F83",
+    "accentSoft": "rgba(44, 111, 131, 0.12)",
+    "live": "https://erdalbirinci.github.io/SiteMap/",
+    "repo": "https://github.com/ErdalBirinci/SiteMap",
+    "tryLink": "https://erdalbirinci.github.io/SiteMap/app.html",
+    "docsLink": "https://github.com/ErdalBirinci/SiteMap#readme",
+    "storage": "IndexedDB no seu dispositivo, com cópia de segurança em localStorage",
+    "leavesDevice": "Não",
+    "licence": "MIT",
+    "moment": {
+      "hour": 19,
+      "note": "A mudança do set"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "O mapa corporal: zonas da frente, estado de descanso e os próximos locais livres",
+      "Em uso neste momento: contadores de dias para um set de perfusão e um sensor CGM",
+      "A página de entrada: um registo privado de locais"
+    ],
+    "categories": [
+      "daily"
+    ]
   }
 ]

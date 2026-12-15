@@ -64,6 +64,10 @@
     "hypotimer": {
       "reachable": true,
       "status": 200
+    },
+    "sitemap": {
+      "reachable": true,
+      "status": 200
     }
   }
 }

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * The hub gained three ways to move through the same sixteen tools: the day
+ * The hub gained three ways to move through the same seventeen tools: the day
  * map, the filter row and the per-tool pages. Each one is only useful if it
  * actually narrows the grid or lands on a real page, so that is what is checked
  * here rather than a screenshot of the result.
@@ -12,7 +12,7 @@ test('the day map places every tool and opens one', async ({ page }) => {
 
   const map = page.locator('.days');
   await expect(map.locator('.dayband')).toHaveCount(6);
-  await expect(map.locator('button')).toHaveCount(16);
+  await expect(map.locator('button')).toHaveCount(17);
 
   await map.getByRole('button', { name: /SokeriJet/ }).click();
   const dialog = page.getByRole('dialog');
@@ -61,7 +61,7 @@ test('a filter and a search narrow the grid and stay in the URL', async ({ page 
 test('the need explorer narrows the shelf and keeps the choice in the URL', async ({ page }) => {
   await page.goto('./');
   const cards = page.locator('.projects__grid .card');
-  await expect(cards).toHaveCount(16);
+  await expect(cards).toHaveCount(17);
 
   const food = page.getByRole('button', { name: /Food & nutrition/ });
   await food.click();
@@ -76,7 +76,7 @@ test('the need explorer narrows the shelf and keeps the choice in the URL', asyn
   await expect(cards).toHaveCount(3);
 
   await page.getByRole('button', { name: /Show every need/ }).click();
-  await expect(cards).toHaveCount(16);
+  await expect(cards).toHaveCount(17);
   await expect(page).not.toHaveURL(/need=/);
 });
 
@@ -93,7 +93,8 @@ test('the offline filter only offers tools that publish a service worker', async
   await page.goto('./?filter=offline');
   const cards = page.locator('.projects__grid .card');
 
-  await expect(cards).toHaveCount(11);
+  await expect(cards).toHaveCount(12);
+  await expect(cards.filter({ hasText: 'Site Map' })).toHaveCount(1);
   await expect(cards.filter({ hasText: 'SokeriTune' })).toHaveCount(0);
   await expect(cards.filter({ hasText: 'SokeriShield' })).toHaveCount(1);
 });
@@ -115,7 +116,7 @@ test('a tool has a static page of its own', async ({ page }) => {
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('SokeriJet');
   await expect(page.locator('.tp__shot')).toHaveCount(3);
-  await expect(page.getByRole('link', { name: /All 16 tools/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /All 17 tools/ })).toBeVisible();
 });
 
 test('a mistyped name still finds the tool', async ({ page }) => {
@@ -214,8 +215,8 @@ test('the language switch moves the address and keeps the site in that language'
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Küçük araçlar');
   await expect(page.getByRole('link', { name: 'Araçlar', exact: true })).toBeVisible();
-  // The Turkish page shows the same sixteen tools, with their Turkish copy.
-  await expect(page.locator('.projects__grid .card')).toHaveCount(16);
+  // The Turkish page shows the same seventeen tools, with their Turkish copy.
+  await expect(page.locator('.projects__grid .card')).toHaveCount(17);
   await expect(page.locator('.projects__grid .card').first()).toContainText('SokeriPilot');
 
   // The language is part of the address, so a reload keeps it.
@@ -231,7 +232,7 @@ test('the language switch moves the address and keeps the site in that language'
   ]) {
     await page.locator('.nav__actions .lang select').selectOption(code);
     await expect(page).toHaveURL(new RegExp(`/SokeriLabs/${code}/$`));
-    await expect(page.locator('.projects__grid .card')).toHaveCount(16);
+    await expect(page.locator('.projects__grid .card')).toHaveCount(17);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(headline);
   }
 

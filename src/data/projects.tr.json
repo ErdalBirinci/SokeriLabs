@@ -362,5 +362,29 @@
       "Tedavi ekranı: geri sayım ve o ana kadarki karbonhidrat",
       "Açılış sayfası: ilk dakikalar için sakin bir rehber"
     ]
+  },
+  {
+    "id": "sitemap",
+    "discipline": "Rotasyon",
+    "platform": "Kurulabilir PWA · çevrimdışı çalışır",
+    "tagline": "Her enjeksiyona, set ve sensöre dinlenme sırası verin.",
+    "safety": "Bir bölge günlüğü, tıbbi cihaz değil. Cilt değişikliklerini teşhis etmez veya doz önermez; sonraki bölge önerisi yalnızca “kendi kaydınızda en uzun süre dinlenmiş” anlamına gelir.",
+    "description": "Enjeksiyonlar, infüzyon setleri ve CGM sensörleri için gizli bir vücut haritası günlüğü. Ön veya arka haritadan bir bölgeye dokunun, saati doğrulayın ve kaydedin; takılı cihazlar canlı gün sayaçlarını ve bitiş nedenlerini gösterir, ısı haritası ve ortalamalar doğrudan kendi kayıtlarınızdan gelir. Her şey tarayıcınızda kalır.",
+    "features": [
+      "20 bölgeli ön ve arka vücut haritası, 44 piksellik dokunma hedefleri ve klavye ile ekran okuyucu için liste",
+      "Takılı sayaçları, süre aşımı uyarıları ve 30, 90, 365 gün ya da tüm zamanlar için ısı haritası",
+      "Bölgeye göre takma süresi, erken bitirme oranları ve yapıştırıcı, marka, mevsim ve aya göre karşılaştırmalar"
+    ],
+    "tags": ["Vücut haritası", "IndexedDB", "Kurulabilir PWA"],
+    "storage": "Cihazınızdaki IndexedDB, localStorage yedeğiyle",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Set değişimi"
+    },
+    "preview": [
+      "Vücut haritası: ön bölgeler, dinlenme durumu ve sıradaki uygun bölgeler",
+      "Şu an takılı: infüzyon seti ve CGM sensörü için gün sayaçları",
+      "Açılış sayfası: gizli bir bölge günlüğü"
+    ]
   }
 ]

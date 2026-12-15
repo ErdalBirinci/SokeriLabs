@@ -21,7 +21,7 @@ test('the changelog lists every row and collapses to one column on a phone', asy
   await page.goto('./changelog/');
 
   const rows = page.locator('.tp__list > a');
-  await expect(rows).toHaveCount(16);
+  await expect(rows).toHaveCount(17);
   const columns = await page.locator('.tp__list').evaluate((list) => getComputedStyle(list).gridTemplateColumns);
   expect(columns.split(' ')).toHaveLength(3);
   await noSideScroll(page);

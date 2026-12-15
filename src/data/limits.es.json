@@ -14,5 +14,6 @@
   "sokerisynth": "Convierte la tendencia en sonido. Es audio ambiente, no una alarma, y nunca debe sustituir los avisos de tu MCG.",
   "sokericycle": "Informa de una asociación estadística dentro de tu propia historia. No puede predecir un día concreto y no es base para cambiar una dosis sin tu médico.",
   "sokerimenu": "Estima un intervalo de hidratos a partir de un texto de menú incompleto. No puede conocer la receta, el peso de la ración ni el azúcar oculto, y nunca fija una dosis.",
-  "hypotimer": "Cronometra la espera y guarda el episodio como registro. No calcula insulina ni una cantidad de tratamiento, y no es una alarma médica: si no puedes tragar, estás confuso o inconsciente, llama a los servicios de emergencia."
+  "hypotimer": "Cronometra la espera y guarda el episodio como registro. No calcula insulina ni una cantidad de tratamiento, y no es una alarma médica: si no puedes tragar, estás confuso o inconsciente, llama a los servicios de emergencia.",
+  "sitemap": "Registra dónde fueron las inyecciones, los sets y los sensores y ordena las zonas según el tiempo de descanso de tus propios registros. No diagnostica cambios en la piel, no sugiere una dosis ni da consejo de tratamiento."
 }

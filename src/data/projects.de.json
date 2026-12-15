@@ -723,5 +723,51 @@
       "safety",
       "glucose"
     ]
+  },
+  {
+    "id": "sitemap",
+    "index": "17",
+    "name": "Site Map",
+    "discipline": "Rotieren",
+    "platform": "Installierbare PWA · funktioniert offline",
+    "tagline": "Geben Sie jeder Injektion, jedem Set und Sensor eine Pause.",
+    "safety": "Ein Stellenprotokoll, kein Medizinprodukt. Es diagnostiziert keine Hautveränderungen und schlägt keine Dosis vor; der Vorschlag für die nächste Stelle bedeutet nur „in Ihrem eigenen Protokoll am längsten ausgeruht“.",
+    "description": "Ein privates Körperkarten-Protokoll für Injektionen, Infusionssets und CGM-Sensoren. Tippen Sie eine Zone auf der Vorder- oder Rückseite an, bestätigen Sie die Zeit und speichern Sie; getragene Geräte zeigen Live-Tageszähler und Beendigungsgründe, und Heatmap sowie Mittelwerte stammen direkt aus Ihren eigenen Einträgen. Alles bleibt in Ihrem Browser.",
+    "features": [
+      "Körperkarte vorn und hinten mit 20 Zonen, 44-Pixel-Tippflächen und einer Liste für Tastatur und Screenreader",
+      "Tragenzähler, Überfällig-Hinweise und eine Heatmap über 30, 90, 365 Tage oder die gesamte Zeit",
+      "Tragedauer je Zone, Frühbeendigungsraten und Vergleiche nach Kleber, Marke, Jahreszeit und Monat"
+    ],
+    "tags": [
+      "Körperkarte",
+      "IndexedDB",
+      "Installierbare PWA"
+    ],
+    "accent": "#2C6F83",
+    "accentSoft": "rgba(44, 111, 131, 0.12)",
+    "live": "https://erdalbirinci.github.io/SiteMap/",
+    "repo": "https://github.com/ErdalBirinci/SiteMap",
+    "tryLink": "https://erdalbirinci.github.io/SiteMap/app.html",
+    "docsLink": "https://github.com/ErdalBirinci/SiteMap#readme",
+    "storage": "IndexedDB auf Ihrem Gerät, mit einer localStorage-Sicherung",
+    "leavesDevice": "Nein",
+    "licence": "MIT",
+    "moment": {
+      "hour": 19,
+      "note": "Der Setwechsel"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "Die Körperkarte: Zonen vorn, Ruhezustand und die nächsten freien Stellen",
+      "Aktuell getragen: Tageszähler für ein Infusionsset und einen CGM-Sensor",
+      "Die Startseite: ein privates Stellenprotokoll"
+    ],
+    "categories": [
+      "daily"
+    ]
   }
 ]
