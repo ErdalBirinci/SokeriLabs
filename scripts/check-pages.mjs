@@ -315,6 +315,23 @@ if (!(await exists(limitsFile))) {
 if (!sitemap.includes(`${SITE}/limits.html`)) failures.push('sitemap.xml does not list the limits page')
 if (!sitemap.includes(`${SITE}/compare/`)) failures.push('sitemap.xml does not list the compare page')
 
+{
+  const llmsPath = join(DIST, 'llms.txt')
+  if (!(await exists(llmsPath))) {
+    failures.push('dist/llms.txt is missing')
+  } else {
+    const llms = await readFile(llmsPath, 'utf8')
+    for (const project of projects) {
+      if (!llms.includes(`${SITE}/tools/${project.id}/`)) {
+        failures.push(`llms.txt does not list ${project.id}`)
+      }
+    }
+    for (const page of ['compare/', 'limits.html', 'privacy.html']) {
+      if (!llms.includes(`${SITE}/${page}`)) failures.push(`llms.txt does not link ${page}`)
+    }
+  }
+}
+
 // The traffic page is for the publisher alone. A sitemap entry, an indexable
 // page or a dropped robots line would publish the numbers by accident, so each
 // of those is checked rather than remembered.

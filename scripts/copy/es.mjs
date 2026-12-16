@@ -75,5 +75,9 @@ export default {
   "compareIntro": "Una sola tabla para la consulta o la mesa de casa. Cada fila usa las palabras de la propia herramienta: su lema, su límite declarado y el lugar donde guarda los datos. Abre el nombre para ver su página completa.",
   "compareCaption": "Una fila por herramienta, en el mismo orden que el hub. Nada de esto es un producto sanitario certificado y nada es consejo médico.",
   "colDoes": "Qué hace",
-  "compareFooter": "Estas herramientas son personales, independientes y educativas. Ninguna es un producto sanitario certificado y nada de esto es consejo médico. Cuatro herramientas devuelven estimaciones relacionadas con la dosis; cada una lo dice en su propia página."
+  "compareFooter": "Estas herramientas son personales, independientes y educativas. Ninguna es un producto sanitario certificado y nada de esto es consejo médico. Cuatro herramientas devuelven estimaciones relacionadas con la dosis; cada una lo dice en su propia página.",
+  "copyLink": "Copiar enlace",
+  "linkCopied": "Enlace copiado",
+  "linkCopyFailed": "Usa la barra de direcciones para copiar",
+  "qrHome": "Escanea para abrir el hub en el móvil"
 }

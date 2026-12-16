@@ -75,5 +75,9 @@ export default {
   "compareIntro": "A single table for the clinic or the kitchen table. Every line is the tool’s own words: its tagline, its stated limit and the place it keeps data. Open a tool’s name for its full page.",
   "compareCaption": "One row per tool, in the same order as the hub. Nothing here is a certified medical device, and none of it is medical advice.",
   "colDoes": "What it does",
-  "compareFooter": "These tools are personal, independent and educational. None is a certified medical device, and nothing here is medical advice. Four tools return dosing-related estimates; each says so on its own page."
+  "compareFooter": "These tools are personal, independent and educational. None is a certified medical device, and nothing here is medical advice. Four tools return dosing-related estimates; each says so on its own page.",
+  "copyLink": "Copy link",
+  "linkCopied": "Link copied",
+  "linkCopyFailed": "Use the address bar to copy",
+  "qrHome": "Scan to open the hub on your phone"
 }

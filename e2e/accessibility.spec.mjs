@@ -30,6 +30,8 @@ const paths = [
   './tr/changelog/',
   './limits.html',
   './tr/limits.html',
+  './compare/',
+  './tr/compare/',
   ...projects.map((project) => `./tools/${project.id}/`),
   // Every other language gets its hub, its index, its limits table, its
   // changelog and two tool pages: enough to prove the translated markup keeps
@@ -38,6 +40,7 @@ const paths = [
     `./${locale}/`,
     `./${locale}/tools/`,
     `./${locale}/limits.html`,
+    `./${locale}/compare/`,
     `./${locale}/changelog/`,
     `./${locale}/tools/sokerijet/`,
     `./${locale}/tools/sokerimenu/`,

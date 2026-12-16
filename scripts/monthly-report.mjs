@@ -78,9 +78,32 @@ export function buildReport(stats, projects, { month, retentionDays = 90 } = {})
     }))
     .filter((row) => row.views || row.clicks)
     .sort((a, b) => b.clicks - a.clicks || b.views - a.views || a.name.localeCompare(b.name))
+  // A click on the tool's own address is recorded as `outbound · <host><path>`.
+  // Every tool lives under the same host, so the match is on host plus path.
+  const outboundClicks = (stats.clicks ?? []).filter((row) => row.name.startsWith('outbound · '))
+  const livePrefix = (project) => {
+    try {
+      const url = new URL(project.live)
+      return url.host + (url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`)
+    } catch {
+      return null
+    }
+  }
+  const opensByTool = new Map()
+  for (const row of outboundClicks) {
+    const target = row.name.slice(row.name.indexOf('·') + 1).trim()
+    for (const project of projects) {
+      const prefix = livePrefix(project)
+      if (prefix && (target === prefix || target.startsWith(prefix))) {
+        opensByTool.set(project.id, (opensByTool.get(project.id) ?? 0) + row.views)
+        break
+      }
+    }
+  }
+  for (const row of funnel) row.opens = opensByTool.get(row.id) ?? 0
   const funnelTable = funnel.length
-    ? `| Tool | Page views | Clicks on its link |\n| --- | ---: | ---: |\n${funnel
-        .map((row) => `| ${row.name} | ${number(row.views)} | ${number(row.clicks)} |`)
+    ? `| Tool | Page views | Clicks on its link | Opens of its own site |\n| --- | ---: | ---: | ---: |\n${funnel
+        .map((row) => `| ${row.name} | ${number(row.views)} | ${number(row.clicks)} | ${number(row.opens ?? 0)} |`)
         .join('\n')}\n`
     : 'No tool page was read and no tool link was clicked.\n'
   const silentTools = funnel.filter((row) => row.views >= 3 && row.clicks === 0)
@@ -109,7 +132,7 @@ export function buildReport(stats, projects, { month, retentionDays = 90 } = {})
     if (clickedTools.length) {
       const top = clickedTools[0]
       advice.push(
-        `The tool link readers follow most is ${top.name}: ${number(top.clicks)} clicks${top.views ? ` beside ${number(top.views)} views of its page` : ''}. That page earns the next hour of work, and the tools below it earn a second look at their cards.`,
+        `The tool link readers follow most is ${top.name}: ${number(top.clicks)} clicks${top.views ? ` beside ${number(top.views)} views of its page` : ''}${top.opens ? `, and its live site was opened ${number(top.opens)} times` : ''}. That page earns the next hour of work, and the tools below it earn a second look at their cards.`,
       )
     }
     for (const row of silentTools.slice(0, 3)) {
@@ -153,8 +176,8 @@ ${topClick ? `The most followed link is \`${topClick.name}\` with ${number(topCl
 
 ${funnelTable}
 A click here is any link on this site that points at a tool's page, in any of
-the six languages; an outbound click to the tool's own address is listed under
-Clicks above as \`outbound\`.
+the six languages. Opens of its own site counts clicks on the tool's own
+address, listed under Clicks above as \`outbound\`.
 
 ## Who came
 
