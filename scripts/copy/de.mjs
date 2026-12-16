@@ -75,5 +75,9 @@ export default {
   "compareIntro": "Eine Tabelle für die Praxis oder den Küchentisch. Jede Zeile gibt das Werkzeug in eigenen Worten: sein Leitsatz, seine genannte Grenze und der Ort, an dem es Daten hält. Öffnen Sie den Namen für die ganze Seite.",
   "compareCaption": "Eine Zeile pro Werkzeug, in derselben Reihenfolge wie im Hub. Nichts hier ist ein zertifiziertes Medizinprodukt, und nichts davon ist medizinischer Rat.",
   "colDoes": "Was es tut",
-  "compareFooter": "Diese Werkzeuge sind persönlich, unabhängig und zu Bildungszwecken. Keines ist ein zertifiziertes Medizinprodukt, und nichts hier ist medizinischer Rat. Vier Werkzeuge geben dosierungsbezogene Schätzungen aus; jedes sagt das auf seiner eigenen Seite."
+  "compareFooter": "Diese Werkzeuge sind persönlich, unabhängig und zu Bildungszwecken. Keines ist ein zertifiziertes Medizinprodukt, und nichts hier ist medizinischer Rat. Vier Werkzeuge geben dosierungsbezogene Schätzungen aus; jedes sagt das auf seiner eigenen Seite.",
+  "copyLink": "Link kopieren",
+  "linkCopied": "Link kopiert",
+  "linkCopyFailed": "Zum Kopieren die Adressleiste nutzen",
+  "qrHome": "Scannen, um den Hub auf dem Handy zu öffnen"
 }

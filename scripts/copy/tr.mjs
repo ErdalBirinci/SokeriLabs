@@ -75,5 +75,9 @@ export default {
   "compareIntro": "Klinik ya da mutfak masası için tek bir tablo. Her satır aracın kendi sözleridir: sloganı, belirttiği sınırı ve veriyi sakladığı yer. Tam sayfası için aracın adını açın.",
   "compareCaption": "Her araç için bir satır, sitenin sırasıyla. Buradaki hiçbir şey sertifikalı bir tıbbi cihaz değildir ve hiçbiri tıbbi öneri değildir.",
   "colDoes": "Ne yapar",
-  "compareFooter": "Bu araçlar kişisel, bağımsız ve eğitim amaçlıdır. Hiçbiri sertifikalı bir tıbbi cihaz değildir ve buradaki hiçbir şey tıbbi öneri değildir. Dört araç dozla ilgili tahmin verir; her biri bunu kendi sayfasında söyler."
+  "compareFooter": "Bu araçlar kişisel, bağımsız ve eğitim amaçlıdır. Hiçbiri sertifikalı bir tıbbi cihaz değildir ve buradaki hiçbir şey tıbbi öneri değildir. Dört araç dozla ilgili tahmin verir; her biri bunu kendi sayfasında söyler.",
+  "copyLink": "Bağlantıyı kopyala",
+  "linkCopied": "Bağlantı kopyalandı",
+  "linkCopyFailed": "Kopyalamak için adres çubuğunu kullanın",
+  "qrHome": "Hub’ı telefonda açmak için tarayın"
 }

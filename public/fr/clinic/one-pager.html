@@ -125,6 +125,23 @@
         font-size: 9.5px;
       }
 
+      .qr {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .qr img {
+        width: 72px;
+        height: 72px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #fff;
+      }
+
       @page {
         size: A4;
         margin: 12mm;
@@ -268,6 +285,11 @@
     <p>
       Le code est public et sous licence MIT, sauf Hypo Timer, qui n’en publie pas encore. Le README de chaque dépôt indique sa construction et ses limites. Le hub exécute <code>npm run check:compliance</code>, <code>npm run check:family</code> et une passe axe WCAG 2.2 sur chaque page, pour que les affirmations échouent bruyamment quand elles dérivent au lieu de rester fausses en silence.
     </p>
+
+        <div class="qr">
+      <img src="../../qr/compare.svg" width="72" height="72" alt="" />
+      <span>Comparez les dix-sept outils sur votre téléphone :<br /><strong>erdalbirinci.github.io/SokeriLabs/compare/</strong></span>
+    </div>
 
     <footer>
       Sokeri Labs · Éditeur : Erdal Birinci, Espoo, Finlande · erdalbirinci@gmail.com · Gratuit, code source publié, sans compte, sans serveur. Imprimez cette page en A4 ; elle est conçue pour tenir sur une feuille.

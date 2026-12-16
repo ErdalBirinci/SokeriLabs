@@ -43,7 +43,10 @@ const bigStats = {
   clicks: [
     { name: 'tool · /SokeriLabs/tools/sokerijet/', views: 7 },
     { name: 'section · #projects', views: 5 },
+    { name: 'outbound · erdalbirinci.github.io/SokeriJet/', views: 5 },
     { name: 'tool · /SokeriLabs/tr/tools/sokerisport/', views: 2 },
+    { name: 'outbound · other.example.org/not-a-tool/', views: 2 },
+    { name: 'outbound · erdalbirinci.github.io/SokeriSport/', views: 1 },
     { name: 'donate · https://buy.stripe.com/test', views: 2 },
   ],
   countries: [
@@ -61,16 +64,17 @@ const big = buildReport(bigStats, projects, { month: '2026-12', retentionDays: 9
 
 // The per-tool table: views summed across languages, clicks matched by tool id,
 // tools without data left out, rows sorted by clicks first.
-const tableStart = big.page.indexOf('| Tool | Page views | Clicks on its link |')
+const tableStart = big.page.indexOf('| Tool | Page views | Clicks on its link | Opens of its own site |')
 check(tableStart >= 0, 'the per-tool table is missing from the page')
 const sectionLines = big.page.slice(tableStart).split('\n')
 const tableEnd = sectionLines.findIndex((line, index) => index > 1 && !line.startsWith('| '))
 const tableLines = sectionLines.slice(2, tableEnd)
-check(tableLines[0] === '| SokeriJet | 16 | 7 |', `SokeriJet row is wrong: ${tableLines[0]}`)
-check(tableLines[1] === '| SokeriSport | 5 | 2 |', `SokeriSport row is wrong: ${tableLines[1]}`)
-check(tableLines[2] === '| SokeriPilot | 6 | 0 |', `SokeriPilot row is wrong: ${tableLines[2]}`)
-check(tableLines[3] === '| SokeriExtension | 4 | 0 |', `SokeriExtension row is wrong: ${tableLines[3]}`)
-check(tableLines[4] === '| SokeriSynth | 3 | 0 |', `SokeriSynth row is wrong: ${tableLines[4]}`)
+check(tableLines[0] === '| SokeriJet | 16 | 7 | 5 |', `SokeriJet row is wrong: ${tableLines[0]}`)
+check(tableLines[1] === '| SokeriSport | 5 | 2 | 1 |', `SokeriSport row is wrong: ${tableLines[1]}`)
+check(tableLines[2] === '| SokeriPilot | 6 | 0 | 0 |', `SokeriPilot row is wrong: ${tableLines[2]}`)
+check(tableLines[3] === '| SokeriExtension | 4 | 0 | 0 |', `SokeriExtension row is wrong: ${tableLines[3]}`)
+check(tableLines[4] === '| SokeriSynth | 3 | 0 | 0 |', `SokeriSynth row is wrong: ${tableLines[4]}`)
+check(!tableLines.join(' ').includes('not-a-tool'), 'an outbound click to another site must not become a tool row')
 check(tableLines.length === 5, `expected 5 tool rows, got ${tableLines.length}`)
 check(!big.page.includes('| SokeriShield |'), 'a tool with no data must not get a row')
 
@@ -79,7 +83,7 @@ const advice = big.advice
 const has = (pattern, label) => check(advice.some((line) => pattern.test(line)), `missing advice: ${label}`)
 has(/^The hub takes 72% of reads and the tool pages 28%\./, 'hub versus tool pages')
 has(/^`\/SokeriLabs\/` alone is 67% of all reads\./, 'top page share')
-has(/^The tool link readers follow most is SokeriJet: 7 clicks beside 16 views of its page\./, 'most followed tool link')
+has(/^The tool link readers follow most is SokeriJet: 7 clicks beside 16 views of its page, and its live site was opened 5 times\./, 'most followed tool link and opens')
 has(/^SokeriPilot got 6 reads of its page and no click on its link\./, 'silent tool: SokeriPilot')
 has(/^SokeriExtension got 4 reads of its page and no click on its link\./, 'silent tool: SokeriExtension')
 has(/^SokeriSynth got 3 reads of its page and no click on its link\./, 'silent tool: SokeriSynth')
@@ -97,7 +101,7 @@ const smallStats = { ...bigStats, total: 8, paths: bigStats.paths.slice(0, 3), c
 const small = buildReport(smallStats, projects, { month: '2026-12', retentionDays: 90 })
 check(small.advice.length === 1, `a small sample must give one advice line, got ${small.advice.length}`)
 check(/^Only 8 views in 30 days,/.test(small.advice[0] ?? ''), 'the small-sample line is wrong')
-check(small.page.includes('| SokeriJet | 12 | 0 |'), 'the per-tool table must still appear for a small sample')
+check(small.page.includes('| SokeriJet | 12 | 0 | 0 |'), 'the per-tool table must still appear for a small sample')
 
 if (failures.length) {
   console.error('The monthly report check failed:')

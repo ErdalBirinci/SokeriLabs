@@ -1,0 +1,33 @@
+name: No phone home
+
+# "Not one of them phones home": opens each published tool in Chromium and fails
+# when the page requests anything from a host other than GitHub Pages.
+on:
+  schedule:
+    - cron: "23 6 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  promise:
+    name: Every live tool stays on its own site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Every live tool makes no outside request
+        run: npm run check:promise

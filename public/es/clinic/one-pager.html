@@ -126,6 +126,23 @@
         font-size: 9.5px;
       }
 
+      .qr {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .qr img {
+        width: 72px;
+        height: 72px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #fff;
+      }
+
       @page {
         size: A4;
         margin: 12mm;
@@ -288,6 +305,11 @@
       pasada de axe WCAG 2.2 en cada página, así las afirmaciones fallan en voz alta cuando se desvían en
       lugar de quedarse mal en silencio.
     </p>
+
+        <div class="qr">
+      <img src="../../qr/compare.svg" width="72" height="72" alt="" />
+      <span>Compara las diecisiete herramientas en el móvil:<br /><strong>erdalbirinci.github.io/SokeriLabs/compare/</strong></span>
+    </div>
 
     <footer>
       Sokeri Labs · Editor: Erdal Birinci, Espoo (Finlandia) · erdalbirinci@gmail.com · Gratis, código abierto, sin

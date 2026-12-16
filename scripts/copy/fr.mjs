@@ -75,5 +75,9 @@ export default {
   "compareIntro": "Un seul tableau pour le cabinet ou la table de cuisine. Chaque ligne reprend les mots de l’outil : son accroche, sa limite déclarée et l’endroit où il garde les données. Ouvrez le nom pour voir sa page complète.",
   "compareCaption": "Une ligne par outil, dans le même ordre que le hub. Rien ici n’est un dispositif médical certifié, et rien n’est un conseil médical.",
   "colDoes": "Ce qu’il fait",
-  "compareFooter": "Ces outils sont personnels, indépendants et éducatifs. Aucun n’est un dispositif médical certifié, et rien ici n’est un conseil médical. Quatre outils renvoient des estimations liées à la dose ; chacun le dit sur sa propre page."
+  "compareFooter": "Ces outils sont personnels, indépendants et éducatifs. Aucun n’est un dispositif médical certifié, et rien ici n’est un conseil médical. Quatre outils renvoient des estimations liées à la dose ; chacun le dit sur sa propre page.",
+  "copyLink": "Copier le lien",
+  "linkCopied": "Lien copié",
+  "linkCopyFailed": "Utilisez la barre d’adresse pour copier",
+  "qrHome": "Scannez pour ouvrir le hub sur votre téléphone"
 }

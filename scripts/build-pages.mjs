@@ -280,6 +280,7 @@ ${sources.sources
     url,
     codeRepository: project.repo,
     sameAs: project.live,
+    ...(live?.checked ? { dateModified: live.checked } : {}),
     ...(licence === 'MIT' ? { license: 'https://opensource.org/licenses/MIT' } : {}),
     author: { '@type': 'Person', name: 'Erdal Birinci' },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
@@ -329,6 +330,7 @@ ${header(locale, copy, `${BASE}${prefix}#projects`, fill(copy.backAllTools, { co
           <a class="btn btn--primary" href="${project.tryLink}" target="_blank" rel="noreferrer">${escapeHtml(copy.tryIt)} <span aria-hidden="true">↗</span></a>
           <a class="btn btn--ghost" href="${project.docsLink}" target="_blank" rel="noreferrer">${escapeHtml(copy.howItWorks)}</a>
           <a class="btn btn--ghost" href="${project.repo}" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <button type="button" class="btn btn--ghost" data-copy-link data-label="${escapeHtml(copy.copyLink)}" data-copied="${escapeHtml(copy.linkCopied)}" data-failed="${escapeHtml(copy.linkCopyFailed)}">${escapeHtml(copy.copyLink)}</button>
         </div>
 
         <h2 class="tp__h2">${escapeHtml(copy.screens)}</h2>
@@ -389,6 +391,7 @@ ${relatedLinks}
           )}
         </p>
     </footer>
+    <script src="${BASE}copy-link.js" defer></script>
   </body>
 </html>
 `
@@ -596,6 +599,10 @@ ${rows}
 
     <footer class="tp__foot">
       <p>${escapeHtml(copy.compareFooter)}</p>
+      <figure class="tp__qr">
+        <img src="${BASE}qr/home.svg" alt="" width="88" height="88" loading="lazy" />
+        <figcaption>${escapeHtml(copy.qrHome)}</figcaption>
+      </figure>
     </footer>
   </body>
 </html>
@@ -779,6 +786,30 @@ for (const locale of PAGE_LOCALES) {
 
 // The dashboard lives at /traffic/ with no link from the site, no sitemap entry
 // and a robots.txt line, so the numbers stay with the publisher.
+// A plain summary for people who ask an AI assistant where to start. Every
+// address in it is one of the published pages; check:pages verifies the list.
+const llms = `# Sokeri Labs
+
+> Small tools for type 1 diabetes, none of them a server. ${projectsEn.length} independent, free, MIT-licensed tools; the tools have no account, no analytics and no backend, and each keeps its data on the reader's own device.
+
+## Pages
+
+- [All tools](${SITE}${BASE}tools/): one line for each tool
+- [Compare the tools](${SITE}${BASE}compare/): what each tool does, what it cannot do and where its data stays
+- [What these tools cannot do](${SITE}${BASE}limits.html): the stated limits of each tool
+- [Changelog](${SITE}${BASE}changelog/): what changed on the site
+- [Privacy](${SITE}${BASE}privacy.html): the visit counter, the cookies and the reader's rights
+- [Source code](https://github.com/ErdalBirinci/SokeriLabs)
+- [.sokeri.json format](https://github.com/ErdalBirinci/SokeriLabs/blob/main/docs/format/sokeri-format.md): the open file format the tools share
+
+## Tools
+
+${projectsEn.map((project) => `- [${project.name}](${SITE}${BASE}tools/${project.id}/): ${project.tagline} (${project.platform}. Stored in: ${project.storage})`).join('\n')}
+
+None of these tools is a certified medical device, and nothing on the site is medical advice.
+`
+await write(join(DIST, 'llms.txt'), llms)
+
 await write(join(DIST, 'traffic', 'index.html'), trafficPage({ traffic, analytics }))
 
 // Every page counts itself, and the guard is added in one place: a page written
