@@ -170,11 +170,11 @@ test('an offline visit says the copy may be old', async ({ page, context }) => {
   await expect(page.locator('.offline')).toHaveCount(0);
 });
 
-test('four starting paths sit between the finder and the grid', async ({ page }) => {
+test('six starting paths sit between the finder and the grid', async ({ page }) => {
   await page.goto('./');
 
   const paths = page.locator('.path');
-  await expect(paths).toHaveCount(4);
+  await expect(paths).toHaveCount(6);
   for (const path of await paths.all()) {
     await expect(path.locator('.path__step')).toHaveCount(3);
   }
@@ -185,6 +185,23 @@ test('four starting paths sit between the finder and the grid', async ({ page })
     'href',
     'https://erdalbirinci.github.io/SokeriQuest/',
   );
+
+  const pregnancy = page.locator('#path-pregnancy');
+  await expect(pregnancy.getByRole('heading', { level: 3 })).toHaveText('Pregnancy, or planning one');
+  await expect(pregnancy.getByRole('link', { name: /SokeriPregnant/ })).toHaveAttribute(
+    'href',
+    'https://erdalbirinci.github.io/SokeriPregnant/',
+  );
+  await expect(pregnancy.getByRole('link', { name: /SokeriPlate/ })).toBeVisible();
+
+  const child = page.locator('#path-young-child');
+  await expect(child.getByRole('heading', { level: 3 })).toHaveText('A young child with type 1');
+  await expect(child.getByRole('link', { name: /Sokeri Kids/ })).toHaveAttribute(
+    'href',
+    'https://erdalbirinci.github.io/SokeriKids/',
+  );
+  await expect(child.getByRole('link', { name: /SokeriShield/ })).toBeVisible();
+
   await expect(page.locator('.paths__note')).toContainText('not medical advice');
 
   const finder = await page.locator('#finder').boundingBox();
@@ -192,6 +209,29 @@ test('four starting paths sit between the finder and the grid', async ({ page })
   const grid = await page.locator('#projects').boundingBox();
   expect(finder.y).toBeLessThan(section.y);
   expect(section.y).toBeLessThan(grid.y);
+});
+
+test('the finder suggests the pregnancy and young-child tools', async ({ page }) => {
+  await page.goto('./');
+  const finder = page.locator('#finder');
+
+  await finder.getByRole('button', { name: 'During pregnancy, before a check' }).click();
+  await finder.getByRole('button', { name: "Show my glucose against my team's range" }).click();
+  await finder.getByRole('button', { name: 'Install it like an app' }).click();
+  await expect(finder.locator('.finder__result-name')).toHaveText('SokeriPregnant');
+  await expect(page).toHaveURL(/find=7\.8\.2/);
+
+  await finder.getByRole('button', { name: 'Start over' }).click();
+  await finder.getByRole('button', { name: 'A quiet afternoon with a young child' }).click();
+  await finder.getByRole('button', { name: 'Help a young child talk about type 1' }).click();
+  await finder.getByRole('button', { name: 'Anything that works offline' }).click();
+  await expect(finder.locator('.finder__result-name')).toHaveText('Sokeri Kids');
+  await expect(page).toHaveURL(/find=8\.9\.3/);
+
+  // The shared code carries positions, so the same link opens the same result in Turkish.
+  await page.goto('./tr/?find=8.9.3');
+  await expect(finder.locator('.finder__result-name')).toHaveText('Sokeri Kids');
+  await expect(finder.locator('.finder__reasons')).toContainText('Küçük bir çocukla sakin bir öğleden sonra');
 });
 
 test('the tool modal shows its version and live check', async ({ page }) => {

@@ -107,7 +107,9 @@
           "Tres horas después de una comida",
           "En un vuelo largo",
           "Un día de enfermedad, a las 3 de la madrugada",
-          "En una emergencia, cuando no puedo hablar por mí"
+          "En una emergencia, cuando no puedo hablar por mí",
+          "Durante el embarazo, antes de una revisión",
+          "Una tarde tranquila con un niño pequeño"
         ]
       },
       {
@@ -122,7 +124,9 @@
           "Dejarme probar un cambio antes de hacerlo",
           "Sacar los datos de mi propio medidor",
           "Dejar que otra persona me siga",
-          "Ayudarme a entender por qué"
+          "Ayudarme a entender por qué",
+          "Mostrar mi glucosa frente al rango de mi equipo",
+          "Ayudar a un niño pequeño a hablar del tipo 1"
         ]
       },
       {
@@ -142,7 +146,7 @@
   "paths": {
     "eyebrow": "03 — Rutas de inicio",
     "title": [
-      "Cuatro entradas.",
+      "Seis entradas.",
       "Tres pasos *cada una*."
     ],
     "lede": "Elige la situación, no la función. Cada paso abre la herramienta real, en el orden en que suele ayudar, y puedes dejar la ruta en cualquier punto.",
@@ -187,6 +191,26 @@
           "Imprime la única página que pide la consulta, sin subir ningún archivo.",
           "Lleva un supuesto ya probado en lugar de una corazonada sobre un ratio.",
           "Muestra qué comidas siguen subiendo a la cuarta hora."
+        ]
+      },
+      {
+        "id": "pregnancy",
+        "label": "Embarazo o búsqueda de embarazo",
+        "intro": "Para las revisiones de glucosa, las comidas y el seguimiento diario que añade el embarazo.",
+        "reasons": [
+          "Guarda tus propias lecturas de glucosa frente al rango que te dio tu equipo e imprime el resumen para la cita.",
+          "Anota las comidas que siguen subiendo después, para que el patrón esté en la próxima revisión.",
+          "Apunta dónde fue cada sensor, set o inyección, semana a semana."
+        ]
+      },
+      {
+        "id": "young-child",
+        "label": "Un niño pequeño con diabetes tipo 1",
+        "intro": "Para la mesa de colorear, las primeras preguntas y la calma de un día de enfermedad.",
+        "reasons": [
+          "Colorear, jugar y leer cuentos que hacen que el tipo 1 resulte menos extraño.",
+          "Repite un día juntos como un juego antes de vivirlo de verdad.",
+          "Usa una comprobación estructurada de día de enfermedad cuando una fiebre o una bajada piden un plan tranquilo."
         ]
       }
     ]

@@ -107,7 +107,9 @@
           "Drei Stunden nach einer Mahlzeit",
           "Auf einem langen Flug",
           "Ein Krankheitstag, um 3 Uhr nachts",
-          "Im Notfall, wenn ich nicht für mich sprechen kann"
+          "Im Notfall, wenn ich nicht für mich sprechen kann",
+          "In der Schwangerschaft, vor einer Kontrolle",
+          "Ein ruhiger Nachmittag mit einem kleinen Kind"
         ]
       },
       {
@@ -122,7 +124,9 @@
           "Eine Änderung testen, bevor ich sie mache",
           "Meine eigenen Messgerätdaten herausbekommen",
           "Jemand anderen mitlesen lassen",
-          "Mir helfen zu verstehen, warum"
+          "Mir helfen zu verstehen, warum",
+          "Meine Glukose am Zielbereich meines Teams zeigen",
+          "Einem kleinen Kind helfen, über Typ 1 zu sprechen"
         ]
       },
       {
@@ -142,7 +146,7 @@
   "paths": {
     "eyebrow": "03 — Einstiege",
     "title": [
-      "Vier Wege hinein.",
+      "Sechs Wege hinein.",
       "Je *drei* Schritte."
     ],
     "lede": "Wählen Sie die Situation, nicht die Funktion. Jeder Schritt öffnet das echte Werkzeug, in der Reihenfolge, in der es meist hilft — und Sie können den Weg jederzeit verlassen.",
@@ -187,6 +191,26 @@
           "Drucken Sie die eine Seite, die die Klinik verlangt, ohne eine Datei hochzuladen.",
           "Bringen Sie ein getestetes Was-wäre-wenn mit statt einer Vermutung über einen Faktor.",
           "Zeigen Sie, welche Mahlzeiten in der vierten Stunde weiter steigen."
+        ]
+      },
+      {
+        "id": "pregnancy",
+        "label": "Schwangerschaft oder Kinderwunsch",
+        "intro": "Für die Glukosekontrollen, die Mahlzeiten und das tägliche Festhalten, das eine Schwangerschaft mitbringt.",
+        "reasons": [
+          "Halten Sie Ihre eigenen Glukosewerte am Zielbereich Ihres Teams fest und drucken Sie die Terminübersicht.",
+          "Notieren Sie die Mahlzeiten, die später weiter steigen, damit das Muster beim nächsten Termin vorliegt.",
+          "Merken Sie sich Woche für Woche, wo Sensor, Set oder Injektion saß."
+        ]
+      },
+      {
+        "id": "young-child",
+        "label": "Ein kleines Kind mit Typ 1",
+        "intro": "Für den Maltisch, die ersten Fragen und die Ruhe an einem Krankheitstag.",
+        "reasons": [
+          "Ausmalen, spielen und Geschichten lesen, die Typ 1 weniger fremd machen.",
+          "Spielen Sie einen Tag gemeinsam als Spiel durch, bevor er wirklich passiert.",
+          "Nutzen Sie die strukturierte Krankheitstag-Prüfung, wenn Fieber oder ein tiefer Wert einen ruhigen Plan brauchen."
         ]
       }
     ]

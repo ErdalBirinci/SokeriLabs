@@ -29,6 +29,8 @@ export const questions: Question[] = [
       { label: 'On a long flight', scores: { sokerijet: 3 } },
       { label: 'A sick day, at 3 a.m.', scores: { sokerishield: 3 } },
       { label: 'In an emergency, when I cannot speak for myself', scores: { sokeriid: 3 } },
+      { label: 'During pregnancy, before a check', scores: { sokeripregnant: 3, sokerireport: 1 } },
+      { label: 'A quiet afternoon with a young child', scores: { sokerikids: 3, sokeriquest: 1 } },
     ],
   },
   {
@@ -39,11 +41,13 @@ export const questions: Question[] = [
       { label: 'Show me one number, at a glance', scores: { sokeriextension: 3, sokeripilot: 2 } },
       { label: 'Give me a plan I can argue with', scores: { sokerisport: 3, sokerijet: 2, sokerishield: 1 } },
       { label: 'Remember what actually happened', scores: { sokeriplate: 3, sokericycle: 1 } },
-      { label: 'Hand my clinic one page', scores: { sokerireport: 3, sokericycle: 1 } },
+      { label: 'Hand my clinic one page', scores: { sokerireport: 3, sokericycle: 1, sokeripregnant: 1 } },
       { label: 'Let me test a change before I make it', scores: { sokeritune: 3, sokerishield: 1 } },
       { label: 'Get my own meter data out', scores: { sokerible: 3 } },
       { label: 'Let someone else follow along', scores: { sokeripeer: 3 } },
       { label: 'Help me understand why', scores: { sokeriquest: 3, sokeriplate: 1 } },
+      { label: "Show my glucose against my team's range", scores: { sokeripregnant: 3, sokerireport: 1 } },
+      { label: 'Help a young child talk about type 1', scores: { sokerikids: 3, sokeriquest: 1 } },
     ],
   },
   {
@@ -53,7 +57,7 @@ export const questions: Question[] = [
     options: [
       { label: 'On a car screen', scores: { sokeripilot: 3 } },
       { label: 'In a browser tab', scores: { sokeriextension: 3, sokerireport: 1, sokerible: 1 } },
-      { label: 'Install it like an app', scores: { sokerisport: 2, sokeriplate: 3, sokerijet: 1, sokerisynth: 1 } },
+      { label: 'Install it like an app', scores: { sokerisport: 2, sokeriplate: 3, sokerijet: 1, sokerisynth: 1, sokeripregnant: 2, sokerikids: 2 } },
       {
         label: 'Anything that works offline',
         scores: {
@@ -63,6 +67,8 @@ export const questions: Question[] = [
           sokerireport: 1,
           sokerijet: 1,
           sokerishield: 1,
+          sokeripregnant: 2,
+          sokerikids: 2,
         },
       },
       { label: 'Through sound, not a screen', scores: { sokerisynth: 3 } },

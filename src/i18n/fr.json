@@ -107,7 +107,9 @@
           "Trois heures après un repas",
           "Sur un long vol",
           "Un jour de maladie, à 3 h du matin",
-          "Dans une urgence, quand je ne peux pas parler pour moi"
+          "Dans une urgence, quand je ne peux pas parler pour moi",
+          "Pendant la grossesse, avant un contrôle",
+          "Un après-midi tranquille avec un jeune enfant"
         ]
       },
       {
@@ -122,7 +124,9 @@
           "Me laisser tester un changement avant de le faire",
           "Extraire les données de mon propre lecteur",
           "Laisser quelqu’un d’autre suivre",
-          "M’aider à comprendre pourquoi"
+          "M’aider à comprendre pourquoi",
+          "Montrer ma glycémie face à la plage de mon équipe",
+          "Aider un jeune enfant à parler du type 1"
         ]
       },
       {
@@ -142,7 +146,7 @@
   "paths": {
     "eyebrow": "03 — Parcours de départ",
     "title": [
-      "Quatre entrées.",
+      "Six entrées.",
       "Trois étapes *chacune*."
     ],
     "lede": "Choisissez la situation, pas la fonction. Chaque étape ouvre le vrai outil, dans l’ordre où il aide en général — et vous pouvez quitter le parcours à tout moment.",
@@ -187,6 +191,26 @@
           "Imprimez la page unique que la consultation demande, sans téléverser de fichier.",
           "Apportez un scénario testé plutôt qu’une intuition sur un ratio.",
           "Montrez quels repas continuent de monter à la quatrième heure."
+        ]
+      },
+      {
+        "id": "pregnancy",
+        "label": "Grossesse ou projet de grossesse",
+        "intro": "Pour les contrôles de glycémie, les repas et le suivi quotidien qu’ajoute une grossesse.",
+        "reasons": [
+          "Gardez vos propres mesures de glycémie face à la plage donnée par votre équipe et imprimez le résumé pour le rendez-vous.",
+          "Notez les repas qui continuent de monter plus tard, pour que la tendance soit là au prochain contrôle.",
+          "Notez semaine après semaine où chaque capteur, cathéter ou injection a été posé."
+        ]
+      },
+      {
+        "id": "young-child",
+        "label": "Un jeune enfant avec un diabète de type 1",
+        "intro": "Pour la table à colorier, les premières questions et le calme d’un jour de maladie.",
+        "reasons": [
+          "Colorier, jouer et lire des histoires qui rendent le type 1 moins étrange.",
+          "Rejouez une journée ensemble comme un jeu avant de la vivre pour de vrai.",
+          "Utilisez le bilan structuré du jour de maladie quand une fièvre ou une glycémie basse demande un plan calme."
         ]
       }
     ]

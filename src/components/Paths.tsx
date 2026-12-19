@@ -3,7 +3,7 @@ import { RichLines } from '../i18n/Rich'
 import DeviceCheck from './DeviceCheck'
 
 /**
- * The finder answers “which one?”. These four paths answer “in what order?”,
+ * The finder answers “which one?”. These six paths answer “in what order?”,
  * for the situations people actually arrive with. Each step links straight to
  * the tool's live site; nothing is copied or hosted here.
  */
