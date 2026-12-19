@@ -77,7 +77,7 @@ what that means and why they are not certified as devices.
 | 14 | **SokeriCycle** | The days insulin needs rise | React · encrypted local vault | AES-256-GCM vault in the browser | [site](https://erdalbirinci.github.io/SokeriCycle/) · [repo](https://github.com/ErdalBirinci/SokeriCycle) |
 | 15 | **SokeriMenu** | Reading a menu before you order | Installable PWA · local OCR | IndexedDB | [site](https://erdalbirinci.github.io/SokeriMenu/) · [repo](https://github.com/ErdalBirinci/SokeriMenu) |
 | 16 | **Hypo Timer** | The first minutes of a low | Installable PWA, offline, six languages | `localStorage` | [site](https://erdalbirinci.github.io/hypo-timer/) · [repo](https://github.com/ErdalBirinci/hypo-timer) |
-| 17 | **Site Map** | Where the last injection, set or sensor went | Installable PWA, offline | IndexedDB, `localStorage` backup | [site](https://erdalbirinci.github.io/SiteMap/) · [repo](https://github.com/ErdalBirinci/SiteMap) |
+| 17 | **SokeriMap** | Where the last injection, set or sensor went | Installable PWA, offline | IndexedDB, `localStorage` backup | [site](https://erdalbirinci.github.io/SokeriMap/) · [repo](https://github.com/ErdalBirinci/SokeriMap) |
 
 This repository contains only the marketing site. Each tool lives in its own repository and is deployed to
 its own GitHub Pages address.
@@ -146,7 +146,7 @@ their categories, match the live-check record and appear in the sitemap.
 
 ## Screenshots
 
-A short tour of the home page, from the hero to the cards, recorded before Hypo Timer and Site Map joined
+A short tour of the home page, from the hero to the cards, recorded before Hypo Timer and SokeriMap joined
 ([`docs/media/tour.mp4`](docs/media/tour.mp4)):
 
 <p align="center">
@@ -287,7 +287,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run check:publish` | Reads every published file back from the live site and fails when one is missing, empty or a different size from the build; `deploy.yml` runs it after publishing and publishes again when it fails |
 | `npm run traffic` | Asks our own counter for the last 28 days and rewrites `public/traffic.json`, which `/traffic` is rendered from: live visitors, returning visitors, pages, clicks, countries and the daily tables. While the counter is switched off, or when it does not answer, it leaves the last snapshot in place |
 | `npm run check:compliance` | Fails when the published device status, dosing-output wording, legal disclosures or `security.txt` drift from the position the site states |
-| `npm run check:format` | Validates the example `.sokeri.json` envelope and proves the validator rejects a broken file; the format is specified in `docs/format/sokeri-format.md`, and Site Map 1.1.2 is its first exporter and importer |
+| `npm run check:format` | Validates the example `.sokeri.json` envelope and proves the validator rejects a broken file; the format is specified in `docs/format/sokeri-format.md`, and SokeriMap 1.1.2 is its first exporter and importer |
 | `npm run check:report` | Runs the monthly report builder against a large fake counter answer, so its per-tool table and every advice line are checked while live traffic is still below the small-sample limit |
 | `npm run check:promise` | Opens each published tool in Chromium and fails when its page requests anything from a host other than GitHub Pages; the weekly `No phone home` workflow runs it |
 | `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |

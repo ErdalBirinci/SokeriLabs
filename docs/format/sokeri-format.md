@@ -67,7 +67,7 @@ contains `sites` must say version `1.1` or later.
 ```
 
 - `device` is `injection`, `infusion` or `sensor`. `at` is the time the site went on; `zone` is a
-  non-empty string of at most 60 characters, the zone id Site Map uses or the label another tool gives
+  non-empty string of at most 60 characters, the zone id SokeriMap uses or the label another tool gives
   the place.
 - `end` and `endedBecause` go together. A record without `end` is still in place (an injection without
   `end` is a single point at `at`). One of `end` or `endedBecause` without the other is invalid, and
@@ -79,13 +79,13 @@ contains `sites` must say version `1.1` or later.
   above 0 and at most 20), `concerns` (any of `lump`, `redness`, `bruise`, `pain`, `itching`,
   `bleeding`, `leakage`), `notes` (a string up to 1000 characters) and `sample` (true when the record
   is fictional demo data).
-- `subject.timeZone` may be `UTC` when every timestamp a tool writes is already UTC, as Site Map does.
+- `subject.timeZone` may be `UTC` when every timestamp a tool writes is already UTC, as SokeriMap does.
 
 ## Adoption
 
 The format ships with a validator (`npm run check:format`), an example
-(`docs/format/example.sokeri.json`) and one working implementation. Site Map writes the envelope from
-its settings: **Export for other Sokeri tools** downloads `sitemap-<date>.sokeri.json`, and the
+(`docs/format/example.sokeri.json`) and one working implementation. SokeriMap writes the envelope from
+its settings: **Export for other Sokeri tools** downloads `sokerimap-<date>.sokeri.json`, and the
 existing **Choose a JSON file** button reads a `.sokeri.json` file back through the same preview,
 merge and replace dialog as its own backup. A tool adopts the format in three steps: read it, write
 it, keep the fields it does not use. SokeriReport is the natural next exporter because it already

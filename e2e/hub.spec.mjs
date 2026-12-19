@@ -98,7 +98,7 @@ test('the offline filter only offers tools that publish a service worker', async
   const cards = page.locator('.projects__grid .card');
 
   await expect(cards).toHaveCount(OFFLINE_COUNT);
-  await expect(cards.filter({ hasText: 'Site Map' })).toHaveCount(1);
+  await expect(cards.filter({ hasText: 'SokeriMap' })).toHaveCount(1);
   await expect(cards.filter({ hasText: 'SokeriTune' })).toHaveCount(0);
   await expect(cards.filter({ hasText: 'SokeriShield' })).toHaveCount(1);
 });
