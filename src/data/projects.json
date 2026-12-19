@@ -901,5 +901,116 @@
     "categories": [
       "daily"
     ]
+  },
+  {
+    "id": "sokeripregnant",
+    "index": "18",
+    "name": "SokeriPregnant",
+    "discipline": "Expect",
+    "platform": "Installable PWA · works offline",
+    "tagline": "Your glucose in pregnancy, against the range your team gave you.",
+    "safety": "Not a medical device. It shows your own glucose data against a range you enter; it does not give medical advice, calculate insulin doses, diagnose or predict pregnancy outcomes.",
+    "description": "A private, offline viewer for CGM exports and fingerstick readings during pregnancy or when planning one. Import a LibreView, Dexcom Clarity, CareLink or generic CSV, enter the target range your care team gave you, and see time below, in and above range, an AGP, a calendar heat map and a printable appointment summary. A clearly marked fictional sample set lets you try it first.",
+    "features": [
+      "CSV import wizard for LibreView, Dexcom Clarity, CareLink and generic files, read on the device",
+      "Time below, in and above range against your own target, with AGP, calendar heat map and weekly bars by gestational week",
+      "One-page appointment summary to print, an optional encrypted backup and an app lock"
+    ],
+    "tags": [
+      "Pregnancy",
+      "CGM review",
+      "Installable PWA"
+    ],
+    "accent": "#2F6F6B",
+    "accentSoft": "rgba(47, 111, 107, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriPregnant/",
+    "repo": "https://github.com/ErdalBirinci/SokeriPregnant",
+    "tryLink": "https://erdalbirinci.github.io/SokeriPregnant/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriPregnant#readme",
+    "storage": "IndexedDB on your device, with a localStorage fallback",
+    "leavesDevice": "No",
+    "licence": null,
+    "moment": {
+      "hour": 14,
+      "note": "Before the pregnancy check"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      {
+        "file": "pregnant-1.webp",
+        "caption": "Overview: time below, in and above range against the range you entered"
+      },
+      {
+        "file": "pregnant-2.webp",
+        "caption": "The daily trace, with gestational age and the target band"
+      },
+      {
+        "file": "pregnant-live.webp",
+        "caption": "The landing page: language choice, limits and privacy before anything else"
+      }
+    ],
+    "categories": [
+      "glucose",
+      "daily"
+    ]
+  },
+  {
+    "id": "sokerikids",
+    "index": "19",
+    "name": "Sokeri Kids",
+    "discipline": "Play",
+    "platform": "Installable PWA · works offline",
+    "tagline": "Colour, play and talk about type 1.",
+    "safety": "For comfort and fun only. It is not medical advice and not a medical device, and it does not teach how to treat low or high blood sugar; always follow your diabetes team's plan.",
+    "description": "Free printable and on-screen activities for young children with type 1 diabetes and their families. Eight colouring pages (print them or colour online), seeded mazes, word searches, matching puzzles and more, two picture stories, feeling cards, certificates, a family welcome guide and school and caregiver pages. It works offline, is installable, and collects nothing.",
+    "features": [
+      "Eight colouring pages to print or colour online, seeded puzzles with answer keys, two stories and twelve feeling cards",
+      "Certificates for courage, effort or kindness, a family welcome guide and school and caregiver pages",
+      "Print pack by age band and category, installable and offline, in seven languages with nothing collected"
+    ],
+    "tags": [
+      "Printables",
+      "Colouring",
+      "Installable PWA"
+    ],
+    "accent": "#B3165A",
+    "accentSoft": "rgba(179, 22, 90, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriKids/",
+    "repo": "https://github.com/ErdalBirinci/SokeriKids",
+    "tryLink": "https://erdalbirinci.github.io/SokeriKids/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriKids#readme",
+    "storage": "localStorage on your device",
+    "leavesDevice": "No",
+    "licence": null,
+    "moment": {
+      "hour": 16,
+      "note": "A quiet afternoon"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      {
+        "file": "kids-live.webp",
+        "caption": "The home page: colouring, puzzles and stories for ages 3–12"
+      },
+      {
+        "file": "kids-1.webp",
+        "caption": "Colouring pages to print or colour online"
+      },
+      {
+        "file": "kids-2.webp",
+        "caption": "Two picture stories to read together and colour"
+      }
+    ],
+    "categories": [
+      "learning"
+    ]
   }
 ]

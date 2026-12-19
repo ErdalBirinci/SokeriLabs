@@ -39,10 +39,13 @@ async function snapshot(project) {
   }
 
   if (!version) {
-    const pkg = await getJson(`https://raw.githubusercontent.com/ErdalBirinci/${name}/main/package.json`)
-    if (typeof pkg?.version === 'string' && VERSION.test(pkg.version)) {
-      version = pkg.version
-      source = 'package.json'
+    for (const branch of ['main', 'master']) {
+      const pkg = await getJson(`https://raw.githubusercontent.com/ErdalBirinci/${name}/${branch}/package.json`)
+      if (typeof pkg?.version === 'string' && VERSION.test(pkg.version)) {
+        version = pkg.version
+        source = 'package.json'
+        break
+      }
     }
   }
 

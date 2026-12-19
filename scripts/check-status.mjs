@@ -42,13 +42,19 @@ for (const project of projects) {
   }
 
   const name = repoName(project)
-  const url =
-    entry.source === 'package.json'
-      ? `https://raw.githubusercontent.com/ErdalBirinci/${name}/main/package.json`
-      : new URL('status.json', project.live).href
+  const packageUrl = (branch) => `https://raw.githubusercontent.com/ErdalBirinci/${name}/${branch}/package.json`
 
   try {
-    const published = await getJson(url)
+    let published
+    if (entry.source === 'package.json') {
+      try {
+        published = await getJson(packageUrl('main'))
+      } catch {
+        published = await getJson(packageUrl('master'))
+      }
+    } else {
+      published = await getJson(new URL('status.json', project.live).href)
+    }
     if (typeof published.version !== 'string' || !VERSION.test(published.version)) {
       throw new Error(`version is "${published.version}"`)
     }

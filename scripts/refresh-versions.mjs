@@ -43,12 +43,20 @@ async function publishedVersion(project, previous) {
   // one: a tool can move from status.json to package.json without breaking the run.
   const order = previous?.source === 'package.json' ? ['package.json', 'status.json'] : ['status.json', 'package.json']
   for (const source of order) {
+    const packageBranch = 'main'
     const body =
       source === 'status.json'
         ? await getJson(new URL('status.json', project.live).href)
-        : await getJson(`https://raw.githubusercontent.com/${repository(project)}/main/package.json`)
+        : await getJson(`https://raw.githubusercontent.com/${repository(project)}/${packageBranch}/package.json`)
     if (body.json && typeof body.json.version === 'string' && VERSION.test(body.json.version)) {
       return { version: body.json.version, source }
+    }
+    if (source === 'package.json') {
+      const other = packageBranch === 'main' ? 'master' : 'main'
+      const fallback = await getJson(`https://raw.githubusercontent.com/${repository(project)}/${other}/package.json`)
+      if (fallback.json && typeof fallback.json.version === 'string' && VERSION.test(fallback.json.version)) {
+        return { version: fallback.json.version, source }
+      }
     }
   }
   return { version: previous?.version ?? null, source: previous?.source ?? null }

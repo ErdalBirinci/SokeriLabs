@@ -45,7 +45,10 @@ const BUDGET = {
   // Raised from 4400 KiB when SokeriMap joined with three preview screenshots,
   // its share card and its own generated pages in six languages: the ceiling
   // follows the tool count, not a new dependency.
-  total: 4700 * KIB,
+  // Raised from 4700 KiB when SokeriPregnant and Sokeri Kids joined with six
+  // preview screenshots, two share cards and their generated pages in six
+  // languages: the ceiling follows the tool count, not a new dependency.
+  total: 5200 * KIB,
   scripts: 780 * KIB,
   asset: 512 * KIB,
   // The entry bundle carries the app and the English content; the five other
@@ -59,11 +62,13 @@ const BUDGET = {
   // pretending the set stays the same size.
   // Raised from 1360 KiB for the fifteenth tool's three screenshots, and from
   // 1420 KiB for the sixteenth's.
-  // Raised from 1500 KiB for the seventeenth tool's three screenshots.
-  previews: 1650 * KIB,
+  // Raised from 1500 KiB for the seventeenth tool's three screenshots, and from
+  // 1650 KiB for the eighteenth and nineteenth tools' six screenshots.
+  previews: 1800 * KIB,
   // The site card plus one card per tool, from public/share/.
-  // Raised from 390 KiB when the seventeenth share card pushed the set over it.
-  social: 430 * KIB,
+  // Raised from 390 KiB when the seventeenth share card pushed the set over it,
+  // and from 430 KiB for the eighteenth and nineteenth cards.
+  social: 480 * KIB,
   share: 32 * KIB,
   icon: 32 * KIB,
 }

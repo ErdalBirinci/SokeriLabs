@@ -386,5 +386,53 @@
       "Şu an takılı: infüzyon seti ve CGM sensörü için gün sayaçları",
       "Açılış sayfası: gizli bir bölge günlüğü"
     ]
+  },
+  {
+    "id": "sokeripregnant",
+    "discipline": "Gebelik",
+    "platform": "Kurulabilir PWA · çevrimdışı çalışır",
+    "tagline": "Gebelikte glikozunuz, ekibinizin verdiği aralığa göre.",
+    "safety": "Tıbbi cihaz değil. Kendi glikoz verilerinizi girdiğiniz bir aralığa göre gösterir; tıbbi öneri vermez, insülin dozu hesaplamaz, tanı koymaz veya gebelik sonuçlarını öngörmez.",
+    "description": "Gebelikte veya gebelik planlarken CGM dışa aktarımları ve parmak ucu okumaları için gizli, çevrimdışı bir görüntüleyici. Bir LibreView, Dexcom Clarity, CareLink veya genel CSV içe aktarın, bakım ekibinizin verdiği hedef aralığı girin; aralık altında, içinde ve üstünde geçen süreyi, AGP’yi, takvim ısı haritasını ve yazdırılabilir randevu özetini görün. Açıkça işaretlenmiş kurgusal bir örnek veri setiyle önce deneyebilirsiniz.",
+    "features": [
+      "LibreView, Dexcom Clarity, CareLink ve genel dosyalar için CSV içe aktarma sihirbazı, cihazda okunur",
+      "Kendi hedefinize göre aralık altı, içi ve üstü süre; AGP, takvim ısı haritası ve gebelik haftasına göre haftalık çubuklar",
+      "Yazdırmak için tek sayfalık randevu özeti, isteğe bağlı şifreli yedek ve uygulama kilidi"
+    ],
+    "tags": ["Gebelik", "CGM incelemesi", "Kurulabilir PWA"],
+    "storage": "Cihazınızdaki IndexedDB, localStorage yedeğiyle",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Gebelik kontrolünden önce"
+    },
+    "preview": [
+      "Genel bakış: girdiğiniz aralığa göre aralık altı, içi ve üstü süre",
+      "Günlük iz, gebelik haftası ve hedef bandıyla",
+      "Açılış sayfası: önce dil seçimi, sınırlar ve gizlilik"
+    ]
+  },
+  {
+    "id": "sokerikids",
+    "discipline": "Oyun",
+    "platform": "Kurulabilir PWA · çevrimdışı çalışır",
+    "tagline": "Tip 1 hakkında boyayın, oynayın ve konuşun.",
+    "safety": "Yalnızca rahatlık ve eğlence içindir. Tıbbi öneri ve tıbbi cihaz değildir; düşük ya da yüksek kan şekerinin nasıl tedavi edileceğini anlatmaz. Her zaman diyabet ekibinizin planına uyun.",
+    "description": "Tip 1 diyabetli küçük çocuklar ve aileleri için ücretsiz, yazdırılabilir ve ekranda oynanabilir etkinlikler. Sekiz boyama sayfası (yazdırın veya çevrimiçi boyayın), tohumlanmış labirentler, kelime avları, eşleştirme bulmacaları ve daha fazlası, iki resimli öykü, duygu kartları, sertifikalar, aile karşılama rehberi ile okul ve bakıcı sayfaları. Çevrimdışı çalışır, kurulabilir ve hiçbir veri toplamaz.",
+    "features": [
+      "Yazdırılacak veya çevrimiçi boyanacak sekiz boyama sayfası, cevap anahtarlı tohumlanmış bulmacalar, iki öykü ve on iki duygu kartı",
+      "Cesaret, çaba veya nezaket için sertifikalar, aile karşılama rehberi ve okul ile bakıcı sayfaları",
+      "Yaş grubu ve kategoriye göre yazdırma paketi, kurulabilir ve çevrimdışı, hiçbir veri toplamadan yedi dilde"
+    ],
+    "tags": ["Yazdırılabilir", "Boyama", "Kurulabilir PWA"],
+    "storage": "Cihazınızdaki localStorage",
+    "leavesDevice": "Hayır",
+    "moment": {
+      "note": "Sakin bir öğleden sonra"
+    },
+    "preview": [
+      "Ana sayfa: 3–12 yaş için boyama, bulmaca ve öyküler",
+      "Yazdırılacak veya çevrimiçi boyanacak boyama sayfaları",
+      "Birlikte okunup boyanacak iki resimli öykü"
+    ]
   }
 ]

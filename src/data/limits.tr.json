@@ -15,5 +15,7 @@
   "sokericycle": "Kendi geçmişiniz içindeki istatistiksel bir ilişkiyi raporlar. Belirli bir günü öngöremez ve hekiminiz olmadan doz değiştirmek için dayanak değildir.",
   "sokerimenu": "Eksik menü metninden bir karbonhidrat aralığı tahmin eder. Tarifi, porsiyon ağırlığını veya gizli şekeri bilemez ve asla doz ayarlamaz.",
   "hypotimer": "Bekleyişi zamanlar ve atağı bir kayıt olarak saklar. İnsülini veya tedavi miktarını hesaplamaz ve tıbbi alarm değildir: yutamıyor, kafanız karışmış ya da bilinciniz kapalıysa acil servisi arayın.",
-  "sitemap": "Enjeksiyonların, setlerin ve sensörlerin nereye konduğunu kaydeder ve bölgeleri kendi kayıtlarınızdaki dinlenme süresine göre sıralar. Cilt değişikliklerini teşhis etmez, doz önermez veya tedavi tavsiyesi vermez."
+  "sitemap": "Enjeksiyonların, setlerin ve sensörlerin nereye konduğunu kaydeder ve bölgeleri kendi kayıtlarınızdaki dinlenme süresine göre sıralar. Cilt değişikliklerini teşhis etmez, doz önermez veya tedavi tavsiyesi vermez.",
+  "sokeripregnant": "Kendi glikoz okumalarınızı girdiğiniz aralığa göre gösterir. Tıbbi öneri vermez, insülin dozu hesaplamaz, tanı koymaz veya gebelik sonuçlarını öngörmez ve hedef değer önermez.",
+  "sokerikids": "Yalnızca rahatlık ve eğlence içindir. Tıbbi öneri veya tıbbi cihaz değildir; düşük ya da yüksek kan şekerinin nasıl tedavi edileceğini anlatmaz."
 }

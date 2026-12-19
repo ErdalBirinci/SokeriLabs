@@ -769,5 +769,98 @@
     "categories": [
       "daily"
     ]
+  },
+  {
+    "id": "sokeripregnant",
+    "index": "18",
+    "name": "SokeriPregnant",
+    "discipline": "Esperar",
+    "platform": "PWA instalável · funciona offline",
+    "tagline": "A sua glicose na gravidez, face ao intervalo que a sua equipa deu.",
+    "safety": "Não é um dispositivo médico. Mostra os seus próprios dados de glicose face a um intervalo que introduz; não dá aconselhamento médico, não calcula doses de insulina, não diagnostica nem prevê resultados da gravidez.",
+    "description": "Um visualizador privado e offline para exportações CGM e leituras por picada no dedo durante a gravidez ou quando se planeia uma. Importe um CSV do LibreView, Dexcom Clarity, CareLink ou genérico, introduza o intervalo-alvo que a sua equipa de cuidados deu e veja o tempo abaixo, dentro e acima do intervalo, um AGP, um mapa de calor em calendário e um resumo de consulta imprimível. Um conjunto de dados fictício bem marcado permite experimentar primeiro.",
+    "features": [
+      "Assistente de importação CSV para LibreView, Dexcom Clarity, CareLink e ficheiros genéricos, lido no dispositivo",
+      "Tempo abaixo, dentro e acima do seu próprio alvo, com AGP, mapa de calor em calendário e barras semanais por semana de gestação",
+      "Resumo de consulta de uma página para imprimir, cópia de segurança cifrada opcional e bloqueio da aplicação"
+    ],
+    "tags": [
+      "Gravidez",
+      "Revisão CGM",
+      "PWA instalável"
+    ],
+    "accent": "#2F6F6B",
+    "accentSoft": "rgba(47, 111, 107, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriPregnant/",
+    "repo": "https://github.com/ErdalBirinci/SokeriPregnant",
+    "tryLink": "https://erdalbirinci.github.io/SokeriPregnant/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriPregnant#readme",
+    "storage": "IndexedDB no seu dispositivo, com alternativa em localStorage",
+    "leavesDevice": "Não",
+    "licence": null,
+    "moment": {
+      "hour": 14,
+      "note": "Antes da consulta de gravidez"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "Visão geral: tempo abaixo, dentro e acima do intervalo introduzido",
+      "O traçado diário, com idade gestacional e banda-alvo",
+      "A página de entrada: idioma, limites e privacidade primeiro"
+    ],
+    "categories": [
+      "glucose",
+      "daily"
+    ]
+  },
+  {
+    "id": "sokerikids",
+    "index": "19",
+    "name": "Sokeri Kids",
+    "discipline": "Brincar",
+    "platform": "PWA instalável · funciona offline",
+    "tagline": "Colorir, brincar e falar sobre o tipo 1.",
+    "safety": "Apenas para conforto e diversão. Não é aconselhamento médico nem um dispositivo médico, e não explica como tratar açúcar baixo ou alto. Siga sempre o plano da sua equipa de diabetes.",
+    "description": "Atividades gratuitas para imprimir e no ecrã para crianças pequenas com diabetes tipo 1 e as suas famílias. Oito desenhos para colorir (imprima ou pinte online), labirintos com semente, sopas de letras, puzzles de associação e mais, duas histórias ilustradas, cartões de sentimentos, certificados, um guia de boas-vindas para famílias e páginas para a escola e cuidadores. Funciona offline, é instalável e não recolhe nada.",
+    "features": [
+      "Oito desenhos para colorir ou pintar online, puzzles com semente e soluções, duas histórias e doze cartões de sentimentos",
+      "Certificados de coragem, esforço ou bondade, um guia de boas-vindas para famílias e páginas para a escola e cuidadores",
+      "Pacote de impressão por faixa etária e categoria, instalável e offline, em sete idiomas e sem recolher dados"
+    ],
+    "tags": [
+      "Imprimíveis",
+      "Colorir",
+      "PWA instalável"
+    ],
+    "accent": "#B3165A",
+    "accentSoft": "rgba(179, 22, 90, 0.12)",
+    "live": "https://erdalbirinci.github.io/SokeriKids/",
+    "repo": "https://github.com/ErdalBirinci/SokeriKids",
+    "tryLink": "https://erdalbirinci.github.io/SokeriKids/",
+    "docsLink": "https://github.com/ErdalBirinci/SokeriKids#readme",
+    "storage": "localStorage no seu dispositivo",
+    "leavesDevice": "Não",
+    "licence": null,
+    "moment": {
+      "hour": 16,
+      "note": "Uma tarde tranquila"
+    },
+    "groups": [
+      "browser",
+      "installable",
+      "offline"
+    ],
+    "preview": [
+      "A página inicial: colorir, puzzles e histórias para 3–12 anos",
+      "Desenhos para imprimir ou pintar online",
+      "Duas histórias ilustradas para ler e colorir juntos"
+    ],
+    "categories": [
+      "learning"
+    ]
   }
 ]

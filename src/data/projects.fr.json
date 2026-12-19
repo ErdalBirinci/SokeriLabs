@@ -395,5 +395,53 @@
       "Actuellement portés : compteurs de jours pour un set de perfusion et un capteur CGM",
       "La page d’accueil : un journal de sites privé"
     ]
+  },
+  {
+    "id": "sokeripregnant",
+    "discipline": "Attendre",
+    "platform": "PWA installable · fonctionne hors ligne",
+    "tagline": "Votre glycémie pendant la grossesse, face à la plage donnée par votre équipe.",
+    "safety": "Pas un dispositif médical. Il montre vos propres données de glycémie face à une plage que vous saisissez ; il ne donne pas de conseil médical, ne calcule pas de doses d’insuline, ne pose pas de diagnostic et ne prédit pas l’issue d’une grossesse.",
+    "description": "Une visionneuse privée et hors ligne pour les exports CGM et les mesures au bout du doigt pendant la grossesse ou lors d’un projet de grossesse. Importez un CSV LibreView, Dexcom Clarity, CareLink ou générique, saisissez la plage cible donnée par votre équipe soignante et voyez le temps sous, dans et au-dessus de la plage, un AGP, une carte de chaleur en calendrier et un résumé de rendez-vous imprimable. Un jeu de données fictif clairement marqué permet d’essayer d’abord.",
+    "features": [
+      "Assistant d’import CSV pour LibreView, Dexcom Clarity, CareLink et fichiers génériques, lu sur l’appareil",
+      "Temps sous, dans et au-dessus de votre propre cible, avec AGP, carte de chaleur en calendrier et barres hebdomadaires par semaine de grossesse",
+      "Résumé de rendez-vous d’une page à imprimer, sauvegarde chiffrée facultative et verrouillage de l’application"
+    ],
+    "tags": ["Grossesse", "Relecture CGM", "PWA installable"],
+    "storage": "IndexedDB sur votre appareil, avec repli sur localStorage",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Avant le contrôle de grossesse"
+    },
+    "preview": [
+      "Vue d’ensemble : temps sous, dans et au-dessus de la plage saisie",
+      "La trace quotidienne, avec l’âge gestationnel et la bande cible",
+      "La page d’accueil : langue, limites et confidentialité d’abord"
+    ]
+  },
+  {
+    "id": "sokerikids",
+    "discipline": "Jouer",
+    "platform": "PWA installable · fonctionne hors ligne",
+    "tagline": "Colorier, jouer et parler du type 1.",
+    "safety": "Pour le réconfort et le jeu uniquement. Ce n’est pas un conseil médical ni un dispositif médical, et il n’explique pas comment traiter une glycémie basse ou haute. Suivez toujours le plan de votre équipe diabétologique.",
+    "description": "Des activités gratuites à imprimer et à l’écran pour les jeunes enfants vivant avec un diabète de type 1 et leurs familles. Huit coloriages (à imprimer ou à colorier en ligne), des labyrinthes à graine, des mots mêlés, des puzzles d’association et plus, deux histoires illustrées, des cartes d’émotions, des certificats, un guide d’accueil familial et des pages pour l’école et les proches aidants. Le site fonctionne hors ligne, s’installe et ne collecte rien.",
+    "features": [
+      "Huit coloriages à imprimer ou à colorier en ligne, des puzzles à graine avec corrigés, deux histoires et douze cartes d’émotions",
+      "Des certificats pour le courage, l’effort ou la gentillesse, un guide d’accueil familial et des pages pour l’école et les proches aidants",
+      "Un pack d’impression par tranche d’âge et catégorie, installable et hors ligne, en sept langues et sans rien collecter"
+    ],
+    "tags": ["Imprimables", "Coloriage", "PWA installable"],
+    "storage": "localStorage sur votre appareil",
+    "leavesDevice": "Non",
+    "moment": {
+      "note": "Un après-midi tranquille"
+    },
+    "preview": [
+      "La page d’accueil : coloriage, puzzles et histoires pour 3 à 12 ans",
+      "Des coloriages à imprimer ou à colorier en ligne",
+      "Deux histoires illustrées à lire et colorier ensemble"
+    ]
   }
 ]

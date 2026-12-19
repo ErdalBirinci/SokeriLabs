@@ -15,5 +15,7 @@
   "sokericycle": "Signale une association statistique dans votre propre historique. Il ne peut pas prédire une journée particulière et n’est pas une base pour changer une dose sans votre médecin.",
   "sokerimenu": "Estime une fourchette de glucides à partir d’un texte de menu incomplet. Il ne connaît ni la recette, ni le poids de la portion, ni les sucres cachés, et il n’ajuste jamais une dose.",
   "hypotimer": "Il chronomètre l’attente et garde l’épisode comme relevé. Il ne calcule ni insuline ni quantité de traitement, et ce n’est pas une alarme médicale : si vous ne pouvez pas avaler, si vous êtes confus ou inconscient, appelez les secours.",
-  "sitemap": "Il note où sont allés les injections, les sets et les capteurs et classe les sites selon le temps de repos de votre propre journal. Il ne diagnostique pas les changements cutanés, ne suggère pas de dose et ne donne pas de conseil de traitement."
+  "sitemap": "Il note où sont allés les injections, les sets et les capteurs et classe les sites selon le temps de repos de votre propre journal. Il ne diagnostique pas les changements cutanés, ne suggère pas de dose et ne donne pas de conseil de traitement.",
+  "sokeripregnant": "Il affiche vos propres mesures de glycémie par rapport à une plage que vous saisissez. Il ne donne pas de conseil médical, ne calcule pas de doses d’insuline, ne pose pas de diagnostic et ne prédit pas l’issue d’une grossesse ; il ne recommande aucune valeur cible.",
+  "sokerikids": "Pour le réconfort et le jeu uniquement. Ce n’est pas un conseil médical ni un dispositif médical, et il n’explique pas comment traiter une glycémie basse ou haute."
 }
