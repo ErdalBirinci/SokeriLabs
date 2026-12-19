@@ -13,6 +13,8 @@
  *     nothing else;
  *   - the dictionary has every key the English one has, no extra key, no empty
  *     string, and the same placeholders ({count}, {name}, …);
+ *   - the finder's questions and options in every language have the same count
+ *     and order as the scoring table in `src/data/toolFinder.ts`;
  *   - every key the components ask for exists in the English dictionary;
  *   - the generated-page copy exists in every language with the same keys;
  *   - a language that publishes its own legal documents really has those files.
@@ -22,6 +24,7 @@
  */
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import ts from 'typescript'
 import { LEGAL_LOCALES, PAGE_LOCALES, localeInfo, pageCopy } from './page-copy.mjs'
 
 const failures = []
@@ -82,12 +85,93 @@ function compareShape(english, translated, path, language) {
   }
 }
 
+/**
+ * The finder stores scores by option position, so the dictionary must list the
+ * same number of options in the same order. English labels must also match the
+ * scoring table word for word. Reads the TypeScript table through a quick
+ * transpile so this check runs on every supported Node version.
+ */
+async function readFinderQuestions() {
+  try {
+    const source = await readFile('src/data/toolFinder.ts', 'utf8')
+    const { outputText } = ts.transpileModule(source, {
+      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+    })
+    const url = `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`
+    const module = await import(url)
+    if (!Array.isArray(module.questions)) throw new Error('questions is not exported')
+    return module.questions
+  } catch (error) {
+    fail(`src/data/toolFinder.ts could not be read for the finder check (${error.message})`)
+    return null
+  }
+}
+
+const finderQuestions = await readFinderQuestions()
+
+/** Every language must line up with the scoring table, option by option. */
+function checkFinderQuestions(dictionary, locale) {
+  if (!finderQuestions) return
+  const questions = dictionary?.finder?.questions
+  if (!Array.isArray(questions)) {
+    fail(`i18n.${locale}.finder.questions is missing`)
+    return
+  }
+  if (questions.length !== finderQuestions.length) {
+    fail(
+      `i18n.${locale}.finder has ${questions.length} questions; src/data/toolFinder.ts has ${finderQuestions.length}`,
+    )
+    return
+  }
+  finderQuestions.forEach((question, questionIndex) => {
+    const copy = questions[questionIndex]
+    if (!copy || copy.id !== question.id) {
+      fail(
+        `i18n.${locale}.finder question ${questionIndex + 1} must be "${question.id}", not "${copy?.id}"`,
+      )
+      return
+    }
+    if (locale === 'en') {
+      if (copy.prompt !== question.prompt) {
+        fail(`i18n.en.finder.${question.id}.prompt does not match src/data/toolFinder.ts`)
+      }
+      if (copy.hint !== question.hint) {
+        fail(`i18n.en.finder.${question.id}.hint does not match src/data/toolFinder.ts`)
+      }
+    }
+    const options = copy.options
+    if (!Array.isArray(options)) {
+      fail(`i18n.${locale}.finder.${question.id}.options is missing`)
+      return
+    }
+    if (options.length !== question.options.length) {
+      fail(
+        `i18n.${locale}.finder.${question.id} has ${options.length} options; src/data/toolFinder.ts has ${question.options.length}`,
+      )
+      return
+    }
+    question.options.forEach((option, optionIndex) => {
+      const label = options[optionIndex]
+      if (!isText(label)) {
+        fail(`i18n.${locale}.finder.${question.id} option ${optionIndex + 1} is empty`)
+        return
+      }
+      if (locale === 'en' && label !== option.label) {
+        fail(
+          `i18n.en.finder.${question.id} option ${optionIndex + 1} is "${label}"; src/data/toolFinder.ts has "${option.label}"`,
+        )
+      }
+    })
+  })
+}
+
 /* ------------------------------------------------------------ project content */
 
 const projects = (await readJson('src/data/projects.json')) ?? []
 const categories = (await readJson('src/data/categories.json')) ?? []
 const limits = (await readJson('src/data/limits.json')) ?? {}
 const en = await readJson('src/i18n/en.json')
+if (en) checkFinderQuestions(en, 'en')
 
 for (const locale of PAGE_LOCALES) {
   if (locale === 'en') continue
@@ -155,7 +239,10 @@ for (const locale of PAGE_LOCALES) {
   }
 
   const dictionary = await readJson(`src/i18n/${locale}.json`)
-  if (en && dictionary) compareShape(en, dictionary, `i18n.${locale}`, language)
+  if (en && dictionary) {
+    compareShape(en, dictionary, `i18n.${locale}`, language)
+    checkFinderQuestions(dictionary, locale)
+  }
 }
 
 /* ------------------------------------------------------------------ interface */

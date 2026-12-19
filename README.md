@@ -280,7 +280,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run build:share` | Renders one 1200×630 link preview per tool into `public/share/` from `docs/brand/share-card.html` |
 | `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
 | `npm run build:icons` | Renders the PNG icons (32, 180, 192, 512, maskable 512) from the mark |
-| `npm run check:i18n` | Proves every language's dictionary and tool data carry the same keys, lists and placeholders as English, and that no component asks for a key that is missing |
+| `npm run check:i18n` | Proves every language's dictionary and tool data carry the same keys, lists and placeholders as English, that the finder's questions and options match the scoring table's count and order in all six languages, and that no component asks for a key that is missing |
 | `npm run check:icons` | Proves every declared favicon, Apple touch icon and manifest icon exists at its size |
 | `npm run check:status` | Compares the version snapshot with what each tool publishes, so a chip cannot go stale silently |
 | `npm run check:data` | Validates `projects.json`, `categories.json` and `versions.json` against the fields, types and URLs the builders expect |
@@ -475,8 +475,10 @@ synonyms per language, so "azúcar" finds the glucose tools and "Zucker" finds t
 
 `npm run check:i18n` fails when a key is missing in any language, when a list of lines has a different
 length, when a placeholder exists on one side only, when a translated string is empty, or when a
-component asks for a key the dictionary does not have. `npm run build` runs it first, so no page can
-ship with a gap in one language.
+component asks for a key the dictionary does not have. It also checks that the finder's question
+options in every language match the count and order of the scoring table in `src/data/toolFinder.ts`,
+so adding or reordering an option cannot shift a result silently. `npm run build` runs it first, so
+no page can ship with a gap in one language.
 
 ## Design system
 
