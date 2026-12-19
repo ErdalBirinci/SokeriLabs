@@ -1,6 +1,6 @@
 # Continuity: what happens if I am not here
 
-Seventeen tools for type 1 diabetes run without a server, a company or a subscription. That is good for
+Nineteen tools for type 1 diabetes run without a server, a company or a subscription. That is good for
 the people using them and bad for the project: there is exactly one maintainer. This file is the
 recovery plan, written so that someone else — or a future me — can keep the tools working.
 
@@ -8,14 +8,14 @@ recovery plan, written so that someone else — or a future me — can keep the 
 
 | Thing | Where it lives | What breaks without it |
 | --- | --- | --- |
-| Hub and seventeen tool sites | GitHub Pages, deployed by Actions on push to `main` | Nothing immediately: Pages keeps serving the last artifact even if Actions stops |
-| Source of every tool | Seventeen repositories under `github.com/ErdalBirinci` | Nobody can fix a bug or ship a change |
+| Hub and nineteen tool sites | GitHub Pages, deployed by Actions on push to `main` | Nothing immediately: Pages keeps serving the last artifact even if Actions stops |
+| Source of every tool | Nineteen repositories under `github.com/ErdalBirinci` | Nobody can fix a bug or ship a change |
 | Domain | No custom domain; `erdalbirinci.github.io` | Losing the GitHub account takes every URL with it |
 | Contact address | `erdalbirinci@gmail.com`, in `src/data/contact.ts` and the legal pages | Privacy requests and safety reports have nowhere to go |
 
 ## Recovery, in order
 
-1. **Get the code.** Every repository is public and MIT-licensed. A full local copy:
+1. **Get the code.** Every repository is public, and each states its own licence. A full local copy:
    `for r in SokeriLabs SokeriPilot ... ; do git clone https://github.com/ErdalBirinci/$r.git; done`
    Keep one offline copy (external drive, not only a cloud account).
 2. **Rebuild one site.** Each repository's README names its install and build command; the hub is

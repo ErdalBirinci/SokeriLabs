@@ -15,5 +15,7 @@
   "sokericycle": "Relata uma associação estatística dentro do seu próprio histórico. Não consegue prever um dia em particular e não é base para alterar uma dose sem o seu clínico.",
   "sokerimenu": "Estima um intervalo de hidratos a partir de um texto de menu incompleto. Não conhece a receita, o peso da porção nem o açúcar escondido, e nunca define uma dose.",
   "hypotimer": "Marca o tempo de espera e guarda o episódio como registo. Não calcula insulina nem uma quantidade de tratamento e não é um alarme médico: se não conseguir engolir, estiver confuso ou inconsciente, ligue para os serviços de emergência.",
-  "sitemap": "Registra onde foram as injeções, os sets e os sensores e ordena os locais pelo tempo de descanso dos seus próprios registos. Não diagnostica alterações da pele, não sugere uma dose nem dá conselhos de tratamento."
+  "sitemap": "Registra onde foram as injeções, os sets e os sensores e ordena os locais pelo tempo de descanso dos seus próprios registos. Não diagnostica alterações da pele, não sugere uma dose nem dá conselhos de tratamento.",
+  "sokeripregnant": "Mostra as suas próprias leituras de glicose face a um intervalo que introduz. Não dá aconselhamento médico, não calcula doses de insulina, não diagnostica nem prevê resultados da gravidez, e não recomenda valores-alvo.",
+  "sokerikids": "Apenas para conforto e diversão. Não é aconselhamento médico nem um dispositivo médico, e não explica como tratar açúcar baixo ou alto."
 }

@@ -6,14 +6,14 @@ words ready so a share takes a minute, and states what a share must not claim.
 
 ## Short description (English)
 
-> Seventeen small, free tools for type 1 diabetes: a meal memory, an exercise
+> Nineteen small, free tools for type 1 diabetes: a meal memory, an exercise
 > planner, a one-page clinic report, a body-map site log and more. Each runs on
 > your own device. No account, no server, no tracking. None is a medical device.
 > https://erdalbirinci.github.io/SokeriLabs/
 
 Turkish:
 
-> Tip 1 diyabet için on yedi küçük, ücretsiz araç: yemek günlüğü, egzersiz
+> Tip 1 diyabet için on dokuz küçük, ücretsiz araç: yemek günlüğü, egzersiz
 > planlayıcı, tek sayfalık klinik rapor, bölge haritası ve daha fazlası. Her biri
 > kendi cihazınızda çalışır. Hesap yok, sunucu yok, izleme yok. Hiçbiri tıbbi
 > cihaz değildir. https://erdalbirinci.github.io/SokeriLabs/tr/

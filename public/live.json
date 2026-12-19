@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-19",
   "tools": {
     "sokeripilot": {
       "reachable": true,
@@ -66,6 +66,14 @@
       "status": 200
     },
     "sitemap": {
+      "reachable": true,
+      "status": 200
+    },
+    "sokeripregnant": {
+      "reachable": true,
+      "status": 200
+    },
+    "sokerikids": {
       "reachable": true,
       "status": 200
     }

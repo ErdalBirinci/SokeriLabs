@@ -5,7 +5,7 @@ const TOOL_COUNT = projects.length
 const OFFLINE_COUNT = projects.filter((project) => project.groups.includes('offline')).length
 
 /**
- * The hub gained three ways to move through the same seventeen tools: the day
+ * The hub gained three ways to move through the same nineteen tools: the day
  * map, the filter row and the per-tool pages. Each one is only useful if it
  * actually narrows the grid or lands on a real page, so that is what is checked
  * here rather than a screenshot of the result.
@@ -219,7 +219,7 @@ test('the language switch moves the address and keeps the site in that language'
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Küçük araçlar');
   await expect(page.getByRole('link', { name: 'Araçlar', exact: true })).toBeVisible();
-  // The Turkish page shows the same seventeen tools, with their Turkish copy.
+  // The Turkish page shows the same nineteen tools, with their Turkish copy.
   await expect(page.locator('.projects__grid .card')).toHaveCount(TOOL_COUNT);
   await expect(page.locator('.projects__grid .card').first()).toContainText('SokeriPilot');
 

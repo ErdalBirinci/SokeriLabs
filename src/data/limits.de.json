@@ -15,5 +15,7 @@
   "sokericycle": "Es berichtet einen statistischen Zusammenhang innerhalb Ihres eigenen Verlaufs. Es kann keinen bestimmten Tag vorhersagen und ist keine Grundlage, um eine Dosis ohne Ihre Ärztin oder Ihren Arzt zu ändern.",
   "sokerimenu": "Es schätzt eine Kohlenhydratspanne aus unvollständigem Menütext. Es kann das Rezept, das Portionsgewicht oder versteckten Zucker nicht kennen und setzt niemals eine Dosis.",
   "hypotimer": "Es misst die Wartezeit und hält die Episode als Protokoll fest. Es berechnet kein Insulin und keine Behandlungsmenge, und es ist kein medizinischer Alarm: Wenn Sie nicht schlucken können, verwirrt oder bewusstlos sind, rufen Sie den Notdienst.",
-  "sitemap": "Es hält fest, wohin Injektionen, Sets und Sensoren kamen, und ordnet Stellen nach der Ruhezeit aus Ihrem eigenen Protokoll. Es diagnostiziert keine Hautveränderungen, schlägt keine Dosis vor und gibt keinen Behandlungsrat."
+  "sitemap": "Es hält fest, wohin Injektionen, Sets und Sensoren kamen, und ordnet Stellen nach der Ruhezeit aus Ihrem eigenen Protokoll. Es diagnostiziert keine Hautveränderungen, schlägt keine Dosis vor und gibt keinen Behandlungsrat.",
+  "sokeripregnant": "Es zeigt Ihre eigenen Glukosewerte gegen einen Bereich, den Sie selbst eingeben. Es gibt keine medizinische Beratung, berechnet keine Insulindosen, stellt keine Diagnose und sagt keine Schwangerschaftsausgänge voraus; Zielwerte empfiehlt es nicht.",
+  "sokerikids": "Nur für Trost und Spaß. Es ist kein medizinischer Rat und kein Medizinprodukt und erklärt nicht, wie man niedrigen oder hohen Blutzucker behandelt."
 }
