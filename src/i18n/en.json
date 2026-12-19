@@ -107,7 +107,9 @@
           "Three hours after a meal",
           "On a long flight",
           "A sick day, at 3 a.m.",
-          "In an emergency, when I cannot speak for myself"
+          "In an emergency, when I cannot speak for myself",
+          "During pregnancy, before a check",
+          "A quiet afternoon with a young child"
         ]
       },
       {
@@ -122,7 +124,9 @@
           "Let me test a change before I make it",
           "Get my own meter data out",
           "Let someone else follow along",
-          "Help me understand why"
+          "Help me understand why",
+          "Show my glucose against my team's range",
+          "Help a young child talk about type 1"
         ]
       },
       {
@@ -142,7 +146,7 @@
   "paths": {
     "eyebrow": "03 — Starting paths",
     "title": [
-      "Four ways in.",
+      "Six ways in.",
       "Three steps *each*."
     ],
     "lede": "Pick the situation, not the feature. Each step opens the real tool, in the order it tends to help — and you can leave the path at any point.",
@@ -187,6 +191,26 @@
           "Print the one page the clinic asks for, without uploading a file.",
           "Bring a tested what-if instead of a hunch about a ratio.",
           "Show which meals keep climbing at the fourth hour."
+        ]
+      },
+      {
+        "id": "pregnancy",
+        "label": "Pregnancy, or planning one",
+        "intro": "For the glucose checks, the meals and the everyday tracking a pregnancy adds.",
+        "reasons": [
+          "Keep your own glucose readings against the range your team gave you, and print the appointment summary.",
+          "Remember the meals that keep rising later, so the pattern is there at the next check.",
+          "Note where each sensor, set or injection went, week by week."
+        ]
+      },
+      {
+        "id": "young-child",
+        "label": "A young child with type 1",
+        "intro": "For the colouring table, the first questions and the calm of a sick day.",
+        "reasons": [
+          "Colour, play and read stories that make type 1 feel less strange.",
+          "Replay a day together as a game before it happens for real.",
+          "Use a structured sick-day check when a fever or a low needs a calm plan."
         ]
       }
     ]

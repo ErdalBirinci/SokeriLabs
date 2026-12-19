@@ -111,7 +111,7 @@ filter is a silent dead end in the browser.
 | Hero | `#top` | Headline, two calls to action, three layered interface stills that open their tools, a meta row (the tool count, `00 accounts`, `00 servers`, `MIT`), and a strip linking all nineteen tools | `Hero.tsx` |
 | 01 — The idea | `#mission` | The problem statement and three commitments: no account, numbers you can argue with, free, with public source and a stated licence | `Mission.tsx` |
 | 02 — Find your tool | `#finder` | An interactive three-question matcher (moment, goal, device) that scores the tools, names a runner-up, allows a question to be skipped and puts the answers in the URL so the result can be shared | `ToolFinder.tsx`, `data/toolFinder.ts` |
-| 03 — Starting paths | `#paths` | Four situations (newly diagnosed, parent or partner, frequent traveller, an appointment) with three ordered tools each, a one-line reason per step, direct links to the live sites, and a device check that reports what this browser can do without a request or storage | `Paths.tsx`, `DeviceCheck.tsx`, `data/paths.ts`, `lib/capabilities.ts` |
+| 03 — Starting paths | `#paths` | Six situations (newly diagnosed, parent or partner, frequent traveller, an appointment, pregnancy, a young child) with three ordered tools each, a one-line reason per step, direct links to the live sites, and a device check that reports what this browser can do without a request or storage | `Paths.tsx`, `DeviceCheck.tsx`, `data/paths.ts`, `lib/capabilities.ts` |
 | 04 — The tools | `#projects` | A problem explorer (six categories, counts derived from the registry, the choice in the URL), a six-band day map placing every tool at its hour, a filter and search row with its state in the URL, a comfortable/compact switch and a print stylesheet, then one card per tool — the whole card opens a preview dialog, and each card links to the tool's own page | `Projects.tsx`, `CategoryExplorer.tsx`, `MomentMap.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`, `Latest.tsx` |
 | 05 — The spine | `#system` | Three shared privacy rules, a two-column "where the data lives" ledger for all nineteen tools, and a demo time-in-range chart you can drag | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
 | 06 — The principles | `#approach` | Five habits the tools share: privacy as architecture, deterministic over clever, confidence as a sample size, alerts that earn an interruption, limits stated out loud | `Approach.tsx` |
@@ -161,7 +161,7 @@ A short tour of the home page, from the hero to the cards, recorded before Hypo 
 The matcher — three questions, one tool to start with, no account:
 
 <p align="center">
-  <img src="docs/screenshots/finder.png" alt="The Find your tool section: a card asking Where does type 1 ask the most of you, with seven answer buttons." width="880">
+  <img src="docs/screenshots/finder.png" alt="The Find your tool section: a card asking Where does type 1 ask the most of you, with nine answer buttons." width="880">
 </p>
 
 The same shelf indexed by problem — six categories, with counts derived from the registry:
@@ -442,7 +442,7 @@ or limits line is written there first, and every translation carries the same id
   `html lang`, the `og:locale`, the date format, and whether that language publishes its own legal
   documents. The app, the page builder and every check read this file, so nothing counts to two.
 - **`src/i18n/<code>.json`** — every interface string for that language: navigation, headlines,
-  buttons, form labels, empty states, the preview dialog, the finder questions, the four paths and the
+  buttons, form labels, empty states, the preview dialog, the finder questions, the six paths and the
   footer. A value may hold a `{count}` placeholder, and a headline may be a list of lines.
   `src/i18n/i18n.ts` reads the dictionaries, `src/i18n/index.tsx` provides `useT`, `useProjects` and the
   other hooks, and `src/i18n/Rich.tsx` renders the `*italic*` emphasis.

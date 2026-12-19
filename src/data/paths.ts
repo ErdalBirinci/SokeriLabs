@@ -1,7 +1,7 @@
 import { projectById, projects } from './projects'
 
 /**
- * Four ways into the same nineteen tools. A step names a project id and one
+ * Six ways into the same nineteen tools. A step names a project id and one
  * reason; the link is always the tool's own live site, never a copy here.
  * The ids are checked when this module loads, so a renamed tool breaks the
  * build instead of leaving a dead suggestion on the page.
@@ -95,6 +95,44 @@ export const paths: GuidedPath[] = [
       },
     ],
   },
+  {
+    id: 'pregnancy',
+    label: 'Pregnancy, or planning one',
+    intro: 'For the glucose checks, the meals and the everyday tracking a pregnancy adds.',
+    steps: [
+      {
+        toolId: 'sokeripregnant',
+        reason: 'Keep your own glucose readings against the range your team gave you, and print the appointment summary.',
+      },
+      {
+        toolId: 'sokeriplate',
+        reason: 'Remember the meals that keep rising later, so the pattern is there at the next check.',
+      },
+      {
+        toolId: 'sitemap',
+        reason: 'Note where each sensor, set or injection went, week by week.',
+      },
+    ],
+  },
+  {
+    id: 'young-child',
+    label: 'A young child with type 1',
+    intro: 'For the colouring table, the first questions and the calm of a sick day.',
+    steps: [
+      {
+        toolId: 'sokerikids',
+        reason: 'Colour, play and read stories that make type 1 feel less strange.',
+      },
+      {
+        toolId: 'sokeriquest',
+        reason: 'Replay a day together as a game before it happens for real.',
+      },
+      {
+        toolId: 'sokerishield',
+        reason: 'Use a structured sick-day check when a fever or a low needs a calm plan.',
+      },
+    ],
+  },
 ]
 
 export function stepsOf(path: GuidedPath) {
@@ -107,7 +145,7 @@ export function stepsOf(path: GuidedPath) {
 
 /** Throws during development and the build test if a path points at nothing. */
 export function checkPaths() {
-  if (paths.length !== 4) throw new Error('Every starting path must be present')
+  if (paths.length !== 6) throw new Error('Every starting path must be present')
   for (const path of paths) {
     if (path.steps.length !== 3) throw new Error(`The path “${path.id}” must have three steps`)
     for (const step of path.steps) {

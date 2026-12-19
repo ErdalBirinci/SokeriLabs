@@ -107,7 +107,9 @@
           "Três horas depois de uma refeição",
           "Num voo longo",
           "Um dia de doença, às 3 da manhã",
-          "Numa emergência, quando não posso falar por mim"
+          "Numa emergência, quando não posso falar por mim",
+          "Na gravidez, antes de um controlo",
+          "Uma tarde tranquila com uma criança pequena"
         ]
       },
       {
@@ -122,7 +124,9 @@
           "Deixar-me testar uma mudança antes de a fazer",
           "Retirar os dados do meu próprio medidor",
           "Deixar outra pessoa acompanhar",
-          "Ajudar-me a perceber porquê"
+          "Ajudar-me a perceber porquê",
+          "Mostrar a minha glucose face ao intervalo da minha equipa",
+          "Ajudar uma criança pequena a falar sobre o tipo 1"
         ]
       },
       {
@@ -142,7 +146,7 @@
   "paths": {
     "eyebrow": "03 — Percursos de partida",
     "title": [
-      "Quatro entradas.",
+      "Seis entradas.",
       "Três passos *cada*."
     ],
     "lede": "Escolha a situação, não a funcionalidade. Cada passo abre a ferramenta real, pela ordem em que costuma ajudar — e pode sair do percurso em qualquer ponto.",
@@ -187,6 +191,26 @@
           "Imprimir a única página que a consulta pede, sem carregar um ficheiro.",
           "Levar um cenário testado em vez de um palpite sobre um rácio.",
           "Mostrar que refeições continuam a subir à quarta hora."
+        ]
+      },
+      {
+        "id": "pregnancy",
+        "label": "Gravidez ou plano de gravidez",
+        "intro": "Para as verificações de glucose, as refeições e o registo diário que uma gravidez acrescenta.",
+        "reasons": [
+          "Guarde as suas próprias leituras de glucose face ao intervalo que a sua equipa indicou e imprima o resumo da consulta.",
+          "Registe as refeições que continuam a subir mais tarde, para que o padrão esteja no próximo controlo.",
+          "Anote onde ficou cada sensor, set ou injeção, semana a semana."
+        ]
+      },
+      {
+        "id": "young-child",
+        "label": "Uma criança pequena com tipo 1",
+        "intro": "Para a mesa de colorir, as primeiras perguntas e a calma de um dia de doença.",
+        "reasons": [
+          "Colorir, brincar e ler histórias que tornam o tipo 1 menos estranho.",
+          "Repetir um dia em conjunto como um jogo antes de o viverem a sério.",
+          "Usar a verificação estruturada de dia de doença quando uma febre ou um valor baixo pedem um plano calmo."
         ]
       }
     ]

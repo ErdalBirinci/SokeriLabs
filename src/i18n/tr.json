@@ -107,7 +107,9 @@
           "Öğünden üç saat sonra",
           "Uzun bir uçuşta",
           "Gece 03.00'te bir hastalık günü",
-          "Acil bir durumda, kendi adıma konuşamadığımda"
+          "Acil bir durumda, kendi adıma konuşamadığımda",
+          "Gebelikte, bir kontrol öncesinde",
+          "Küçük bir çocukla sakin bir öğleden sonra"
         ]
       },
       {
@@ -122,7 +124,9 @@
           "Bir değişikliği yapmadan önce deneyeyim",
           "Kendi ölçüm cihazımın verisini alayım",
           "Başka biri takip edebilsin",
-          "Nedenini anlamama yardım et"
+          "Nedenini anlamama yardım et",
+          "Glikozumu ekibimin verdiği aralığa göre göster",
+          "Küçük bir çocuğun tip 1 hakkında konuşmasına yardım et"
         ]
       },
       {
@@ -142,7 +146,7 @@
   "paths": {
     "eyebrow": "03 — Başlangıç yolları",
     "title": [
-      "Dört giriş yolu.",
+      "Altı giriş yolu.",
       "*Her biri* üç adım."
     ],
     "lede": "Özelliği değil, durumu seçin. Her adım gerçek aracı açar; genellikle yardımcı olduğu sırayla — ve yolu istediğiniz an bırakabilirsiniz.",
@@ -187,6 +191,26 @@
           "Kliniğin istediği tek sayfayı, dosya yüklemeden yazdırın.",
           "Bir oran hakkındaki tahmin yerine denenmiş bir “şöyle olsaydı” götürün.",
           "Dördüncü saatte yükselmeye devam eden öğünleri gösterin."
+        ]
+      },
+      {
+        "id": "pregnancy",
+        "label": "Gebelik veya gebelik planı",
+        "intro": "Gebelik kontrolleri, öğünler ve gebeliğin günlüğe eklediği günlük takip için.",
+        "reasons": [
+          "Kendi glikoz okumalarınızı ekibinizin verdiği aralığa göre tutun ve randevu özetini yazdırın.",
+          "Sonradan yükselmeye devam eden öğünleri kaydedin, böylece örüntü bir sonraki kontrolde elinizin altında olsun.",
+          "Her sensörün, setin veya enjeksiyonun nereye yapıldığını hafta hafta not edin."
+        ]
+      },
+      {
+        "id": "young-child",
+        "label": "Küçük bir çocuk ve tip 1",
+        "intro": "Boya masası, ilk sorular ve bir hastalık gününün sakinliği için.",
+        "reasons": [
+          "Tip 1'i daha az yabancı hissettiren boyama, oyun ve hikâyeler.",
+          "Bir günü birlikte, gerçekte yaşanmadan önce bir oyun gibi tekrar oynatın.",
+          "Ateş veya düşük bir değer sakin bir plan istediğinde yapılandırılmış hastalık günü kontrolünü kullanın."
         ]
       }
     ]

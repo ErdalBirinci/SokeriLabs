@@ -287,7 +287,7 @@ export type LocalPath = Omit<GuidedPath, 'steps'> & {
 const pathCache = new Map<Locale, LocalPath[]>()
 
 /**
- * The four paths keep their ids and their tool order from `paths.ts`; only the
+ * The six paths keep their ids and their tool order from `paths.ts`; only the
  * words come from the dictionary. A translated list that lost, added or
  * reordered a step is refused at load instead of shortening a path in silence.
  */
