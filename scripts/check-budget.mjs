@@ -42,7 +42,7 @@ const BUDGET = {
   // the ceiling follows the tool count, not a new dependency. Raised again from
   // 4300 KiB for the site's own counter (one first-party tracker, about 5 KiB)
   // and the longer privacy notice it needs.
-  // Raised from 4400 KiB when Site Map joined with three preview screenshots,
+  // Raised from 4400 KiB when SokeriMap joined with three preview screenshots,
   // its share card and its own generated pages in six languages: the ceiling
   // follows the tool count, not a new dependency.
   total: 4700 * KIB,

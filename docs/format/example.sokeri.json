@@ -1,7 +1,7 @@
 {
   "format": "sokeri",
   "version": "1.1",
-  "generator": { "tool": "sitemap", "version": "1.1.2" },
+  "generator": { "tool": "sokerimap", "version": "1.1.2" },
   "exportedAt": "2026-12-15T09:30:00Z",
   "units": { "glucose": "mmol/L", "insulin": "U", "carbohydrate": "g", "ketones": "mmol/L" },
   "subject": { "type": "self", "timeZone": "UTC" },
