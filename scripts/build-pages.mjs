@@ -33,6 +33,7 @@ const SITE = 'https://erdalbirinci.github.io'
 const PROJECTS = 'src/data/projects.json'
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'))
+const shareName = (project) => project.name.toLowerCase().replace(/[^a-z0-9]+/g, '')
 
 const projectsEn = await readJson(PROJECTS)
 const categoriesEn = await readJson('src/data/categories.json')
@@ -307,7 +308,7 @@ ${sources.sources
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${escapeHtml(`${project.name} — ${project.tagline}`)}" />
     <meta property="og:description" content="${escapeHtml(truncate(project.description, 190))}" />
-    <meta property="og:image" content="${SITE}${BASE}share/${project.id}.jpg" />
+    <meta property="og:image" content="${SITE}${BASE}share/${shareName(project)}.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${escapeHtml(`${project.name} — ${project.tagline}`)}" />
