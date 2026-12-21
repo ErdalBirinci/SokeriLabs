@@ -29,7 +29,7 @@ jobs:
         run: npm run check:live
 
       - name: Open a pull request when the answer changed
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: automation/live
           delete-branch: true
