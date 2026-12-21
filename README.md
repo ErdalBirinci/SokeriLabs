@@ -135,7 +135,7 @@ Every tool has a static page beside the hub, written by `scripts/build-pages.mjs
 - `dist/tools/<id>/index.html` — the tool's own title, tagline, three screenshots, description, features,
   a data table (the categories it answers, stored in, leaves the device, live-check date when one has
   been recorded, version, and the licence its repository publishes), links to the app and repository,
-  `SoftwareApplication` structured data, and its own `og:image` from `public/share/<id>.jpg`.
+  `SoftwareApplication` structured data, and its own `og:image` from `public/share/<name>.jpg`, the tool name in lower case (for example `sokerimap.jpg`).
 - `dist/tools/index.html` — all nineteen, one line each, for anyone who prefers a list to a grid.
 - `dist/changelog/index.html` — every tool's published version and the date its repository last moved,
   read from `public/versions.json`, each row linking to that repository's releases. It lists what is
@@ -419,7 +419,7 @@ Almost all copy lives in data files rather than components:
 - **`public/versions.json`** — the snapshot the cards read for their version chips. `npm run versions`
   takes a full snapshot; the daily workflow runs `npm run versions:refresh` and opens a pull request only
   when a version or a push date moved. The changelog reads the same file.
-- **`public/share/*.jpg`** — one 1200×630 link preview per tool, rendered from
+- **`public/share/*.jpg`** — one 1200×630 link preview per tool, named after the tool in lower case, rendered from
   `docs/brand/share-card.html` by `npm run build:share`. Re-run it when a tool name or a tagline changes;
   each tool page points its `og:image` at its own card.
 - **`public/live.json`** — the last live check: the date and whether each tool address answered, written by

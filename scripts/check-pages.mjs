@@ -19,6 +19,7 @@ const live = await readFile('public/live.json', 'utf8')
   .then((text) => JSON.parse(text))
   .catch(() => null)
 const failures = []
+const shareName = (project) => project.name.toLowerCase().replace(/[^a-z0-9]+/g, '')
 
 const date = (value) =>
   value
@@ -103,10 +104,10 @@ for (const project of projects) {
   for (const shot of project.preview) {
     if (!page.includes(shot.file)) failures.push(`${project.id}: screenshot ${shot.file} is not on the page`)
   }
-  if (!(await exists(join(DIST, 'share', `${project.id}.jpg`)))) {
-    failures.push(`${project.id}: dist/share/${project.id}.jpg is missing`)
+  if (!(await exists(join(DIST, 'share', `${shareName(project)}.jpg`)))) {
+    failures.push(`${project.id}: dist/share/${shareName(project)}.jpg is missing`)
   }
-  if (!page.includes(`property="og:image" content="${SITE}/share/${project.id}.jpg"`)) {
+  if (!page.includes(`property="og:image" content="${SITE}/share/${shareName(project)}.jpg"`)) {
     failures.push(`${project.id}: the page does not point og:image at its share card`)
   }
   const liveEntry = live?.tools?.[project.id]
