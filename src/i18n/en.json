@@ -346,6 +346,14 @@
     "notLabel": "Not",
     "not": "A certified medical device, a prescription, or a replacement for your care team."
   },
+  "film": {
+    "label": "Brand film",
+    "body": "Two minutes on the idea behind SokeriLabs: the everyday reality, the tools and the promise.",
+    "watch": "Watch the film",
+    "download": "Download MP4",
+    "subtitles": "Subtitles (.srt)",
+    "notes": "Production notes"
+  },
   "footer": {
     "tagline": "Small tools for type 1 diabetes, built to keep your data where it belongs.",
     "tools": "The tools",

@@ -346,6 +346,14 @@
     "notLabel": "Pas",
     "not": "Un dispositif médical certifié, une ordonnance, ni un remplacement de votre équipe soignante."
   },
+  "film": {
+    "label": "Film de marque",
+    "body": "Deux minutes sur l'idée derrière SokeriLabs : le quotidien, les outils et la promesse.",
+    "watch": "Voir le film",
+    "download": "Télécharger le MP4",
+    "subtitles": "Sous-titres (.srt)",
+    "notes": "Notes de production"
+  },
   "footer": {
     "tagline": "De petits outils pour le diabète de type 1, conçus pour garder vos données là où elles doivent être.",
     "tools": "Les outils",

@@ -12,6 +12,8 @@ The film opens on the everyday reality of type 1 diabetes, introduces the open-s
 - `SokeriLabs-Brand-Film-120s-LICENSES.md` — music, voice, font, brand and imagery licensing and attribution
 - `BRAND-FILM.md` — this production and accuracy record
 
+The film and its subtitles are also copied into the site build at `video/` and linked from the Contact section of the live site (`Watch the film`, `Download MP4`, `Subtitles (.srt)`, `Production notes`). These files in `docs/video/` stay the single source.
+
 ## Technical specifications
 
 | Item | Delivered value |

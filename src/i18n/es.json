@@ -346,6 +346,14 @@
     "notLabel": "No es",
     "not": "Un producto sanitario certificado, una receta ni un sustituto de tu equipo de salud."
   },
+  "film": {
+    "label": "Película de marca",
+    "body": "Dos minutos sobre la idea de SokeriLabs: el día a día, las herramientas y la promesa.",
+    "watch": "Ver la película",
+    "download": "Descargar MP4",
+    "subtitles": "Subtítulos (.srt)",
+    "notes": "Notas de producción"
+  },
   "footer": {
     "tagline": "Herramientas pequeñas para la diabetes tipo 1, hechas para que tus datos se queden donde deben.",
     "tools": "Las herramientas",

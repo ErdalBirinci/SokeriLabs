@@ -1819,6 +1819,48 @@ button:focus-visible {
   margin-top: 32px;
 }
 
+.closing__film {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(246, 242, 234, 0.18);
+}
+
+.closing__film-copy p {
+  margin-top: 6px;
+  max-width: 52ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(246, 242, 234, 0.78);
+}
+
+.closing__film-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.closing__film-links a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: rgba(246, 242, 234, 0.86);
+  text-decoration: underline;
+  text-decoration-color: rgba(143, 224, 199, 0.55);
+  text-underline-offset: 3px;
+  transition: color var(--t-fast) var(--ease);
+}
+.closing__film-links a:not(.btn):hover {
+  color: #ffffff;
+}
+
 .closing__notes {
   position: relative;
   display: grid;
