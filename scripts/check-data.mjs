@@ -73,7 +73,7 @@ for (const project of projects) {
   if (!Array.isArray(project.tags) || project.tags.length < 2 || !project.tags.every(isText)) {
     fail(id, 'tags needs at least two non-empty strings')
   }
-  if (project.licence !== null && project.licence !== 'MIT') fail(id, 'licence must be "MIT" or null')
+  if (project.licence !== 'MIT') fail(id, 'licence must be "MIT"')
   if (!Number.isFinite(project.moment?.hour) || project.moment.hour < 0 || project.moment.hour >= 24) {
     fail(id, 'moment.hour must be between 0 and 24')
   }

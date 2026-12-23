@@ -130,8 +130,8 @@ for (const project of projects) {
   const unknown = project.groups.filter((group) => !GROUPS.has(group))
   if (unknown.length) failures.push(`${project.name}: unknown group ${unknown.join(', ')}`)
 
-  if (project.licence !== 'MIT' && project.licence !== null) {
-    failures.push(`${project.name}: licence is "${project.licence}", expected "MIT" or null`)
+  if (project.licence !== 'MIT') {
+    failures.push(`${project.name}: licence is "${project.licence}", expected "MIT"`)
   }
 
   const platform = project.platform ?? ''
@@ -221,9 +221,6 @@ for (const project of projects) {
 
   if (project.licence === 'MIT' && !(await hasLicenceFile(project))) {
     failures.push(`${project.name}: claims the MIT licence but the repository has no LICENSE file`)
-  }
-  if (project.licence === null && (await hasLicenceFile(project))) {
-    failures.push(`${project.name}: the repository now has a LICENSE file, so licence should not be null`)
   }
 
   if (!/SokeriLabs/.test(page.body)) advisories.hubLink.push(project.name)

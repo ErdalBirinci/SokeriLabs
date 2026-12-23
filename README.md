@@ -2,7 +2,7 @@
 
 **Small tools for type 1 diabetes, none of them a server.**
 
-The marketing site for nineteen independent, free tools (seventeen of them MIT-licensed): an Android Auto cockpit, a browser
+The marketing site for nineteen independent, free tools (all of them MIT-licensed): an Android Auto cockpit, a browser
 extension, an exercise planner, a meal memory, a clinic report, a day you can replay, an emergency lock
 screen with an offline NFC medical ID, a time-zone basal planner, a paediatric sick-day check, a
 counterfactual tuning lab, a Web Bluetooth meter reader, a peer-to-peer follower, a sonified CGM, a cycle map,
@@ -593,6 +593,6 @@ Current evergreen browsers (Chrome, Edge, Firefox, Safari, and their mobile vers
 
 The hub is released under the [MIT licence](LICENSE): use it, fork it, translate it, change the copy
 for your own projects, with the copyright notice kept in copies. Each tool page states the licence its
-repository publishes: seventeen are MIT; SokeriPregnant states none, and Sokeri Kids publishes its code under MIT and its content under CC BY-NC 4.0. Translations
+repository publishes: all nineteen are MIT, and every repository carries a LICENSE file. Translations
 of the site or of any tool are explicitly welcome — see [`src/data/contact.ts`](src/data/contact.ts)
 for the contact links.
