@@ -346,6 +346,14 @@
     "notLabel": "Değil",
     "not": "Sertifikalı bir tıbbi cihaz, bir reçete veya bakım ekibinizin yerine geçen bir şey."
   },
+  "film": {
+    "label": "Tanıtım filmi",
+    "body": "SokeriLabs'ın fikrini iki dakikada anlatan film: günlük yaşam, araçlar ve verilen söz.",
+    "watch": "Filmi izle",
+    "download": "MP4 olarak indir",
+    "subtitles": "Altyazı (.srt)",
+    "notes": "Yapım notları"
+  },
   "footer": {
     "tagline": "Tip 1 diyabet için küçük araçlar; veriniz olması gereken yerde kalsın diye yapıldı.",
     "tools": "Araçlar",

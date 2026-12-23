@@ -7,6 +7,8 @@ export default function Closing() {
   const { t, list } = useI18n()
   const projects = useProjects()
   const mit = projects.filter((project) => project.licence === 'MIT').length
+  const film = `${import.meta.env.BASE_URL}video/SokeriLabs-Brand-Film-120s.mp4`
+  const subtitles = `${import.meta.env.BASE_URL}video/SokeriLabs-Brand-Film-120s.srt`
 
   return (
     <section className="closing" id="contact" data-num="07">
@@ -40,6 +42,33 @@ export default function Closing() {
               LinkedIn
               <span aria-hidden="true">↗</span>
             </a>
+          </div>
+
+          <div className="closing__film reveal">
+            <div className="closing__film-copy">
+              <span className="closing__note-label">{t('film.label')}</span>
+              <p>{t('film.body')}</p>
+            </div>
+            <div className="closing__film-links">
+              <a className="btn btn--outline-light" href={film} target="_blank" rel="noreferrer">
+                {t('film.watch')}
+                <span aria-hidden="true">▶</span>
+              </a>
+              <a href={film} download>
+                {t('film.download')}
+              </a>
+              <a href={subtitles} download>
+                {t('film.subtitles')}
+              </a>
+              <a
+                href="https://github.com/ErdalBirinci/SokeriLabs/blob/main/docs/video/BRAND-FILM.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t('film.notes')}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
 
           <div className="closing__notes">

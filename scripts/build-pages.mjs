@@ -10,7 +10,7 @@
  * `categories.<code>.json` and `limits.<code>.json`, which carry the same ids in
  * the same order, so a page cannot exist in one language only.
  */
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { analytics, analyticsLoader, hasAnalytics } from './analytics.mjs'
 import { changelogPage } from './changelog-page.mjs'
@@ -836,6 +836,16 @@ async function addAnalytics(dir) {
 }
 
 await addAnalytics(DIST)
+
+// The brand film is linked from the closing section. It is copied here from
+// docs/video so the repository keeps one copy of each file; check-budget.mjs
+// gives the video folder its own ceiling because no page loads it until a
+// visitor clicks Watch or Download.
+const FILM = ['SokeriLabs-Brand-Film-120s.mp4', 'SokeriLabs-Brand-Film-120s.srt']
+for (const file of FILM) {
+  await mkdir(join(DIST, 'video'), { recursive: true })
+  await copyFile(join('docs', 'video', file), join(DIST, 'video', file))
+}
 
 console.log(
   `Wrote ${projectsEn.length} tool pages in ${PAGE_LOCALES.length} languages, the limits and compare pages, the tools indexes, the changelogs, the traffic page, sitemap.xml and the ItemList, and gave every page the counter.`,

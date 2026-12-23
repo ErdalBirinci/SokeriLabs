@@ -71,6 +71,10 @@ const BUDGET = {
   social: 480 * KIB,
   share: 32 * KIB,
   icon: 32 * KIB,
+  // The brand film and its subtitles are published at /video/ and linked from
+  // the closing section. No page loads them until a visitor asks for them, so
+  // they have their own ceiling and stay out of the page weight above.
+  film: 36 * 1024 * KIB,
 }
 
 async function listFiles(dir) {
@@ -97,11 +101,13 @@ measured.sort((a, b) => b.bytes - a.bytes)
 const sum = (list) => list.reduce((total, file) => total + file.bytes, 0)
 const kib = (bytes) => `${(bytes / KIB).toFixed(1)} KiB`
 
-const scripts = measured.filter((file) => ['.js', '.css'].includes(extname(file.path)))
-const previews = measured.filter((file) => file.path.startsWith('preview/'))
-const shares = measured.filter((file) => file.path.startsWith('share/'))
-const social = measured.filter((file) => file.path === 'og.jpg').concat(shares)
-const icons = measured.filter((file) => /^(?:apple-touch-icon|favicon-32|icon-[\w-]+)\.png$/.test(file.path))
+const film = measured.filter((file) => file.path.startsWith('video/'))
+const page = measured.filter((file) => !file.path.startsWith('video/'))
+const scripts = page.filter((file) => ['.js', '.css'].includes(extname(file.path)))
+const previews = page.filter((file) => file.path.startsWith('preview/'))
+const shares = page.filter((file) => file.path.startsWith('share/'))
+const social = page.filter((file) => file.path === 'og.jpg').concat(shares)
+const icons = page.filter((file) => /^(?:apple-touch-icon|favicon-32|icon-[\w-]+)\.png$/.test(file.path))
 
 const failures = []
 const check = (label, bytes, limit) => {
@@ -109,16 +115,19 @@ const check = (label, bytes, limit) => {
 }
 
 console.log('Largest files in dist:')
-for (const file of measured.slice(0, 8)) console.log(`  ${kib(file.bytes).padStart(10)}  ${file.path}`)
+for (const file of page.slice(0, 8)) console.log(`  ${kib(file.bytes).padStart(10)}  ${file.path}`)
 console.log(
-  `\nTotal ${kib(sum(measured))} of ${kib(BUDGET.total)} · scripts ${kib(sum(scripts))} of ${kib(
+  `\nTotal ${kib(sum(page))} of ${kib(BUDGET.total)} · scripts ${kib(sum(scripts))} of ${kib(
     BUDGET.scripts,
-  )} · previews ${kib(sum(previews))} of ${kib(BUDGET.previews)}`,
+  )} · previews ${kib(sum(previews))} of ${kib(BUDGET.previews)} · film ${kib(sum(film))} of ${kib(
+    BUDGET.film,
+  )}`,
 )
 
-const entry = measured.find((file) => /^assets\/index-[\w-]+\.js$/.test(file.path))
+const entry = page.find((file) => /^assets\/index-[\w-]+\.js$/.test(file.path))
 
-check('the whole site', sum(measured), BUDGET.total)
+check('the whole site', sum(page), BUDGET.total)
+check('the film files', sum(film), BUDGET.film)
 if (!entry) failures.push('the entry bundle is missing from assets/')
 else check(`the entry bundle (${entry.path})`, entry.bytes, BUDGET.entry)
 check('all scripts and styles', sum(scripts), BUDGET.scripts)

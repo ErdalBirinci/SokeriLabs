@@ -346,6 +346,14 @@
     "notLabel": "Kein",
     "not": "Zertifiziertes Medizinprodukt, kein Rezept und kein Ersatz für Ihr Behandlungsteam."
   },
+  "film": {
+    "label": "Markenfilm",
+    "body": "Zwei Minuten über die Idee hinter SokeriLabs: der Alltag, die Werkzeuge und das Versprechen.",
+    "watch": "Film ansehen",
+    "download": "MP4 herunterladen",
+    "subtitles": "Untertitel (.srt)",
+    "notes": "Produktionsnotizen"
+  },
   "footer": {
     "tagline": "Kleine Werkzeuge für Typ-1-Diabetes, gebaut, damit Ihre Daten dort bleiben, wo sie hingehören.",
     "tools": "Die Werkzeuge",
