@@ -28,8 +28,8 @@ export type Project = {
   leavesDevice: string
   /** True when the record says "No": the label is translated, this is not. */
   staysOnDevice: boolean
-  /** The licence the repository publishes; null when it states none. */
-  licence: 'MIT' | null
+  /** Every tool repository publishes the MIT licence. */
+  licence: 'MIT'
   /** Where the tool sits in an ordinary day: used by the day map and the card. */
   moment: { hour: number; note: string }
   groups: Group[]

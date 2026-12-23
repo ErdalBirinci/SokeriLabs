@@ -929,7 +929,7 @@
     "docsLink": "https://github.com/ErdalBirinci/SokeriPregnant#readme",
     "storage": "IndexedDB on your device, with a localStorage fallback",
     "leavesDevice": "No",
-    "licence": null,
+    "licence": "MIT",
     "moment": {
       "hour": 14,
       "note": "Before the pregnancy check"
@@ -985,7 +985,7 @@
     "docsLink": "https://github.com/ErdalBirinci/SokeriKids#readme",
     "storage": "localStorage on your device",
     "leavesDevice": "No",
-    "licence": null,
+    "licence": "MIT",
     "moment": {
       "hour": 16,
       "note": "A quiet afternoon"

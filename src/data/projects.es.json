@@ -797,7 +797,7 @@
     "docsLink": "https://github.com/ErdalBirinci/SokeriPregnant#readme",
     "storage": "IndexedDB en tu dispositivo, con respaldo en localStorage",
     "leavesDevice": "No",
-    "licence": null,
+    "licence": "MIT",
     "moment": {
       "hour": 14,
       "note": "Antes de la revisión del embarazo"
@@ -844,7 +844,7 @@
     "docsLink": "https://github.com/ErdalBirinci/SokeriKids#readme",
     "storage": "localStorage en tu dispositivo",
     "leavesDevice": "No",
-    "licence": null,
+    "licence": "MIT",
     "moment": {
       "hour": 16,
       "note": "Una tarde tranquila"
