@@ -1,0 +1,89 @@
+1
+00:00:00,470 --> 00:00:04,029
+Type 1 diabetes asks something of you every hour.
+
+2
+00:00:04,059 --> 00:00:09,755
+What if the right small tool was already waiting — free,
+private, and built for that moment?
+
+3
+00:00:10,370 --> 00:00:13,976
+Sokeri Labs is a hub of nineteen independent tools.
+
+4
+00:00:14,006 --> 00:00:21,234
+An Android Auto cockpit, a browser extension, meal memory,
+sick-day checks, emergency ID.
+
+5
+00:00:22,670 --> 00:00:24,882
+Plan a workout with SokeriSport.
+
+6
+00:00:25,012 --> 00:00:28,142
+Remember the fourth hour of a meal with SokeriPlate.
+
+7
+00:00:28,272 --> 00:00:32,574
+Turn weeks of CGM data into one page for your clinic with
+SokeriReport.
+
+8
+00:00:32,704 --> 00:00:35,671
+Or practise a hard day with SokeriQuest.
+
+9
+00:00:37,720 --> 00:00:40,571
+There is a body map for injection sites,
+
+10
+00:00:40,551 --> 00:00:42,752
+a pregnancy glucose viewer,
+
+11
+00:00:42,732 --> 00:00:45,385
+and printable activities for young children.
+
+12
+00:00:45,720 --> 00:00:47,456
+Not sure where to start?
+
+13
+00:00:47,436 --> 00:00:51,982
+Answer three questions about your moment, your goal, and your
+device.
+
+14
+00:00:51,962 --> 00:00:55,139
+The finder names the best fit — plus a runner-up.
+
+15
+00:00:55,720 --> 00:00:58,130
+Every tool runs on your device.
+
+16
+00:00:58,090 --> 00:01:02,601
+No accounts. No servers behind the tools. Nothing uploaded.
+
+17
+00:01:02,561 --> 00:01:07,200
+Many install like an app, work offline, and speak six languages.
+
+18
+00:01:07,700 --> 00:01:10,967
+All nineteen are MIT-licensed and public on GitHub.
+
+19
+00:01:11,097 --> 00:01:16,200
+None is a certified medical device, and every limit is shown
+openly.
+
+20
+00:01:17,470 --> 00:01:22,933
+Find the tool that fits your day at
+erdalbirinci.github.io/SokeriLabs.
+
+21
+00:01:23,113 --> 00:01:27,473
+Free. Private. Open source. Start with one small tool.
