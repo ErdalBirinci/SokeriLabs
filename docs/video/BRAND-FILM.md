@@ -6,7 +6,7 @@ The film opens on the everyday reality of type 1 diabetes, introduces the open-s
 
 ## Files
 
-- `SokeriLabs-Brand-Film-120s.mp4` — finished film with burnt-in English captions, American English voiceover, original score and sound design
+- `SokeriLabs-Brand-Film-120s.mp4` — finished film with American English voiceover, original score and sound design (no burnt-in captions; use the `.srt` file)
 - `SokeriLabs-Brand-Film-120s.srt` — sidecar English subtitles (26 cues)
 - `SokeriLabs-Brand-Film-120s-poster.jpg` — cover frame
 - `SokeriLabs-Brand-Film-120s-LICENSES.md` — music, voice, font, brand and imagery licensing and attribution
@@ -21,7 +21,7 @@ The film opens on the everyday reality of type 1 diabetes, introduces the open-s
 | Video codec | H.264 High, yuv420p, BT.709, CRF 18 |
 | Audio codec | AAC-LC, 48 kHz, stereo, 256 kbps |
 | Loudness | −14.0 LUFS integrated, −1.3 dBTP, LRA 4.1 LU |
-| Subtitles | English captions burnt into the picture, plus separate `.srt` |
+| Subtitles | Separate English `.srt` sidecar; no captions are burnt into the picture |
 | Fade | Starts and ends on black |
 
 **Resolution note.** The film was rendered natively at 1920 × 1080 (Full HD, 16:9). 4K UHD (3840 × 2160) was not rendered; this is the highest practical resolution of the local pipeline, used under the brief's fallback clause. All type, gradients, motion graphics and screenshots were composed at 1920 × 1080.
@@ -110,7 +110,7 @@ All names and features come from `src/data/projects.json`, the generated tool pa
 | No fabricated product features | Pass — feature lines checked against `src/data/projects.json` |
 | Coherent 7-scene narrative | Pass — reality → purpose → introduction → ecosystem → privacy/open source → mission → reveal |
 | Final URL correct and readable | Pass — `https://erdalbirinci.github.io/SokeriLabs/` |
-| Burned-in subtitles + separate SRT | Pass — 26 cues, no overlapping burned-in captions |
+| Separate SRT | Pass — 26 cues, valid and monotonic; the picture carries no burnt-in captions and no chapter counter |
 | Loudness and peak | Pass — −14.0 LUFS integrated, −1.3 dBTP, no clipping |
 | Fade in / fade out | Pass — first frames black, last frames black |
 
